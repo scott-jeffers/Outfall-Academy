@@ -636,7 +636,7 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
         key = f"{course.id}/{vkey}/{x['id']}"
         cur = ' aria-current="page"' if i == idx else ""
         nav.append(f'<li><a href="{_course_href(course, version, up, x["id"])}"{cur}>'
-                   f'<span class="tick" aria-hidden="true"><span data-progress-key="{e(key)}" hidden>&#10003;</span></span>'
+                   f'<span class="tick" aria-hidden="true"><span data-progress-key="{e(key)}" hidden>&#10003;</span><span class="num">{i + 1}</span></span>'
                    f'{e(x["title"])}</a>{on_page if i == idx else ""}</li>')
     if d["quiz"]:
         nav.append(f'<li><a href="{_course_href(course, version, up, "quiz")}"><span class="tick"></span>Module quiz</a></li>')
@@ -648,13 +648,12 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
             exp = f'<p class="exp">Expires {e(_date(src["expires"]))}. This lesson is re-checked when it is reissued.</p>'
         where = ", ".join(x for x in [("Section " + c["section"]) if c.get("section") and c["section"][:1].isdigit()
                                       else c.get("section"), ("pages " if "-" in str(c.get("pages") or "") else "page ") + str(c["pages"]) if c.get("pages") else None] if x)
-        cites.append(f'<li id="src-{n}"><p style="font-weight:700"><span style="color:var(--water)">{n}</span> {e(c["title"])}</p>'
-                     f'<p class="muted" style="margin-top:4px">{e(c["publisher"])}{". " + e(c["edition"]) if c.get("edition") else ""}'
-                     f'{". " + e(where) if where else ""}</p>'
-                     f'{"<p class=muted style=margin-top:4px>" + e(c["note"]) + "</p>" if c.get("note") else ""}'
-                     f'<p style="margin-top:8px"><a href="{e(c["url"])}" style="font-weight:600">Open the source</a></p>{exp}</li>')
+        meta = ". ".join(x for x in [e(c["publisher"]), e(c["edition"]) if c.get("edition") else "", e(where) if where else ""] if x)
+        cites.append(f'<li id="src-{n}"><span class="n" aria-hidden="true">{n}</span><div>'
+                     f'<a href="{e(c["url"])}">{e(c["title"])}</a><span class="src-meta">{meta}</span>'
+                     f'{"<span class=src-note>" + e(c["note"]) + "</span>" if c.get("note") else ""}{exp}</div></li>')
     local = l["layer"] != course.mod.layer
-    kicker = (f'<p class="tags"><span class="tag{" local" if local else ""}">{e(_place_label_from(version, l["layer"]))} lesson</span>'
+    kicker = (f'<p class="tags">{"<span class=" + chr(34) + "tag local" + chr(34) + ">" + e(_place_label_from(version, l["layer"])) + " lesson</span>" if local else ""}'
               f'{_review_tag(d["review"].get("status"), "lesson")}<span class="muted small">{l["minutes"]} minutes</span></p>')
     prev_href = _course_href(course, version, up, lessons[idx - 1]["id"]) if idx > 0 else _course_href(course, version, up)
     prev_label = "Previous lesson" if idx > 0 else "Course overview"
@@ -667,11 +666,11 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
     nxt = f'<a class="btn primary" href="{next_href}">{e(next_label)}</a>'
     bar_next = f'<a class="bar-next" href="{next_href}" aria-label="{e(next_label)}">{"Next" if idx + 1 < total else "Done"}</a>'
     pct = round(100 * (idx + 1) / total)
-    course_label = course.mod.title + (f" ({version.label})" if version.slug else "")
+    course_label = course.mod.title.split(":")[0] + (f" ({version.label})" if version.slug else "")
     body = f"""<div class="lesson-bar"><div class="wrap">
 {crumbs(up, [("courses/index.html", "Courses"), (_course_href(course, version, ""), course_label)], f"Lesson {idx + 1} of {total}")}
 <div class="meter" role="progressbar" aria-label="Place in course" aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:{pct}%"></div></div>
-<div style="display:flex;gap:8px"><button type="button" class="tool" data-text-size aria-label="Larger text">A+</button>
+<div style="display:flex;gap:8px"><button type="button" class="tool" data-text-size>Larger text</button>
 <button type="button" class="tool" onclick="window.print()">Print</button>{bar_next}</div>
 </div></div>
 <div class="wrap lesson-layout">
@@ -680,11 +679,11 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
 {kicker}
 <h1 class="squiggle">{e(l['title'])}</h1>
 <div class="prose">{lesson_body}</div>
+<section class="lesson-sources" aria-labelledby="src-h"><h2 id="src-h">Sources for this lesson</h2><ol>{''.join(cites)}</ol></section>
 <div class="pager"><a href="{prev_href}" style="font-weight:700">{prev_label}</a>
 {_issue_link(cfg, l['title'], f"courses/{course.id}/{version.slug + '/' if version.slug else ''}{l['id']}/")}
 {nxt}</div>
 </article>
-<aside class="sources-rail" aria-label="Sources for this lesson"><h2>Sources</h2><ol>{''.join(cites)}</ol></aside>
 </div>"""
     return page(cfg, l["title"], body, up, "courses", body_attrs=f' class="player" data-lesson="{e(course.id)}/{e(vkey)}/{e(l["id"])}"')
 
