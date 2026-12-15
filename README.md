@@ -23,6 +23,8 @@ catalog/credentials/         one record per credential: issuer, exam, renewal, p
 clients/<id>/
   intake.yaml                what the client told us in the interview
   manifest.yaml              which layers, which modules per role, branding, delivery
+  page.yaml                  optional home page and theme: palette, map, local facts and history, every fact cited
+  art/                       drawings (SVG) the page inlines
 dist/<id>/                   build output (not committed)
 ```
 

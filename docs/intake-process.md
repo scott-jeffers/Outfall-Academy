@@ -26,3 +26,15 @@
 `clients/shelby-county-tn/` is an example drafted from public sources before an interview. Its
 `intake.yaml` lists the open questions to resolve with the County, and its municipal layer uses
 placeholder variables marked "confirm at intake".
+
+## The client's home page (optional)
+
+A client program's home page uses the Learn with Rainy look. `branding.page` in the manifest can
+name a `page.yaml` beside it (schema: `schemas/client-page.schema.json`) that layers a theme on top:
+a palette from the client's own landscape, a plain-text wordmark (never the client's seal or logo
+unless they approve co-branding), a hero, a map, a few local facts, a "know your ground" drawing,
+local history and a card saying where the local manual applies. Every fact carries `cites`, which
+point at a registered content source or at one listed in the page's own `sources`; `outfall
+validate` rejects unknown citations and any drawing that is not plain SVG shapes and text. See
+`clients/shelby-county-tn/page.yaml` for a full example. Without a page file, the home page shows
+the program's tracks in the standard look.

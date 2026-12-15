@@ -53,3 +53,26 @@ def test_expiring_source_warns(mini_repo):
     s.write_text(s.read_text() + "    expires: 2027-01-01\n")
     report = validate_repo(mini_repo, today=dt.date(2026, 12, 1))
     assert any("expires on 2027-01-01" in w for w in report.warnings)
+
+
+def test_client_page_problems(tmp_path):
+    from outfall.client_page import page_problems
+    from outfall.model import Library, resolve_program
+
+    from conftest import REPO
+
+    program = resolve_program(Library(REPO), REPO / "clients" / "shelby-county-tn")
+    (tmp_path / "ok.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>')
+    (tmp_path / "bad.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" onload="x()"></svg>')
+    page_path = tmp_path / "page.yaml"
+    good = {"map": {"title": "t", "svg": "ok.svg"},
+            "facts": [{"value": "1", "label": "x", "cites": [{"id": "shelby-manual-3e"}]}]}
+    assert page_problems(good, program, page_path) == []
+    bad = {"map": {"title": "t", "svg": "bad.svg"}, "ground": {"heading": "g", "svg": "../ok.svg"},
+           "facts": [{"value": "1", "label": "x", "cites": [{"id": "no-such-source"}]}],
+           "sources": [{"id": "shelby-manual-3e", "title": "t", "publisher": "p", "url": "https://x.org", "kind": "web_page"}]}
+    problems = " | ".join(page_problems(bad, program, page_path))
+    assert "no-such-source" in problems
+    assert "plain shapes" in problems
+    assert "not found" in problems
+    assert "already registered" in problems

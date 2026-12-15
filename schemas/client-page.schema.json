@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/client-page.schema.json",
+  "title": "Client home page (clients/<id>/page.yaml)",
+  "description": "A per-client theme and home page on the Learn with Rainy look. Every fact cites a source.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "cites": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/citation"}},
+    "cited_text": {
+      "type": "object", "required": ["text", "cites"], "additionalProperties": false,
+      "properties": {"text": {"type": "string"}, "cites": {"$ref": "#/$defs/cites"}}
+    },
+    "tone": {"enum": ["ink", "accent", "earth", "green", "water", "sun", "aquifer"]},
+    "svg": {"type": "string", "pattern": "^[A-Za-z0-9_./-]+\\.svg$", "description": "Path under clients/<id>/, inlined into the page"}
+  },
+  "properties": {
+    "palette": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "accent": {"$ref": "#/$defs/color"}, "earth": {"$ref": "#/$defs/color"}, "earth_dark": {"$ref": "#/$defs/color"},
+        "earth_ink": {"$ref": "#/$defs/color"}, "earth_wash": {"$ref": "#/$defs/color"},
+        "green": {"$ref": "#/$defs/color"}, "deep": {"$ref": "#/$defs/color"}
+      }
+    },
+    "wordmark": {
+      "type": "object", "required": ["name"], "additionalProperties": false,
+      "properties": {"name": {"type": "string"}, "tagline": {"type": "string"}}
+    },
+    "hero": {
+      "type": "object", "required": ["headline"], "additionalProperties": false,
+      "properties": {
+        "eyebrow": {"type": "string"}, "headline": {"type": "string"}, "lede": {"type": "string"},
+        "rainy": {"$ref": "#/$defs/cited_text"}
+      }
+    },
+    "map": {
+      "type": "object", "required": ["title", "svg"], "additionalProperties": false,
+      "properties": {"title": {"type": "string"}, "note": {"type": "string"}, "svg": {"$ref": "#/$defs/svg"}, "caption": {"$ref": "#/$defs/cited_text"}}
+    },
+    "facts": {
+      "type": "array", "maxItems": 6,
+      "items": {
+        "type": "object", "required": ["value", "label", "cites"], "additionalProperties": false,
+        "properties": {"value": {"type": "string"}, "unit": {"type": "string"}, "label": {"type": "string"}, "tone": {"$ref": "#/$defs/tone"}, "cites": {"$ref": "#/$defs/cites"}}
+      }
+    },
+    "tracks": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"heading": {"type": "string"}, "intro": {"type": "string"}, "outlet": {"type": "string"}}
+    },
+    "ground": {
+      "type": "object", "required": ["heading"], "additionalProperties": false,
+      "properties": {
+        "heading": {"type": "string"}, "intro": {"type": "string"}, "svg": {"$ref": "#/$defs/svg"},
+        "cards": {"type": "array", "items": {
+          "type": "object", "required": ["title", "text", "cites"], "additionalProperties": false,
+          "properties": {"title": {"type": "string"}, "text": {"type": "string"}, "tone": {"$ref": "#/$defs/tone"}, "cites": {"$ref": "#/$defs/cites"}}
+        }}
+      }
+    },
+    "history": {
+      "type": "object", "required": ["heading", "events"], "additionalProperties": false,
+      "properties": {
+        "heading": {"type": "string"}, "intro": {"type": "string"},
+        "events": {"type": "array", "items": {
+          "type": "object", "required": ["year", "title", "text", "cites"], "additionalProperties": false,
+          "properties": {"year": {"type": "string"}, "title": {"type": "string"}, "text": {"type": "string"}, "tone": {"$ref": "#/$defs/tone"}, "cites": {"$ref": "#/$defs/cites"}}
+        }},
+        "tip": {"$ref": "#/$defs/cited_text"}
+      }
+    },
+    "jurisdiction": {
+      "type": "object", "required": ["heading", "text", "cites"], "additionalProperties": false,
+      "properties": {
+        "heading": {"type": "string"}, "text": {"type": "string"}, "cites": {"$ref": "#/$defs/cites"},
+        "applies": {"type": "array", "items": {"type": "string"}},
+        "note": {"$ref": "#/$defs/cited_text"},
+        "check_first": {
+          "type": "object", "required": ["heading", "places", "cites"], "additionalProperties": false,
+          "properties": {"heading": {"type": "string"}, "text": {"type": "string"}, "places": {"type": "array", "items": {"type": "string"}}, "cites": {"$ref": "#/$defs/cites"}}
+        }
+      }
+    },
+    "sources": {"$ref": "sources.schema.json#/properties/sources"}
+  }
+}

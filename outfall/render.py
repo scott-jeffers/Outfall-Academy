@@ -9,6 +9,7 @@ from pathlib import Path
 
 import markdown
 
+from .client_page import load_page
 from .model import REPO_ROOT, Module, Program
 
 ASSETS = Path(__file__).resolve().parent / "assets"
@@ -118,6 +119,7 @@ def program_data(program: Program) -> dict:
         "tracks": m["tracks"],
         "delivery": m.get("delivery", {}),
         "modules": {mid: module_data(mod, program, track_pass.get(mid)) for mid, mod in program.modules.items()},
+        "page": load_page(program),
     }
 
 
@@ -147,42 +149,4 @@ def player_html(mod: dict, data: dict, runtime: str) -> str:
 <script src="player.js"></script>
 </body>
 </html>
-"""
-
-
-DRAFT_BANNER = (
-    "<p class=\"banner\" role=\"note\"><strong>Draft preview.</strong> {n} of {total} modules have not yet been "
-    "approved by a subject-matter reviewer. Do not rely on this content for compliance decisions.</p>"
-)
-
-
-def site_index_html(data: dict) -> str:
-    title, color = _brand(data)
-    mods = data["modules"]
-    parts = [f"<h1>{html.escape(title)}</h1>",
-             f"<p class=\"meta\">Built from content {html.escape(data['built_from'])} on {data['built_at']}. "
-             f"Layers: {html.escape(' → '.join(data['layers']))}.</p>"]
-    drafts = sum(1 for m in mods.values() if m["review"]["status"] != "approved")
-    if drafts:
-        parts.insert(0, DRAFT_BANNER.format(n=drafts, total=len(mods)))
-    for t in data["tracks"]:
-        parts.append(f"<section class=\"track\"><h2>{html.escape(t['title'])}</h2>")
-        if t.get("description"):
-            parts.append(f"<p>{html.escape(t['description'])}</p>")
-        parts.append("<ol>")
-        for mid in t["modules"]:
-            m = mods[mid]
-            status = m["review"]["status"]
-            parts.append(
-                f"<li><a href=\"{mid}/index.html\">{html.escape(m['title'])}</a> "
-                f"<span class=\"meta\">{m['minutes']} min · {html.escape(m['layer'])}"
-                f"{' + ' + ', '.join(m['overlays']) if m['overlays'] else ''}</span>"
-                f"{'' if status == 'approved' else f' <span class=badge>{status}</span>'}</li>"
-            )
-        parts.append("</ol></section>")
-    body = "\n".join(parts)
-    return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title><link rel="stylesheet" href="player.css"><style>:root {{ --brand: {color}; }}</style></head>
-<body><main class="index">{body}</main></body></html>
 """

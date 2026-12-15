@@ -14,7 +14,8 @@ vars:
   supervisor_title: "your supervisor"
 branding:
   title: Shelby County Stormwater Training
-  primary_color: "#2b4c7e"
+  primary_color: "#1E4D5C"
+  page: page.yaml   # home page and theme: landscape palette, map, county facts, flood history (all cited)
 tracks:
   - id: program-staff
     title: Program staff and managers
@@ -59,6 +60,7 @@ tracks:
   - id: scm-inspectors
     title: Post-construction SCM inspectors
     audience: inspector
+    description: Inspecting and maintaining the permanent stormwater control measures the Shelby manual requires, and the agreements behind them.
     modules:
       - stormwater-regulatory-foundations
       - shelby-county-program-orientation
