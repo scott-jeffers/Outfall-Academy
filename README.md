@@ -81,7 +81,7 @@ Open `dist/shelby-county-tn/site/index.html` in a browser to see the courses.
 
 Placeholder modules (review.status `stub`) are listed as "in development" with their planned
 lessons and never get lesson pages. Site-wide settings (partner name, contact email, search
-indexing, preview banner) are in `site.yaml`. Fonts (Archivo, Newsreader) are self-hosted under
+indexing, preview banner) are in `site.yaml`. Fonts (Unbounded, Bricolage Grotesque) are self-hosted under
 `outfall/assets/fonts/` under the SIL Open Font License.
 
 ## Documentation
