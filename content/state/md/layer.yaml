@@ -1,7 +1,8 @@
 id: state/md
 name: Maryland
 kind: state
-description: Maryland permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Maryland permits and credentials: MDE's construction general permit (20-CP, 2023), the small MS4
+  general permit (2018, continued), and the free online Responsible Personnel Certification that
+  construction site inspectors and responsible persons must hold.
+requires: [core]
