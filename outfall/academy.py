@@ -1040,7 +1040,7 @@ def municipalities_html(cfg) -> str:
     body = f"""<div class="wrap home-top programs-top">
 <section class="hero-card" aria-labelledby="prog-h">
 <div class="hero-text"><h1 id="prog-h" class="display">Training built around your permit and your manual</h1>
-<p class="lede">A free training program for your stormwater staff: a track for each role, lessons on your own permit,
+<p class="lede">A training program for your stormwater staff: a track for each role, lessons on your own permit,
 ordinances and design manual, and records ready for your annual report.</p>
 <div class="actions">{ask}</div>
 <h2 class="sr-only">What you get</h2>
