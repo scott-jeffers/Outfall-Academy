@@ -1,23 +1,18 @@
 id: pa-qvsi-prep
-title: 'Qualified Visual Site Inspector Training: exam prep'
-summary: 'Preparation for Qualified Visual Site Inspector Training, issued by Pennsylvania DEP Clean Water
-  Academy. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- pa-qvsi
+title: "Pennsylvania Qualified Visual Site Inspector (QVSI): prep"
+summary: Get ready to qualify as a PAG-02 visual site inspector through DEP's Clean Water Academy program or one of the alternative routes, and to fill out the Visual Site Inspection Report correctly.
+audiences: [inspector, contractor, field_crew, engineer, municipal_staff]
+prepares_for: [pa-qvsi]
+prerequisites: [pa-stormwater-credentials]
 objectives:
-- Explain who issues Qualified Visual Site Inspector Training, who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Choose the fastest qualification route for your background.
+  - Describe what a PAG-02 visual site inspection covers and how it is documented.
+  - Plan training, records on site, and the two-year renewal.
+lessons: [about-the-credential, what-the-inspection-covers, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; DEP runs the QVSI program in its Clean Water Academy. Course list, cost and assessment format were not readable online on 2026-12-15.

@@ -1,0 +1,45 @@
+passing_score: 80
+questions:
+  - id: cescl-term
+    type: single
+    prompt: How long does a Washington CESCL certificate last?
+    choices: ["One year", "Two years", "Three years from the training date", "Until the permit expires"]
+    answer: 2
+    explanation: Ecology's CESCL page says certificates last three years from the training date.
+    source: {id: wa-cescl-program}
+  - id: cescl-issuer
+    type: single
+    prompt: Who provides CESCL training and certificates?
+    choices:
+      - "Ecology staff only"
+      - "Training providers whose courses meet Ecology's minimum standards"
+      - "EPA Region 10"
+      - "Any employer"
+    answer: 1
+    explanation: The permit requires certification through an approved program meeting Ecology's standards, and Ecology lists the providers.
+    source: {id: wa-construction-permit, section: "S4.B.1", pages: "12"}
+  - id: cescl-oncall
+    type: single
+    prompt: Under BMP C160, when must the CESCL be available?
+    choices: ["Business hours only", "On call 24 hours a day during construction", "Only on inspection days", "Only during storms"]
+    answer: 1
+    explanation: BMP C160 requires the CESCL to be available or on call 24 hours per day throughout construction.
+    source: {id: wa-swmmww-2024, section: "Volume II, BMP C160", pages: "371"}
+  - id: cescl-visual
+    type: multiple
+    prompt: Which does the CESCL look for when checking a discharge point? Select all that apply.
+    choices: ["Suspended sediment", "Oil sheen", "Discoloration", "Water temperature"]
+    answer: [0, 1, 2]
+    explanation: S4.B.2 lists suspended sediment, turbidity, discoloration and oil sheen.
+    source: {id: wa-construction-permit, section: "S4.B.2", pages: "12"}
+  - id: cescl-small
+    type: single
+    prompt: Under BMP C160, who may inspect a site smaller than one acre?
+    choices:
+      - "Only a CESCL"
+      - "A person without CESCL certification"
+      - "Only an Ecology inspector"
+      - "Only a licensed engineer"
+    answer: 1
+    explanation: BMP C160 says sites under one acre may have a person without CESCL certification conduct inspections.
+    source: {id: wa-swmmww-2024, section: "Volume II, BMP C160", pages: "371"}

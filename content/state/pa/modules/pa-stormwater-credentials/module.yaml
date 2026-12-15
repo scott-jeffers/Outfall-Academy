@@ -1,22 +1,17 @@
 id: pa-stormwater-credentials
-title: Pennsylvania stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Pennsylvania, for which roles, and how
-  to get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Pennsylvania stormwater permits, credentials and deadlines
+summary: How Pennsylvania's PAG-02 construction permit and PAG-13 MS4 permit work, who qualifies to do visual site inspections since December 8, 2025, and where Pennsylvania goes further than EPA's CGP.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Pennsylvania, and for which roles.
-- Identify the credentials Pennsylvania accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe the PAG-02 permit's inspections, stabilization trigger, notices and annual report.
+  - Name where Pennsylvania's construction permit differs from EPA's 2022 CGP.
+  - Explain who qualifies as a visual site inspector and when a licensed professional must be on site.
+  - Describe PAG-13 reporting and pollutant reduction plans, and plan around Pennsylvania's key dates.
+lessons: [construction-permit-at-a-glance, who-may-inspect, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

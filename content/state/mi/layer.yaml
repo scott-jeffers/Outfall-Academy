@@ -1,7 +1,8 @@
 id: state/mi
 name: Michigan
 kind: state
-description: Michigan permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Michigan permits and credentials: construction stormwater coverage by Permit-by-Rule
+  (R 323.2190) tied to the Part 91 soil erosion permit, the MS4 program rule (R 323.2161a), and
+  EGLE's Construction Stormwater Operator (CSWO) certification required for site inspections.
+requires: [core]

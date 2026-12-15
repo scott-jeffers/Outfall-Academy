@@ -1,0 +1,45 @@
+passing_score: 80
+questions:
+  - id: nytc-hours
+    type: single
+    prompt: How much DEC-endorsed training makes someone a trained contractor?
+    choices: ["One hour", "Four hours", "Two days", "40 hours"]
+    answer: 1
+    explanation: Appendix A defines a trained contractor as having four hours of DEC-endorsed erosion and sediment control training.
+    source: {id: ny-construction-permit, section: "Appendix A, \"Trained Contractor\"", pages: "62"}
+  - id: nytc-onsite
+    type: single
+    prompt: How often must at least one trained contractor be on site?
+    choices: ["Weekly", "Daily when soil disturbance is happening", "Only during inspections", "Only after storms"]
+    answer: 1
+    explanation: Part III.A.7 requires at least one trained contractor on site daily during soil disturbance.
+    source: {id: ny-construction-permit, section: "Part III.A.7", pages: "31"}
+  - id: nytc-fix
+    type: single
+    prompt: A silt fence is down and needs no design. When must repair start?
+    choices: ["Within 1 business day", "Within 5 business days", "Within 7 days", "At the next weekly inspection"]
+    answer: 0
+    explanation: Part IV.B.1.a requires starting within one business day and finishing within five.
+    source: {id: ny-construction-permit, section: "Part IV.B.1.a", pages: "38"}
+  - id: nytc-online
+    type: single
+    prompt: Besides Soil and Water Conservation District classes, which option does DEC accept for the four-hour requirement?
+    choices:
+      - "Any OSHA safety course"
+      - "The NYS Builders Association online version of the course"
+      - "A video watched on the job site"
+      - "None; only in-person SWCD classes count"
+    answer: 1
+    explanation: DEC's toolbox lists the NYSBA online course and the one-day CPESC Exam Review Course as accepted options.
+    source: {id: ny-trained-contractor-program}
+  - id: nytc-shutdown
+    type: single
+    prompt: During a winter shutdown with all disturbed areas temporarily stabilized, what happens to the daily checks?
+    choices:
+      - "They continue every day"
+      - "They may stop and must restart when soil disturbance resumes"
+      - "They switch to hourly"
+      - "The MS4 takes them over"
+    answer: 1
+    explanation: Part IV.B.2 lets the trained contractor stop and requires restarting when disturbance resumes.
+    source: {id: ny-construction-permit, section: "Part IV.B.2", pages: "38"}

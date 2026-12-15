@@ -1,24 +1,18 @@
 id: ny-trained-contractor-prep
-title: 'Trained Contractor 4-hour course: exam prep'
-summary: 'Preparation for Trained Contractor 4-hour course, issued by Soil and Water Conservation Districts
-  and other NYSDEC-endorsed entities. Placeholder: the exam outline, study plan and practice questions
-  are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- ny-trained-contractor
+title: "New York trained contractor (four-hour DEC-endorsed course): prep"
+summary: Get ready for the four-hour DEC-endorsed erosion and sediment control course that New York's construction permit requires of trained contractors, and for the daily job that follows.
+audiences: [contractor, field_crew, inspector, municipal_staff]
+prepares_for: [ny-trained-contractor]
+prerequisites: [ny-stormwater-credentials]
 objectives:
-- Explain who issues Trained Contractor 4-hour course, who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Explain who must be a trained contractor and how to get and keep the four-hour training.
+  - Describe the trained contractor's daily inspection and corrective action duties.
+  - Plan the course, the refresher and the paperwork a site needs.
+lessons: [about-the-credential, the-daily-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; the four-hour course is delivered by Soil and Water Conservation Districts and other DEC-endorsed providers.

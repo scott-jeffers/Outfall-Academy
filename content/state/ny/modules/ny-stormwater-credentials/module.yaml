@@ -1,23 +1,17 @@
 id: ny-stormwater-credentials
-title: New York stormwater credentials
-summary: 'Who must hold a stormwater credential or training in New York, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: New York stormwater permits, credentials and deadlines
+summary: How New York's construction general permit and MS4 permit work, who must be a qualified inspector or trained contractor, and where New York goes further than EPA's CGP.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in New York, and for which roles.
-- Identify the credentials New York accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- responsible-person-on-site
-- post-construction-inspectors
-version: 0.0.0
+  - Describe New York's construction permit, its daily and weekly inspections and its repair and stabilization clocks.
+  - Name where New York's construction permit differs from EPA's 2022 CGP.
+  - Match each role, on site and at the MS4, to the training or certification it needs.
+  - Plan around New York's key permit and reporting dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

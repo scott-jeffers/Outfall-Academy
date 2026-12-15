@@ -1,42 +1,50 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the New York layer. Page numbers are each document's printed page numbers.
 sources:
 - id: ny-construction-permit
-  title: SPDES General Permit GP-0-25-001
-  publisher: State of New York
+  title: "SPDES General Permit for Stormwater Discharges from Construction Activity, GP-0-25-001"
+  short: NY CGP (GP-0-25-001)
+  publisher: New York State Department of Environmental Conservation (DEC)
+  effective: 2025-01-29
+  expires: 2030-01-28
   kind: permit
+  url: https://dec.ny.gov/sites/default/files/2025-01/permit_swdischargesfromconst.pdf
+  license: Public record; quote with attribution
+  retrieved: '2026-12-15'
+  notes: Printed page numbers match PDF pages. Dates from DEC's construction permit page.
+- id: ny-construction-site-inspectors-rule
+  title: "Stormwater Discharges from Construction Activity (permit page)"
+  short: DEC construction permit page
+  publisher: New York State Department of Environmental Conservation (DEC)
+  kind: web_page
   url: https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-activity-permit
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ny-construction-site-inspectors-rule
-  title: GP-0-25-001, Appendix A (copy hosted by the Town of Clarence)
-  publisher: State of New York
-  kind: permit
-  url: https://www4.erie.gov/clarence/sites/www4.erie.gov.clarence/files/2025-05/02-general-permit-for-construction-activity-gp-0-25-001.pdf
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: States GP-0-25-001 became effective January 29, 2025 and expires January 28, 2030; hosts the qualified inspector eNOT certification forms.
 - id: ny-post-construction-inspectors-rule
-  title: SPDES MS4 general permit GP-0-24-001 (effective January 3, 2024)
-  publisher: State of New York
+  title: "SPDES General Permit for Stormwater Discharges from Municipal Separate Storm Sewer Systems, GP-0-24-001"
+  short: NY MS4 GP (GP-0-24-001)
+  publisher: New York State Department of Environmental Conservation (DEC)
+  edition: "Issued 2023-12-13"
+  effective: 2024-01-03
+  expires: 2029-01-02
   kind: permit
   url: https://dec.ny.gov/sites/default/files/2023-12/Permit_Final%20MS4%20GP-0-24-001_13Dec2023_Signed.pdf
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ny-esc-certificate-program
-  title: 'New York State Erosion and Sediment Control Certificate Program: program page'
-  short: New York State Erosion and Sediment Control Certificate Program
-  publisher: NYSDEC-endorsed providers
-  kind: course
-  url: https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-activity-permit
-  retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: Printed page number = PDF page minus 5.
 - id: ny-trained-contractor-program
-  title: 'Trained Contractor 4-hour course: program page'
-  short: Trained Contractor 4-hour course
-  publisher: Soil and Water Conservation Districts and other NYSDEC-endorsed entities
-  kind: course
-  url: https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-activity-permit
+  title: "Construction Stormwater Toolbox: training and certification"
+  short: DEC construction stormwater toolbox
+  publisher: New York State Department of Environmental Conservation (DEC)
+  kind: web_page
+  url: https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-stormwater-toolbox
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: Lists DEC-endorsed certifications (NYSESCCP, CPESC) and the DEC-endorsed four-hour E&SC training options.
+- id: ny-esc-certificate-program
+  title: "New York State Erosion & Sediment Control Certificate Program: summary and application"
+  short: NYSESCCP summary (2023)
+  publisher: New York State Conservation District Employees' Association (NYSCDEA)
+  edition: "Rev. 2023-02-08"
+  kind: guidance
+  url: https://www.nyscdea.com/wp-content/uploads/2023/02/NYS-ESCCP-Application-2-8-2023.pdf
+  retrieved: '2026-12-15'
+  notes: Program summary pages 1-2 give exam, eligibility, fees and professional development rules.

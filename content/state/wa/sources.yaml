@@ -1,26 +1,42 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Washington layer. Page numbers are each document's printed page numbers.
 sources:
 - id: wa-construction-permit
-  title: Construction Stormwater General Permit
-  publisher: State of Washington
-  kind: regulation
-  url: https://ecology.wa.gov/regulations-permits/permits-certifications/certified-erosion-sediment-control
+  title: "Construction Stormwater General Permit (CSWGP), with errata"
+  short: WA CSWGP (2026)
+  publisher: Washington State Department of Ecology
+  edition: "Issued 2025-11-19"
+  effective: 2026-01-01
+  expires: 2030-12-31
+  kind: permit
+  url: https://fortress.wa.gov/ecy/ezshare/wq/permits/CSWGP_2026_FinalPermitwithErrata.pdf
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Printed page number = PDF page minus 10. Replaces the 2021-2025 permit the Atlas cited.
 - id: wa-post-construction-inspectors-rule
-  title: Western Washington Phase II Municipal Stormwater Permit (2024), definitions
-  publisher: State of Washington
+  title: "Western Washington Phase II Municipal Stormwater Permit"
+  short: WWA Phase II MS4 permit (2024)
+  publisher: Washington State Department of Ecology
+  effective: 2024-08-01
+  expires: 2029-07-31
   kind: permit
   url: https://fortress.wa.gov/ecy/ezshare/wq/permits/MS4_2024_Phase%20II%20WWA_FinalPermit.pdf
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Printed page number ("Page X of 74") = PDF page minus 7. Eastern Washington has a separate Phase II permit.
 - id: wa-cescl-program
-  title: 'Certified Erosion and Sediment Control Lead (CESCL): program page'
-  short: Certified Erosion and Sediment Control Lead (CESCL)
-  publisher: Ecology-listed trainers
-  kind: course
+  title: "Certified Erosion & Sediment Control Lead"
+  short: Ecology CESCL page
+  publisher: Washington State Department of Ecology
+  kind: web_page
   url: https://ecology.wa.gov/regulations-permits/permits-certifications/certified-erosion-sediment-control
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: Lists Ecology's CESCL training providers and states certificates last three years from the training date.
+- id: wa-swmmww-2024
+  title: "2024 Stormwater Management Manual for Western Washington (Publication 24-10-013)"
+  short: 2024 SWMMWW
+  publisher: Washington State Department of Ecology
+  edition: "July 2024"
+  kind: manual
+  url: https://apps.ecology.wa.gov/publications/SummaryPages/2410013.html
+  retrieved: '2026-12-15'
+  notes: BMP C160 (CESCL) is in Volume II, Chapter 4, pages 371-372; printed page = PDF page.

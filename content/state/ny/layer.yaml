@@ -1,7 +1,9 @@
 id: state/ny
 name: New York
 kind: state
-description: New York permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  New York permits and credentials: DEC's SPDES construction general permit (GP-0-25-001), the
+  MS4 general permit (GP-0-24-001), the qualified inspector and trained contractor roles, the
+  four-hour DEC-endorsed erosion control training, and the NYS Erosion and Sediment Control
+  Certificate Program.
+requires: [core]

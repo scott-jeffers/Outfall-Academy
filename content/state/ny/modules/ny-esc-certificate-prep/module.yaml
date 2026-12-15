@@ -1,24 +1,18 @@
 id: ny-esc-certificate-prep
-title: 'New York State Erosion and Sediment Control Certificate Program: exam prep'
-summary: 'Preparation for New York State Erosion and Sediment Control Certificate Program, issued by NYSDEC-endorsed
-  providers. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- ny-esc-certificate
+title: "NYS Erosion and Sediment Control Certificate Program: prep"
+summary: Get ready for the New York State Erosion and Sediment Control Certificate, the DEC-endorsed certification that lets you serve as a qualified inspector or trained contractor.
+audiences: [inspector, contractor, engineer, plan_reviewer, municipal_staff]
+prepares_for: [ny-esc-certificate]
+prerequisites: [ny-stormwater-credentials]
 objectives:
-- Explain who issues New York State Erosion and Sediment Control Certificate Program, who needs it and
-  how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Check eligibility, including the education and course substitutions for experience.
+  - Know the exam format and the permit and standards topics it draws on.
+  - Plan the application timeline, exam, annual renewal and professional development hours.
+lessons: [about-the-credential, what-the-exam-covers, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; the certificate is administered by the New York State Conservation District Employees' Association. Program summary dated 2023; confirm fees before publishing.

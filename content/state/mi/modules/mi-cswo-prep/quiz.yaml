@@ -1,0 +1,41 @@
+passing_score: 80
+questions:
+  - id: cswo-score
+    type: single
+    prompt: What score must a CSWO candidate reach?
+    choices: ["60%", "70%", "80%", "90%"]
+    answer: 1
+    explanation: EGLE requires a minimum score of 70% for recommendation for certification.
+    source: {id: mi-cswo-general}
+  - id: cswo-time
+    type: single
+    prompt: Once a candidate opens the online exam link, how long do they have to finish?
+    choices: ["30 minutes", "1 hour", "2 hours", "24 hours"]
+    answer: 2
+    explanation: Candidates have 24 hours to open the link and two hours to complete the exam once opened.
+    source: {id: mi-cswo-exam}
+  - id: cswo-fee
+    type: single
+    prompt: What is the CSWO exam fee?
+    choices: ["$30", "$95", "$150", "Free"]
+    answer: 1
+    explanation: EGLE lists $95 per CSWO exam, due regardless of score.
+    source: {id: mi-cswo-exam}
+  - id: cswo-experience
+    type: single
+    prompt: How much experience does the CSWO require?
+    choices: ["None", "6 months", "2 years", "5 years"]
+    answer: 0
+    explanation: EGLE states there are no experience requirements, only minimum education abilities.
+    source: {id: mi-cswo-exam}
+  - id: cswo-prd
+    type: single
+    prompt: How does the CSWO relate to EGLE's SESC Plan Review and Design certification?
+    choices:
+      - "They are unrelated"
+      - "The CSWO is a prerequisite for SESC Plan Review and Design"
+      - "SESC Plan Review and Design replaces the CSWO"
+      - "Only engineers may hold either"
+    answer: 1
+    explanation: EGLE describes the CSWO as a prerequisite to SESC PRD certification.
+    source: {id: mi-cswo-exam}

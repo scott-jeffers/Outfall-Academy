@@ -1,22 +1,17 @@
 id: md-stormwater-credentials
-title: Maryland stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Maryland, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- contractor
-- inspector
-- field_crew
+title: Maryland stormwater permits, credentials and deadlines
+summary: How Maryland's construction general permit and small MS4 permit work, why every site needs a person with the Responsible Personnel Certification, and where Maryland goes further than EPA's CGP.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Maryland, and for which roles.
-- Identify the credentials Maryland accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- responsible-person-on-site
-- post-construction-inspectors
-version: 0.0.0
+  - Describe Maryland's 20-CP construction permit, its inspection options and its 3- and 7-day stabilization rules.
+  - Name where Maryland's construction permit differs from EPA's 2022 CGP.
+  - Explain who needs the Responsible Personnel Certification and how MS4s use it.
+  - Describe the small MS4 permit's screening, training and reporting, and plan around Maryland's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

@@ -1,0 +1,79 @@
+passing_score: 80
+questions:
+  - id: sc-approval
+    type: single
+    prompt: Under South Carolina's 2026 CGP, when may land disturbance begin on a new project?
+    choices:
+      - "As soon as the NOI is mailed"
+      - "After SCDES grants written approval"
+      - "Seven days after the pre-construction conference"
+      - "Any time, as long as BMPs are installed first"
+    answer: 1
+    explanation: Part 2.4.1 says land-disturbing activities may not start until SCDES grants written approval.
+    source: {id: sc-construction-permit, section: "Part 2.4.1", pages: "16"}
+  - id: sc-frequency
+    type: single
+    prompt: What is the minimum routine inspection frequency on an active South Carolina CGP site?
+    choices:
+      - "Every 14 days"
+      - "Once every calendar week, with no more than 9 days between inspections"
+      - "Only after storms of 1.0 inch or more"
+      - "Monthly"
+    answer: 1
+    explanation: Part 4.2.B sets at least one inspection every calendar week, never more than 9 days apart, until final stabilization.
+    source: {id: sc-construction-permit, section: "Part 4.2.B", pages: "52"}
+  - id: sc-qualified
+    type: multiple
+    prompt: On a site disturbing more than 2 acres, which people may perform the permit inspections? Select all that apply.
+    choices:
+      - "The preparer of the C-SWPPP"
+      - "A person certified through an SCDES-approved construction site inspector course"
+      - "A person under the direct supervision of someone qualified to prepare a C-SWPPP"
+      - "Any laborer the contractor assigns, with no training"
+    answer: [0, 1, 2]
+    explanation: Part 4.2.E lists the C-SWPPP preparer, an equivalent registrant, a person under direct supervision of a qualified preparer, and a holder of an SCDES-approved inspector certification.
+    source: {id: sc-construction-permit, section: "Part 4.2.E", pages: "53"}
+  - id: sc-cepsci-route
+    type: single
+    prompt: Which course does SCDES currently name as meeting the approved construction site inspector certification option?
+    choices:
+      - "EPA's CGP inspector course"
+      - "Clemson University's CEPSCI course"
+      - "The national CPESC exam"
+      - "Clemson's Post-Construction BMP Inspector course"
+    answer: 1
+    explanation: SCDES's construction stormwater page says Clemson's CEPSCI course meets the requirement at present.
+    source: {id: sc-construction-site-inspectors-rule}
+  - id: sc-maintenance
+    type: single
+    prompt: An inspection finds a silt fence that is not working. How long does the permit allow for the repair?
+    choices:
+      - "24 hours"
+      - "7 calendar days, before the next inspection or as reasonably possible"
+      - "14 days"
+      - "30 days"
+    answer: 1
+    explanation: Part 4.3.A requires maintenance within 7 calendar days (48 hours applies when a BMP was used incorrectly).
+    source: {id: sc-construction-permit, section: "Part 4.3.A", pages: "54-55"}
+  - id: sc-ms4-postcon
+    type: single
+    prompt: Under SCR030000, when must an MS4 inspect a new development's post-construction BMPs after construction ends?
+    choices:
+      - "Within 30 days of completion of construction"
+      - "Within 1 year"
+      - "Only if a complaint is received"
+      - "Within 5 years"
+    answer: 0
+    explanation: Part 4.2.5.6.2 requires a post-construction inspection within 30 days of completion to verify BMPs match the approved plans.
+    source: {id: sc-post-construction-rule, section: "Part 4.2.5.6.2", pages: "32"}
+  - id: sc-ms4-continued
+    type: single
+    prompt: SCR030000 expired on December 31, 2018. What is its status for permittees who applied on time?
+    choices:
+      - "It no longer applies, so no MS4 duties remain"
+      - "Its conditions continue in force until a new permit takes effect"
+      - "EPA's MS4 permit applies instead"
+      - "Each MS4 must get an individual permit"
+    answer: 1
+    explanation: Part 2.6 continues the expired permit's conditions until a new permit's effective date, with annual reports due on the anniversary date.
+    source: {id: sc-post-construction-rule, section: "Part 2.6", pages: "8"}
