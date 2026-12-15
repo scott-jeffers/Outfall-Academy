@@ -98,7 +98,10 @@ def path_page(cfg, role: str, label: str, courses: list[Course], lib) -> str:
 State courses are written for {e(have)} so far.</p>
 <select data-state-field aria-label="Your state"><option value="">Choose a state</option>{_state_options()}</select></div>
 <p class="state-note" data-path-none hidden>No {e(ROLES_LABEL[role].lower())} courses for <span data-path-state-name></span> yet.
-Check <a href="{up}credentials/index.html">what your state requires</a>; the national courses above apply everywhere.</p>
+Check <a href="{up}credentials/index.html">what your state requires</a>; the national courses above apply everywhere.
+<button type="button" class="linkish" data-change-state>Change state</button></p>
+<p class="state-note" data-path-showing hidden>Courses for <b data-path-state-name></b>.
+<button type="button" class="linkish" data-change-state>Change state</button></p>
 {state_blocks}</section>"""
     exam_html = "".join(_step(c, up, None, lib) for c in exams)
     body = f"""<div class="wrap page path-page">

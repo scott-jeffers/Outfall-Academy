@@ -39,25 +39,6 @@ p { margin: 0; }
 .menu-btn .bars::before { top: -6px; } .menu-btn .bars::after { top: 6px; }
 .menu-btn[aria-expanded="true"] { background: var(--ink); color: #FFFFFF; }
 .menu-btn[aria-expanded="true"] .bars, .menu-btn[aria-expanded="true"] .bars::before, .menu-btn[aria-expanded="true"] .bars::after { background: #FFFFFF; }
-/* "Rules for" state setting: a pinned jurisdiction tag that opens a small panel */
-.state-chip { position: relative; }
-.state-btn { display: none; align-items: center; gap: 8px; font: inherit; color: var(--ink); background: var(--paper); border: 2px dashed var(--line); border-radius: 12px; padding: 4px 12px 4px 8px; min-height: 44px; cursor: pointer; text-align: left; }
-.state-btn:hover { border-color: var(--ink); }
-.state-btn .pin { flex: 0 0 20px; }
-.st-text { display: flex; flex-direction: column; line-height: 1.1; }
-.st-k { font-size: 11px; font-weight: 700; color: var(--muted); }
-.state-btn b { font-size: 15px; font-weight: 800; white-space: nowrap; }
-.state-chip.set .state-btn { border-style: solid; border-color: var(--water); background: var(--sky-wash); }
-.state-btn[aria-expanded="true"] { border-color: var(--ink); }
-.state-pop { display: grid; gap: 10px; }
-.js .state-btn { display: inline-flex; }
-.js .state-pop { display: none; position: absolute; right: 0; top: calc(100% + 10px); width: 330px; z-index: 20; padding: 16px 18px; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); }
-.js .state-chip.open .state-pop { display: grid; }
-.st-q { font-size: 15px; line-height: 1.45; color: var(--body); }
-.st-q b { color: var(--ink); }
-.st-field { display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
-.st-field select { font-size: 16px; font-weight: 700; padding: 8px 10px; min-height: 44px; width: 100%; }
-html:not(.js) .state-pop p { display: none; }
 .subnav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; padding: 6px; background: var(--paper); border: 2px solid var(--line); border-radius: 16px; width: fit-content; max-width: 100%; }
 .subnav a { padding: 9px 14px; border-radius: 11px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 15px; }
 .subnav a:hover { background: var(--sky-wash); }
@@ -405,9 +386,6 @@ table.data th { background: var(--sky-wash); }
   .js .nav-links { flex-direction: column; }
   .js .nav-links a { padding: 12px 14px; font-size: 17px; }
   .js .nav-end { flex-wrap: wrap; padding-top: 12px; border-top: 2px dashed var(--line); }
-  .js .state-chip { flex: 1 1 100%; }
-  .js .state-btn { display: none; }
-  .js .state-pop { display: grid; position: static; width: auto; padding: 0; border: 0; box-shadow: none; background: none; }
   .js .btn.search { display: inline-block; }
 }
 @media (max-width: 1000px) {

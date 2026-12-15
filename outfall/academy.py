@@ -53,10 +53,6 @@ STATUS_LABELS = {
 }
 
 LOGO = art.logo(36)
-# Map pin for the "Rules for" state setting in the header
-PIN = ('<svg class="pin" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1.5C5.3 1.5 1.8 5 1.8 9.4 '
-       'c0 5.6 8.2 13 8.2 13s8.2-7.4 8.2-13C18.2 5 14.7 1.5 10 1.5z" fill="#3FD0C9" stroke="#13294B" stroke-width="2"/>'
-       '<circle cx="10" cy="9.4" r="3" fill="#13294B"/></svg>')
 FAVICON = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -40 60 80">{art.rainy_g()}</svg>'
 
 # Topics: a color and an icon for each kind of course, so the catalog reads at a glance.
@@ -272,14 +268,6 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <nav id="site-nav" class="site-nav" aria-label="Main">
 <div class="nav-links">{nav}</div>
 <div class="nav-end">
-<div class="state-chip" data-state-chip>
-<button type="button" class="state-btn" data-state-btn aria-expanded="false" aria-controls="state-pop">{PIN}<span class="st-text"><span class="st-k">Rules for</span><b data-state-label>All states</b></span></button>
-<div id="state-pop" class="state-pop" data-state-pop>
-<p class="st-q"><b>Where do you work?</b> Pick your state and the site shows its rules: its courses in the catalog,
-its credential requirements, its steps on your path and its version of each course.</p>
-<label class="st-field"><span>Your state</span>
-<select data-state-pick><option value="">All states (national only)</option>{_state_options()}</select></label>
-<p class="small muted">Saved in this browser only.</p></div></div>
 <a class="btn search small" href="{up}search/index.html"{CURRENT if active == "search" else ""}>Search</a>
 {my_link}</div>
 </nav></div>{art.wave()}</header>""" if chrome else '<a class="skip" href="#main">Skip to content</a>'
@@ -455,7 +443,8 @@ def catalog_html(cfg, courses, lib, creds) -> str:
 <p><b>Which state do you work in?</b> Pick it to see its courses. The site remembers it.</p>
 <select data-state-field aria-label="Your state"><option value="">Choose a state</option>{_state_options()}</select>
 <button type="button" class="btn small" data-all-states>Show all states</button></div>
-<p class="state-note" data-state-note hidden><span></span> <button type="button" class="linkish" data-all-states>Show all states</button></p>"""
+<p class="state-note" data-state-note hidden><span></span> <button type="button" class="linkish" data-change-state>Change state</button>
+<button type="button" class="linkish" data-all-states>Show all states</button></p>"""
     sections = "".join(
         f'<section class="cat-section" id="{key}" aria-labelledby="{key}-h" data-cat-section>'
         f'<div class="cat-head"><h2 id="{key}-h" class="h3">{e(title)} <span class="count" data-section-count>{len(groups[key])}</span></h2>'
