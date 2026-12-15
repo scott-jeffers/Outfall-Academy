@@ -1,0 +1,24 @@
+id: construction-exit-track-out
+title: "Construction exits and track-out"
+kind: diagram
+file: construction-exit-track-out.svg
+alt: >-
+  Plan view of a construction site beside a paved road. A truck leaves over a gray stabilized exit
+  pad of stone. Mud tracked onto the road is shown, and a storm drain inlet in the road is crossed out.
+  A numbered list gives five rules for exits and track-out.
+caption: >-
+  EPA's 2022 CGP limits vehicles to designated exits, requires each exit onto pavement to be
+  stabilized (for example stone over geotextile, or turf mats), calls for wheel washing, rumble strips
+  or rattle plates where needed, and requires track-out to be removed by the end of the same business
+  day by sweeping, shoveling or vacuuming. Hosing or sweeping it into drains or waters is prohibited.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+cites:
+  - id: epa-cgp-2022-text
+    section: "Part 2.2.4 and footnote 22"
+    pages: "13-14"
+    note: designated exits, exit stabilization examples, added controls, same-day removal, no hosing or sweeping into drainage features
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

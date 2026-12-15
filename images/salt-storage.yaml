@@ -1,0 +1,21 @@
+id: salt-storage
+title: "Storing road salt so it stays out of streams"
+kind: diagram
+file: salt-storage.svg
+alt: >-
+  A covered salt dome on high ground with a spreader truck on a wash pad beside it. A dashed line
+  marks the 100-year floodplain near a stream below. Five numbered practices sit beside it.
+caption: >-
+  EPA's MS4 fact sheet on deicing materials recommends covering salt year-round in a permanent
+  structure, siting storage outside the 100-year floodplain, returning spilled salt to the shed right
+  away, washing spreaders and capturing the wash water, and repairing the building in the off-season.
+topics: [good-housekeeping]
+modules: [ms4-good-housekeeping, municipal-pollution-prevention]
+cites:
+  - id: epa-bmp-deicing
+    pages: "1, 3"
+    note: chloride impairment listings (p1), storage and handling practices (p3)
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
