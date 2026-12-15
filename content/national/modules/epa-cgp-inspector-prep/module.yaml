@@ -1,23 +1,33 @@
 id: epa-cgp-inspector-prep
-title: 'EPA Construction General Permit Inspector Training: exam prep'
-summary: 'Preparation for EPA Construction General Permit Inspector Training, issued by U.S. EPA. Placeholder:
-  the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- epa-cgp-inspector
+title: "EPA Construction General Permit inspector: course and exam prep"
+summary: >
+  Study companion for EPA's free Construction Inspection Training Course and its 40-question final
+  exam: who must be a qualified person under the 2022 CGP, when and what to inspect, the controls
+  and deadlines inspectors check, routine maintenance versus corrective action, and records. Also
+  shows where state permits differ.
+audiences: [inspector, contractor, municipal_staff]
+prerequisites: [construction-site-stormwater-inspection]
+prepares_for: [epa-cgp-inspector]
 objectives:
-- Explain who issues EPA Construction General Permit Inspector Training, who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+  - Explain who is a qualified person for 2022 CGP inspections and how EPA's course and exam work.
+  - Choose the right inspection schedule for a site, including increased and reduced frequencies.
+  - Check erosion, sediment and pollution prevention controls against the CGP's requirements and deadlines.
+  - Tell routine maintenance from corrective action, and meet each one's deadlines and records.
+  - Recognize where a state permit's numbers differ from EPA's.
 lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - about-the-credential
+  - exam-content-outline
+  - inspection-schedule-and-scope
+  - controls-and-deadlines
+  - maintenance-corrective-action-and-records
+  - study-plan-and-practice
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: >
+    Written 2026-12-15 from the 2022 CGP as modified (PDF posted April 2025) and EPA's course page.
+    Page numbers are the permit's printed pages. The CGP expires 2027-02-16; recheck when EPA
+    reissues it. Outfall Academy prepares learners; EPA's course and exam make a qualified person.

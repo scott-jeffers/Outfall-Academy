@@ -56,3 +56,35 @@ sources:
   url: https://envirocert.org/ngicp-requirements-fees-processes-duplicate/
   retrieved: '2026-12-15'
   notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: epa-cgp-2022-text
+  title: "2022 Construction General Permit, Parts 1-9 (as modified)"
+  short: "EPA 2022 CGP (permit text)"
+  publisher: U.S. EPA
+  kind: permit
+  edition: "2022 CGP as modified; PDF posted April 2025"
+  effective: 2022-02-17
+  expires: 2027-02-16
+  url: https://www.epa.gov/system/files/documents/2025-04/2022-cgp-permit-as-modified.pdf
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: Page numbers cited are the permit's printed page numbers (PDF page minus 2).
+- id: stormwater-atlas-model-manual
+  title: "Model Stormwater Design Manual, Public Review Draft 0.10"
+  short: "Atlas model manual (draft 0.10)"
+  publisher: Stormwater Atlas
+  kind: manual
+  edition: "Public Review Draft 0.10, 2026-11-24"
+  url: https://www.stormwateratlas.com/manual/
+  license: CC BY 4.0; attribution required. A draft for committee review, not adopted by any agency.
+  retrieved: '2026-12-15'
+  notes: Use for how and why, never as the governing rule; teach the learner's permit as the rule.
+- id: stormwater-atlas-esc-checks
+  title: "Stormwater Atlas: construction erosion and sediment control values (esc-checks.csv)"
+  short: "Atlas ESC values by state"
+  publisher: Stormwater Atlas
+  kind: dataset
+  edition: "Dataset 2026.12.41"
+  url: https://www.stormwateratlas.com/data/esc-checks.csv
+  license: CC BY 4.0 for the structured data; quoted excerpts remain the issuing agencies'
+  retrieved: '2026-12-15'
+  notes: Values read from state and local design manuals and reviewed by AI against their quotes; no person has checked them. Counts in lessons are state-level records with verdict ok.
