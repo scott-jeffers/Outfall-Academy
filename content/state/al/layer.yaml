@@ -1,7 +1,8 @@
 id: state/al
 name: Alabama
 kind: state
-description: Alabama permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Alabama permits and credentials: ADEM's construction general permit ALR100000 (2026), its
+  Qualified Credentialed Professional (QCP) and Qualified Credentialed Inspector (QCI) system,
+  monthly and 0.75-inch rain inspections, and the 2026 small MS4 permit ALR040000.
+requires: [core]

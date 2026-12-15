@@ -1,22 +1,17 @@
 id: ky-stormwater-credentials
-title: Kentucky stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Kentucky, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Kentucky stormwater permits, credentials and deadlines
+summary: How Kentucky's KYR10 construction permit works, what training its inspectors need, and what the continued KYG20 small MS4 permit asks of cities and counties.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Kentucky, and for which roles.
-- Identify the credentials Kentucky accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, inspection, maintenance and stabilization rules under KYR10.
+  - Name where Kentucky's construction permit differs from EPA's 2022 CGP.
+  - Identify the training KYR10 accepts for inspectors, including KEPSC.
+  - Describe KYG20's construction, post-construction and training duties, and Kentucky's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

@@ -1,0 +1,37 @@
+passing_score: 80
+questions:
+  - id: utrsw-swppps
+    type: single
+    prompt: How many CGP SWPPPs must an RSW applicant have written or reviewed?
+    choices: ["None", "3", "6", "12"]
+    answer: 2
+    explanation: LTAP's RSW/RSR page requires 6 CGP SWPPPs written or reviewed.
+    source: {id: ut-rsw-program}
+  - id: utrsw-degree
+    type: single
+    prompt: What does the RSW require that the RSR does not?
+    choices: ["A higher exam score", "An associate degree or higher in engineering or a related field", "A PE license", "A field inspection log"]
+    answer: 1
+    explanation: The degree requirement is the additional education component that applies to RSW only.
+    source: {id: ut-rsw-program}
+  - id: utrsw-renew
+    type: multiple
+    prompt: What does RSW renewal require? Select all that apply.
+    choices: ["10 hours of SWPPP-related professional development", "6 more CGP SWPPPs written or reviewed", "A $50 renewal fee", "Retaking the full exam"]
+    answer: [0, 1, 2]
+    explanation: Renewal requires 10 PD hours, 6 CGP SWPPPs and a $50 fee, all while the certification is valid.
+    source: {id: ut-rsw-program}
+  - id: utrsw-trigger
+    type: single
+    prompt: Which Utah project needs a qualified SWPPP writer?
+    choices: ["A 2-acre flat site 500 feet from any stream", "A 3-acre site with a perennial stream 40 feet away", "A half-acre site not part of a common plan", "None; Utah has no SWPPP writer rule"]
+    answer: 1
+    explanation: Part 7.2 covers projects over 5 acres and 1-5 acre projects with a perennial surface water within 50 feet or a qualifying steep slope.
+    source: {id: ut-construction-permit, section: "Part 7.2", pages: "34"}
+  - id: utrsw-grace
+    type: single
+    prompt: Your RSW expired 20 days ago. What are your options?
+    choices: ["None; it is gone", "Renew within the 30-day grace period, with an extra $50 fee", "Renew any time within a year", "Only retake the course"]
+    answer: 1
+    explanation: LTAP allows a 30-day grace period with an additional $50 fee; renewals after 30 days are not accepted.
+    source: {id: ut-rsw-program}

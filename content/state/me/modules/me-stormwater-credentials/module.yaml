@@ -1,24 +1,17 @@
 id: me-stormwater-credentials
-title: Maine stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Maine, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- engineer
-- field_crew
+title: Maine stormwater permits, credentials and deadlines
+summary: How the Maine Construction General Permit and the Chapter 500 standards work, why SWPPP preparers and resident inspectors need DEP erosion control certification, what the 2022 small MS4 permit asks, and Maine's key dates.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Maine, and for which roles.
-- Identify the credentials Maine accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- swppp-preparers
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, NOI review, inspection and maintenance rules under the MCGP and Chapter 500 Appendix B.
+  - Name where Maine's approach differs from EPA's 2022 CGP.
+  - Identify who needs DEP Certification in Erosion Control Practices and who needs BMP inspection certification.
+  - Describe the MS4 permit's construction and post-construction duties, and Maine's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

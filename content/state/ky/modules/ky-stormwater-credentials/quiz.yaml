@@ -1,0 +1,55 @@
+passing_score: 80
+questions:
+  - id: ky-noi
+    type: single
+    prompt: How far ahead of construction must a Kentucky KYR10 NOI be submitted?
+    choices: ["The day work starts", "At least 7 days before", "30 days before", "After construction starts"]
+    answer: 1
+    explanation: Part 3.2 requires the NOI at least seven days before the proposed start of construction.
+    source: {id: ky-construction-permit, section: "Part 3.2", pages: "21"}
+  - id: ky-storm
+    type: single
+    prompt: On KYR10's 14-day inspection schedule, what storm triggers an extra inspection within 24 hours?
+    choices: ["0.25 inch or more", "0.5 inch or more", "1 inch or more", "Any rain"]
+    answer: 1
+    explanation: Part 2.2.7.1.b pairs the 14-day schedule with an inspection within 24 hours of a 0.5-inch storm.
+    source: {id: ky-construction-permit, section: "Part 2.2.7.1", pages: "13"}
+  - id: ky-training
+    type: multiple
+    prompt: Which trainings does KYR10 name as examples for site inspectors? Select all that apply.
+    choices: ["KEPSC", "TNEPSC", "CESSWI", "A commercial driver's license"]
+    answer: [0, 1, 2]
+    explanation: Part 2.2.7.3 lists KEPSC, CEPSC, CPSWQ, TNEPSC, CESSWI or other similar training.
+    source: {id: ky-construction-permit, section: "Part 2.2.7.3", pages: "13"}
+  - id: ky-180
+    type: single
+    prompt: A Kentucky project has been shut down for 180 days. What does KYR10 require?
+    choices:
+      - "Nothing until work resumes"
+      - "Final stabilization implemented no later than 14 days after the 180th day"
+      - "A new NOI only"
+      - "Monthly inspections only"
+    answer: 1
+    explanation: Part 2.4 requires final stabilization no later than 14 days after the 180th day of stopped activity.
+    source: {id: ky-construction-permit, section: "Part 2.4", pages: "16"}
+  - id: ky-kepsc-valid
+    type: single
+    prompt: How long is a KEPSC Inspector Qualification valid?
+    choices: ["One year", "Three years from passing the exam", "Five years", "For life"]
+    answer: 1
+    explanation: The Kentucky T2 program states qualification is valid three years from successfully completing the exam.
+    source: {id: ky-kepsc-program}
+  - id: ky-ms4-training
+    type: single
+    prompt: How much documented training does KYG20 require each permit year for at least one person responsible for the permit?
+    choices: ["4 hours", "8 hours", "12 hours", "24 hours"]
+    answer: 2
+    explanation: Part 2.7 requires twelve hours of documented training per permit year.
+    source: {id: ky-post-construction-inspectors-rule, section: "Part 2.7", pages: "17"}
+  - id: ky-ms4-report
+    type: single
+    prompt: When is the KYG20 annual report due?
+    choices: ["January 31", "April 15 of the following year", "June 30", "September 30"]
+    answer: 1
+    explanation: Part 3.1 sets the due date as April 15 of the year after the calendar year covered.
+    source: {id: ky-post-construction-inspectors-rule, section: "Part 3.1", pages: "19"}

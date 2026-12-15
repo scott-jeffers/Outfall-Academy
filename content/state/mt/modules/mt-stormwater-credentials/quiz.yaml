@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: mt-who-inspects
+    type: single
+    prompt: Who must perform inspections under Montana's MTR100000?
+    choices: ["Any employee of the contractor", "A certified SWPPP Administrator", "A DEQ inspector", "A licensed professional engineer only"]
+    answer: 1
+    explanation: Part 2.3 says inspections must be performed by a SWPPP Administrator as defined in Part 3.2.
+    source: {id: mt-construction-permit, section: "Part 2.3", pages: "14"}
+  - id: mt-noi-package
+    type: multiple
+    prompt: What goes into a new Montana NOI-SWC package? Select all that apply.
+    choices: ["The NOI form with topographic maps", "A complete SWPPP with site maps", "The fee", "A post-construction maintenance bond"]
+    answer: [0, 1, 2]
+    explanation: The package consists of the NOI form and maps, a separate SWPPP, a Sage Grouse letter where applicable, and the fee.
+    source: {id: mt-construction-permit, section: "Part 1.1.5 (new authorizations)", pages: "7-8"}
+  - id: mt-storm
+    type: single
+    prompt: On MTR100000's 14-day schedule, which events call for an inspection within 24 hours?
+    choices: ["Only rain of 1 inch or more", "Rain of 0.25 inch or more, and snowmelt runoff that discharges", "Rain of 0.5 inch or more only", "Any forecast storm"]
+    answer: 1
+    explanation: The biweekly schedule adds post-storm inspections within 24 hours of 0.25 inch of rain and of snowmelt runoff resulting in a discharge.
+    source: {id: mt-construction-permit, section: "Part 2.3.4", pages: "14"}
+  - id: mt-cert-valid
+    type: single
+    prompt: How long is a Montana SWPPP Preparer or Administrator certification valid at most?
+    choices: ["1 year", "3 years", "5 years", "For life"]
+    answer: 1
+    explanation: Part 3.2 says a certification is valid no more than 3 years after the date of certification.
+    source: {id: mt-construction-permit, section: "Part 3.2", pages: "18"}
+  - id: mt-maint
+    type: single
+    prompt: An inspection finds a Montana BMP that is not working, and it only needs maintenance. By when must the maintenance be done?
+    choices: ["By the close of the next business day", "Within 14 days", "Before the next storm", "At the next routine inspection"]
+    answer: 0
+    explanation: Maintenance must be documented and performed by the close of the next business day, or within 7 days with a documented rationale if that is infeasible.
+    source: {id: mt-construction-permit, section: "Part 2.3 (BMP maintenance)", pages: "16"}
+  - id: mt-ms4-report
+    type: single
+    prompt: When is a Montana small MS4's annual report due to DEQ under MTR040000?
+    choices: ["January 1", "March 1", "June 30", "October 31"]
+    answer: 1
+    explanation: The permit requires annual reports to DEQ by March 1 of each year.
+    source: {id: mt-post-construction-inspectors-rule, section: "Part II (introduction)", pages: "6"}
+  - id: mt-ms4-hipri
+    type: single
+    prompt: Under MTR040000, how soon after a 0.25-inch rain must an MS4 inspect a high-priority construction project?
+    choices: ["Within 24 hours", "Within 48 hours", "Within 7 days", "At the next routine visit"]
+    answer: 1
+    explanation: The minimum protocol for high-priority projects includes an inspection within 48 hours after each rain event of 0.25 inch or greater.
+    source: {id: mt-post-construction-inspectors-rule, section: "Part II.A.4", pages: "17"}

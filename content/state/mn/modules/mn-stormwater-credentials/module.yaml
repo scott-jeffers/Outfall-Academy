@@ -1,22 +1,18 @@
 id: mn-stormwater-credentials
-title: Minnesota stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Minnesota, for which roles, and how to
-  get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Minnesota stormwater permits, credentials and deadlines
+summary: How Minnesota's MNR100001 construction permit works, the training Section 21 requires, and what the MNR040000 small MS4 permit asks of cities and counties.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Minnesota, and for which roles.
-- Identify the credentials Minnesota accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, inspection, maintenance and stabilization rules under MNR100001.
+  - Name where Minnesota's construction permit differs from EPA's 2022 CGP.
+  - Explain who must be trained under Section 21 and how that training is documented.
+  - Describe MNR040000's construction, post-construction and BMP inspection duties, and Minnesota's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: The 2020 MS4 permit expired November 15, 2025; confirm whether MPCA has reissued it before review.

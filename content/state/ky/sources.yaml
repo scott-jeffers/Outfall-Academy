@@ -1,26 +1,25 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Kentucky layer. Both permits are cited by printed page (printed = PDF page).
 sources:
 - id: ky-construction-permit
-  title: KPDES General Permit KYR10
-  publisher: State of Kentucky
+  title: "KPDES General Permit for Stormwater Discharges Associated with Construction Activities, KYR100000"
+  short: Kentucky CGP (KYR10)
+  publisher: Kentucky Energy and Environment Cabinet, Division of Water (DOW)
   kind: permit
   url: https://eec.ky.gov/Environmental-Protection/Water/PermitCert/KPDES/Documents/KYR10Permit.pdf
+  edition: "Effective January 3, 2025; expires December 31, 2029"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ky-post-construction-inspectors-rule
-  title: KPDES small MS4 general permit KYG20 (copy hosted by Western Kentucky University)
-  publisher: State of Kentucky
+  title: "KPDES General Permit for Small MS4s, KYG200000 (with response to comments)"
+  short: Kentucky small MS4 permit (KYG20)
+  publisher: Kentucky Energy and Environment Cabinet, Division of Water (DOW)
   kind: permit
-  url: https://www-prod01.wku.edu/ehs/ms4kyg20.pdf
+  url: https://wku.edu/ehs/stormwater/s_final_permit_rtc_kyg200000_2018.pdf
+  edition: "Effective May 1, 2018; expired April 30, 2023 and continued under Part 5.3 (copy hosted by Western Kentucky University)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ky-kepsc-program
-  title: 'Kentucky Erosion Prevention and Sediment Control (KEPSC): program page'
-  short: Kentucky Erosion Prevention and Sediment Control (KEPSC)
-  publisher: Kentucky Transportation Center (UK)
+  title: "KY Erosion Prevention and Sediment Control (KEPSC)"
+  short: Kentucky T2 KEPSC page
+  publisher: Kentucky Transportation Center, Kentucky Technology Transfer Program (University of Kentucky)
   kind: course
   url: https://kyt2.uky.edu/training/ky-erosion-prevention-sediment-control-kepsc
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

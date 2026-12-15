@@ -1,7 +1,8 @@
 id: state/me
 name: Maine
 kind: state
-description: Maine permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Maine permits and credentials: the Maine Construction General Permit (2025) with the Chapter 500
+  inspection standards, DEP Certification in Erosion Control Practices for SWPPP preparers and
+  resident inspectors, the 2022 small MS4 permit, and DEP's BMP inspection and maintenance certification.
+requires: [core]

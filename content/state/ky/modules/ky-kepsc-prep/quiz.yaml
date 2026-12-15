@@ -1,0 +1,37 @@
+passing_score: 80
+questions:
+  - id: kepsc-run
+    type: single
+    prompt: Who runs the KEPSC training program?
+    choices: ["EPA Region 4", "The Kentucky Technology Transfer (T2) Program at the University of Kentucky", "EnviroCert International", "Each county"]
+    answer: 1
+    explanation: KEPSC is offered by the Kentucky T2 Program at the Kentucky Transportation Center.
+    source: {id: ky-kepsc-program}
+  - id: kepsc-fee
+    type: single
+    prompt: What is the listed fee for the KEPSC Inspector Qualification course?
+    choices: ["$100", "$200", "$295", "Free"]
+    answer: 1
+    explanation: T2 lists a $200 registration fee for Inspector Qualification ($100 requalification, $295 roadway).
+    source: {id: ky-kepsc-program}
+  - id: kepsc-requal
+    type: single
+    prompt: What must a KEPSC inspector do to requalify?
+    choices: ["Pay a fee only", "Complete the entire requalification workshop and pass the exam", "Submit work logs", "Nothing; it never expires"]
+    answer: 1
+    explanation: Requalification requires completing the whole workshop and passing the exam.
+    source: {id: ky-kepsc-program}
+  - id: kepsc-swppp
+    type: single
+    prompt: An inspection shows a sediment basin is undersized. How soon must the SWPPP be modified?
+    choices: ["Within 24 hours", "Within 7 calendar days unless DOW grants more time", "Within 30 days", "At the next permit renewal"]
+    answer: 1
+    explanation: KYR10 requires SWPPP modifications within seven calendar days following the inspection unless DOW extends the time.
+    source: {id: ky-construction-permit, section: "Part 2.2.8", pages: "14"}
+  - id: kepsc-maint
+    type: single
+    prompt: When must failing controls be maintained under KYR10?
+    choices: ["Before the next storm event, or as soon as possible if that is impracticable", "Within 30 days", "Only at final stabilization", "Monthly"]
+    answer: 0
+    explanation: Part 2.2.5 requires maintenance before the next storm event, or as soon as possible if impracticable.
+    source: {id: ky-construction-permit, section: "Part 2.2.5", pages: "12"}

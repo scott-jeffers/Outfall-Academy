@@ -1,23 +1,18 @@
 id: de-stormwater-credentials
-title: Delaware stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Delaware, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Delaware stormwater permits, credentials and deadlines
+summary: How Delaware ties its construction general permit to an approved Sediment and Stormwater Management Plan, why every site needs a Contractor Training Program card holder, when a Certified Construction Reviewer is required, and how delegated agencies and maintenance reviews work.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Delaware, and for which roles.
-- Identify the credentials Delaware accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- responsible-person-on-site
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, plan approval, weekly review and stabilization rules under Delaware's CGP and regulations.
+  - Name where Delaware's approach differs from EPA's 2022 CGP.
+  - Explain the roles of responsible personnel (Contractor Training Program) and Certified Construction Reviewers.
+  - Describe delegated agencies, post-construction maintenance reviews and Delaware's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, delegation-and-maintenance, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: Delaware's MS4s hold individual permits; this module covers the statewide sediment and stormwater program instead.

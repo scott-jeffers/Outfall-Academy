@@ -1,25 +1,18 @@
 id: ky-kepsc-prep
-title: 'Kentucky Erosion Prevention and Sediment Control (KEPSC): exam prep'
-summary: 'Preparation for Kentucky Erosion Prevention and Sediment Control (KEPSC), issued by Kentucky
-  Transportation Center (UK). Placeholder: the exam outline, study plan and practice questions are still
-  to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- ky-kepsc
+title: "Kentucky KEPSC Inspector Qualification: prep"
+summary: Get ready for the University of Kentucky T2 KEPSC Inspector Qualification course and exam, and for the KYR10 inspections, reports and maintenance calls a qualified inspector makes.
+audiences: [inspector, contractor, field_crew, municipal_staff]
+prepares_for: [ky-kepsc]
+prerequisites: [ky-stormwater-credentials]
 objectives:
-- Explain who issues Kentucky Erosion Prevention and Sediment Control (KEPSC), who needs it and how to
-  qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know the KEPSC course topics, fees, exam and three-year validity.
+  - Describe what a KYR10 inspector checks and records.
+  - Plan qualification and requalification.
+lessons: [about-the-credential, the-inspection-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; the Kentucky Transportation Center's T2 Program runs KEPSC. Exam length and passing score were not published on 2026-12-15.

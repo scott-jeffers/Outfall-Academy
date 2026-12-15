@@ -1,34 +1,49 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Alabama layer. The final 2026 CGP text was not reachable on 2026-12-15
+# (adem.alabama.gov program pages timed out), so CGP details cite ADEM's public-notice draft
+# and ADEM's summaries of the final changes; confirm against the final permit in review.
 sources:
 - id: al-construction-permit
-  title: ADEM Construction Stormwater General Permit (effective April 1, 2026)
-  publisher: State of Alabama
+  title: "NPDES Construction General Permit ALR100000 (2026 reissuance, public-notice draft)"
+  short: Alabama 2026 CGP draft (ALR100000)
+  publisher: Alabama Department of Environmental Management (ADEM)
   kind: permit
-  url: https://adem.alabama.gov/water/npdes-programs/construction-general-permit/qci-program
+  url: https://adem.alabama.gov/sites/default/files/2025-11/11-25npdes.pdf
+  edition: "Public-notice draft, November 2025; cited by its printed page numbers"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: ADEM says the final 2026 CGP keeps the same framework; verify wording against the final permit.
 - id: al-construction-site-inspectors-rule
-  title: ADEM, What's New in the CGP (2026), Part III.H
-  publisher: State of Alabama
-  kind: permit
+  title: "NPDES Construction Stormwater Program: Construction General Permit 2026 Update"
+  short: ADEM 2026 CGP update presentation
+  publisher: Alabama Department of Environmental Management (ADEM)
+  kind: web_page
   url: https://adem.alabama.gov/sites/default/files/2026-08/CSWGP2026CGPPermitChanges.pdf
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: al-cgp-changes
+  title: "ALR100000 2026 Permit Changes"
+  short: ADEM list of 2026 CGP changes
+  publisher: Alabama Department of Environmental Management (ADEM)
+  kind: guidance
+  url: https://adem.alabama.gov/sites/default/files/2026-02/2026CGPPermitChanges.pdf
+  retrieved: '2026-12-15'
+- id: al-construction-rules
+  title: "Ala. Admin. Code r. 335-6-12-.02. Definitions (construction stormwater)"
+  short: Ala. Admin. Code r. 335-6-12-.02
+  publisher: State of Alabama (via Cornell LII)
+  kind: regulation
+  url: https://www.law.cornell.edu/regulations/alabama/Ala-Admin-Code-r-335-6-12-.02
+  retrieved: '2026-12-15'
 - id: al-post-construction-rule
-  title: ADEM small MS4 general permit (effective October 1, 2026; copy hosted by UAH)
-  publisher: State of Alabama
+  title: "NPDES General Permit for Stormwater Discharges from Regulated Small MS4s, ALR040000"
+  short: Alabama small MS4 permit (ALR040000)
+  publisher: Alabama Department of Environmental Management (ADEM)
   kind: permit
   url: https://www.uah.edu/images/OEHS/environmentalsafety/ms4_general_permit_eff_10-1-2026.pdf
+  edition: "Issued August 25, 2026; effective October 1, 2026, expires September 30, 2031 (copy hosted by UAH); printed = PDF page - 3"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: al-qcip-program
-  title: 'Qualified Credentialed Inspector Program (QCIP): program page'
-  short: Qualified Credentialed Inspector Program (QCIP)
-  publisher: ADEM-recognized training providers
-  kind: course
-  url: https://adem.alabama.gov/water/npdes-programs/construction-general-permit/qci-program
+  title: "QCI Program and Training Provider Recognition Information (Rev September 2024)"
+  short: ADEM QCIP training provider information
+  publisher: Alabama Department of Environmental Management (ADEM)
+  kind: guidance
+  url: https://adem.alabama.gov/sites/default/files/2025-09/QCI%20Training%20Provider%20Recognition%20Information.pdf
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

@@ -1,0 +1,41 @@
+passing_score: 80
+questions:
+  - id: ecp-course
+    type: single
+    prompt: What is the first step toward Maine DEP's erosion control practices certification?
+    choices: ["Pass a national exam", "Complete the 8-hour Basic and Advanced Erosion Control Practices course", "Work 5 years in the field", "Get a P.E."]
+    answer: 1
+    explanation: Step 1 is the 8-hour course, which earns a one-year provisional certification.
+    source: {id: me-ecp-how-to}
+  - id: ecp-provisional
+    type: single
+    prompt: How long does a provisional certification last?
+    choices: ["30 days", "One calendar year", "Three years", "Until the next class"]
+    answer: 1
+    explanation: Provisional certification is granted for one calendar year and can be used only once.
+    source: {id: me-ecp-how-to}
+  - id: ecp-shortcut
+    type: multiple
+    prompt: Which active national certifications can be used to apply for DEP certification? Select all that apply.
+    choices: ["CPESC", "CESSWI", "OSHA 30", "A commercial driver's license"]
+    answer: [0, 1]
+    explanation: DEP grants certification on application to holders of active CPESC or CESSWI.
+    source: {id: me-ecp-how-to}
+  - id: ecp-ceh
+    type: single
+    prompt: After the first three years, how does each continuing education hour affect certification?
+    choices: ["It adds one month", "It adds one year", "It adds three years", "It has no effect"]
+    answer: 1
+    explanation: DEP counts each continuing education hour as one year of re-certification.
+    source: {id: me-ecp-how-to}
+  - id: ecp-installer
+    type: single
+    prompt: Which is an accepted competency demonstration for an erosion control installer?
+    choices:
+      - "Photos showing barriers before disturbance, working BMPs during construction and final stabilization"
+      - "A letter from a supplier"
+      - "A résumé only"
+      - "A safety training card"
+    answer: 0
+    explanation: The photo demonstration is one of DEP's listed options for installers.
+    source: {id: me-ecp-how-to}

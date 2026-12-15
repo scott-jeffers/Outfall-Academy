@@ -1,42 +1,46 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Utah layer. CGP: printed page = PDF page - 1. MS4 permit: printed = PDF page.
 sources:
 - id: ut-construction-permit
-  title: UPDES Construction General Permit UTRC00000
-  publisher: State of Utah
+  title: "UPDES General Permit for Discharges from Construction Activities (Construction General Storm Water Permit), UTRC00000"
+  short: Utah construction general permit (UTRC00000)
+  publisher: Utah Department of Environmental Quality, Division of Water Quality (DWQ)
   kind: permit
-  url: https://deq.utah.gov/water-quality/general-construction-storm-water-updes-permits
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ut-construction-site-inspectors-rule
-  title: UTRC00000, Part 6.3
-  publisher: State of Utah
-  kind: web_page
   url: https://lf-public.deq.utah.gov/WebLink/0/edoc/424911/UTRC00000.pdf
+  edition: "Effective July 1, 2024; expires June 30, 2029"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ut-post-construction-rule
-  title: UTR090000 small MS4 general permit (effective May 12, 2026)
-  publisher: State of Utah
+  title: "UPDES General Permit for Discharges from Small Municipal Separate Storm Sewer Systems, UTR090000"
+  short: Utah small MS4 permit (UTR090000)
+  publisher: Utah Department of Environmental Quality, Division of Water Quality (DWQ)
   kind: permit
-  url: https://lf-public.deq.utah.gov/WebLink/ElectronicFile.aspx?docid=696389&eqdocs=DWQ-2026-002666
+  url: https://lf-public.deq.utah.gov/WebLink/0/edoc/696389/UTR090000.pdf
+  edition: "Effective May 12, 2026; expires May 11, 2031"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ut-rsw-program
-  title: 'Utah Registered SWPPP Writer (RSW): program page'
-  short: Utah Registered SWPPP Writer (RSW)
-  publisher: Utah State University Extension
-  kind: course
-  url: https://extension.usu.edu/stormwater/construction
+- id: ut-ms4-program-page
+  title: "Municipal Separate Storm Sewer System (MS4s) Permits: UPDES Permits"
+  short: Utah DWQ MS4 permits page
+  publisher: Utah Department of Environmental Quality, Division of Water Quality (DWQ)
+  kind: web_page
+  url: https://deq.utah.gov/water-quality/municipal-separate-storm-sewer-system-ms4s-permits-updes-permits
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
 - id: ut-rsi-program
-  title: 'Utah Registered Storm Water Inspector (RSI): program page'
-  short: Utah Registered Storm Water Inspector (RSI)
-  publisher: Utah State University Extension
+  title: "Registered Storm Water Inspector (RSI): program requirements"
+  short: Utah LTAP RSI requirements page
+  publisher: Utah Local Technical Assistance Program (LTAP), Utah State University
   kind: course
-  url: https://extension.usu.edu/stormwater/construction
+  url: https://engineering.usu.edu/cee/transportation/ltap/swppp/information-registered-stormwater-inspector.php
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: ut-rsw-program
+  title: "Registered SWPPP Writer and Reviewer (RSW/RSR): program requirements"
+  short: Utah LTAP RSW/RSR requirements page
+  publisher: Utah Local Technical Assistance Program (LTAP), Utah State University
+  kind: course
+  url: https://engineering.usu.edu/cee/transportation/ltap/swppp/information-registered-swppp-writer-reviewer.php
+  retrieved: '2026-12-15'
+- id: ut-swppp-faq
+  title: "SWPPP Program: Certification Frequently Asked Questions"
+  short: Utah LTAP SWPPP certification FAQ
+  publisher: Utah Local Technical Assistance Program (LTAP), Utah State University
+  kind: web_page
+  url: https://engineering.usu.edu/cee/transportation/ltap/swppp/faq.php
+  retrieved: '2026-12-15'

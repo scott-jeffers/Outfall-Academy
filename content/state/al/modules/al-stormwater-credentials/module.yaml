@@ -1,22 +1,18 @@
 id: al-stormwater-credentials
-title: Alabama stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Alabama, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Alabama stormwater permits, credentials and deadlines
+summary: How Alabama's construction general permit works, who the QCP and QCI are and what each may do, how often sites are inspected, and what the 2026 small MS4 permit asks of cities and counties.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Alabama, and for which roles.
-- Identify the credentials Alabama accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe the CBMPP, inspection, stabilization and corrective action rules under ALR100000.
+  - Name where Alabama's construction permit differs from EPA's 2022 CGP.
+  - Explain the QCP and QCI roles and which inspections each may perform.
+  - Describe the small MS4 permit's construction, post-construction, training and reporting duties.
+lessons: [construction-permit-at-a-glance, qcp-and-qci, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: CGP details cite ADEM's public-notice draft of the 2026 permit because the final text could not be fetched on 2026-12-15. Check each clock against the final permit.

@@ -1,0 +1,45 @@
+passing_score: 80
+questions:
+  - id: qci-score
+    type: single
+    prompt: What minimum score must a QCI trainee earn on the proctored written test?
+    choices: ["60%", "70%", "75%", "80%"]
+    answer: 2
+    explanation: ADEM's QCIP requirements set a minimum score of 75% on the proctored written test.
+    source: {id: al-qcip-program, section: "Part II.3", pages: "3"}
+  - id: qci-length
+    type: single
+    prompt: How long is the initial QCI training course?
+    choices: ["4 hours", "8 hours", "16 hours", "40 hours"]
+    answer: 1
+    explanation: Providers must offer an 8-hour initial course and a 4-hour refresher.
+    source: {id: al-qcip-program, section: "Part II.1", pages: "3"}
+  - id: qci-refresher
+    type: single
+    prompt: Beginning April 2026, how often must a QCI complete refresher training?
+    choices: ["Every year", "Every two years", "Every five years", "Never"]
+    answer: 1
+    explanation: ADEM's guidance requires refresher training every two years beginning April 2026.
+    source: {id: al-qcip-program, section: "Part II.15.b", pages: "5"}
+  - id: qci-leave
+    type: single
+    prompt: A QCI takes a job with a different contractor. What happens to the QCI certificate?
+    choices:
+      - "It moves with the inspector automatically"
+      - "It terminates; the inspector must retake the 8-hour course to be certified with the new employer"
+      - "It stays valid until the next refresher"
+      - "ADEM reissues it for a fee"
+    answer: 1
+    explanation: The certificate terminates when the QCI leaves the sponsoring employer, and the initial course must be repeated.
+    source: {id: al-qcip-program, section: "Part II.15.c-d", pages: "5"}
+  - id: qci-weather
+    type: single
+    prompt: Lightning keeps a QCI from inspecting after a qualifying storm. What must be documented?
+    choices:
+      - "Nothing; the inspection is simply skipped"
+      - "The inspector's name, the date and time, and the nature of the adverse weather, then inspect when access is practicable"
+      - "A new NOI"
+      - "A waiver from EPA"
+    answer: 1
+    explanation: Part III.J.5 requires documenting the inspector, date and time and the condition, and inspecting as soon as practicable.
+    source: {id: al-construction-permit, section: "Part III.J.5", pages: "17"}

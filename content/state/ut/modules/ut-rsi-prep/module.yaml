@@ -1,23 +1,18 @@
 id: ut-rsi-prep
-title: 'Utah Registered Storm Water Inspector (RSI): exam prep'
-summary: 'Preparation for Utah Registered Storm Water Inspector (RSI), issued by Utah State University
-  Extension. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- ut-rsi
+title: "Utah Registered Storm Water Inspector (RSI): prep"
+summary: Get ready for Utah LTAP's online RSI course and exam, and for the UTRC00000 inspections, reports and corrective actions a qualified inspector handles.
+audiences: [inspector, contractor, field_crew, municipal_staff]
+prepares_for: [ut-rsi]
+prerequisites: [ut-stormwater-credentials]
 objectives:
-- Explain who issues Utah Registered Storm Water Inspector (RSI), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know how the RSI course, exam and two-year certification work.
+  - Describe what a UTRC00000 inspector checks, records and follows up on.
+  - Plan the course and the two-year retake.
+lessons: [about-the-credential, the-inspection-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; Utah LTAP runs RSI. The course fee and exam length were not published on the pages checked 2026-12-15.

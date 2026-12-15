@@ -1,24 +1,17 @@
 id: ut-stormwater-credentials
-title: Utah stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Utah, for which roles, and how to get it.
-  Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- engineer
-- field_crew
+title: Utah stormwater permits, credentials and deadlines
+summary: How Utah's UTRC00000 construction permit works, when a site needs a qualified inspector and a qualified SWPPP writer, and what the 2026 UTR090000 small MS4 permit asks of cities and counties.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Utah, and for which roles.
-- Identify the credentials Utah accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- swppp-preparers
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, inspection, maintenance and stabilization rules under UTRC00000.
+  - Name where Utah's construction permit differs from EPA's 2022 CGP.
+  - Identify the credentials Utah accepts for inspectors (Part 6.3) and SWPPP writers (Part 7.2).
+  - Describe UTR090000's construction oversight, post-construction and training duties, and Utah's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

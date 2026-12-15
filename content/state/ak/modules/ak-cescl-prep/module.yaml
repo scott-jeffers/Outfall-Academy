@@ -1,25 +1,18 @@
 id: ak-cescl-prep
-title: 'Alaska Certified Erosion and Sediment Control Lead (AK-CESCL): exam prep'
-summary: 'Preparation for Alaska Certified Erosion and Sediment Control Lead (AK-CESCL), issued by Alaska
-  DOT&PF and partners. Placeholder: the exam outline, study plan and practice questions are still to be
-  written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- ak-cescl
+title: "Alaska CESCL (AK-CESCL): prep"
+summary: Get ready for the two-day AK-CESCL course and written exam, and for the Storm Water Lead and inspector roles Alaska's CGP assigns to certified people on larger projects.
+audiences: [inspector, contractor, field_crew, engineer, municipal_staff]
+prepares_for: [ak-cescl]
+prerequisites: [ak-stormwater-credentials]
 objectives:
-- Explain who issues Alaska Certified Erosion and Sediment Control Lead (AK-CESCL), who needs it and how
-  to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know the AK-CESCL course format, exam requirement, validity and typical cost.
+  - Describe the inspection and reporting duties of a certified inspector under AKR100000.
+  - Plan the course, the exam and three-year renewal.
+lessons: [about-the-credential, the-inspection-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; AK-CESCL is delivered by approved course providers. DEC's training page refused automated reads on 2026-12-15, so provider list and renewal details need confirming.

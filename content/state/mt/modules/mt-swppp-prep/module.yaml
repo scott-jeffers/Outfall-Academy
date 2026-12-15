@@ -1,25 +1,18 @@
 id: mt-swppp-prep
-title: 'SWPPP Preparer and SWPPP Administrator certification (DEQ-approved courses): exam prep'
-summary: 'Preparation for SWPPP Preparer and SWPPP Administrator certification (DEQ-approved courses),
-  issued by DEQ-approved training providers. Placeholder: the exam outline, study plan and practice questions
-  are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- mt-swppp
+title: "Montana SWPPP Preparer and SWPPP Administrator certification: prep"
+summary: Get ready for a DEQ-approved Montana SWPPP Preparer or Administrator course, and for the inspections, corrective actions and records an Administrator owns under MTR100000.
+audiences: [inspector, contractor, engineer, field_crew, municipal_staff]
+prepares_for: [mt-swppp]
+prerequisites: [mt-stormwater-credentials]
 objectives:
-- Explain who issues SWPPP Preparer and SWPPP Administrator certification (DEQ-approved courses), who
-  needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know what DEQ requires an approved course to cover and how long certification lasts.
+  - Describe what a SWPPP Administrator inspects, records and fixes.
+  - Pick a provider and plan certification and renewal.
+lessons: [about-the-credential, the-administrator-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; DEQ-approved private providers run the courses and exams. Fees, exam length and passing scores vary by provider and were not collected on 2026-12-15.

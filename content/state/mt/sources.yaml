@@ -1,35 +1,25 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Montana layer. Both DEQ permits are cited by printed page (printed = PDF page).
 sources:
 - id: mt-construction-permit
-  title: MTR100000 General Permit for Storm Water Discharges Associated with Construction Activity (effective
-    January 1, 2023)
-  publisher: State of Montana
+  title: "General Permit for Storm Water Discharges Associated with Construction Activity, MTR100000"
+  short: Montana construction general permit (MTR100000)
+  publisher: Montana Department of Environmental Quality (DEQ), Water Protection Bureau
   kind: permit
-  url: https://deq.mt.gov/water/assistance
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
-- id: mt-construction-site-inspectors-rule
-  title: MTR100000 (2023), Part 4
-  publisher: State of Montana
-  kind: web_page
   url: https://deq.mt.gov/files/Water/WQInfo/Documents/2021%20Public%20Notices/PN-MT_21-31/FINAL/2023-FPER-MTR100000-S%20Sign.pdf
+  edition: "Effective January 1, 2023; expires December 31, 2027"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
 - id: mt-post-construction-inspectors-rule
-  title: MTR040000 small MS4 general permit (effective April 1, 2022)
-  publisher: State of Montana
+  title: "General Permit for Storm Water Discharges Associated with Small MS4s, MTR040000"
+  short: Montana small MS4 permit (MTR040000)
+  publisher: Montana Department of Environmental Quality (DEQ), Water Protection Bureau
   kind: permit
   url: https://deq.mt.gov/files/Water/WQInfo/Documents/2021%20Public%20Notices/PN-MT-21-25/2022_FPER_MTR040000.pdf
+  edition: "Effective April 1, 2022; expires March 31, 2027"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
 - id: mt-swppp-program
-  title: 'SWPPP Preparer and SWPPP Administrator certification (DEQ-approved courses): program page'
-  short: SWPPP Preparer and SWPPP Administrator certification (DEQ-approved courses)
-  publisher: DEQ-approved training providers
-  kind: course
-  url: https://deq.mt.gov/water/assistance
+  title: "Surface Water Discharge Permitting (MPDES): Stormwater Construction, SWPPP Admin/Preparer Training and Fees"
+  short: Montana DEQ MPDES page (SWPPP training providers)
+  publisher: Montana Department of Environmental Quality (DEQ)
+  kind: web_page
+  url: https://deq.mt.gov/Water/Programs/mpdes
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

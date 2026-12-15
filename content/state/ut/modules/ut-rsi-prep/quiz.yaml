@@ -1,0 +1,37 @@
+passing_score: 80
+questions:
+  - id: utrsi-score
+    type: single
+    prompt: What final exam score earns the Utah RSI?
+    choices: ["60% or better", "70% or better", "80% or better", "There is no exam"]
+    answer: 1
+    explanation: LTAP's RSI page says you must score at least 70% on the final exam.
+    source: {id: ut-rsi-program}
+  - id: utrsi-valid
+    type: single
+    prompt: How long is an RSI certification good for, and how is it renewed?
+    choices: ["1 year; pay a fee", "2 years; retake the class and test", "3 years; earn PD hours", "5 years; renewal-only exam"]
+    answer: 1
+    explanation: RSI is good for two years, and the class and test must be retaken. There is no renewal-only option.
+    source: {id: ut-rsi-program}
+  - id: utrsi-window
+    type: single
+    prompt: How long do you have to finish the online portion of the RSI course after entering it?
+    choices: ["7 days", "30 days", "90 days", "One year"]
+    answer: 1
+    explanation: LTAP gives 30 days from entering the course to complete the online portion.
+    source: {id: ut-rsi-program}
+  - id: utrsi-repair
+    type: single
+    prompt: An RSI finds a failed silt fence that needs replacing. How long does UTRC00000 allow?
+    choices: ["Close of the next business day", "7 calendar days from discovery", "14 calendar days", "30 days"]
+    answer: 1
+    explanation: Part 5.2.3 requires a new or replacement control to be operational within 7 calendar days of discovery.
+    source: {id: ut-construction-permit, section: "Part 5.2.3", pages: "30"}
+  - id: utrsi-records
+    type: single
+    prompt: How long must Utah inspection reports be kept?
+    choices: ["Until the next inspection", "1 year", "At least 3 years after coverage expires or ends", "10 years"]
+    answer: 2
+    explanation: Part 4.7.4 requires keeping inspection reports at least three years from when coverage expires or is terminated.
+    source: {id: ut-construction-permit, section: "Part 4.7.4", pages: "29"}

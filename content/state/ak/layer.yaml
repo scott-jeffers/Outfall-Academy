@@ -1,7 +1,8 @@
 id: state/ak
 name: Alaska
 kind: state
-description: Alaska permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Alaska permits and credentials: the DEC construction general permit AKR100000 (2026), its
+  acreage-based training table that requires AK-CESCL for inspectors on sites of 5 acres or more,
+  cold-climate rules for stabilization and winter shutdown, and SWPPP routing inside MS4 areas.
+requires: [core]

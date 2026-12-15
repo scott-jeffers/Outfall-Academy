@@ -1,23 +1,18 @@
 id: de-ctp-prep
-title: 'Contractor Training Program (formerly Blue Card): exam prep'
-summary: 'Preparation for Contractor Training Program (formerly Blue Card), issued by Delaware DNREC.
-  Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- de-ctp
+title: "Delaware Contractor Training Program (Blue Card): prep"
+summary: Get ready for DNREC's online Contractor Training Program, the card every Delaware site's responsible person needs, and for the daily oversight job that comes with it.
+audiences: [contractor, field_crew, inspector, municipal_staff]
+prepares_for: [de-ctp]
+prerequisites: [de-stormwater-credentials]
 objectives:
-- Explain who issues Contractor Training Program (formerly Blue Card), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know who must hold the Contractor Training Program certificate, how to get it and how long it lasts.
+  - Describe the daily oversight duties of responsible personnel.
+  - Plan training before land disturbance starts.
+lessons: [about-the-credential, the-daily-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; DNREC runs the Contractor Training Program.

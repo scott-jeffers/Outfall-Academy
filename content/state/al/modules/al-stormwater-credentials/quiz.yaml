@@ -1,0 +1,59 @@
+passing_score: 80
+questions:
+  - id: al-cbmpp
+    type: single
+    prompt: Under Alabama's CGP, who prepares and certifies the Construction Best Management Practices Plan (CBMPP)?
+    choices: ["Any site foreman", "A Qualified Credentialed Professional (QCP)", "ADEM staff only", "The MS4"]
+    answer: 1
+    explanation: The CBMPP must be prepared and certified by a QCP before the NOI is filed.
+    source: {id: al-construction-permit, section: "Part II.C", pages: "4"}
+  - id: al-qualifying
+    type: single
+    prompt: What is a qualifying precipitation event under Alabama's CGP?
+    choices: ["0.25 inch in 24 hours", "0.5 inch in 24 hours", "0.75 inch or more in any 24-hour period", "1 inch in 48 hours"]
+    answer: 2
+    explanation: The permit defines a qualifying precipitation event as 0.75 inch or more in any 24-hour period.
+    source: {id: al-construction-permit, section: "Part V", pages: "28"}
+  - id: al-site-insp
+    type: single
+    prompt: How often must site inspections be performed on a non-linear Alabama CGP site?
+    choices:
+      - "Every 7 days"
+      - "Once a month and after each qualifying precipitation event"
+      - "Every 14 days"
+      - "Only at final stabilization"
+    answer: 1
+    explanation: Part III.J.3(c) sets monthly inspections plus one after each qualifying event, finished within 72 hours.
+    source: {id: al-construction-permit, section: "Part III.J.3(c)", pages: "15"}
+  - id: al-qci-who
+    type: single
+    prompt: A contractor's third-party consultant wants to be the QCI for the contractor's site. What does ADEM's guidance say?
+    choices:
+      - "Any consultant may be a QCI for any permittee"
+      - "Non-employees cannot be the QCI for that entity, but may qualify as a QCP or inspect under a QCP's direct supervision"
+      - "Consultants must hold a P.E. to be a QCI"
+      - "QCIs must be ADEM employees"
+    answer: 1
+    explanation: ADEM's QCIP information says third parties who are not employees cannot be the QCI for that entity.
+    source: {id: al-qcip-program, section: "Part I.3", pages: "1"}
+  - id: al-qcp-list
+    type: multiple
+    prompt: Which of these count as a Qualified Credentialed Professional under ADEM's rule? Select all that apply.
+    choices: ["A Professional Engineer", "A CPESC", "A registered landscape architect", "Anyone with an OSHA 10 card"]
+    answer: [0, 1, 2]
+    explanation: Rule 335-6-12-.02 lists P.E.s, CPESCs and registered landscape architects among QCPs.
+    source: {id: al-construction-rules, section: "r. 335-6-12-.02, QCP definition"}
+  - id: al-correct
+    type: single
+    prompt: How long does Alabama's CGP allow to correct a poorly functioning sediment control found on inspection?
+    choices: ["24 hours", "As soon as possible, but no more than 5 days", "14 days", "30 days"]
+    answer: 1
+    explanation: Part III.K.1 requires correction as soon as possible, not to exceed five days, unless unsafe weather prevents it.
+    source: {id: al-construction-permit, section: "Part III.K.1", pages: "17"}
+  - id: al-ms4-report
+    type: single
+    prompt: When is the annual report due under Alabama's 2026 small MS4 permit?
+    choices: ["January 31", "March 31", "June 30", "September 30"]
+    answer: 2
+    explanation: Part VI.A.1 requires the annual report through AEPACS by June 30, covering April 1 to March 31.
+    source: {id: al-post-construction-rule, section: "Part VI.A.1", pages: "19"}
