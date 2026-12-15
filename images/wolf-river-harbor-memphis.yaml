@@ -1,0 +1,29 @@
+id: wolf-river-harbor-memphis
+title: Wolf River Harbor and downtown Memphis from the air
+kind: photo
+file: wolf-river-harbor-memphis.jpg
+alt: >-
+  Aerial view looking south down a calm river channel, with rail yards and downtown Memphis towers and the
+  pyramid on the left, wooded Mud Island on the right, and bridges across the Mississippi in the distance.
+caption: >-
+  Looking south down Wolf River Harbor, with downtown Memphis on the left and Mud Island on the right. This
+  slackwater harbor was the Wolf River's channel until 1960, when a canal and levee diverted the Wolf into
+  the Mississippi north of Mud Island.
+topics: [runoff-basics]
+modules: [shelby-manual-orientation]
+license: PD-USGov
+credit: "Photo: U.S. Army Corps of Engineers (public domain)"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Wolf-River-Harbor-Memphis.jpg
+  original_url: http://www.mvm.usace.army.mil/projects/PDF/tennessee.pdf
+  author: U.S. Army Corps of Engineers
+  publisher: USACE Memphis District, via Wikimedia Commons
+  date: "2006"
+  retrieved: "2026-12-15"
+  license_url: https://www.usa.gov/government-copyright
+  license_check: >-
+    Taken from a USACE Memphis District project publication; Commons tags it PD-USGov-Military-Army as
+    work of the U.S. Army Corps of Engineers. The harbor history in the caption is from the Commons
+    description.
+changes: Resized to 1280 px wide.
+review: {status: draft}

@@ -162,13 +162,6 @@ jurisdiction:
     cites: [{id: ctas-shelby-county}]
 
 sources:
-  - id: caeser-memphis-aquifer
-    title: The Memphis aquifer
-    short: CAESER, University of Memphis
-    publisher: Center for Applied Earth Science and Engineering Research, University of Memphis
-    kind: web_page
-    url: https://caeser.memphis.edu/resources/memphis-aquifer/
-    retrieved: 2026-12-15
   - id: usgs-wri-89-4019
     title: Water-Resources Investigations Report 89-4019 (December 24-25, 1987 flood, Millington area; prepared in cooperation with Shelby County)
     short: USGS WRI 89-4019
@@ -224,11 +217,4 @@ sources:
     publisher: Shelby County Government, Tennessee
     kind: guidance
     url: https://www.shelbycountytn.gov/DocumentCenter/View/34052/2018-Shelby-County-MS4-Monitoring-Plan
-    retrieved: 2026-12-15
-  - id: ctas-shelby-county
-    title: Shelby County profile
-    short: CTAS, Shelby County
-    publisher: County Technical Assistance Service, University of Tennessee
-    kind: web_page
-    url: https://www.ctas.tennessee.edu/county/shelby
     retrieved: 2026-12-15

@@ -1,0 +1,26 @@
+id: shelby-maintenance-agreement
+title: "The Shelby Inspection and Maintenance Agreement"
+kind: diagram
+file: shelby-maintenance-agreement.svg
+alt: >-
+  A document listing the two parts of a Shelby Inspection and Maintenance Agreement and what it must do,
+  beside cards for what it requires (certified as-builts, yearly inspection reports), what it covers, and
+  a related TDEC credential.
+caption: >-
+  Under the Shelby manual, owners keep stormwater control measures working through an Inspection and
+  Maintenance Agreement, with yearly inspection reports to the City or County.
+topics: [post-construction]
+modules: [shelby-manual-scm-and-environmental]
+cites:
+  - id: shelby-manual-3e
+    section: "3.9.1"
+    pages: "37-38"
+    note: agreement parts, as-built and annual report requirements, submission, owner responsibility, easement map, signatures
+  - id: shelby-manual-3e
+    section: "Table B.1"
+    pages: "127"
+    note: TDEC SCM Inspection and Maintenance Certification
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

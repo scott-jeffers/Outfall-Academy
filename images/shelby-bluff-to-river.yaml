@@ -1,0 +1,28 @@
+id: shelby-bluff-to-river
+title: "From the bluff to the big river"
+kind: diagram
+file: shelby-bluff-to-river.svg
+alt: >-
+  West-to-east cross-section of Shelby County: the Mississippi River and Delta, the Memphis Bluff uplands
+  with a fragipan, a channelized creek bottom, and more uplands, over a clay layer and the Memphis aquifer.
+  Four fact cards sit below.
+caption: >-
+  Shelby County's three landscapes, the backwater floods the Mississippi pushes up its tributaries, and the
+  aquifer beneath it all, as described in the Shelby manual.
+topics: [runoff-basics]
+modules: [shelby-manual-orientation]
+cites:
+  - id: shelby-manual-3e
+    section: "1.5"
+    pages: "4-8"
+    note: 784 sq mi, 200-440 ft, rivers and backwater flooding, 54 in. of rain heaviest in winter and spring, three landscapes and soils, fragipan, channelization 1900-1970, sediment is the biggest water quality problem
+  - id: shelby-manual-3e
+    section: "2.5.7"
+    pages: "19"
+    note: policy to protect the Memphis Aquifer
+  - id: caeser-memphis-aquifer
+    note: Memphis aquifer (Memphis Sand) is the primary water supply; clay layers protect it
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

@@ -1,0 +1,30 @@
+id: shelby-plan-review-flow
+title: "A project's path under the Shelby manual"
+kind: diagram
+file: shelby-plan-review-flow.svg
+alt: >-
+  Five cards in a row: preliminary plan, technical review, design and build, as-built, and inspect and
+  maintain, each with what the Shelby manual asks at that step and its section. A note below covers
+  registered professionals and downstream detention effects.
+caption: >-
+  How a project's stormwater system moves through the Memphis/Shelby County process, from the preliminary
+  plan to the Inspection and Maintenance Agreement.
+topics: [post-construction]
+modules: [shelby-manual-design-review, shelby-manual-orientation]
+cites:
+  - id: shelby-manual-3e
+    section: "3.5.3-3.5.4"
+    pages: "33-34"
+    note: preliminary plan contents; Technical Review Committee members and what the stormwater review checks
+  - id: shelby-manual-3e
+    section: "2.8.5.2-2.8.5.3, 3.6.2"
+    pages: "25, 35"
+    note: detention installed first, may be a sediment trap; downstream routing effects; engineering checklists
+  - id: shelby-manual-3e
+    section: "2.2.9, 3.8, 3.9"
+    pages: "13, 37-38"
+    note: registered professionals; as-built survey and certification before bond release; Inspection and Maintenance Agreement
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

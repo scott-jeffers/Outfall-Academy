@@ -1,0 +1,25 @@
+id: rain-barrel-arlington
+title: Rain barrel under a downspout at an Arlington, Virginia home
+kind: photo
+file: rain-barrel-arlington.jpg
+alt: >-
+  A green plastic rain barrel sits on a concrete block against a brick house wall, directly under
+  a white downspout, with a garden hose attached near its base and shade plants around it.
+caption: >-
+  A rain barrel attached to the gutters of a home in Arlington County, Virginia (2007).
+topics: [post-construction, outreach]
+modules: [arcsa-inspector-prep, ms4-public-outreach]
+license: CC-BY-SA-2.0
+credit: "Photo: Arlington County, CC BY-SA 2.0"
+source:
+  url: https://www.flickr.com/photos/38511994@N07/4473654420/
+  author: Arlington County
+  publisher: Flickr
+  date: "2007-06-20"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/2.0/
+  license_check: >-
+    Posted on Arlington County, Virginia's own Flickr account, which shows the license as
+    CC BY-SA 2.0 (the same account as the pervious-driveway photo already in the library).
+changes: Re-saved from the 1024 px Flickr copy; not resized.
+review: {status: draft}

@@ -17,3 +17,19 @@ sources:
     kind: web_page
     url: https://engineering.memphistn.gov/roadway-drainage-design/memphis-shelby-county-stormwater-management-manual-swmm/
     retrieved: 2026-12-15
+  - id: ctas-shelby-county
+    title: Shelby County profile
+    short: CTAS, Shelby County
+    publisher: County Technical Assistance Service, University of Tennessee
+    kind: web_page
+    url: https://www.ctas.tennessee.edu/county/shelby
+    retrieved: 2026-12-15
+    notes: Lists the county's incorporated cities and towns (Arlington, Bartlett, Collierville, Germantown, Lakeland, Memphis, Millington).
+  - id: caeser-memphis-aquifer
+    title: The Memphis aquifer
+    short: CAESER, University of Memphis
+    publisher: Center for Applied Earth Science and Engineering Research, University of Memphis
+    kind: web_page
+    url: https://caeser.memphis.edu/resources/memphis-aquifer/
+    retrieved: 2026-12-15
+    notes: Memphis aquifer (Memphis Sand) is the county's primary water supply; clay layers protect it from contamination.

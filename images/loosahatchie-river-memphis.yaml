@@ -1,0 +1,31 @@
+id: loosahatchie-river-memphis
+title: Loosahatchie River from Singleton Parkway, Memphis
+kind: photo
+file: loosahatchie-river-memphis.jpg
+alt: >-
+  A straight, muddy, olive-brown river runs away from the camera between steep banks lined with dense
+  green trees under a hazy summer sky. Fallen logs lie along the edges.
+caption: >-
+  The Loosahatchie River in Memphis, looking east from Singleton Parkway (2010). The Shelby manual notes the
+  Loosahatchie is channelized and arrives in Shelby County already heavy with suspended soil.
+topics: [runoff-basics]
+modules: [shelby-manual-orientation]
+cites:
+  - id: shelby-manual-3e
+    section: "1.5.5.1, 1.5.5.2"
+    pages: "6-7"
+    note: Loosahatchie is channelized; heavily laden with suspended soil before entering Shelby County
+license: CC-BY-3.0
+credit: "Photo: Thomas R Machnitzki, CC BY 3.0"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Loosahatchie_Memphis_TN_from_Singleton_Pkwy_east.jpg
+  author: Thomas R Machnitzki
+  publisher: Wikimedia Commons
+  date: "2010-06-20"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/3.0/
+  license_check: >-
+    Commons file page marks it as the author's own work ({{own}}) and licenses it {{self|GFDL|cc-by-3.0}};
+    we use it under CC BY 3.0.
+changes: Resized to 1280 px wide.
+review: {status: draft}
