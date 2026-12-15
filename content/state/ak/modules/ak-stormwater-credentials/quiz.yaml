@@ -1,0 +1,55 @@
+passing_score: 80
+questions:
+  - id: ak-noi
+    type: single
+    prompt: Under Alaska's 2026 CGP, when must a project disturbing one acre or more submit its NOI?
+    choices: ["On the day work starts", "At least five business days before construction starts", "Within 30 days after construction starts", "Only if DEC asks"]
+    answer: 1
+    explanation: Table 1 sets the NOI deadline at least five business days before the start of construction.
+    source: {id: ak-construction-permit, section: "Table 1", pages: "6"}
+  - id: ak-storm-trigger
+    type: single
+    prompt: A permittee on the 14-day inspection schedule must also inspect after which storms?
+    choices:
+      - "Any storm of 0.25 inch or more"
+      - "Within 24 hours after a storm that resulted in a discharge from the site"
+      - "Only the 2-year, 24-hour storm"
+      - "None; the 14-day schedule has no storm trigger"
+    answer: 1
+    explanation: Part 6.1.1.2 pairs the 14-day schedule with an inspection within 24 hours after a storm that caused a discharge.
+    source: {id: ak-construction-permit, section: "Part 6.1.1.2", pages: "44"}
+  - id: ak-wet
+    type: single
+    prompt: What inspection frequency applies where mean annual precipitation is 40 inches or more?
+    choices: ["At least every 7 calendar days", "Every 14 days", "Monthly", "Only after discharges"]
+    answer: 0
+    explanation: Part 6.1.1.3 requires inspection at least every seven days in wet areas.
+    source: {id: ak-construction-permit, section: "Part 6.1.1.3", pages: "44"}
+  - id: ak-table4-inspector
+    type: single
+    prompt: On a project with 8 total disturbed acres, what does Table 4 require of the Storm Water Inspector?
+    choices: ["Be familiar with the permit and SWPPP", "Be AK-CESCL certified", "Hold a P.E. license", "No requirement"]
+    answer: 1
+    explanation: Table 4 requires AK-CESCL for inspectors on projects of 5 to under 20 acres and over 20 acres.
+    source: {id: ak-construction-site-inspectors-rule, section: "Appendix C, Table 4", pages: "C-10"}
+  - id: ak-substitutes
+    type: multiple
+    prompt: Which certifications does Table 4 accept in place of AK-CESCL? Select all that apply.
+    choices: ["CPESC", "CESSWI", "CISEC", "A state driver's license"]
+    answer: [0, 1, 2]
+    explanation: The Table 4 note lists CPESC, CESSWI, CPISM and CPSWQ from EnviroCert, and CISEC.
+    source: {id: ak-construction-site-inspectors-rule, section: "Appendix C, Table 4 note", pages: "C-10"}
+  - id: ak-winter
+    type: single
+    prompt: During a documented winter shutdown, when must inspections resume?
+    choices: ["On January 1", "At least 21 calendar days before the anticipated spring thaw", "The day the snow melts", "Only when work restarts"]
+    answer: 1
+    explanation: Part 6.2.3 lets inspections stop 14 days after freeze-up and requires them to resume at least 21 days before the anticipated thaw.
+    source: {id: ak-construction-permit, section: "Part 6.2.3", pages: "44"}
+  - id: ak-corrective
+    type: single
+    prompt: A sediment trap must be redesigned and rebuilt. How long does the permittee have to make the new control operational?
+    choices: ["24 hours", "Seven calendar days from discovery, unless infeasible", "14 days", "30 days"]
+    answer: 1
+    explanation: Part 8.2.1.2 requires new or modified controls to be installed and operational within seven calendar days unless infeasible.
+    source: {id: ak-construction-permit, section: "Part 8.2.1.2", pages: "51"}

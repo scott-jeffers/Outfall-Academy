@@ -1,34 +1,27 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Alaska layer. The 2026 CGP's main body is cited by its printed page
+# (printed = PDF page); Appendix C pages carry C- numbers (C-9 = PDF 78, C-10 = PDF 79).
 sources:
 - id: ak-construction-permit
-  title: APDES Construction General Permit AKR100000 (2026)
-  publisher: State of Alaska
+  title: "APDES General Permit for Discharges from Large and Small Construction Activities (Construction General Permit), AKR100000"
+  short: Alaska 2026 CGP (AKR100000)
+  publisher: Alaska Department of Environmental Conservation (DEC)
   kind: permit
-  url: https://dec.alaska.gov/water/wastewater/stormwater/permits-approvals/construction
+  url: https://dec.alaska.gov/media/0okf0q45/2026-cgp-akr10-pmt-fnl-20251222.pdf
+  edition: "2026 final (signed 2025-12-22); effective February 1, 2026, expires January 31, 2031"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ak-construction-site-inspectors-rule
-  title: 2026 CGP (preliminary final), Appendix C, Table 4
-  publisher: State of Alaska
+  title: "AKR100000 (2026), Appendix C: Qualified Person definition and Table 4"
+  short: Alaska 2026 CGP Appendix C, Table 4
+  publisher: Alaska Department of Environmental Conservation (DEC)
   kind: permit
-  url: https://dec.alaska.gov/media/gp2p4jaa/2026-cgp-akr10-prelim.pdf
+  url: https://dec.alaska.gov/media/0okf0q45/2026-cgp-akr10-pmt-fnl-20251222.pdf
+  edition: "2026 final; effective February 1, 2026"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ak-post-construction-rule
-  title: Alaska DEC MS4 permits page (permits linked there)
-  publisher: State of Alaska
-  kind: permit
-  url: https://dec.alaska.gov/water/wastewater/stormwater/permits-approvals/sw-municipal/
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ak-cescl-program
-  title: 'Alaska Certified Erosion and Sediment Control Lead (AK-CESCL): program page'
-  short: Alaska Certified Erosion and Sediment Control Lead (AK-CESCL)
-  publisher: Alaska DOT&PF and partners
+  title: "AK-CESCL 2-day Certification"
+  short: Alaska Safety Alliance AK-CESCL course page
+  publisher: Alaska Safety Alliance
   kind: course
-  url: https://dec.alaska.gov/water/wastewater/stormwater/permits-approvals/construction
+  url: https://www.alaskasafetyalliance.org/courses/ak-cescl-2-day-certification/
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: One of several AK-CESCL course providers. DEC's own training page refused automated reads on 2026-12-15.

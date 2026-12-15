@@ -1,0 +1,41 @@
+passing_score: 80
+questions:
+  - id: akc-format
+    type: single
+    prompt: What must you do to earn AK-CESCL from a course provider such as the Alaska Safety Alliance?
+    choices:
+      - "Watch a one-hour video"
+      - "Attend the entire two-day course and pass a written exam"
+      - "Submit a work history only"
+      - "Pass an online exam without training"
+    answer: 1
+    explanation: The course listing says certification requires attending the entire course and passing a written exam.
+    source: {id: ak-cescl-program}
+  - id: akc-valid
+    type: single
+    prompt: How long is an AK-CESCL certification valid?
+    choices: ["One year", "Three years", "Five years", "For life"]
+    answer: 1
+    explanation: The course listing states the certification is valid for three years.
+    source: {id: ak-cescl-program}
+  - id: akc-log
+    type: single
+    prompt: How soon must a condition that triggers corrective action be entered in the corrective action log?
+    choices: ["Within 24 hours of discovery", "Within 7 days", "At the next inspection", "At permit termination"]
+    answer: 0
+    explanation: Part 8.3.1 requires the log entry within 24 hours of discovery or notice from a subcontractor.
+    source: {id: ak-construction-permit, section: "Part 8.3.1", pages: "51"}
+  - id: akc-report
+    type: single
+    prompt: Which item must appear in every Alaska CGP inspection report?
+    choices: ["The inspectors' names, titles and qualifications", "The owner's tax ID", "Photos of every BMP", "The SWPPP preparer's license number"]
+    answer: 0
+    explanation: Part 6.7.1 requires the date and the names, titles and qualifications of the people inspecting.
+    source: {id: ak-construction-permit, section: "Part 6.7.1", pages: "46"}
+  - id: akc-monitor
+    type: single
+    prompt: At what project size does Table 4 first require the Monitoring Person to hold AK-CESCL?
+    choices: ["1 acre", "5 acres", "Over 20 acres", "Never"]
+    answer: 2
+    explanation: Table 4 lists the Monitoring Person as not required below 20 acres and AK-CESCL certified over 20 acres.
+    source: {id: ak-construction-site-inspectors-rule, section: "Appendix C, Table 4", pages: "C-10"}

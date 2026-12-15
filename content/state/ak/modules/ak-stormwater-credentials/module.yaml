@@ -1,22 +1,18 @@
 id: ak-stormwater-credentials
-title: Alaska stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Alaska, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Alaska stormwater permits, credentials and deadlines
+summary: How Alaska's 2026 construction general permit works, which roles must hold AK-CESCL as projects grow, how cold-climate rules change inspections and stabilization, and where SWPPPs go inside Alaska's MS4 areas.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Alaska, and for which roles.
-- Identify the credentials Alaska accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, authorization, inspection, stabilization and corrective action rules under AKR100000 (2026).
+  - Name where Alaska's construction permit differs from EPA's 2022 CGP.
+  - Use Table 4 to say which roles need AK-CESCL at each project size, and which certifications substitute.
+  - Explain how SWPPP submittal works inside Alaska's MS4 areas, and Alaska's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, building-in-ms4-areas, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: Alaska's MS4 permits are individual permits; this module covers MS4 areas only as the CGP describes them.
