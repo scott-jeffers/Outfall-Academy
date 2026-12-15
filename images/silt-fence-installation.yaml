@@ -14,7 +14,7 @@ caption: >-
   about a quarter acre draining to it. Remove sediment before it reaches half the fence height.
   It is a last line of defense, not a substitute for stabilizing soil.
 topics: [construction]
-modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep, cisec-prep]
 cites:
   - id: epa-bmp-menu-construction
     section: Silt Fences

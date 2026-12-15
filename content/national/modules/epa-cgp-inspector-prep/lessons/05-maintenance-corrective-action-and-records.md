@@ -66,6 +66,10 @@ Complete an inspection report **within 24 hours** of each inspection. It must in
 The operator's signatory signs each report. After each inspection, update the SWPPP site map if
 the controls on the ground no longer match it.
 
+Fig. 1 lays out what the report must hold and where each finding goes next.
+
+!!! figure "inspection-report-anatomy"
+
 ### Keeping records
 
 - Keep inspection reports and the corrective action log **on site or somewhere easily

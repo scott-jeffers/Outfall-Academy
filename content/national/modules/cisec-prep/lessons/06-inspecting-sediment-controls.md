@@ -47,6 +47,10 @@ EPA's silt fence fact sheet adds the failure signs to look for:
 - Fence that **overflows after a moderate storm**. That means there isn't enough fence for the
   drainage area, which leads to undercutting and washouts.
 
+Fig. 1 shows a silt fence built to hold, and when to clean it out.
+
+!!! figure "silt-fence-installation"
+
 ### Check dams
 
 EPA's fact sheet says to inspect check dams **after each storm** for **scour underneath** and
@@ -62,6 +66,10 @@ on the upstream side.
   the end of the same business day** (or the next business day if same-day isn't feasible).
 - EPA's SWPPP guide lists **damage from trucks** as a common inlet protection failure.
 
+Fig. 2 shows a common failure: a filter sock that covers only part of the grate.
+
+!!! figure "inlet-cover-ferndale"
+
 ### Construction exits and track-out (Part 2.2.4)
 
 - Vehicles leave only by **designated, stabilized exits**.
@@ -69,10 +77,18 @@ on the upstream side.
   sweeping, shoveling or vacuuming. **Hosing or sweeping it into an inlet is prohibited.**
 - Look for **unofficial exits** that aren't in the SWPPP or aren't stabilized.
 
+Fig. 3 shows one kind of stabilized exit, a plastic track-out mat.
+
+!!! figure "trackout-control-mat"
+
 ### Stockpiles (Part 2.2.5)
 
 Out of buffers and drainage paths, with a **sediment barrier on the downslope side**. Piles that
 will sit unused for **14 or more days** must be **covered or temporarily stabilized**.
+
+Fig. 4 shows a stockpile with no sediment control next to a curb cut that drains to a stream. Ask what the inspector should write up.
+
+!!! figure "gravel-pile-near-stream"
 
 ### Sediment traps and basins (Part 2.2.12)
 

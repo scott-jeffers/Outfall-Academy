@@ -46,6 +46,10 @@ permit will be similar, but its details will differ.
 | **Erosion and sediment control plan** | Often required and reviewed by the local government (see EPA's plan-review and local-ordinance fact sheets). Shows the limits of disturbance, phasing, drainage areas, controls and stabilization. It may be part of the SWPPP. |
 | **Post-construction (permanent) stormwater plan** | The practices that stay after construction ends. In the model manual they're inspected at least yearly after closeout (9.5). |
 
+Fig. 1 lists what a SWPPP must contain under EPA's 2022 CGP.
+
+!!! figure "swppp-contents"
+
 ### Notifications and posting
 
 The CGP requires a **sign at the site entrance** that can be read from the nearest public road.

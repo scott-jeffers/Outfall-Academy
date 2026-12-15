@@ -40,6 +40,10 @@ these:
 Examples include silt fence of various kinds, compost filter socks, filter berms, gravel barriers
 and diversion dikes.
 
+Fig. 1 shows what a silt fence built to hold looks like, and when to clean it out.
+
+!!! figure "silt-fence-installation"
+
 ### Track-out (Part 2.2.4)
 
 Look for these:
@@ -53,6 +57,10 @@ Look for these:
   sweeping, shoveling or vacuuming. **Hosing or sweeping it into an inlet or drainage feature is
   prohibited.**
 
+Fig. 2 sums up the track-out rules at a stabilized exit.
+
+!!! figure "construction-exit-track-out"
+
 ### Stockpiles, dust, slopes, topsoil and compaction (Parts 2.2.5-2.2.9)
 
 - **Stockpiles**: keep them out of buffers and drainage paths, with a sediment barrier downgradient.
@@ -65,6 +73,10 @@ Protect every inlet that carries site runoff to a receiving water, where you hav
 Clean or replace the protection as it fills or clogs. Remove sediment that builds up next to the
 inlet protection by the end of the same business day, or the next business day if same-day removal
 isn't feasible.
+
+Fig. 3 shows which inlets need protection and what to check on each one.
+
+!!! figure "inlet-protection"
 
 ### Sediment basins (Part 2.2.12)
 
@@ -96,6 +108,10 @@ native cover, or permanent non-vegetative cover.
 Stabilization comes first for a reason. As the Stormwater Atlas model manual puts it, keeping soil
 in place is cheaper and more reliable than catching it afterward.
 
+Fig. 4 puts the stabilization clock on a timeline.
+
+!!! figure "stabilization-deadlines"
+
 ### Pollution prevention (Part 2.3)
 
 - **Fueling and maintenance**: there's an effective way to stop spills and leaks from discharging,
@@ -109,3 +125,7 @@ in place is cheaper and more reliable than catching it afterward.
 > **Inspector's habit:** for each control, ask three questions. Is it **there**, is it **installed
 > correctly**, and is it **working**? A control that's missing or was put in wrong is a corrective
 > action, not routine maintenance. The next lesson explains why that matters.
+
+Fig. 5 shows the washout rules.
+
+!!! figure "concrete-washout"

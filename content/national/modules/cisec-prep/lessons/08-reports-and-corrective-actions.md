@@ -33,6 +33,10 @@ Finish it **within 24 hours** of the inspection. It must include:
 
 The operator's signatory signs it. Keep reports **at least 3 years** after coverage ends.
 
+Fig. 1 lays out what the report must hold and how findings become maintenance or corrective action.
+
+!!! figure "inspection-report-anatomy"
+
 ### Routine maintenance or corrective action?
 
 This is the most important call an inspector makes, because the deadlines differ.

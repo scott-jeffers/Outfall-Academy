@@ -63,6 +63,10 @@ Sites that drain to sediment- or nutrient-impaired waters, or to high-quality (T
 waters, must do **both**. The EPA CGP inspector course in this catalog covers the full set of
 schedules.
 
+Fig. 1 puts both schedules, and the cases that change them, on one page.
+
+!!! figure "cgp-inspection-schedule"
+
 ### Paperwork the inspector owns
 
 - **Inspection report within 24 hours** of finishing each inspection, signed by the operator's

@@ -22,6 +22,10 @@ there see what you saw, and it is the basis for any enforcement that follows.
 - Whether earlier deficiencies were fixed.
 - Signatures where the permit requires them.
 
+Fig. 1 lays out what EPA's 2022 CGP asks a report to hold, and how a finding becomes routine maintenance or corrective action.
+
+!!! figure "inspection-report-anatomy"
+
 ### Corrective action
 
 Permits set deadlines for fixing problems, often "before the next storm" with an outer limit in

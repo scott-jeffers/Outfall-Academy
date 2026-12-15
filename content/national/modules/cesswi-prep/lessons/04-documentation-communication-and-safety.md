@@ -41,6 +41,10 @@ Write **facts, not opinions**. "Sediment plume visible at outfall 2" is a fact. 
 careless" is an opinion and doesn't belong in the report. Finish the report promptly. The CGP
 gives you 24 hours.
 
+Fig. 1 shows one way to make a location exact: a station number painted on the silt fence.
+
+!!! figure "silt-fence-station-number"
+
 ### Planning the inspection and working with the site
 
 EPA's fact sheet describes a process adapted from Minnesota's construction inspection guide:

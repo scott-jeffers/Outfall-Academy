@@ -33,6 +33,10 @@ EPA's fact sheets give similar ranges.
 Thresholds differ by state. The model manual found 12 of 19 states it reviewed using 5 acres for
 basins, with others using 3 or 10. Follow your state's manual.
 
+Fig. 1 shows the silt fence details behind the first row of the table.
+
+!!! figure "silt-fence-installation"
+
 ### Sediment basins
 
 EPA's 2022 CGP sets these requirements when a basin is used (Part 2.2.12):

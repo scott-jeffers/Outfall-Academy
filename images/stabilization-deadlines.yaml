@@ -13,7 +13,7 @@ caption: >-
   disturbed at once) or 7 calendar days (more than 5 acres). Arid areas and unforeseen circumstances
   have their own rules, and state permits can differ.
 topics: [construction]
-modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep, cisec-prep]
 cites:
   - id: epa-cgp-2022-text
     section: "Part 2.2.14"

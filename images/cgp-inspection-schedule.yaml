@@ -12,7 +12,7 @@ caption: >-
   0.25-inch rain or a 3.25-inch-snow snowmelt discharge. Discharges to impaired or high quality waters
   need both. Stabilized areas, arid areas in the dry season and frozen sites can qualify for less.
 topics: [construction]
-modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep, cisec-prep]
 cites:
   - id: epa-cgp-2022-text
     section: "Parts 4.2, 4.3 and 4.4 (footnotes 67-68)"

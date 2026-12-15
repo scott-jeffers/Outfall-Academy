@@ -11,7 +11,7 @@ caption: >-
   compounds goes into a leak-proof container or lined pit that can't overflow. It never goes into
   drains, waters or the ground, and it is disposed of under local rules.
 topics: [construction]
-modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep, cisec-prep]
 cites:
   - id: epa-cgp-2022-text
     section: "Part 2.3.4"
