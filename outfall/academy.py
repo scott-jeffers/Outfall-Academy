@@ -86,7 +86,7 @@ def topic_of(mod: Module) -> str:
 # ---------------------------------------------------------------- data
 
 def load_site_config(path: Path = SITE_CONFIG) -> dict:
-    cfg = {"name": "Outfall Academy", "domain": None, "partner": None, "contact_email": None, "repo_url": None,
+    cfg = {"name": "Outfall Academy", "domain": None, "partner": None, "contact_email": None, "licensing_email": None, "repo_url": None,
            "indexing": False, "preview": True}
     if path.exists():
         cfg.update({k: v for k, v in (read_yaml(path) or {}).items() if v is not None})
@@ -238,11 +238,14 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
     footer = f"""<footer class="site-foot">{art.landscape()}<div class="foot-band"><div class="wrap">
 <div style="flex:1 1 360px;max-width:34em"><strong>{e(cfg['name'])}</strong>
 <p style="margin-top:8px">{partner} Credential and state requirement data from
-<a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>, CC BY 4.0.</p></div>
+<a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>, CC BY 4.0.</p>
+<p class="small" style="margin-top:8px">Course content © Outfall Academy contributors,
+<a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>. Code under the MIT License.
+<a href="{up}license/index.html">Licensing and reuse</a>.</p></div>
 <div class="cols"><div><a href="{up}courses/index.html">Courses</a><a href="{up}credentials/index.html">Credentials</a>
 <a href="{up}states/index.html">States</a></div>
 <div><a href="{up}municipalities/index.html">For municipalities</a><a href="{up}about/index.html">About and accessibility</a>
-<a href="{up}clients/index.html">Client review sites</a></div></div>
+<a href="{up}clients/index.html">Client review sites</a><a href="{up}license/index.html">Licensing</a></div></div>
 </div></div></footer>"""
     desc = f'<meta name="description" content="{e(description)}">\n' if description else ""
     return f"""<!DOCTYPE html>
@@ -876,6 +879,10 @@ when your device asks for it, and every lesson prints cleanly. If something does
 <h2>Credits</h2>
 <p>Credential and state requirement data come from <a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>
 under CC BY 4.0. Typefaces are Unbounded and Bricolage Grotesque, under the SIL Open Font License.</p>
+<h2>License</h2>
+<p>Course content is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, and the
+code under the MIT License. Cities, agencies and nonprofits training their own staff are always welcome.
+See <a href="{up}license/index.html">licensing and reuse</a>.</p>
 </div></div>"""
     return page(cfg, "About", body, up, "about")
 
@@ -910,6 +917,31 @@ def clients_index_html(cfg, programs: list[dict]) -> str:
 def _write(path: Path, text: str):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+
+
+LICENSING_FAQ = REPO_ROOT / "docs" / "licensing.md"
+
+
+def license_html(cfg) -> str:
+    """The licensing FAQ from docs/licensing.md, with repo-relative links pointed at the repository."""
+    from .render import md
+
+    up = "../"
+    text = LICENSING_FAQ.read_text(encoding="utf-8")
+    text = re.sub(r"^# .*\n", "", text, count=1)
+    repo = (cfg.get("repo_url") or "https://github.com/scott-jeffers/Outfall-Academy").rstrip("/")
+    text = text.replace("](../CONTRIBUTING.md)", f"]({repo}/blob/main/CONTRIBUTING.md)")
+    if cfg.get("licensing_email"):
+        mail = e(cfg["licensing_email"])
+        text = re.sub(r"Partner licensing contact details are coming soon\.[^\n]*\n[^\n]*\n",
+                      f"Email [{mail}](mailto:{mail}?subject=Partner%20license).\n", text)
+    links = (f'<p class="small muted" style="margin-top:32px">License texts: '
+             f'<a href="{repo}/blob/main/LICENSE-CONTENT.md">content (CC BY-NC 4.0)</a> · '
+             f'<a href="{repo}/blob/main/LICENSE">code (MIT)</a>.</p>')
+    body = f"""<div class="wrap page" style="max-width:860px">
+<h1 class="title squiggle">Licensing and reuse</h1>
+<div class="prose" style="font-size:19px">{md(text)}</div>{links}</div>"""
+    return page(cfg, "Licensing and reuse", body, up, "", "How Outfall Academy content and code may be reused.")
 
 
 def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None, repo_url: str | None = None) -> dict:
@@ -960,6 +992,7 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
     }
     _write(out / "municipalities" / "index.html", municipalities_html(cfg))
     _write(out / "about" / "index.html", about_html(cfg, counts))
+    _write(out / "license" / "index.html", license_html(cfg))
     _write(out / "progress" / "index.html", progress_html(cfg))
     not_found = page(cfg, "Page not found", '<div class="wrap page"><h1 class="title">Page not found</h1>'
                      '<p class="lede" style="margin-top:14px">That page has moved or does not exist. '

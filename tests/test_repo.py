@@ -129,3 +129,17 @@ def test_pages_links_resolve(tmp_path):
         for href in re.findall(r'(?:href|src)="([^"#?]+)', page.read_text()):
             if not href.startswith(("http", "mailto", "data:")):
                 assert (page.parent / href).exists(), f"{page}: broken link {href}"
+
+
+def test_licensing_pages(tmp_path):
+    from outfall.cli import main
+
+    repo = REPO
+    assert (repo / "LICENSE").read_text().startswith("MIT License")
+    assert "Attribution-NonCommercial 4.0 International" in (repo / "LICENSE-CONTENT.md").read_text()
+    out = tmp_path / "site"
+    assert main(["pages", "--out", str(out)]) == 0
+    home = (out / "index.html").read_text()
+    assert "CC BY-NC 4.0" in home and "license/index.html" in home
+    faq = (out / "license" / "index.html").read_text()
+    assert "always welcome" in faq and "public domain" in faq and "Stormwater Atlas" in faq
