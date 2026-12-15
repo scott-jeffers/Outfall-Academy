@@ -1,0 +1,143 @@
+passing_score: 80
+questions:
+  - id: issuer
+    type: single
+    prompt: Who grants the CESSWI certification?
+    choices: [U.S. EPA, EnviroCert International, Each state environmental agency, The International Erosion Control Association]
+    answer: 1
+    explanation: CESSWI is a professional certification administered by EnviroCert International, Inc. (ECI).
+    source: {id: envirocert-cesswi-requirements}
+  - id: experience
+    type: single
+    prompt: What is the minimum total of professional experience and education credit needed for full CESSWI certification?
+    choices: [6 months, 1 year, 2 years, 5 years]
+    answer: 2
+    explanation: ECI requires at least 2 years of combined professional experience and education credit. In-Training status is available with half a year.
+    source: {id: envirocert-cesswi-requirements, note: "eligibility table"}
+  - id: renewal
+    type: single
+    prompt: What does a CESSWI need to do each year to keep the certification?
+    choices:
+      - Retake the exam
+      - Renew through ECI and complete 6 professional development hours
+      - Nothing; it never expires
+      - Complete 40 hours of field inspections witnessed by ECI
+    answer: 1
+    explanation: CESSWI renews annually through the ECI Certification Portal, with 6 PDHs in each certification year (3 for CESSWI-IT).
+    source: {id: envirocert-cesswi-requirements, note: "Step 4, annual renewal and PDH requirements"}
+  - id: biggest-domain
+    type: single
+    prompt: Which domain carries the largest share of the CESSWI exam?
+    choices: [General permits, Management practices, Stormwater monitoring and sampling, Hydrology and drainage principles]
+    answer: 1
+    explanation: Management practices are weighted at 32-39 percent, followed by documentation, communication and safety at 22-27 percent.
+    source: {id: envirocert-cesswi-jta, section: "Exam blueprint", pages: "40-42"}
+  - id: categories
+    type: multiple
+    prompt: Which of these are erosion prevention (stabilization) practices rather than sediment controls?
+    choices: [Mulch, Silt fence, Erosion control blanket, Sediment trap, Temporary seeding]
+    answer: [0, 2, 4]
+    explanation: Mulch, blankets and seeding keep soil in place. Silt fence and sediment traps catch soil that has already moved.
+    source: {id: stormwater-atlas-model-manual, section: "14-15"}
+  - id: drainage-area
+    type: single
+    prompt: Under the Stormwater Atlas model manual's rule of thumb, what control fits a point receiving runoff from 8 acres?
+    choices: [Silt fence, Inlet protection only, Sediment trap, Sediment basin]
+    answer: 3
+    explanation: The draft model manual proposes sediment basins where more than 5 acres drain to one point, traps up to 5 acres and silt fence for sheet flow from small areas. Always follow the approved plan and the permit.
+    source: {id: stormwater-atlas-model-manual, section: "15.1"}
+  - id: silt-fence-failure
+    type: multiple
+    prompt: Which observations show a silt fence that is failing or installed incorrectly?
+    choices:
+      - Fence runs downhill instead of along the contour
+      - Water flowing around the end of the fence
+      - Ends turned upslope
+      - Sediment piled close to the top of the fabric
+      - Fence placed across a channel carrying concentrated flow
+    answer: [0, 1, 3, 4]
+    explanation: Silt fence belongs on the contour with its ends turned upslope, never across concentrated flow, and must be cleaned out well before sediment reaches the top.
+    source: {id: epa-bmp-menu-construction, section: "Silt Fences"}
+  - id: check-dam-shape
+    type: true_false
+    prompt: The center of a check dam should be lower than its edges so that water flows over the middle instead of around the ends.
+    answer: true
+    explanation: A check dam spans bank to bank with a lower center, acting as a weir; a dam without a lower center lets water cut around its ends.
+    source: {id: epa-bmp-menu-construction, section: "Check Dams"}
+  - id: blanket
+    type: single
+    prompt: What is the most important installation condition for an erosion control blanket?
+    choices:
+      - It must be a bright color so it is visible
+      - Firm, continuous contact with the soil surface
+      - It must be removed within a week
+      - It must be laid on top of silt fence
+    answer: 1
+    explanation: Without firm, continuous soil contact, water runs under the blanket and forms rills beneath it.
+    source: {id: epa-bmp-menu-construction, section: "Geotextiles, Matting and Netting"}
+  - id: inspector-role
+    type: single
+    prompt: During an inspection you find inlet protection that keeps clogging and flooding the street. What is your primary responsibility?
+    choices:
+      - Redesign the inlet protection and install your design
+      - Document the condition with location and photos and report it so the responsible party corrects it
+      - Remove the inlet protection so the street stops flooding
+      - Ignore it until the next storm
+    answer: 1
+    explanation: The inspector's role is to observe, document and report so that compliance can be determined and the responsible party can act. Designing the fix belongs to the designer of record.
+    source: {id: envirocert-cesswi-jta, section: "Exam blueprint, Inspection Fundamentals and Duties", pages: "41"}
+  - id: good-finding
+    type: single
+    prompt: Which finding is written best?
+    choices:
+      - "Silt fence bad."
+      - "Contractor ignores erosion control again."
+      - "North perimeter silt fence, sta. 2+50 to 3+10, undercut for about 20 ft; sediment in swale below. Photos 4-6. Told site superintendent at 10:40."
+      - "Some problems along the north side; please fix."
+    answer: 2
+    explanation: A useful finding gives the location, the condition in factual terms, the evidence and who was told. Opinions and vague notes cannot be acted on.
+    source: {id: epa-cgp-2022-text, section: "Part 4.7.1", pages: "35"}
+  - id: unsafe-area
+    type: single
+    prompt: Part of the site is unsafe to enter during your inspection. What should you do?
+    choices:
+      - Enter anyway; every area must be inspected
+      - Skip it and say nothing
+      - Do not enter, and record in the report which area was not inspected and why
+      - Ask the contractor to inspect it for you and sign your name
+    answer: 2
+    explanation: You are not required to inspect unsafe areas, but under EPA's CGP the report must describe why the area was unsafe and where it is.
+    source: {id: epa-cgp-2022-text, section: "Parts 4.5 and 4.7.1", pages: "34-36"}
+  - id: noi-order
+    type: single
+    prompt: Under EPA's 2022 CGP, what must the operator of a new site do before filing the Notice of Intent?
+    choices: [File the Notice of Termination, Develop the SWPPP, Pass the CESSWI exam, Start clearing to establish the site]
+    answer: 1
+    explanation: Part 1.4.1 makes developing the SWPPP a prerequisite for submitting the NOI, which is due at least 14 days before construction starts.
+    source: {id: epa-cgp-2022-text, section: "Part 1.4", pages: "7-8"}
+  - id: posting
+    type: multiple
+    prompt: Which items must appear on the CGP notice of permit coverage posted at the site?
+    choices:
+      - The NPDES ID (permit tracking number)
+      - A contact name and phone number
+      - How to obtain the SWPPP
+      - The inspector's home address
+      - How to report observed pollution to EPA
+    answer: [0, 1, 2, 4]
+    explanation: Part 1.5 requires the NPDES ID, a contact, SWPPP access information and a statement on reporting pollution, visible from the nearest public road.
+    source: {id: epa-cgp-2022-text, section: "Part 1.5", pages: "9-10"}
+  - id: turbidity
+    type: single
+    prompt: Under EPA's CGP, a site dewatering into a sediment-impaired stream must compare its weekly average turbidity to what benchmark?
+    choices: [5 NTU, 25 NTU, 50 NTU, 280 NTU]
+    answer: 2
+    explanation: Part 3.3 sets a 50 NTU benchmark for the weekly average of daily turbidity samples from dewatering discharges to sensitive waters; exceeding it triggers corrective action.
+    source: {id: epa-cgp-2022-text, section: "Part 3.3", pages: "26-30"}
+  - id: erosion-start
+    type: single
+    prompt: Where does the erosion process begin?
+    choices: [Gullies, Rills, Raindrops dislodging soil particles, Streambanks]
+    answer: 2
+    explanation: Erosion begins when raindrops break down soil structure and dislodge particles; runoff then moves them as sheet, rill and gully erosion.
+    source: {id: epa-swppp-guide, section: "Erosion and sediment basics, Figure 3"}

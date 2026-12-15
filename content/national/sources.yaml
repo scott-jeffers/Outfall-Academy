@@ -88,3 +88,68 @@ sources:
   license: CC BY 4.0 for the structured data; quoted excerpts remain the issuing agencies'
   retrieved: '2026-12-15'
   notes: Values read from state and local design manuals and reviewed by AI against their quotes; no person has checked them. Counts in lessons are state-level records with verdict ok.
+- id: envirocert-cesswi-requirements
+  title: "How to Become a CESSWI: Requirements, Fees & Processes"
+  short: "EnviroCert, CESSWI requirements"
+  publisher: EnviroCert International, Inc.
+  kind: web_page
+  url: https://envirocert.org/cesswi/become-a-cesswi-requirements-fees-processes/
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Eligibility table is an image on the page (CESSWI-2-1.png).
+- id: envirocert-cesswi-jta
+  title: "CESSWI Job Task Analysis Report, Version 1.1"
+  short: "CESSWI Job Task Analysis v1.1"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "Version 1.1, 2024-05-16"
+  url: https://envirocert.org/wp-content/uploads/CESSWI-JTA-V1.1_16-May-2024.pdf
+  license: "All rights reserved; the report may not be copied or reproduced. Cite and paraphrase only: domain names and weights as facts, never its text."
+  retrieved: '2026-12-15'
+  notes: Exam blueprint on report pages 40-42.
+- id: envirocert-fee-schedule
+  title: "EnviroCert Program Fee Schedule (September 2026)"
+  short: "EnviroCert fee schedule, Sept 2026"
+  publisher: EnviroCert International, Inc.
+  kind: web_page
+  edition: "September 2026"
+  url: https://envirocert.org/wp-content/uploads/Program-Fee-Schedule-Sept-2026.pdf
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: osha-1926-subpart-e
+  title: "29 CFR Part 1926 Subpart E, Personal Protective and Life Saving Equipment"
+  short: "OSHA 29 CFR 1926 Subpart E"
+  publisher: U.S. Occupational Safety and Health Administration
+  kind: regulation
+  url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-E
+  license: Public domain (federal regulation)
+  retrieved: '2026-12-15'
+- id: envirocert-cesswi-sample-questions
+  title: "CESSWI Example Exam Questions, Version 1.0"
+  short: "CESSWI example questions v1.0"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "Version 1.0, July 2025"
+  url: https://envirocert.org/wp-content/uploads/CESSWI-Exam-Sample-Questions_V.1.0_4-August-2025.pdf
+  license: All rights reserved; point learners to it, never copy its questions
+  retrieved: '2026-12-15'
+- id: epa-bmp-menu-construction
+  title: "National Menu of Best Management Practices for Stormwater: Construction"
+  short: "EPA BMP menu, construction"
+  publisher: U.S. EPA
+  kind: guidance
+  edition: "Fact sheets updated November 2021"
+  url: https://www.epa.gov/npdes/national-menu-best-management-practices-bmps-stormwater-construction
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: Cite the fact sheet by name in the section field, e.g. "Check Dams".
+- id: epa-swppp-guide
+  title: "Developing Your Stormwater Pollution Prevention Plan: A Guide for Construction Sites"
+  short: "EPA SWPPP guide"
+  publisher: U.S. EPA
+  kind: guidance
+  edition: "EPA-833-R-06-004, May 2007"
+  url: https://www.epa.gov/sites/default/files/2015-10/documents/sw_swppp_guide.pdf
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: Written for the 2007-era CGP; use for erosion basics, not current permit terms.
