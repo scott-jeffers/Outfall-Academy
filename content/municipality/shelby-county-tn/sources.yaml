@@ -1,0 +1,9 @@
+sources:
+  - id: shelby-county-stormwater-page
+    title: "Stormwater (Shelby County Government web page)"
+    short: "Shelby County, Stormwater page"
+    publisher: Shelby County Government, Tennessee
+    kind: web_page
+    url: https://www.shelbycountytn.gov/3478/Stormwater
+    retrieved: 2026-12-15
+    notes: The page blocks automated retrieval; content was summarized from a browser visit during project research. Re-verify during intake.

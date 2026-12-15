@@ -1,0 +1,17 @@
+id: shelby-manual-scm-and-environmental
+title: "Shelby manual: SCM inspection, maintenance and environmental requirements"
+summary: The inspection and maintenance agreement, TDEC stormwater control measure, riparian buffer and low impact development requirements of Chapters 3 and 11 of the Shelby manual.
+audiences: [inspector, program_manager, plan_reviewer, engineer, municipal_staff]
+prerequisites: [shelby-manual-orientation]
+permit_requirements: [tns000000-4.2.5.7]
+objectives:
+  - List what an Inspection and Maintenance Agreement must contain and require.
+  - Explain when TDEC stormwater control measures are required and how the Shelby manual defers to TDEC for water quality.
+  - Apply the riparian buffer width rule and identify the LID components the manual covers.
+lessons: [inspection-and-maintenance-agreements, environmental-requirements]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

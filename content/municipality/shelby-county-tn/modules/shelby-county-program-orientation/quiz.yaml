@@ -1,0 +1,26 @@
+passing_score: 80
+questions:
+  - id: county-jurisdiction
+    type: single
+    prompt: A resident reports dumping into a ditch inside the City of Memphis limits. What should County staff do first?
+    choices:
+      - Investigate under County authority as usual
+      - Confirm jurisdiction, since Memphis runs its own program, and route the report accordingly
+      - Ignore it
+      - Report it to EPA
+    answer: 1
+    explanation: The County program covers unincorporated areas; Memphis has its own Phase I program.
+    source: {id: shelby-manual-3e, section: "2.2.8", pages: "13"}
+  - id: clock-start
+    type: single
+    prompt: When does the seven-day clock for starting a complaint investigation begin?
+    choices: [When the investigator arrives, When the complaint is received, When the source is found, When the annual report is filed]
+    answer: 1
+    explanation: The permit counts seven calendar days from receipt of the complaint.
+    source: {id: tns000000-2022, section: "4.2.3 (c)", pages: "23"}
+  - id: six-areas
+    type: true_false
+    prompt: The County program's public information is organized around the six MS4 program areas.
+    answer: true
+    explanation: The County presents its program in the same six areas as the permit's minimum control measures.
+    source: {id: shelby-county-stormwater-page}

@@ -1,0 +1,17 @@
+id: shelby-county-program-orientation
+title: Shelby County's stormwater program
+summary: How Shelby County Government's stormwater program is organized, how it relates to the Shelby manual and the state permit, and how County staff take in and route reports.
+audiences: [municipal_staff, program_manager, inspector, plan_reviewer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
+objectives:
+  - Describe the County program's six areas and which documents govern each.
+  - Explain where County rules apply and how they relate to the City of Memphis.
+  - Route a citizen report or field observation to the right place.
+lessons: [county-program-at-a-glance, reports-and-escalation]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: Needs the client interview to confirm contacts, procedures and permit coverage before release.

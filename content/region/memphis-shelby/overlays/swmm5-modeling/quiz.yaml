@@ -1,0 +1,9 @@
+passing_score: 80
+questions:
+  - id: shelby-swmm-infiltration
+    type: single
+    prompt: Which SWMM infiltration options match loss methods the Shelby manual accepts?
+    choices: [Horton only, Curve number or Green-Ampt, Modified Horton only, None]
+    answer: 1
+    explanation: The Shelby manual accepts the curve number (AMC-2), Philip's and Green and Ampt methods; SWMM offers curve number and Green-Ampt.
+    source: {id: shelby-manual-3e, section: "4.10.4.6", pages: "50"}
