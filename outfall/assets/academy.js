@@ -17,6 +17,42 @@
     return n;
   }
 
+  // Menu button on narrow screens
+  var head = document.querySelector("[data-head]"), menu = document.querySelector("[data-menu]");
+  if (head && menu) {
+    menu.addEventListener("click", function () {
+      var open = head.classList.toggle("open");
+      menu.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && head.classList.contains("open")) { head.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); menu.focus(); }
+    });
+  }
+
+  // "Your state": one choice, remembered in this browser, used by the catalog, the credential finder and course pages
+  var STATE_KEY = "outfall-academy-state";
+  function getState() { try { return localStorage.getItem(STATE_KEY) || ""; } catch (e) { return ""; } }
+  var stateListeners = [];
+  function setState(code, from) {
+    try { if (code) localStorage.setItem(STATE_KEY, code); else localStorage.removeItem(STATE_KEY); } catch (e) { /* ignore */ }
+    stateListeners.forEach(function (fn) { if (fn !== from) fn(code); });
+  }
+  function onState(fn) { stateListeners.push(fn); return fn; }
+  var pick = document.querySelector("[data-state-pick]");
+  if (pick) {
+    var showPick = onState(function (code) {
+      pick.value = code || "";
+      pick.parentNode.classList.toggle("set", !!code);
+    });
+    showPick(getState());
+    pick.addEventListener("change", function () { setState(pick.value, showPick); showPick(pick.value); });
+  }
+  // Course pages: offer the version for the visitor's state
+  var nudge = onState(function (code) {
+    $all("[data-for-state]").forEach(function (n) { n.hidden = !code || n.getAttribute("data-for-state") !== code.toLowerCase(); });
+  });
+  nudge(getState());
+
   // Larger text toggle (lesson pages)
   if (localStorage && localStorage.getItem("outfall-text-lg") === "1") document.documentElement.classList.add("text-lg");
   $all("[data-text-size]").forEach(function (b) {
@@ -49,46 +85,74 @@
   });
 
   // Catalog filters
-  var list = document.querySelector("[data-course-list]");
-  if (list) {
-    var soonBox = document.querySelector("[data-soon-filter]");
-    var state = { role: "all", place: "all", soon: soonBox ? soonBox.checked : true, q: "" };
-    var items = $all("li[data-roles]", list);
+  var lists = $all("[data-course-list]");
+  if (lists.length) {
+    var filt = { role: "all", place: "all", q: "" };
+    var items = [];
+    lists.forEach(function (l) { items = items.concat($all("li[data-roles]", l)); });
     var count = document.querySelector("[data-course-count]");
+    var placeSel = document.querySelector("[data-place-filter]");
+    var placeOk = function (li) {
+      if (filt.place === "all") return true;
+      var pl = li.getAttribute("data-place");
+      return pl === "national" || pl === filt.place || li.getAttribute("data-state") === filt.place
+        || (li.getAttribute("data-extra") || "").split(" ").indexOf(filt.place) >= 0;
+    };
     var apply = function () {
-      var shown = 0;
+      var ready = 0;
       items.forEach(function (li) {
-        var ok = (state.role === "all" || li.getAttribute("data-roles").split(" ").indexOf(state.role) >= 0)
-          && (state.place === "all" || li.getAttribute("data-place") === state.place || li.getAttribute("data-place") === "national")
-          && (state.soon || li.getAttribute("data-status") !== "stub")
-          && (!state.q || li.textContent.toLowerCase().indexOf(state.q) >= 0);
+        var ok = (filt.role === "all" || li.getAttribute("data-roles").split(" ").indexOf(filt.role) >= 0)
+          && placeOk(li) && (!filt.q || li.textContent.toLowerCase().indexOf(filt.q) >= 0);
         li.hidden = !ok;
-        if (ok) shown++;
+        if (ok && li.getAttribute("data-status") !== "stub") ready++;
       });
-      if (count) {
-        var ready = items.filter(function (li) { return !li.hidden && li.getAttribute("data-status") !== "stub"; }).length;
-        count.textContent = shown + (shown === 1 ? " course" : " courses") + (shown > ready ? ", " + ready + " ready to take" : "");
-      }
+      $all("[data-cat-section]").forEach(function (sec) {
+        var shown = $all("li[data-roles]", sec).filter(function (li) { return !li.hidden; }).length;
+        var c = sec.querySelector("[data-section-count]");
+        if (c) c.textContent = shown;
+        var empty = sec.querySelector("[data-empty]");
+        if (empty) empty.hidden = shown > 0;
+        var jump = document.querySelector('.jump a[href="#' + sec.id + '"] span');
+        if (jump) jump.textContent = shown;
+      });
+      if (count) count.textContent = ready + (ready === 1 ? " course" : " courses") + " ready to take"
+        + (filt.role !== "all" || filt.place !== "all" || filt.q ? " with these filters" : "");
     };
     $all("[data-role-filter]").forEach(function (b) {
       b.addEventListener("click", function () {
-        state.role = b.getAttribute("data-role-filter");
+        filt.role = b.getAttribute("data-role-filter");
         $all("[data-role-filter]").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
         apply();
       });
     });
-    var place = document.querySelector("[data-place-filter]");
-    if (place) place.addEventListener("change", function () { state.place = place.value; apply(); });
-    var soon = document.querySelector("[data-soon-filter]");
-    if (soon) soon.addEventListener("change", function () { state.soon = soon.checked; apply(); });
+    var placeFromState = onState(function (code) {
+      if (!placeSel) return;
+      var v = (code || "").toLowerCase();
+      placeSel.value = v && placeSel.querySelector('option[value="' + v + '"]') ? v : "all";
+      filt.place = placeSel.value;
+      apply();
+    });
+    if (placeSel) {
+      placeSel.addEventListener("change", function () {
+        filt.place = placeSel.value;
+        if (/^[a-z]{2}$/.test(placeSel.value)) setState(placeSel.value.toUpperCase(), placeFromState);
+        apply();
+      });
+    }
     var search = document.querySelector("[data-search]");
-    if (search) search.addEventListener("input", function () { state.q = search.value.trim().toLowerCase(); apply(); });
+    if (search) search.addEventListener("input", function () {
+      filt.q = search.value.trim().toLowerCase();
+      // Searching should find unwritten courses too, so open the folded list while a search is on
+      $all(".soon-box").forEach(function (d) { if (filt.q) d.open = true; });
+      apply();
+    });
     var params = new URLSearchParams(location.search);
     if (params.get("role")) {
-      var b = document.querySelector('[data-role-filter="' + params.get("role") + '"]');
-      if (b) b.click();
+      var rb = document.querySelector('[data-role-filter="' + params.get("role") + '"]');
+      if (rb) rb.click();
     }
-    apply();
+    if (location.hash === "#in-development") $all(".soon-box").forEach(function (d) { d.open = true; });
+    placeFromState(getState());
   }
 
   // Quiz grading
@@ -143,7 +207,7 @@
     var render = function () {
       var st = data.states[stateSel.value];
       target.innerHTML = "";
-      if (!st) return;
+      if (!st) { target.appendChild(el("p", { "class": "lede" }, "Choose a state to see who needs which credential there.")); return; }
       var head = el("div", { "class": "panel" });
       head.appendChild(el("p", { "class": "kicker" }, data.statusLabels[st.status] || ""));
       head.appendChild(el("h2", { "class": "h3", style: "margin-top:6px" }, st.name));
@@ -182,10 +246,12 @@
         target.appendChild(box);
       });
     };
-    stateSel.addEventListener("change", render);
+    var finderFromState = onState(function (code) { if (code && data.states[code]) { stateSel.value = code; render(); } });
+    stateSel.addEventListener("change", function () { if (stateSel.value) setState(stateSel.value, finderFromState); render(); });
     roleSel.addEventListener("change", render);
     var params2 = new URLSearchParams(location.search);
-    if (params2.get("state") && data.states[params2.get("state")]) stateSel.value = params2.get("state");
+    if (params2.get("state") && data.states[params2.get("state")]) { stateSel.value = params2.get("state"); setState(stateSel.value, finderFromState); }
+    else if (data.states[getState()]) stateSel.value = getState();
     if (params2.get("role")) roleSel.value = params2.get("role");
     finder.addEventListener("submit", function (ev) { ev.preventDefault(); render(); });
     render();
@@ -224,6 +290,14 @@
     var clear = document.querySelector("[data-clear-progress]");
     if (clear) clear.addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } location.reload(); });
   }
+
+  // Other state fields (home page finder) start on the saved state
+  $all("[data-state-field]").forEach(function (f) {
+    if (f.form && f.form.hasAttribute("data-finder")) return;
+    var fill = onState(function (code) { if (code) f.value = code; });
+    fill(getState());
+    f.addEventListener("change", function () { if (f.value) setState(f.value, fill); });
+  });
 
   // Continue banner on the home page and catalog
   var cont = document.querySelector("[data-continue]");
