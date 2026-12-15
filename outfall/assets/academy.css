@@ -142,7 +142,7 @@ p { margin: 0; }
 .programs-top .banner { color: var(--ink); max-width: 34em; margin-top: 0; }
 .gets { list-style: none; margin: 28px 0 0; padding: 22px 0 0; border-top: 2px dashed rgba(255, 255, 255, .25); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
 .gets b { display: block; font-family: var(--display); font-size: 16px; font-weight: 800; color: #FFFFFF; }
-.gets span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #D7ECFF; }
+.gets span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: #E6F3FF; }
 .start-panel-home .steps { margin: 16px 0 0; padding: 0 8px; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; }
 .start-panel-home .steps li { padding: 0 0 0 52px; min-height: 48px; }
 .start-panel-home .steps li::before { left: 18px; right: auto; top: 50px; bottom: -12px; width: 3px; height: auto; background: repeating-linear-gradient(180deg, var(--aqua) 0 8px, transparent 8px 14px); }
@@ -293,7 +293,7 @@ select:focus, input:focus { border-color: var(--ink); }
 .objectives { margin: 14px 0 0; padding-left: 22px; line-height: 1.6; max-width: 44em; }
 .objectives li::marker { color: var(--water); }
 .objectives li.local { background: var(--sun-wash); border-radius: 6px; }
-.start-panel { border-color: var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.start-panel { border-color: var(--ink); box-shadow: 0 6px 18px rgba(19, 41, 75, .12); }
 .start-panel .rainy { float: right; width: 44px; height: auto; }
 .big-num { font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
 .src-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
@@ -788,4 +788,51 @@ li.is-done .s-bar > span { background: var(--ok); }
 .lesson-main .quiz-head h1 { margin-top: 0; }
 @media (max-width: 900px) {
   .lesson-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+
+/* Wayfinding and page fixes (site review PR 3) */
+/* Focus: blue on light ground, yellow on the dark bands, so a focused field never looks like an error */
+:focus-visible { outline-color: #1F6FEB; }
+.lesson-bar :focus-visible, .hero-card :focus-visible, .foot-band :focus-visible, .band-ink :focus-visible { outline-color: var(--sun); }
+/* You are here: Search and My learning get the same marker as the tabs */
+.nav-end .btn[aria-current="page"] { box-shadow: 0 0 0 3px var(--aqua); }
+/* Get certified sub-navigation: a row of tabs, scrolls sideways on phones instead of wrapping */
+.subnav { flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 0; background: transparent; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; width: auto; }
+.subnav a { flex: none; padding: 10px 14px; border-radius: 0; margin-bottom: -2px; border-bottom: 3px solid transparent; }
+.subnav a:hover { background: transparent; border-bottom-color: var(--line); }
+.subnav a[aria-current="page"] { background: transparent; color: var(--ink); border-bottom-color: var(--aqua); }
+/* Paths: the sixth slot carries the "not sure" note, so the grid has no hole */
+.path-grid .path-note { display: flex; align-items: center; padding: 22px; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--body); }
+.path-summary h2, .state-courses h2 { margin-bottom: 0; }
+.course-list.compact a.course { padding: 12px 14px; gap: 6px; }
+.course-list.compact .c-sum { display: none; }
+.plain-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 700; }
+@media (max-width: 700px) {
+  /* Phones: breadcrumbs become one link back to the parent page */
+  .crumbs li { display: none; }
+  .crumbs li:nth-last-child(2) { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crumbs li:nth-last-child(2)::before { content: "\2190"; margin: 0 6px 0 0; opacity: 1; }
+  .lesson-bar .crumbs li:last-child { display: block; flex: 0 0 auto; }
+  .lesson-bar .crumbs li:last-child::before { content: "/"; margin: 0 8px; }
+  .lesson-bar .crumbs li:nth-child(2)::before { display: inline; }
+  /* All credentials: each row becomes a short card */
+  .cred-table thead { display: none; }
+  .cred-table, .cred-table tbody, .cred-table tr, .cred-table td { display: block; }
+  .cred-table tr { padding: 12px 14px; border-bottom: 2px solid var(--line); }
+  .cred-table td, .data.cred-table tbody td { padding: 2px 0; border: 0; }
+  .cred-table td:first-child { font-weight: 700; padding-bottom: 4px; }
+  .cred-table td[data-l] { display: inline; font-size: 15px; color: var(--body); border: 0; padding: 0; }
+  .cred-table td[data-l] + td[data-l]:not(:empty)::before { content: " \00B7  "; color: var(--muted); }
+  .cred-table td:empty { display: none; }
+  .scroll-x:has(.cred-table) { border: 0; }
+  .subnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  .subnav a { padding: 8px 6px; font-size: 14px; line-height: 1.25; text-align: center; display: flex; align-items: flex-end; justify-content: center; }
+  /* My learning: Rainy sits above the sign-in text instead of squeezing it */
+  .acct-intro { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .acct-intro svg { width: 48px; height: auto; }
+}
+@media (max-width: 900px) {
+  /* States: the map comes first, the legend follows as filter chips */
+  .map-wrap { grid-template-areas: "map" "side"; }
+  .map-side { padding-bottom: 0; border-bottom: 0; padding-top: 12px; border-top: 2px dashed var(--line); }
 }

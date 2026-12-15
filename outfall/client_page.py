@@ -195,11 +195,7 @@ def client_home_html(data: dict) -> str:
             "water": "#0E7A75", "sun": "#FFC845", "aquifer": "#0E7A75"}
     tone_on = {"ink": "#FFFFFF", "accent": "#FFFFFF", "green": "#FFFFFF", "sun": "#13294B"}
 
-    nav = [("tracks", "Tracks")]
-    for key, label in (("ground", "Your ground"), ("history", "Local history"), ("jurisdiction", "Where rules apply")):
-        if page.get(key):
-            nav.append((key, label))
-    nav_html = "".join(f'<a href="#{k}">{e(v)}</a>' for k, v in nav)
+    nav_html = program_nav(data, "")
 
     banner = _draft_banner(data, list(mods))
 
@@ -337,6 +333,17 @@ def _wordmark(pal: dict, mark: dict) -> str:
             f'<span><b>{e(mark["name"])}</b>{opt("<small>{}</small>", mark.get("tagline"))}</span></span>')
 
 
+def program_nav(data: dict, root: str, current: str = "") -> str:
+    """The same program links on every client page: the home page's sections, from wherever you are."""
+    page = data.get("page") or {}
+    nav = [("tracks", "Tracks")]
+    for key, label in (("ground", "Your ground"), ("history", "Local history"), ("jurisdiction", "Where rules apply")):
+        if page.get(key):
+            nav.append((key, label))
+    cur = ' aria-current="page"'
+    return "".join(f'<a href="{root}index.html#{k}"{cur if k == current else ""}>{e(v)}</a>' for k, v in nav)
+
+
 def _shell(data: dict, page_title: str, body: str, root: str, nav_html: str, banner: str = "") -> str:
     pal, mark, title = _theme(data)
     client = data["client"]
@@ -425,7 +432,7 @@ def track_page_html(data: dict, index: int) -> str:
     rules = "".join(f"<li>{e(r)}</li>" for r in _track_rules(t))
     others = "".join(f'<li><a href="../{e(o["id"])}/index.html">{e(o["title"])}</a></li>'
                      for o in tracks if o["id"] != t["id"])
-    body = f"""<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="{root}index.html">Program home</a> <span aria-hidden="true">›</span> <a href="{root}index.html#tracks">Tracks</a> <span aria-hidden="true">›</span> <span aria-current="page">{e(t['title'])}</span></nav>
+    body = f"""<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="{root}index.html">Program home</a> <span aria-hidden="true">/</span> <a href="{root}index.html#tracks">Tracks</a> <span aria-hidden="true">/</span> <span aria-current="page">{e(t['title'])}</span></nav>
 <section class="wrap hero track-hero">
 <div class="hero-card">
 <p class="eyebrow">Track {index + 1} of {len(tracks)}</p>
@@ -446,7 +453,7 @@ def track_page_html(data: dict, index: int) -> str:
 <ol class="steps" style="--track:{color}">{''.join(steps)}</ol>
 </section>
 <section class="wrap sec"><h2 class="h-small">Other tracks</h2><ul class="other-tracks">{others}</ul></section>"""
-    nav_html = (f'<a href="{root}index.html">Program home</a><a href="{root}index.html#tracks">All tracks</a>')
+    nav_html = program_nav(data, root, "tracks")
     return _shell(data, f"{t['title']} | {title}", body, root=root, nav_html=nav_html, banner=_draft_banner(data, t["modules"]))
 
 
@@ -455,8 +462,8 @@ def _draft_banner(data: dict, module_ids) -> str:
     drafts = sum(1 for m in mods if m["review"]["status"] != "approved")
     if not drafts:
         return ""
-    return (f'<p class="draft" role="note"><b>Draft preview.</b> {drafts} of {len(mods)} modules are waiting for a '
-            f'subject-matter reviewer. Do not rely on this content for compliance decisions.</p>')
+    return (f'<p class="draft" role="note"><b>Draft preview.</b> {drafts} of {len(mods)} modules are waiting for expert review. '
+            f'Do not rely on them for compliance decisions.</p>')
 
 
 def player_theme(data: dict, mod_id: str, runtime: str) -> tuple[str, str]:
@@ -466,12 +473,14 @@ def player_theme(data: dict, mod_id: str, runtime: str) -> tuple[str, str]:
     pal, mark, title = _theme(data)
     head = (f'{favicon_link()}\n<link rel="stylesheet" href="client-player.css">\n'
             f'<style>:root{{{_css_vars(pal)};--brand:{pal["deep"]}}}</style>')
-    links = ""
+    links, trail = "", ""
     if runtime == "standalone":
+        links = f'<nav class="cp-links" aria-label="Program">{program_nav(data, "../")}</nav>'
         tracks = [t for t in data["tracks"] if mod_id in t["modules"]]
-        parts = "".join(f'<a href="../tracks/{e(t["id"])}/index.html">{e(t["title"])}</a>' for t in tracks)
-        links = (f'<nav class="cp-links" aria-label="Program"><a href="../index.html">Program home</a>'
-                 f'{f"<span>In your track:</span>{parts}" if parts else ""}</nav>')
+        via = (f' <span aria-hidden="true">/</span> <a href="../tracks/{e(tracks[0]["id"])}/index.html">{e(tracks[0]["title"])}</a>'
+               if len(tracks) == 1 else "")
+        trail = (f'<nav class="cp-crumbs" aria-label="Breadcrumb"><a href="../index.html">Program home</a>{via}'
+                 f' <span aria-hidden="true">/</span> <span aria-current="page">{e(data["modules"][mod_id]["title"])}</span></nav>')
     bar = (f'<div class="cp-bar"><div class="cp-row"><span class="oa">{_drop_svg(26, "#3FD0C9")}<span>Outfall Academy</span></span>'
-           f'<span class="divider" aria-hidden="true"></span>{_wordmark(pal, mark)}{links}</div></div>')
+           f'<span class="divider" aria-hidden="true"></span>{_wordmark(pal, mark)}{links}</div>{trail}</div>')
     return head, bar

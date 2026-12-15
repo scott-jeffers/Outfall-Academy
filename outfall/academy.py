@@ -477,7 +477,7 @@ credential you need, then the course for your state.</p></div>
 <div class="toolbar">
 <div class="filters" role="group" aria-label="Filter by role">{chips}</div></div>
 <nav class="jump" aria-label="Course sections">{jump}</nav>
-<p class="small muted" style="margin-top:14px" aria-live="polite"><span data-course-count>{ready} courses ready to take</span></p>
+<p class="small muted" style="margin-top:14px" aria-live="polite"><span data-course-count>Showing {ready} of {ready} courses</span></p>
 {sections}
 <noscript><p class="small" style="margin-top:12px">Filters need JavaScript. Every course is listed above.</p></noscript>
 </div>"""
@@ -678,7 +678,7 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
     pct = round(100 * (idx + 1) / total)
     course_label = course.mod.title.split(":")[0] + (f" ({version.label})" if version.slug else "")
     body = f"""<div class="lesson-bar"><div class="wrap">
-{crumbs(up, [("courses/index.html", "Courses"), (_course_href(course, version, ""), course_label)], f"Lesson {idx + 1} of {total}")}
+{crumbs(up, [("courses/index.html", "Courses"), (_course_href(course, version, ""), course_label)], f"Lesson {idx + 1} of {len(lessons)}")}
 <div class="meter" role="progressbar" aria-label="Place in course" aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:{pct}%"></div></div>
 <div style="display:flex;gap:8px"><button type="button" class="tool" data-text-size>Larger text</button>
 <button type="button" class="tool" onclick="window.print()">Print</button>{bar_next}</div>
@@ -735,7 +735,8 @@ def quiz_html(cfg, course: Course, version: Version) -> str:
     course_label = course.mod.title + (f" ({version.label})" if version.slug else "")
     body = f"""<div class="lesson-bar"><div class="wrap">
 {crumbs(up, [("courses/index.html", "Courses"), (_course_href(course, version, ""), course_label)], "Module quiz")}
-<div class="meter" role="progressbar" aria-label="Questions answered" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" data-quiz-meter hidden><div style="width:0%"></div></div></div></div>
+<div class="meter" role="progressbar" aria-label="Questions answered" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" data-quiz-meter hidden><div style="width:0%"></div></div>
+<div style="display:flex;gap:8px"><button type="button" class="tool" data-text-size>Larger text</button></div></div></div>
 <div class="wrap lesson-layout">
 {_course_nav(course, version, up, "quiz")}
 <article class="lesson-main">
@@ -854,8 +855,8 @@ def credentials_all_html(cfg, creds, by_id) -> str:
         prep = _prep_for(c, by_id)
         prep_cell = (f'<a href="{up}courses/{e(prep.id)}/index.html">Free prep course</a>' if prep and prep.versions
                      else '<span class="muted">In development</span>' if prep else "")
-        rows.append(f'<tr data-row><td><a href="../{e(c["id"])}/index.html">{e(c["name"])}</a></td><td>{e(a.get("provider") or "")}</td>'
-                    f'<td>{e(_cred_where(c))}</td><td>{prep_cell}</td></tr>')
+        rows.append(f'<tr data-row><td><a href="../{e(c["id"])}/index.html">{e(c["name"])}</a></td><td data-l="Issued by">{e(a.get("provider") or "")}</td>'
+                    f'<td data-l="Where">{e(_cred_where(c))}</td><td data-l="Prep">{prep_cell}</td></tr>')
     body = f"""<div class="wrap page">{certify_tabs(up, "all")}
 <div class="cat-top"><div><h1 class="title squiggle">All credentials</h1>
 <p class="lede" style="margin-top:14px">{len(creds)} stormwater credentials, who issues them and where a state rule requires
@@ -895,10 +896,10 @@ def credential_html(cfg, c: dict, roles: dict, by_id: dict[str, Course]) -> str:
                      f'<p style="margin-top:12px"><a class="btn primary small" href="{up}courses/{e(prep.id)}/index.html">'
                      f'{"Start prep course" if prep.versions else "See the outline"}</a></p></div>')
     verified = c.get("status") == "verified"
-    body = f"""<div class="wrap page">
+    body = f"""<div class="wrap page">{certify_tabs(up, "all")}
 {crumbs(up, [("credentials/index.html", "Get certified"), ("credentials/all/index.html", "All credentials")], c['name'])}
 <div class="row"><div class="main-col">
-<h1 class="title" style="max-width:20ch">{e(c['name'])}</h1>
+<h1 class="title" style="max-width:24ch">{e(c['name'])}</h1>
 {'' if verified else '<p class="banner">We have not yet checked this credential against the issuer&#39;s current pages. Facts still being confirmed are marked.</p>'}
 <dl class="facts" style="margin-top:28px">
 <dt>Issued by</dt><dd>{provider or '<span class="tbd">Being confirmed</span>'}</dd>
@@ -1009,15 +1010,17 @@ def state_html(cfg, code: str, lib, atlas, roles, creds, courses) -> str:
         f'<span class="c-sum">{e(c.mod.meta.get("summary", ""))}</span></span><span class="c-meta">{_review_badge(_status(c.mod))}</span></a></li>'
         for c in here)
     checked = f" Checked {e(_date(st['checked']))}." if st.get("checked") else ""
-    body = f"""<div class="wrap page">
+    body = f"""<div class="wrap page">{certify_tabs(up, "states")}
 {crumbs(up, [("credentials/index.html", "Get certified"), ("states/index.html", "Requirements by state")], name)}
+<div class="row"><div class="main-col">
 <p class="kicker">{e(STATUS_LABELS.get(st.get('status', 'not_checked'), ''))}</p>
 <h1 class="title" style="margin-top:8px">{e(name)}</h1>
 <p class="lede" style="margin-top:16px">{e(st.get('headline') or 'Not yet checked against the permit text.')}</p>
 {'<p class="small muted" style="margin-top:10px">Permit: <a href="' + e(permit['url']) + '">' + e(permit.get('name', '')) + '</a>.' + checked + '</p>' if permit.get('url') else ''}
-{'<h2 class="h2" style="margin-top:48px">Who needs what</h2><ul class="rule-list">' + ''.join(rules) + '</ul>' if rules else ''}
-<h2 class="h2" style="margin-top:48px">Courses for {e(name)}</h2>
-{'<ul class="course-list" style="margin-top:16px">' + course_items + '</ul>' if course_items else '<p style="margin-top:12px">National courses apply here. State courses are in development. <a href="' + up + 'courses/index.html">Browse national courses</a>.</p>'}
+{'<h2 class="h2" style="margin-top:40px">Who needs what</h2><ul class="rule-list">' + ''.join(rules) + '</ul>' if rules else ''}
+</div><aside class="side-col"><div class="panel state-courses"><h2>Courses for {e(name)}</h2>
+{'<ul class="course-list compact" style="margin-top:12px">' + course_items + '</ul>' if course_items else '<p style="margin-top:8px">National courses apply here. State courses are in development. <a href="' + up + 'courses/index.html">Browse national courses</a>.</p>'}
+</div></aside></div>
 </div>"""
     return page(cfg, f"{name} stormwater requirements", body, up, "certify")
 
@@ -1072,7 +1075,7 @@ deserve good training that costs them nothing.</p>
 materials. Each lesson names its sources with section and page, and every quiz answer cites where it comes from.
 A subject-matter reviewer, an engineer or regulator, checks each lesson against its sources before it is marked
 reviewed. Until then it carries an "In expert review" label.</p>
-<p>Today the academy has {counts['written']} written courses and {counts['stubs']} more in development, covering
+<p>Today the academy has {counts['written']} written courses{f" and {counts['stubs']} more in development" if counts['stubs'] else ""}, covering
 {counts['credentials']} credentials and the requirements of all 50 states and DC.</p>
 <h2>Keeping it current</h2>
 <p>Each source has an effective date and, where it has one, an expiry. When a permit is reissued or a manual is revised,
@@ -1099,11 +1102,11 @@ def progress_html(cfg) -> str:
     body = """<div class="wrap page reading">
 <h1 class="title squiggle">My learning</h1>
 <div data-my-learning style="margin-top:20px"></div>
-<h2 class="h3" style="margin-top:36px">Quiz scores</h2>
+<h2 class="h3" style="margin-top:36px">Your progress</h2>
 <div data-my-progress style="margin-top:20px"><noscript><p>Progress tracking needs JavaScript.</p></noscript></div>
 <p class="small muted" style="margin-top:40px">Progress on this page is kept in this browser only.
 <span data-api-on hidden><a href="../account/index.html">Sign in</a> to keep it on every device and earn certificates you can verify.</span></p>
-<p style="margin-top:12px"><button type="button" class="btn small" data-clear-progress>Clear my progress</button></p>
+<p style="margin-top:8px"><button type="button" class="linkish small" data-clear-progress>Clear my progress</button></p>
 </div>"""
     return page(cfg, "My learning", body, up, "learning")
 
@@ -1113,12 +1116,13 @@ def clients_index_html(cfg, programs: list[dict]) -> str:
     items = "".join(
         f'<li><a class="course" href="{e(p["client"]["id"])}/index.html"><span class="c-main">'
         f'<span class="c-title">{e((p.get("branding") or {}).get("title") or p["client"]["name"])}</span>'
-        f'<span class="c-sum">{len(p["tracks"])} tracks, {len(p["modules"])} modules. Built from {e(p["built_from"])}.</span></span></a></li>'
+        f'<span class="c-sum">{len(p["tracks"])} tracks, {len(p["modules"])} modules. Updated {e(_date(p["built_at"][:10]))}.</span></span></a></li>'
         for p in programs)
-    body = f"""<div class="wrap page"><h1 class="title squiggle">Client review sites</h1>
+    body = f"""<div class="wrap page">{crumbs(up, [("municipalities/index.html", "For programs")], "Client review sites")}
+<h1 class="title squiggle">Client review sites</h1>
 <p class="lede" style="margin-top:14px">Each client program as its reviewer sees it before sign-off.</p>
 <ul class="course-list" style="margin-top:24px">{items}</ul></div>"""
-    return page(cfg, "Client review sites", body, up)
+    return page(cfg, "Client review sites", body, up, "programs")
 
 
 # ---------------------------------------------------------------- build
@@ -1220,9 +1224,14 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
     _write(out / "data" / "courses.json", learn.course_index(courses))
     _write(out / "data" / "search.json", learn.search_index(courses, creds, atlas))
     _write(out / "data" / "quizzes.json", json.dumps(quiz_keys(courses), separators=(",", ":"), sort_keys=True))
-    not_found = page(cfg, "Page not found", '<div class="wrap page"><h1 class="title">Page not found</h1>'
-                     '<p class="lede" style="margin-top:14px">That page has moved or does not exist. '
-                     'Try <a href="index.html">the home page</a> or <a href="courses/index.html">the course catalog</a>.</p></div>', "")
+    not_found = page(cfg, "Page not found", '<div class="wrap page reading"><h1 class="title squiggle">Page not found</h1>'
+                     '<p class="lede" style="margin-top:14px">That page has moved or does not exist. Search for it, or start from one of these.</p>'
+                     '<form class="search-form" role="search" action="search/index.html" method="get" style="margin-top:20px">'
+                     '<label for="q404" class="sr-only">Search the academy</label>'
+                     '<input type="search" id="q404" name="q" placeholder="Try silt fence or CESSWI"><button class="btn dark" type="submit">Search</button></form>'
+                     '<ul class="plain-links" style="margin-top:24px"><li><a href="paths/index.html">Paths</a></li>'
+                     '<li><a href="courses/index.html">Courses</a></li><li><a href="credentials/index.html">Get certified</a></li>'
+                     '<li><a href="index.html">Home</a></li></ul></div>', "")
     # GitHub Pages serves 404.html at whatever depth was asked for, so pin its links to the project site's root.
     # On a custom domain the site sits at the root; on <owner>.github.io it sits under /<repo>/.
     m = re.match(r"https://github\.com/[^/]+/([^/]+?)/?$", cfg.get("repo_url") or "")
