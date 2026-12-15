@@ -1,0 +1,86 @@
+# Shelby County Government, Tennessee: EXAMPLE program drafted from public sources.
+# Confirm with the County at intake before delivery (see intake.yaml open_questions).
+client:
+  id: shelby-county-tn
+  name: Shelby County Government, Tennessee
+  state: TN
+  permit: "TNS000000 (assumed; confirm notice of coverage)"
+  intake: intake.yaml
+content_ref: main
+layers: [core, state/tn, region/memphis-shelby, municipality/shelby-county-tn]
+vars:
+  program_name: "the Shelby County stormwater program"
+  report_line: "the County's stormwater complaint line (confirm at intake)"
+  supervisor_title: "your supervisor"
+branding:
+  title: Shelby County Stormwater Training
+  primary_color: "#2b4c7e"
+tracks:
+  - id: program-staff
+    title: Program staff and managers
+    audience: program_manager
+    description: The permit, the Shelby manual and the County program, end to end.
+    modules:
+      - stormwater-regulatory-foundations
+      - tn-small-ms4-permit
+      - shelby-county-program-orientation
+      - illicit-discharge-detection
+      - tn-permanent-stormwater-standards
+      - shelby-manual-orientation
+      - shelby-manual-scm-and-environmental
+    passing_score: 80
+    refresh_months: 24
+  - id: construction-inspectors
+    title: Construction site inspectors
+    audience: inspector
+    description: Inspection practice plus preparation for TNEPSC Level I and the TN CGP State Supplement (required after October 1, 2027).
+    modules:
+      - stormwater-regulatory-foundations
+      - shelby-county-program-orientation
+      - construction-site-stormwater-inspection
+      - tn-construction-inspector-prep
+      - tn-small-ms4-permit
+    passing_score: 80
+    due_within_days: 180
+    refresh_months: 24
+  - id: plan-reviewers
+    title: Plan reviewers and engineers
+    audience: plan_reviewer
+    description: Reviewing hydrology, storage, SCM and SWMM5 submittals against the Shelby manual and TN permanent standards.
+    modules:
+      - stormwater-regulatory-foundations
+      - shelby-manual-orientation
+      - shelby-manual-design-review
+      - swmm5-modeling
+      - tn-permanent-stormwater-standards
+      - shelby-manual-scm-and-environmental
+    passing_score: 80
+    refresh_months: 24
+  - id: scm-inspectors
+    title: Post-construction SCM inspectors
+    audience: inspector
+    modules:
+      - stormwater-regulatory-foundations
+      - shelby-county-program-orientation
+      - post-construction-scm-inspection
+      - tn-permanent-stormwater-standards
+      - shelby-manual-orientation
+      - shelby-manual-scm-and-environmental
+    passing_score: 80
+    refresh_months: 24
+  - id: field-crews
+    title: Public Works field crews
+    audience: field_crew
+    description: Meets the TNS000000 employee training requirement for municipal operations.
+    modules:
+      - stormwater-regulatory-foundations
+      - shelby-county-program-orientation
+      - municipal-pollution-prevention
+      - illicit-discharge-detection
+    passing_score: 70
+    due_within_days: 180
+    refresh_months: 60
+delivery:
+  lms: moodle
+  formats: [html, scorm12, cmi5]
+  moodle_category: "Clients / Shelby County TN"

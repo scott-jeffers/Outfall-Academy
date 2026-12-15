@@ -50,7 +50,10 @@
       save: function () {
         if (!api) return;
         api.LMSSetValue("cmi.core.lesson_location", String(state.page));
-        api.LMSSetValue("cmi.suspend_data", JSON.stringify({ page: state.page, visited: state.visited, quiz: state.quiz }).slice(0, 4000));
+        // SCORM 1.2 caps suspend_data at 4096 characters; drop saved answers rather than truncate JSON.
+        var sd = JSON.stringify({ page: state.page, visited: state.visited, quiz: state.quiz });
+        if (sd.length > 4000) sd = JSON.stringify({ page: state.page, visited: state.visited, quiz: state.quiz && { score: state.quiz.score, passed: state.quiz.passed, answers: {} } });
+        if (sd.length <= 4000) api.LMSSetValue("cmi.suspend_data", sd);
         api.LMSCommit("");
       },
       complete: function (result) {

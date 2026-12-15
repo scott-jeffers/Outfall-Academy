@@ -1,0 +1,16 @@
+id: module-id-here
+title: ""
+summary: ""
+audiences: [municipal_staff]
+prepares_for: []          # credential ids, e.g. tn-tnepsc
+permit_requirements: []   # e.g. tns000000-4.2.6.1
+prerequisites: []
+objectives:
+  - ""
+lessons: [first-lesson]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-03",
+ "license_levels_from": "data/details/sources.json",
+ "note": "A small, curated set: free federal material and the best regional material on inspecting and maintaining stormwater practices. Level 1 is public domain or permission recorded; level 3 is a link to the owner only.",
+ "audiences": {
+  "field_crew": "Field and maintenance crews",
+  "inspector": "Inspectors",
+  "contractor": "Contractors",
+  "municipal_staff": "Municipal stormwater staff",
+  "engineer": "Engineers and plan reviewers",
+  "public": "Public and elected officials"
+ },
+ "kinds": {
+  "course": "Course",
+  "fact_sheet": "Fact sheet",
+  "guide": "Guide",
+  "collection": "Collection",
+  "page": "Web page"
+ },
+ "materials": [
+  {
+   "id": "epa-cgp-inspector-course",
+   "title": "Construction General Permit Inspector Training",
+   "publisher": "U.S. EPA",
+   "publisher_kind": "federal",
+   "kind": "course",
+   "audience": [
+    "inspector",
+    "contractor"
+   ],
+   "practices": [
+    "erosion_control"
+   ],
+   "url": "https://www.epa.gov/npdes/construction-inspection-training-course",
+   "license_level": 1,
+   "license_basis": "Work of the U.S. Government (17 U.S.C. 105); no use restrictions on the page.",
+   "terms_checked": "2026-12-03",
+   "free": true,
+   "summary": "EPA's free online course and exam for construction site inspectors. It meets the inspector training requirement of EPA's 2022 CGP and is named in Tennessee's and Utah's permits."
+  },
+  {
+   "id": "epa-watershed-academy",
+   "title": "Watershed Academy online training",
+   "publisher": "U.S. EPA",
+   "publisher_kind": "federal",
+   "kind": "course",
+   "audience": [
+    "municipal_staff",
+    "engineer",
+    "public"
+   ],
+   "practices": [],
+   "url": "https://www.epa.gov/watershedacademy",
+   "license_level": 1,
+   "license_basis": "Work of the U.S. Government (17 U.S.C. 105); no use restrictions on the page.",
+   "terms_checked": "2026-12-03",
+   "free": true,
+   "summary": "Free self-paced modules and recorded webcasts on watershed management, including stormwater and green infrastructure."
+  },
+  {
+   "id": "epa-bmp-municipal-employee-training",
+   "title": "MS4 BMP fact sheet: Municipal Employee Training and Education",
+   "publisher": "U.S. EPA",
+   "publisher_kind": "federal",
+   "kind": "fact_sheet",
+   "audience": [
+    "municipal_staff"
+   ],
+   "practices": [],
+   "url": "https://www.epa.gov/system/files/documents/2021-11/bmp-municipal-employee-training-and-education.pdf",
+   "license_level": 1,
+   "license_basis": "Work of the U.S. Government (17 U.S.C. 105); no use restrictions on the page.",
+   "terms_checked": "2026-12-03",
+   "free": true,
+   "summary": "How an MS4 can train its own staff for pollution prevention and good housekeeping: topics, audiences and program design."
+  },
+  {
+   "id": "epa-bmp-contractor-training",
+   "title": "MS4 BMP fact sheet: Contractor Training and Certification",
+   "publisher": "U.S. EPA",
+   "publisher_kind": "federal",
+   "kind": "fact_sheet",
+   "audience": [
+    "municipal_staff",
+    "contractor"
+   ],
+   "practices": [
+    "erosion_control"
+   ],
+   "url": "https://www.epa.gov/system/files/documents/2021-11/bmp-contractor-training-and-certification.pdf",
+   "license_level": 1,
+   "license_basis": "Work of the U.S. Government (17 U.S.C. 105); no use restrictions on the page.",
+   "terms_checked": "2026-12-03",
+   "free": true,
+   "summary": "How MS4s and states set up erosion and sediment control training and certification for contractors, with program examples."
+  },
+  {
+   "id": "uconn-nemo-ms4-training",
+   "title": "MS4 training materials",
+   "publisher": "UConn CLEAR / NEMO",
+   "publisher_kind": "university",
+   "state": "CT",
+   "kind": "collection",
+   "audience": [
+    "municipal_staff",
+    "field_crew"
+   ],
+   "practices": [],
+   "url": "https://nemo.uconn.edu/ms4/tools/training-materials/",
+   "license_level": 3,
+   "license_basis": "No license or reuse terms found on the page; listed as a link to the owner.",
+   "terms_checked": "2026-12-03",
+   "free": true,
+   "summary": "Ready-to-use training materials for Connecticut MS4 staff, covering good housekeeping, illicit discharge detection and more."
+  },
+  {
+   "id": "nctcog-instructors-guide",
+   "title": "Stormwater good housekeeping training: Instructor's Guide",
+   "publisher": "North Central Texas Council of Governments",
+   "publisher_kind": "regional",
+   "state": "TX",
+   "kind": "guide",
+   "audience": [
+    "municipal_staff",
+    "field_crew"
+   ],
+   "practices": [],
+   "url": "https://nctcog.org/getmedia/e7f2c652-5f7b-4dae-95a0-bca1e3534aef/Instructors_Guide_v1.pdf",
+   "license_level": 3,
+   "license_basis": "No license or reuse terms found on the page; listed as a link to the owner.",
+   "terms_checked": "2026-12-03",
+   "free": true,
+   "summary": "An instructor's guide for delivering regional stormwater training to municipal employees."
+  },
+  {
+   "id": "purdue-ltap-pp-gh",
+   "title": "Pollution Prevention and Good Housekeeping training series",
+   "publisher": "Purdue University, Indiana LTAP",
+   "publisher_kind": "university",
+   "state": "IN",
+   "kind": "course",
+   "audience": [
+    "municipal_staff",
+    "field_crew"
+   ],
+   "practices": [],
+   "url": "https://www.purdue.edu/inltap/training/LTAP-Fact-Sheet_PP-and-GH-Training-Series_Module-1_06-24-2022.pdf",
+   "license_level": 3,
+   "license_basis": "No license or reuse terms found on the page; listed as a link to the owner.",
+   "terms_checked": "2026-12-03",
+   "free": true,
+   "summary": "A module series for local agency staff on MS4 pollution prevention and good housekeeping."
+  },
+  {
+   "id": "mn-manual-employee-training",
+   "title": "Employee training (Minnesota Stormwater Manual)",
+   "publisher": "Minnesota Pollution Control Agency",
+   "publisher_kind": "state_agency",
+   "state": "MN",
+   "kind": "page",
+   "audience": [
+    "municipal_staff"
+   ],
+   "practices": [],
+   "url": "https://stormwater.pca.state.mn.us/employee_training",
+   "license_level": 3,
+   "license_basis": "Reuse terms not yet checked; listed as a link to the owner.",
+   "terms_checked": "2026-12-03",
+   "free": true,
+   "summary": "Guidance on employee training for MS4 permittees, from Minnesota's online stormwater manual."
+  },
+  {
+   "id": "me-bmp-inspection-maintenance-cert",
+   "title": "Certification in Inspection and Maintenance of Stormwater BMPs",
+   "publisher": "Maine DEP",
+   "publisher_kind": "state_agency",
+   "state": "ME",
+   "kind": "course",
+   "audience": [
+    "inspector",
+    "field_crew"
+   ],
+   "practices": [
+    "bioretention",
+    "permeable_pavement",
+    "pond",
+    "swale",
+    "subsurface_infiltration"
+   ],
+   "url": "https://www.maine.gov/dep/land/stormwater/stormwaterbmps/certification/index.html",
+   "license_level": 3,
+   "license_basis": "State certification course; course materials are not published for reuse.",
+   "terms_checked": "2026-12-03",
+   "summary": "Maine's course and certification for people who inspect and maintain post-construction stormwater BMPs."
+  }
+ ]
+}

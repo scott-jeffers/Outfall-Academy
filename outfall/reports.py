@@ -25,6 +25,15 @@ def citation_index(lib: Library) -> dict[str, list[dict]]:
     return idx
 
 
+def _cites_section(section: str, prefix: str) -> bool:
+    """True if any part of a section string like '2.7.1; 4.8; 4.10.2' or '4.4, Table 4.1' matches."""
+    import re
+
+    parts = [p.strip() for p in re.split(r"[;,]| and ", section)]
+    return any(p == prefix or p.startswith(prefix + ".") or p.startswith(prefix + " ") or p.startswith(prefix + "(")
+               for p in parts)
+
+
 def impact_markdown(lib: Library, source_id: str | None = None, section_prefix: str | None = None) -> str:
     """What to update when a source changes, e.g. a new edition of the Shelby manual."""
     idx = citation_index(lib)
@@ -37,7 +46,7 @@ def impact_markdown(lib: Library, source_id: str | None = None, section_prefix: 
             continue
         rows = idx.get(sid, [])
         if section_prefix:
-            rows = [r for r in rows if r["section"].startswith(section_prefix)]
+            rows = [r for r in rows if _cites_section(r["section"], section_prefix)]
         s = sources[sid]
         out.append(f"## {s['title']}" + (f" ({s['edition']})" if s.get("edition") else ""))
         out.append(f"`{sid}` · {s['publisher']} · {s['url']}\n")

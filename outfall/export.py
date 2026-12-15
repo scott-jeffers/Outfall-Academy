@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
+from .gift import module_gift
 from .render import ASSETS, player_html, site_index_html
 from .reports import citations_markdown, matrix_markdown
 
@@ -108,6 +109,8 @@ def moodle_readme(data: dict) -> str:
              "   Suggested activity settings: Grading method *Highest grade*, Attempts *Unlimited*,",
              "   Completion *Require status: Passed or Completed*, Display *Current window*.",
              "3. Turn on course completion: *all activities complete*. Attach the certificate (tool_certificate / mod_coursecertificate) to course completion.",
+             "4. For a server-graded or proctored exam, import `question-bank/<module>.gift.txt` into the course",
+             "   question bank (format: GIFT) and build a Moodle Quiz from it.",
              "See docs/deployment/moodle.md for tenancy, certificates and refresh cycles.", ""]
     for t in data["tracks"]:
         lines += [f"## {t['title']} (`{data['client']['id']}-{t['id']}`)", ""]
@@ -159,5 +162,8 @@ def build(data: dict, program, out: Path, formats: list[str]) -> list[Path]:
     if (data.get("delivery") or {}).get("lms", "moodle") == "moodle":
         _write(out / "moodle" / "courses.csv", moodle_courses_csv(data))
         _write(out / "moodle" / "README.md", moodle_readme(data))
+        for mid, mod in data["modules"].items():
+            if mod["quiz"]:
+                _write(out / "moodle" / "question-bank" / f"{mid}.gift.txt", module_gift(mod))
         written.append(out / "moodle" / "courses.csv")
     return written

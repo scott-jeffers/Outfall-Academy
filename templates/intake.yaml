@@ -1,0 +1,72 @@
+# Outfall Academy client intake
+# Fill this in during and right after the interview (see templates/interview-guide.md).
+# It is the record of what the client asked for; the manifest is drafted from it.
+# Run `outfall credentials <STATE>` before the interview to see the state's credential rules.
+
+client:
+  id: client-id-here            # lowercase-with-dashes, e.g. city-of-bartlett-tn
+  name: ""
+  state: ""                     # two-letter code
+  jurisdiction_type: null       # city | county | town | utility | state_agency | university | military | other
+  population: null
+  primary_contact:
+    name: ""
+    title: ""
+    email: ""
+    phone: ""
+  region_layer: null            # existing region layer to build on, e.g. region/memphis-shelby
+
+interview:
+  status: scheduled             # scheduled | in_progress | complete | example
+  date: null
+  interviewers: []
+  attendees: []                 # [{name, title, role}]
+
+permit:
+  phase: null                   # I | II
+  number: ""                    # e.g. TNS000000 notice of coverage number, or individual permit number
+  coverage_effective: null
+  permit_expires: null
+  last_audit_or_inspection: null
+  audit_findings_on_training: ""   # any state findings about training or records
+  annual_report_due: ""
+
+documents:                      # local sources to turn into municipal content; each becomes a source entry
+  - title: ""
+    kind: ordinance             # ordinance | manual | sop | form | plan | other
+    url_or_file: ""
+    edition_or_date: ""
+    sections_to_teach: ""
+    owner_contact: ""
+
+roles:                          # one entry per job category that needs training
+  - id: example-role
+    title: ""
+    audience: municipal_staff   # see schemas/common.schema.json audiences
+    headcount: null
+    current_credentials: []     # e.g. [tn-tnepsc]
+    required_credentials: []    # from permit and state rules
+    turnover_per_year: null
+    notes: ""
+
+priorities:                     # in the client's words, ranked
+  - ""
+
+delivery:
+  lms: moodle                   # moodle | client_lms | none
+  client_lms_name: ""           # if client_lms: which product, SCORM 1.2 or cmi5 support
+  formats: [html, scorm12]
+  sso: ""                       # e.g. Microsoft Entra ID, Google, none
+  branding: {title: "", primary_color: "", logo: ""}
+  certificates: ""              # what a completion certificate should say
+  reporting: ""                 # who needs completion reports, how often, in what form
+
+constraints:
+  seat_time_limit: ""           # e.g. "no module over 30 minutes"
+  devices: ""                   # e.g. "field crews on phones"
+  languages: [en]
+  accessibility: ""
+  budget_or_timeline: ""
+  go_live: null
+
+open_questions: []

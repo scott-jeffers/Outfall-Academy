@@ -1,0 +1,27 @@
+# Outfall Academy client program manifest (draft)
+# Layers go general to specific. Tracks pick modules in order. Overlays in included layers
+# are applied automatically. Run `outfall validate` and `outfall build clients/<id>`.
+client:
+  id: client-id-here
+  name: ""
+  state: ""
+  permit: ""
+  intake: intake.yaml
+content_ref: main            # pin to a tag (e.g. v2026.1) once the client signs off
+layers: [core]
+vars:
+  program_name: ""
+  report_line: ""
+  supervisor_title: "your supervisor"
+branding:
+  title: ""
+  primary_color: "#1f5f8b"
+tracks:
+  - id: all-staff
+    title: All stormwater staff
+    audience: municipal_staff
+    modules: [stormwater-regulatory-foundations]
+    passing_score: 80
+delivery:
+  lms: moodle
+  formats: [html, scorm12]

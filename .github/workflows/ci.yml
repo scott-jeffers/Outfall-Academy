@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tooling
+        run: python -m pip install -e ".[dev]"
+      - name: Validate content
+        run: outfall validate
+      - name: Unit tests
+        run: pytest -q
+      - name: Build every client
+        run: |
+          for c in clients/*/manifest.yaml; do
+            outfall build "$(dirname "$c")"
+          done
+      - name: Upload builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-builds
+          path: dist/
+          retention-days: 14
