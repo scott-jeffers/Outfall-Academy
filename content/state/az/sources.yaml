@@ -1,26 +1,20 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Arizona layer. azdeq.gov refused automated requests on 2026-12-15, so the
+# permits are read from public copies hosted by Arizona agencies. CGP pages are its
+# "Page N of 64" footers (= PDF page). MS4 pages are its "Page N of 68" headers.
 sources:
 - id: az-construction-permit
-  title: AZPDES Construction General Permit (2025)
-  publisher: State of Arizona
+  title: "AZPDES General Permit for Stormwater Discharges Associated with Construction Activity to Protected Surface Waters, AZG2025-001"
+  short: Arizona construction general permit AZG2025-001
+  publisher: Arizona Department of Environmental Quality, Water Quality Division
   kind: permit
-  url: https://www.azdeq.gov/CGP
+  url: https://content.civicplus.com/api/assets/44d7d118-88ca-429b-b40c-bcb51a2e6c35
+  edition: "Effective August 29, 2025; expires August 28, 2030 (copy hosted on a municipal website; ADEQ's page is https://www.azdeq.gov/CGP)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: az-construction-site-inspectors-rule
-  title: 2025 CGP fact sheet (copy hosted by Mohave County)
-  publisher: State of Arizona
+- id: az-ms4-permit
+  title: "AZPDES General Permit for Stormwater Discharges From Small Municipal Separate Storm Sewer Systems to Protected Surface Waters, AZG2021-002"
+  short: Arizona small MS4 general permit AZG2021-002
+  publisher: Arizona Department of Environmental Quality, Water Quality Division
   kind: permit
-  url: https://stormwater.mohave.gov/pdf/2026/2025cgp_fs.pdf
+  url: https://www.asu.edu/fm/stormwater/ADEQ-MS4-Master-Permit.pdf
+  edition: "Effective September 30, 2021; modified September 16, 2022; expired September 29, 2026 and administratively continued under Part 2.5 (copy hosted by Arizona State University)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: az-post-construction-rule
-  title: AZPDES small MS4 general permit, 2026 draft
-  publisher: State of Arizona
-  kind: permit
-  url: https://static.azdeq.gov/pn/azpdes_ms4gp_dp.pdf
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: il-coverage
+    type: single
+    prompt: Under ILR10, when does permit coverage normally begin?
+    choices: ["30 days after Illinois EPA receives the NOI and SWPPP", "14 days after the NOI", "The day the NOI is filed", "When the local agency approves the grading permit"]
+    answer: 0
+    explanation: Part I.C.3 authorizes discharge 30 days after the Agency receives the NOI and SWPPP, unless the Agency says otherwise.
+    source: {id: il-construction-permit, section: "Part I.C.3", pages: "2"}
+  - id: il-inspect
+    type: single
+    prompt: How often must an active Illinois construction site be inspected under ILR10?
+    choices: ["At least every 7 days and within 24 hours of the end of a 0.5-inch storm", "Every 14 days only", "Monthly", "Only after storms over 1 inch"]
+    answer: 0
+    explanation: Part IV.D.4 requires inspections at least once every seven calendar days and within 24 hours of the end of a storm of 0.50 inch or more.
+    source: {id: il-construction-permit, section: "Part IV.D.4", pages: "7"}
+  - id: il-qp
+    type: multiple
+    prompt: Which of these does ILR10 list as examples of qualified personnel for inspections? Select all that apply.
+    choices: ["A licensed Professional Engineer", "A CPESC or CESSWI holder", "Someone who completed EPA's Federal CGP Inspector Training", "Only Illinois EPA staff"]
+    answer: [0, 1, 2]
+    explanation: Part IV.D.4 lists a P.E., CPESC, CESSWI, CSI, EPA's Federal CGP Inspector Training, or another knowledgeable person.
+    source: {id: il-construction-permit, section: "Part IV.D.4", pages: "7"}
+  - id: il-ion
+    type: single
+    prompt: An inspection finds a permit violation on an Illinois site. What reporting does ILR10 require?
+    choices: ["Notify the Field Operations Section within 24 hours, then file an Incidence of Noncompliance report within 5 days", "Nothing until the annual report", "A letter to the MS4 within 30 days", "A phone call to EPA Region 5 only"]
+    answer: 0
+    explanation: Part IV.D.4.f requires notice within 24 hours and an ION report within 5 days.
+    source: {id: il-construction-permit, section: "Part IV.D.4.f", pages: "8"}
+  - id: il-manual
+    type: single
+    prompt: What design reference must an Illinois SWPPP's practices be at least as protective as?
+    choices: ["The Illinois Urban Manual", "The EPA 2022 CGP", "The Shelby manual", "The city's zoning code"]
+    answer: 0
+    explanation: Part IV.D.2.i requires SWPPP practices to be at least as protective as the Illinois Urban Manual (2017).
+    source: {id: il-construction-permit, section: "Part IV.D.2.i", pages: "7"}
+  - id: il-ms4-inspect
+    type: single
+    prompt: Under the 2025 ILR40, what is the minimum inspection a city must give each inventoried construction site?
+    choices: ["At least once before land disturbance and once during construction", "Weekly", "Only after complaints", "Once at final stabilization"]
+    answer: 0
+    explanation: Parts IV.B.4.d and e require at least one inspection before land disturbance and one during construction.
+    source: {id: il-ms4-permit, section: "Part IV.B.4.d-e", pages: "10"}
+  - id: il-ms4-report
+    type: single
+    prompt: When is an Illinois small MS4's annual report due under ILR40?
+    choices: ["June 1", "September 30", "January 28", "March 31"]
+    answer: 0
+    explanation: Part V.C sets June 1 for a report covering March 31 to March 31.
+    source: {id: il-ms4-permit, section: "Part V.C", pages: "16"}

@@ -1,7 +1,8 @@
 id: state/or
 name: Oregon
 kind: state
-description: Oregon permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Oregon permits and credentials: the 2025 construction general permit 1200-C, which requires a
+  credentialed erosion and sediment control inspector and, on larger sites, a credentialed ESCP
+  author, and the Phase II MS4 general permit.
+requires: [core]

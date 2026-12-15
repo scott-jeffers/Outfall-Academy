@@ -1,18 +1,25 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Hawaii layer. Pages are the "55-C-N" and "55-K-N" page labels.
 sources:
 - id: hi-construction-permit
-  title: HAR 11-55 Appendix C (January 29, 2024)
-  publisher: State of Hawaii
+  title: "Hawaii Administrative Rules Chapter 11-55, Appendix C: NPDES General Permit Authorizing Discharges of Storm Water Associated with Construction Activity"
+  short: Hawaii construction general permit (HAR 11-55 Appendix C)
+  publisher: Hawaii Department of Health, Clean Water Branch
   kind: regulation
   url: https://health.hawaii.gov/cwb/files/2024/01/11-55-Appendix-C-January-29-2024.pdf
+  edition: "Version dated January 29, 2024; effective ten days after filing with the lieutenant governor, for five years"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: hi-post-construction-rule
-  title: HAR 11-55 Appendix K (July 2026 proposed amendments, current text shown)
-  publisher: State of Hawaii
+- id: hi-general-permits-page
+  title: "General Permits"
+  short: Hawaii Clean Water Branch general permits page
+  publisher: Hawaii Department of Health, Clean Water Branch
+  kind: web_page
+  url: https://health.hawaii.gov/cwb/clean-water-branch-home-page/general-permits/
+  retrieved: '2026-12-15'
+- id: hi-ms4-permit-notice
+  title: "HAR 11-55 Appendix K (small MS4 general permit), proposed amendments and fact sheet, public notice July 20, 2026"
+  short: Hawaii small MS4 general permit (Appendix K) public notice
+  publisher: Hawaii Department of Health, Clean Water Branch
   kind: regulation
   url: https://health.hawaii.gov/cwb/files/2026/07/20260720-Public-Notice-Appendix-K-and-Fact-Sheet.pdf
+  edition: "Proposed amendments shown against the 2022 Appendix K; public notice July 2026"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

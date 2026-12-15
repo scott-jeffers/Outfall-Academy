@@ -1,22 +1,18 @@
 id: wy-stormwater-credentials
-title: Wyoming stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Wyoming, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Wyoming stormwater permits, credentials and deadlines
+summary: How Wyoming's large construction general permit (WYR10-0000) works, who may inspect, and what the small MS4 permit (WYR04-0000) asks of city construction programs.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Wyoming, and for which roles.
-- Identify the credentials Wyoming accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe application, inspection, stabilization, sediment cleanup and termination rules under WYR10-0000.
+  - Name where Wyoming's construction permit differs from EPA's 2022 CGP.
+  - State Wyoming's qualified person standard for inspectors.
+  - Describe the MS4 construction program and reporting duties under WYR04-0000.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: The large CGP reached its expiration date August 1, 2025 and is continued under Part 3.10.8; no renewal was found on 2026-12-15. The only small MS4 permit DEQ posts is the 2008 permit (expiration date September 30, 2013); confirm the current MS4 permit with WDEQ. The small construction general permit (1 to under 5 acres) is mentioned only from DEQ's page.

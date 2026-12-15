@@ -101,10 +101,19 @@ def test_pages_courses_lessons_and_quiz(tmp_path):
         assert "Sources" in t, f"{p} has no sources"
         for bad in ("SWMM 3.0", "Third Edition SWMM", "Stormwater Management Manual (SWMM)"):
             assert bad not in t
-    # placeholders are listed but get no lessons
+
+
+def test_pages_stub_course_is_listed_without_lessons(tmp_path):
+    # Every course is written now, so turn one back into a placeholder in a copy of the repo.
+    from outfall.academy import load_site_config, write_academy
+    from test_scaffold import _copy_repo, _national_stub
+
+    root = _copy_repo(tmp_path)
+    stub_id = _national_stub(root)
+    out = tmp_path / "site"
+    write_academy(out, Library(root), load_site_config())
     catalog = (out / "courses" / "index.html").read_text()
     assert 'data-status="stub"' in catalog
-    stub_id = next(mid for mid, m in Library(REPO).modules().items() if m.meta["review"]["status"] == "stub")
     stub_dir = out / "courses" / stub_id
     assert "in development" in (stub_dir / "index.html").read_text()
     assert [p.name for p in stub_dir.iterdir()] == ["index.html"]
