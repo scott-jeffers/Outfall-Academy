@@ -1,0 +1,36 @@
+passing_score: 80
+questions:
+  - id: squint-validity
+    type: single
+    prompt: How long is the SQuInT certificate valid?
+    choices: ["One year", "Three years", "Five years", "For life"]
+    answer: 2
+    explanation: The Stormwater Qualified Inspector Certificate is valid for five years.
+    source: {id: fl-squint-program}
+  - id: squint-report
+    type: single
+    prompt: Within how many days must the inspector submit an ERP stormwater system inspection report to the agency?
+    choices: ["7", "14", "30", "90"]
+    answer: 2
+    explanation: The inspector submits a report describing and certifying the results within 30 days of the inspection.
+    source: {id: fl-erp-ah-vol1, section: "12.5(a)"}
+  - id: squint-routes
+    type: multiple
+    prompt: Which can make someone a qualified inspector under Applicant's Handbook 12.5(c)? Choose all that apply.
+    choices: ["Being a registered professional", "Inspecting under documented supervision of a registered professional", "Completing qualifying training within the past five years", "Owning the property"]
+    answer: [0, 1, 2]
+    explanation: The rule accepts a registered professional, documented supervision by one, or qualifying training within five years.
+    source: {id: fl-erp-ah-vol1, section: "12.5(c)"}
+  - id: squint-ms4
+    type: true_false
+    prompt: An MS4 entity inspects its own ERP-permitted stormwater systems under its MS4 permit requirements rather than under Section 12.5(a).
+    answer: true
+    explanation: Section 12.5(b) has MS4 entities inspect and report under their MS4 permit and associated procedures.
+    source: {id: fl-erp-ah-vol1, section: "12.5(b)"}
+  - id: squint-effective
+    type: single
+    prompt: When did Florida's revised stormwater rule take effect?
+    choices: ["January 1, 2024", "June 28, 2024", "June 28, 2025", "December 28, 2025"]
+    answer: 1
+    explanation: The rule took effect on June 28, 2024, when SB 7040 was signed into law.
+    source: {id: fl-erp-stormwater-faq}

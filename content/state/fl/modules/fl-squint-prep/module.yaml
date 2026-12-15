@@ -1,23 +1,18 @@
 id: fl-squint-prep
-title: 'Stormwater Qualified Inspector Training (SQuInT): exam prep'
-summary: 'Preparation for Stormwater Qualified Inspector Training (SQuInT), issued by University of Florida
-  IFAS. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- field_crew
-prepares_for:
-- fl-squint
+title: "Stormwater Qualified Inspector Training (SQuInT): prep"
+summary: Prepare for UF/IFAS's SQuInT course and exam, built for Florida's 2024 rule requiring qualified inspectors for permitted stormwater systems.
+audiences: [inspector, municipal_staff, program_manager, field_crew]
+prepares_for: [fl-squint]
+prerequisites: [fl-stormwater-credentials]
 objectives:
-- Explain who issues Stormwater Qualified Inspector Training (SQuInT), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Explain when Florida requires a qualified inspector for permitted stormwater systems and the ways to qualify.
+  - Describe the five training topics the rule requires and how SQuInT delivers them.
+  - Plan inspections and reports to meet Applicant's Handbook Section 12.5.
+lessons: [about-the-credential, what-the-rule-requires, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; UF/IFAS issues the SQuInT certificate.

@@ -1,0 +1,50 @@
+passing_score: 80
+questions:
+  - id: nc-trigger
+    type: single
+    prompt: What rain event triggers an NCG01 inspection within 24 hours?
+    choices: ["0.25 inches", "0.5 inches", "1.0 inch in 24 hours", "Any rain"]
+    answer: 2
+    explanation: Table 4 requires inspections at least every 7 calendar days and within 24 hours of a rain event of 1.0 inch or more in 24 hours.
+    source: {id: nc-construction-site-inspectors-rule, section: "Part III Section A, Table 4", pages: "19"}
+  - id: nc-gauge
+    type: single
+    prompt: How often must the on-site rain gauge be read under NCG01?
+    choices: ["Daily during business hours", "Weekly", "Only after storms", "Monthly"]
+    answer: 0
+    explanation: The rain gauge is inspected daily and daily rainfall recorded, with zero for dry days.
+    source: {id: nc-construction-site-inspectors-rule, section: "Part III Section A, Table 4", pages: "19"}
+  - id: nc-steep
+    type: single
+    prompt: How soon must a 60-foot-long slope steeper than 3:1 be stabilized after land disturbance stops?
+    choices: ["7 days", "14 days", "21 days", "90 days"]
+    answer: 0
+    explanation: Slopes steeper than 3:1 must be stabilized within 7 days; the 14-day allowance applies only to short slopes of 10 feet or less.
+    source: {id: nc-construction-site-inspectors-rule, section: "Part II Section E, Table 3", pages: "14"}
+  - id: nc-permanent
+    type: single
+    prompt: What is the longest temporary stabilization can stay before conversion to permanent stabilization?
+    choices: ["30 days", "60 days", "90 days after the last land-disturbing activity", "One year"]
+    answer: 2
+    explanation: Temporary stabilization must be converted to permanent within 90 calendar days after the last land-disturbing activity.
+    source: {id: nc-construction-site-inspectors-rule, section: "Part II Section E.2", pages: "14"}
+  - id: nc-start
+    type: true_false
+    prompt: Under NCG01, a project may start land disturbance as soon as the e-NOI is submitted.
+    answer: false
+    explanation: Construction starts after receipt of the Certificate of Coverage.
+    source: {id: nc-construction-site-inspectors-rule, section: "Part I, step 4", pages: "5"}
+  - id: nc-sediment-report
+    type: single
+    prompt: Visible sediment reaches a stream. When is the oral or electronic notice due to the regional office?
+    choices: ["Within 24 hours", "Within 7 days", "With the annual report", "Only if asked"]
+    answer: 0
+    explanation: Table 6 requires notice within 24 hours and a written report within 7 calendar days.
+    source: {id: nc-construction-site-inspectors-rule, section: "Part III Section C, Table 6", pages: "22"}
+  - id: nc-audit
+    type: single
+    prompt: What share of MS4 permittees does NCDEQ audit each year?
+    choices: ["5 percent", "10 percent", "20 percent", "All of them"]
+    answer: 2
+    explanation: DEQ audits 20 percent of MS4 permittees each year.
+    source: {id: nc-ms4-program}

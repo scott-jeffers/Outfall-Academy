@@ -1,22 +1,17 @@
 id: nc-stormwater-credentials
-title: North Carolina stormwater credentials
-summary: 'Who must hold a stormwater credential or training in North Carolina, for which roles, and how
-  to get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: North Carolina stormwater permits, credentials and deadlines
+summary: How North Carolina's construction general permit works alongside the Sedimentation Pollution Control Act, what MS4 programs and SCM owners must do, who may inspect, and where North Carolina differs from EPA's CGP.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in North Carolina, and for which roles.
-- Identify the credentials North Carolina accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NCG010000, its self-inspection table and its ground stabilization timeframes.
+  - Name where North Carolina's construction permit differs from EPA's 2022 CGP.
+  - Explain who may inspect construction sites and permanent SCMs in North Carolina, including local certification rules.
+  - Plan around North Carolina's key permit and reporting deadlines.
+lessons: [construction-permit-at-a-glance, who-may-inspect, ms4-program-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

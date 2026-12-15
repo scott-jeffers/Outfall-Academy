@@ -1,0 +1,48 @@
+passing_score: 80
+questions:
+  - id: qsd-prereq
+    type: single
+    prompt: Which of these is an accepted QSD prerequisite under the California CGP?
+    choices: [CESSWI, CPESC, CESSWI-IT, A four-year construction management degree]
+    answer: 1
+    explanation: QSD prerequisites include CPESC, CPSWQ, a California landscape architect registration, a professional hydrologist registration, or an approved course. CESSWI and the construction management degree are QSP prerequisites.
+    source: {id: ca-construction-permit, section: "V.F.4", pages: "40"}
+  - id: qsd-seasonal
+    type: single
+    prompt: When must the QSD make the two seasonal site visits each year?
+    choices:
+      - Once in spring and once in summer
+      - Once August through October and once January through March
+      - Within 72 hours of each forecast storm
+      - Only before the Notice of Termination
+    answer: 1
+    explanation: Section V.C.4.c requires visits twice annually, once August through October and once January through March.
+    source: {id: ca-construction-permit, section: "V.C.4", pages: "37"}
+  - id: qsd-exceedance
+    type: single
+    prompt: How soon after a numeric action level exceedance must the QSD visit the site?
+    choices: [24 hours, 72 hours, 14 calendar days, 30 days]
+    answer: 2
+    explanation: The QSD inspects within 14 calendar days after a numeric action level exceedance.
+    source: {id: ca-construction-permit, section: "V.C.4.d", pages: "37"}
+  - id: qsd-exam-length
+    type: single
+    prompt: How long is CASQA's QSD exam, and what score passes?
+    choices: ["Two hours; 75 percent", "One hour; 70 percent", "Three hours; 80 percent", "Untimed; 70 percent"]
+    answer: 1
+    explanation: CASQA lists a timed one-hour QSD exam with a passing score of 70 percent.
+    source: {id: casqa-qsd-qsp-overview}
+  - id: qsd-ce
+    type: single
+    prompt: How much continuing education must a CASQA-registered QSD complete?
+    choices: [None, 6 hours every year, 12 hours every three years, 4 hours every two years]
+    answer: 1
+    explanation: QSDs and QSPs registered through CASQA complete 6 hours of continuing education annually and renew every two years.
+    source: {id: ca-construction-permit, section: "V.F.6", pages: "40-41"}
+  - id: qsd-amendment-upload
+    type: single
+    prompt: Within how many days must SWPPP changes be uploaded to SMARTS?
+    choices: ["7", "14", "30", "90"]
+    answer: 2
+    explanation: SWPPP changes or amendments are uploaded through SMARTS within 30 calendar days.
+    source: {id: ca-construction-permit, section: "V.A.2", pages: "36"}

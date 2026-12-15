@@ -1,0 +1,37 @@
+passing_score: 80
+questions:
+  - id: fsesci-pass
+    type: single
+    prompt: What score must you make on the FSESCI exam to get the DEP qualification certificate?
+    choices: ["60 percent", "70 percent", "75 percent", "80 percent"]
+    answer: 1
+    explanation: A minimum passing grade of 70 percent is required.
+    source: {id: fl-fsesci-program}
+  - id: fsesci-tiers
+    type: single
+    prompt: Which FSESCI manual tier is written for BMP inspectors?
+    choices: ["Tier I", "Tier II", "Tier III", "There is only one manual"]
+    answer: 1
+    explanation: Tier I serves BMP installers; Tier II covers regulations, inspection forms and enforcement for inspectors, and Tier I is its prerequisite.
+    source: {id: fl-fsesci-training-page}
+  - id: fsesci-class-length
+    type: single
+    prompt: How long is the FSESCI inspector training class?
+    choices: ["Half a day", "One day", "Two days", "One week"]
+    answer: 2
+    explanation: The program is a two-day class following the Tier I and Tier II manual, ending in a proctored exam of about one hour.
+    source: {id: fl-fsesci-program}
+  - id: fsesci-report
+    type: multiple
+    prompt: Which items must a Florida CGP inspection report include? Choose all that apply.
+    choices: ["Rainfall data", "Name and qualifications of the inspector", "The operator's tax ID number", "Corrective actions taken since the last inspection"]
+    answer: [0, 1, 3]
+    explanation: Part 6.3 lists scope, inspector names and qualifications, dates, rainfall data, observations, corrective actions, noncompliance and signatures.
+    source: {id: fl-construction-permit, section: "Part 6.3", pages: "14"}
+  - id: fsesci-not
+    type: single
+    prompt: When must a Florida operator file the Notice of Termination?
+    choices: ["Within 24 hours of the last inspection", "Within 14 calendar days after final stabilization", "Within 30 days after occupancy", "Only when the five-year coverage ends"]
+    answer: 1
+    explanation: The NOT is due within 14 calendar days after the site achieves final stabilization or discharges are covered by another permit.
+    source: {id: fl-construction-permit, section: "Part 7.1", pages: "16"}

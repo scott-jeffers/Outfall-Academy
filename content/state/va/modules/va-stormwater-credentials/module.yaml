@@ -1,23 +1,17 @@
 id: va-stormwater-credentials
-title: Virginia stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Virginia, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- contractor
-- inspector
-- field_crew
+title: Virginia stormwater permits, credentials and deadlines
+summary: How Virginia's construction general permit and small MS4 permit work, who must hold a DEQ certification or the Responsible Land Disturber certificate, and where Virginia goes further than EPA's CGP.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Virginia, and for which roles.
-- Identify the credentials Virginia accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- responsible-person-on-site
-- agency-program-staff
-- post-construction-inspectors
-version: 0.0.0
+  - Describe Virginia's construction general permit (VAR10), its inspection schedule and its repair and reporting clocks.
+  - Name where Virginia's construction permit differs from EPA's 2022 CGP.
+  - Match each role to the Virginia credential it needs, from qualified personnel and the RLD to DEQ program certifications.
+  - Describe the small MS4 permit's training, screening and reporting duties and plan around Virginia's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

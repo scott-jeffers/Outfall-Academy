@@ -1,25 +1,18 @@
 id: nc-scm-im-prep
-title: 'Stormwater Control Measure (SCM) Inspection and Maintenance Certification: exam prep'
-summary: 'Preparation for Stormwater Control Measure (SCM) Inspection and Maintenance Certification, issued
-  by NC State University Cooperative Extension. Placeholder: the exam outline, study plan and practice
-  questions are still to be written.'
-audiences:
-- inspector
-- field_crew
-prepares_for:
-- nc-scm-im
+title: "Stormwater Control Measure (SCM) Inspection and Maintenance Certification: prep"
+summary: Prepare for NC State's SCM Inspection and Maintenance Certification workshop and exam, with the North Carolina SCM rules and local inspection requirements it supports.
+audiences: [inspector, field_crew, municipal_staff, engineer, program_manager]
+prepares_for: [nc-scm-im]
+prerequisites: [nc-stormwater-credentials]
 objectives:
-- Explain who issues Stormwater Control Measure (SCM) Inspection and Maintenance Certification, who needs
-  it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Explain how NC State's SCM certification works, what it costs and how it is renewed.
+  - Describe the SCM types the workshop covers and the state O&M rules behind annual inspections.
+  - Plan the exam and recertification so a local inspection requirement is never missed.
+lessons: [about-the-credential, what-the-exam-covers, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; NC State University Cooperative Extension awards the certification.

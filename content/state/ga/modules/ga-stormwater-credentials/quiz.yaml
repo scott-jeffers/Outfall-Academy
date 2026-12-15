@@ -1,0 +1,54 @@
+passing_score: 80
+questions:
+  - id: ga-daily
+    type: single
+    prompt: What must certified personnel inspect every day construction happens on a Georgia primary permittee's site?
+    choices:
+      - "All BMPs on the site"
+      - "Petroleum storage and handling areas, and site entrances and exits"
+      - "Only the sediment basins"
+      - "Nothing daily; inspections are weekly"
+    answer: 1
+    explanation: Part IV.D.4.a(1) requires daily inspection of petroleum areas for spills and leaks and of entrances and exits for tracking.
+    source: {id: ga-construction-permit, section: "Part IV.D.4.a(1)", pages: "33"}
+  - id: ga-storm
+    type: single
+    prompt: What storm triggers a Georgia inspection within 24 hours?
+    choices: ["0.25 inches", "0.5 inches", "1 inch", "Any measurable rain"]
+    answer: 1
+    explanation: Certified personnel inspect within 24 hours of the end of a storm of 0.5 inches or more.
+    source: {id: ga-construction-permit, section: "Part IV.D.4.a(3)", pages: "34"}
+  - id: ga-level-ib
+    type: single
+    prompt: Which GSWCC level is designed for regulatory inspectors?
+    choices: ["Level IA Fundamentals", "Level IB Advanced Fundamentals", "Level II Introduction to Design", "Subcontractor Awareness"]
+    answer: 1
+    explanation: Level IB trains regulatory enforcement inspectors and contract inspectors doing regulatory work.
+    source: {id: ga-gswcc-level-ib}
+  - id: ga-ce
+    type: single
+    prompt: How much continuing education does a GSWCC-certified person need?
+    choices: ["None", "Four hours every three years", "Eight hours every year", "Six hours every two years"]
+    answer: 1
+    explanation: State law requires at least four hours of approved continuing education every three years.
+    source: {id: ga-gswcc-recertification}
+  - id: ga-repair
+    type: single
+    prompt: A Georgia BMP failure needs only repair, not a new BMP. How long does the permittee have?
+    choices: ["24 hours", "Two business days", "Seven days", "Fourteen days"]
+    answer: 1
+    explanation: Repairs that don't need a new or replacement BMP must be made within two business days of discovery.
+    source: {id: ga-construction-permit, section: "Part III.D.6.a", pages: "21"}
+  - id: ga-ms4-report
+    type: single
+    prompt: When is a Georgia Phase II MS4 annual report due?
+    choices: ["February 15", "March 31", "September 30", "October 15"]
+    answer: 0
+    explanation: The report covers January 1 to December 31 and is due by February 15.
+    source: {id: ga-post-construction-rule, section: "Part 5.1", pages: "52"}
+  - id: ga-acres
+    type: true_false
+    prompt: A Georgia permittee may disturb 75 acres at once without written authorization from the EPD District Office.
+    answer: false
+    explanation: Plans must limit disturbance to less than 50 acres at any one time per permittee without prior written authorization.
+    source: {id: ga-construction-permit, section: "Part IV.D.3", pages: "30"}

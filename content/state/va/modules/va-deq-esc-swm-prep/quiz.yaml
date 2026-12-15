@@ -1,0 +1,45 @@
+passing_score: 80
+questions:
+  - id: va-deq-count
+    type: single
+    prompt: How many certification classifications does 9VAC25-875-400 A list?
+    choices: ["4", "8", "12", "16"]
+    answer: 2
+    explanation: Four roles (program administrator, inspector, plan reviewer, combined administrator) in each of ESC, SWM and dual.
+    source: {id: va-deq-esc-swm-program, section: "9VAC25-875-400 A"}
+  - id: va-deq-experience
+    type: single
+    prompt: On the experience path, how many hours of experience come before the DEQ exam?
+    choices: ["200", "400", "800", "2,000"]
+    answer: 2
+    explanation: 9VAC25-875-410 A 1 requires 800 hours of experience and a passing exam score.
+    source: {id: va-agency-program-staff-rule, section: "9VAC25-875-410 A 1"}
+  - id: va-deq-window
+    type: single
+    prompt: After finishing DEQ-approved training, how long does a candidate have to pass the exam?
+    choices: ["90 days", "Six months", "One year", "Three years"]
+    answer: 2
+    explanation: 9VAC25-875-410 A 2 requires a passing score within one year of completing the training.
+    source: {id: va-agency-program-staff-rule, section: "9VAC25-875-410 A 2"}
+  - id: va-deq-pe
+    type: single
+    prompt: A licensed professional engineer is employed as a plan reviewer for an ESC program. What do they need?
+    choices:
+      - "A DEQ ESC plan reviewer certification"
+      - "Nothing more; the license qualifies them as a certified ESC plan reviewer"
+      - "A Responsible Land Disturber certificate"
+      - "The dual combined administrator certification"
+    answer: 1
+    explanation: 9VAC25-875-400 D treats licensed PEs and the other listed professionals as certified ESC plan reviewers.
+    source: {id: va-deq-esc-swm-program, section: "9VAC25-875-400 D"}
+  - id: va-deq-recert
+    type: multiple
+    prompt: Which of these are ways to recertify before a DEQ certification expires? Select all that apply.
+    choices:
+      - "Continuing education contact hours plus the fee"
+      - "Passing the recertification exam"
+      - "Completing DEQ-approved training plus the fee"
+      - "Working 800 more hours"
+    answer: [0, 1, 2]
+    explanation: 9VAC25-875-410 C lists contact hours, professional registration, approved training (each with a fee), or the recertification exam.
+    source: {id: va-agency-program-staff-rule, section: "9VAC25-875-410 C"}

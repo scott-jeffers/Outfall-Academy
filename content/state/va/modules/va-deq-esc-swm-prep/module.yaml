@@ -1,26 +1,18 @@
 id: va-deq-esc-swm-prep
-title: 'Erosion and Stormwater Management program certifications (administrator, plan reviewer, inspector):
-  exam prep'
-summary: 'Preparation for Erosion and Stormwater Management program certifications (administrator, plan
-  reviewer, inspector), issued by Virginia DEQ. Placeholder: the exam outline, study plan and practice
-  questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- va-deq-esc-swm
+title: "Virginia DEQ erosion and stormwater certifications (administrator, plan reviewer, inspector): prep"
+summary: Prepare for the DEQ certifications Virginia requires of local erosion and stormwater program staff, from choosing the right classification to recertifying every three years.
+audiences: [municipal_staff, inspector, plan_reviewer, program_manager]
+prepares_for: [va-deq-esc-swm]
+prerequisites: [va-stormwater-credentials]
 objectives:
-- Explain who issues Erosion and Stormwater Management program certifications (administrator, plan reviewer,
-  inspector), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Pick the DEQ classification that matches a job, including the dual (ESC plus SWM) options.
+  - Choose between the experience path and the training path to the exam, and know the one-year limit.
+  - Plan recertification and know when a professional license counts.
+lessons: [about-the-credential, choosing-your-classification, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; Virginia DEQ issues the certifications. Exam length, passing score and fees were not readable from DEQ's site on 2026-12-15 and need a manual check.

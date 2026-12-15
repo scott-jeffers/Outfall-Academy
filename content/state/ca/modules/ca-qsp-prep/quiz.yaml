@@ -1,0 +1,43 @@
+passing_score: 80
+questions:
+  - id: qsp-prereq
+    type: single
+    prompt: Which of these is an accepted QSP prerequisite?
+    choices: [CESSWI-IT, CISEC, A California driver's license, OSHA 10-hour card]
+    answer: 1
+    explanation: QSP prerequisites include CESSWI, CISEC, a qualifying construction management degree or an approved course. In-training statuses don't count.
+    source: {id: ca-construction-permit, section: "V.F.5", pages: "40"}
+  - id: qsp-monthly
+    type: single
+    prompt: How often must the QSP personally inspect the site, at a minimum?
+    choices: [Every day, Once every calendar month, Once a year, Only after storms]
+    answer: 1
+    explanation: The QSP performs on-site visual inspections at least once every calendar month, plus the event-based inspections.
+    source: {id: ca-construction-permit, section: "V.D.2", pages: "37"}
+  - id: qsp-prestorm
+    type: single
+    prompt: When must the pre-storm inspection happen if no extended forecast is available?
+    choices: [Within 24 hours before the event, Within 72 hours before the event, Within 96 hours after the event, The morning it starts raining]
+    answer: 1
+    explanation: The QSP inspects within 72 hours before a forecast Qualifying Precipitation Event, or up to 120 hours ahead with an extended forecast.
+    source: {id: ca-cgp-attachment-d, section: "III.C.3", pages: "D-9"}
+  - id: qsp-delegate-report
+    type: single
+    prompt: How quickly must a delegate report a problem needing corrective action back to the QSP?
+    choices: [Within 24 hours, Within 72 hours, Within 7 days, At the next monthly inspection]
+    answer: 0
+    explanation: Delegates need a system to record and report issues back to the QSP within 24 hours of when corrective action is needed.
+    source: {id: ca-construction-permit, section: "V.E.2.c", pages: "39"}
+  - id: qsp-ph
+    type: single
+    prompt: Which field pH reading is a numeric action level exceedance at a Risk Level 2 site?
+    choices: ["7.20", "6.80", "8.62", "8.10"]
+    answer: 2
+    explanation: The pH action level is a range of 6.5 to 8.5; 8.62 is above the upper value.
+    source: {id: ca-construction-permit, section: "IV.C.3.c", pages: "26"}
+  - id: qsp-post-storm
+    type: true_false
+    prompt: A post-storm inspection is due within 96 hours after a Qualifying Precipitation Event that dropped 0.5 inches or more on the site's rain gauge.
+    answer: true
+    explanation: Attachment D III.C.5 requires post-event inspections within 96 hours when 0.5 inches or more is measured on site.
+    source: {id: ca-cgp-attachment-d, section: "III.C.5", pages: "D-10"}

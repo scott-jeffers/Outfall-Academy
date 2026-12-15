@@ -1,23 +1,18 @@
 id: ca-qsp-prep
-title: 'Qualified SWPPP Practitioner (QSP): exam prep'
-summary: 'Preparation for Qualified SWPPP Practitioner (QSP), issued by CASQA Trainers of Record. Placeholder:
-  the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- ca-qsp
+title: "Qualified SWPPP Practitioner (QSP): exam prep"
+summary: Prepare for California's Qualified SWPPP Practitioner qualification through CASQA, with the QSP's permit duties the course and exam are built on.
+audiences: [inspector, contractor, field_crew, municipal_staff]
+prepares_for: [ca-qsp]
+prerequisites: [ca-stormwater-credentials]
 objectives:
-- Explain who issues Qualified SWPPP Practitioner (QSP), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Explain who qualifies as a QSP, the prerequisites, and how CASQA's steps, exam and renewal work.
+  - Describe the QSP's duties under Order 2022-0057-DWQ, from inspections and sampling to managing trained delegates.
+  - Find answers in the permit quickly, since the CGP is an allowed exam aid.
+lessons: [about-the-credential, what-the-qsp-does, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; CASQA administers the QSP qualification and the State Water Board sets its rules.

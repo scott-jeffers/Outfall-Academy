@@ -1,0 +1,54 @@
+passing_score: 80
+questions:
+  - id: ca-cgp-expiry
+    type: single
+    prompt: When does California's current Construction General Permit (Order 2022-0057-DWQ) expire?
+    choices: ["August 31, 2026", "August 31, 2028", "September 1, 2030", "It never expires"]
+    answer: 1
+    explanation: The order took effect September 1, 2023 and expires August 31, 2028.
+    source: {id: ca-construction-permit, section: "Cover page", pages: "i"}
+  - id: ca-qpe
+    type: single
+    prompt: What forecast makes a Qualifying Precipitation Event under the California CGP?
+    choices:
+      - Any chance of rain within 72 hours
+      - A 50 percent or greater chance of 0.5 inches or more in 24 hours
+      - 0.25 inches measured on site
+      - A 30 percent chance of 1 inch in 48 hours
+    answer: 1
+    explanation: A Qualifying Precipitation Event is a forecast of a 50 percent or greater probability of 0.5 inches or more in 24 hours.
+    source: {id: ca-cgp-attachment-b, section: "Qualifying Precipitation Event", pages: "B-11"}
+  - id: ca-swppp-author
+    type: single
+    prompt: Who must develop the SWPPP and its amendments for a California CGP site?
+    choices: [Any QSP delegate, A Qualified SWPPP Developer (QSD), The general contractor's superintendent, The Regional Water Board]
+    answer: 1
+    explanation: The discharger must ensure the SWPPP and any required amendments are developed by a QSD.
+    source: {id: ca-construction-permit, section: "V.A.2", pages: "36"}
+  - id: ca-delegate-limit
+    type: true_false
+    prompt: A trained QSP delegate may perform the QSP's required pre-storm inspection.
+    answer: false
+    explanation: Delegates cannot perform the inspections the permit assigns to the QSD (V.C.4) or the QSP (V.D.2).
+    source: {id: ca-construction-permit, section: "V.E.3", pages: "39"}
+  - id: ca-nal-turbidity
+    type: single
+    prompt: For a Risk Level 2 site, what turbidity reading is a numeric action level exceedance?
+    choices: [Over 25 NTU, Over 100 NTU, Over 250 NTU, Over 500 NTU]
+    answer: 2
+    explanation: The turbidity numeric action level is 250 NTU.
+    source: {id: ca-construction-permit, section: "IV.C.3.d", pages: "26"}
+  - id: ca-ms4-plan-reviewer
+    type: single
+    prompt: Under California's Small MS4 permit, what credential do erosion and sediment control plan reviewers need?
+    choices: ["CESSWI", "QSD, or a QSD on staff supervising plan review", "No credential", "A California PE license only"]
+    answer: 1
+    explanation: Plan reviewers and permitting staff must be certified as a QSD, or a designated person on staff must hold the QSD credential.
+    source: {id: ca-post-construction-rule, section: "E.7.b.2 (a)", pages: "28"}
+  - id: ca-ms4-report
+    type: single
+    prompt: When is the California Small MS4 annual report due?
+    choices: [March 31, September 1, October 15, December 31]
+    answer: 2
+    explanation: By October 15 each year, permittees submit a summary and certify compliance in SMARTS.
+    source: {id: ca-post-construction-rule, section: "E.16.a", pages: "74"}

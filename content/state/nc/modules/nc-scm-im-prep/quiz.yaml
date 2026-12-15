@@ -1,0 +1,36 @@
+passing_score: 80
+questions:
+  - id: scm-pass
+    type: single
+    prompt: What score is needed on NC State's SCM inspection and maintenance exam?
+    choices: ["70 percent", "75 percent", "80 percent", "90 percent"]
+    answer: 2
+    explanation: Attendees must score at least 80 percent on the exam.
+    source: {id: nc-scm-im-program}
+  - id: scm-recert
+    type: single
+    prompt: How do you renew a current SCM certification?
+    choices: ["Retake the full exam", "Attend a 5-hour Update workshop or walking tour", "Pay a fee only", "It never expires"]
+    answer: 1
+    explanation: Certified professionals renew through Update workshops or walking tours, with no re-examination, if current or expired within two years.
+    source: {id: nc-scm-im-program}
+  - id: scm-required
+    type: true_false
+    prompt: North Carolina state rules require every SCM inspector to hold NC State's certification.
+    answer: false
+    explanation: The certification is not required by state rule; local governments set who may sign annual SCM inspections.
+    source: {id: stormwater-atlas-training, note: "North Carolina program nc-scm-im"}
+  - id: scm-om-plan
+    type: single
+    prompt: Under 15A NCAC 02H .1050, what must be true of an SCM's O&M plan?
+    choices: ["It is optional", "It is signed by the owner and notarized, and the owner keeps maintenance records", "It is filed only with the contractor", "It covers only the outlet"]
+    answer: 1
+    explanation: Item (12) requires an O&M plan for every project, covering all components, signed by the owner and notarized, with maintenance records kept.
+    source: {id: nc-post-construction-rule, section: "Item (12)"}
+  - id: scm-om-agreement
+    type: single
+    prompt: Where must an SCM's operation and maintenance agreement be recorded?
+    choices: ["With the county Register of Deeds", "With NC State", "Nowhere; it is kept on site", "With the contractor's bonding company"]
+    answer: 0
+    explanation: Item (11) requires the O&M agreement to be referenced on the final plat and recorded with the county Register of Deeds.
+    source: {id: nc-post-construction-rule, section: "Item (11)"}

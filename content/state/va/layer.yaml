@@ -1,7 +1,8 @@
 id: state/va
 name: Virginia
 kind: state
-description: Virginia permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Virginia permits and credentials: the construction general permit (VAR10, 2024), the small MS4
+  general permit (VAR04, 2023), DEQ's erosion and stormwater certifications for program staff, the
+  Responsible Land Disturber certificate, and the qualified personnel rule for CGP inspections.
+requires: [core]

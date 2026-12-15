@@ -1,20 +1,17 @@
 id: tx-stormwater-credentials
-title: Texas stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Texas, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
+title: Texas stormwater permits, credentials and deadlines
+summary: How TCEQ's Construction General Permit and Small MS4 permit work, who may inspect, the training cities owe their staff, and where Texas differs from EPA's CGP.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Texas, and for which roles.
-- Identify the credentials Texas accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-version: 0.0.0
+  - Tell small and large construction activity apart under TXR150000 and what each must post or file.
+  - Apply the Texas inspection schedule, including its 0.5-inch storm trigger.
+  - State who may inspect a Texas construction site and the annual staff training small MS4s must deliver.
+  - Plan around TCEQ's key permit dates and reporting deadlines.
+lessons: [construction-permit-at-a-glance, who-may-inspect, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

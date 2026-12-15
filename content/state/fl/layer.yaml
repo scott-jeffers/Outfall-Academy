@@ -1,7 +1,8 @@
 id: state/fl
 name: Florida
 kind: state
-description: Florida permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Florida permits and credentials: DEP's Construction Generic Permit (62-621.300(4)(a), being
+  rewritten), the Phase II MS4 Generic Permit, the 2024 statewide stormwater rule's qualified
+  inspector requirement, and the FSESCI and SQuInT programs.
+requires: [core]

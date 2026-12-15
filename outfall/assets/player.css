@@ -24,6 +24,8 @@ main { min-width: 0; max-width: 46rem; }
 .body th, .body td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; vertical-align: top; }
 .body th { background: var(--bg); }
 .body blockquote { margin: 1rem 0; padding: .6rem 1rem; border-left: 4px solid var(--brand); background: var(--bg); }
+.body .admonition { margin: 1rem 0; padding: .6rem 1rem; border: 1px solid var(--line); border-left: 6px solid #FFC845; background: #FFF6DC; }
+.body .admonition-title { font-weight: 700; margin: 0; }
 .body code { background: var(--bg); padding: 0 .25rem; border-radius: 3px; }
 .body pre { background: var(--bg); padding: .8rem; overflow-x: auto; }
 .meta { color: var(--muted); font-size: .88rem; }

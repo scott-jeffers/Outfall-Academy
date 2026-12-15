@@ -1,7 +1,8 @@
 id: state/ga
 name: Georgia
 kind: state
-description: Georgia permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Georgia permits and credentials: EPD's construction general permits (GAR100001-3, 2023), the
+  Phase II Small MS4 permit (GAG610000, 2022), and GSWCC certification (Levels IA, IB and II),
+  required by state law for everyone working on land disturbance.
+requires: [core]

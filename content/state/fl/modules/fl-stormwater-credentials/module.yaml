@@ -1,22 +1,17 @@
 id: fl-stormwater-credentials
-title: Florida stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Florida, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Florida stormwater permits, credentials and deadlines
+summary: How Florida's Construction Generic Permit and Phase II MS4 permit work, who counts as a qualified inspector during and after construction, and where Florida differs from EPA's CGP.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Florida, and for which roles.
-- Identify the credentials Florida accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe Florida's Construction Generic Permit, its inspection schedule and its seven-day deadlines.
+  - Name where Florida's construction permit differs from EPA's 2022 CGP.
+  - State who qualifies as an inspector for construction sites and for permitted stormwater systems after June 28, 2025.
+  - Plan around Florida's key permit and reporting dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, phase-ii-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
