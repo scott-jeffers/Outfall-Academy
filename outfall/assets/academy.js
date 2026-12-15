@@ -634,6 +634,26 @@
     if (q0) { sinput.value = q0; runSearch(q0); }
   }
 
+  // Requirements by state: the legend filters the tile map and the list
+  var legendBox = document.querySelector("[data-status-legend]");
+  if (legendBox) {
+    var smap = document.querySelector(".state-map"), sitems = $all(".state-grid li[data-status]");
+    var scount = document.querySelector("[data-status-count]");
+    $all("[data-status-filter]", legendBox).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var k = btn.getAttribute("data-status-filter");
+        $all("[data-status-filter]", legendBox).forEach(function (o) { o.setAttribute("aria-pressed", o === btn ? "true" : "false"); });
+        var shown = 0;
+        sitems.forEach(function (li) { li.hidden = k !== "all" && li.getAttribute("data-status") !== k; if (!li.hidden) shown++; });
+        if (smap) {
+          smap.classList.toggle("filtered", k !== "all");
+          $all(".m-tile", smap).forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-status") === k); });
+        }
+        if (scount) scount.textContent = k === "all" ? "" : "(" + shown + " shown)";
+      });
+    });
+  }
+
   // For account.js: redraw after progress from the account has been merged into this browser.
   window.OutfallAcademy = { load: load, save: save, refresh: function () { showTicks(); if (mine) renderMine(); renderLearning(); } };
 
