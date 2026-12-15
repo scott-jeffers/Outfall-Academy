@@ -1,0 +1,25 @@
+id: stabilization-deadlines
+title: "When to stabilize exposed soil under EPA's 2022 CGP"
+kind: diagram
+file: stabilization-deadlines.svg
+alt: >-
+  A timeline with three dots. Work stops in an area permanently or for 14 or more days; start
+  stabilizing immediately, no later than the end of the next business day; finish within 14 calendar
+  days if 5 acres or less is disturbed at any one time, or within 7 calendar days if more than 5 acres
+  is disturbed.
+caption: >-
+  Under EPA's 2022 Construction General Permit, stabilization starts as soon as earth-disturbing work
+  stops for good or for 14 days or more, and must be finished within 14 calendar days (5 acres or less
+  disturbed at once) or 7 calendar days (more than 5 acres). Arid areas and unforeseen circumstances
+  have their own rules, and state permits can differ.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+cites:
+  - id: epa-cgp-2022-text
+    section: "Part 2.2.14"
+    pages: "16-18"
+    note: when to start (immediately = end of next business day), 14- and 7-day deadlines, stabilization examples, arid and unforeseen-circumstance exceptions
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

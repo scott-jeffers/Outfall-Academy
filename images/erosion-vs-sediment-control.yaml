@@ -1,0 +1,28 @@
+id: erosion-vs-sediment-control
+title: "Erosion prevention first, sediment control as backup"
+kind: diagram
+file: erosion-vs-sediment-control.svg
+alt: >-
+  Two panels. Left: a grassed slope labeled erosion prevention, listing seeding, sod, mulch,
+  blankets and gravel. Right: a bare slope where a silt fence stops muddy runoff, labeled sediment
+  control, listing silt fence, filter socks and berms, gravel barriers, inlet protection, sediment
+  basins and stabilized exits.
+caption: >-
+  Erosion controls keep soil from moving; sediment controls catch soil after it moves. The examples
+  come from EPA's 2022 CGP. EPA's silt fence fact sheet calls silt fence a "last line of defense" and
+  says to consider routing sediment-laden water to a sediment basin or other primary control too.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+cites:
+  - id: epa-cgp-2022-text
+    section: "Parts 2.2.3 (footnote 21), 2.2.4, 2.2.10, 2.2.12, 2.2.14"
+    pages: "13-16"
+    note: perimeter control examples, exit stabilization, inlet protection, sediment basins, stabilization examples
+  - id: epa-bmp-menu-construction
+    section: Silt Fences
+    pages: "3"
+    note: last line of defense; consider a sediment detention pond or other primary control
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

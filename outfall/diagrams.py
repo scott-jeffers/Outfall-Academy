@@ -448,6 +448,241 @@ def ms4_permit_cycle() -> str:
                 "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: 40 CFR 122.34(a), (b), (d); 40 CFR 122.46(a)")
 
 
+# --------------------------------------------------------------------------------------------
+# 7. Stabilization deadlines (EPA 2022 CGP)
+
+
+def stabilization_deadlines() -> str:
+    id_ = "stabilization-deadlines"
+    b = [ARROW_DEFS, _title("When to stabilize exposed soil (EPA 2022 CGP)",
+                            "Where EPA is the permitting authority. Your state's permit may set different deadlines.")]
+    # timeline track
+    y = 300
+    b.append(f'<path d="M80 {y} H1120" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>')
+    pts = [(140, "Work stops", ["Permanently, or for", "14 or more days"], SOIL),
+           (470, "Start", ["Immediately: no later", "than the end of the", "next business day"], SUN),
+           (900, "Finish", ["14 or 7 calendar days", "after you start", "(see the two cases below)"], LEAF)]
+    for x, head, lines, col in pts:
+        b.append(f'<circle cx="{x}" cy="{y}" r="30" fill="{col}" stroke="{INK}" stroke-width="4"/>')
+        b.append(_t(x, y - 52, head, 26, 800, INK, "middle"))
+        b.append(_lines(x, y + 66, lines, 18, 600, INK, "middle"))
+    b.append(_arrow(f"M180 {y - 4} H420"))
+    b.append(_arrow(f"M510 {y - 4} H850"))
+    b.append(rainy_g(1100, 196, 1.0, "curious"))
+    # two cases
+    cases = [("5 acres or less disturbed at any one time", "Finish within 14 calendar days", "#DDF3E8"),
+             ("More than 5 acres disturbed at any one time", "Finish within 7 calendar days", "#FFE3DC")]
+    for i, (h, d, col) in enumerate(cases):
+        x = 40 + i * 570
+        b.append(f'<rect x="{x}" y="470" width="550" height="120" rx="18" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_t(x + 24, 512, h, 21, 800))
+        b.append(_t(x + 24, 556, d, 26, 800, INK, family=DISPLAY))
+    b.append(_lines(40, 630, ["Stabilization means seeding protected by erosion controls until vegetation is established, sodding,",
+                              "mulching, erosion control blankets, hydromulch or gravel. Exceptions apply in arid, semi-arid and drought",
+                              "areas and for unforeseen circumstances; check Part 2.2.14."], 17, 500, MUTED))
+    return _doc(id_, "When to stabilize exposed soil (EPA 2022 CGP)",
+                "A timeline. When work stops in an area permanently or for 14 or more days, start stabilizing immediately, "
+                "meaning no later than the end of the next business day. Finish within 14 calendar days if 5 acres or less is "
+                "disturbed at any one time, or within 7 calendar days if more than 5 acres is disturbed at once.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA 2022 CGP Part 2.2.14, pp. 16-18")
+
+
+# --------------------------------------------------------------------------------------------
+# 8. Construction exits and track-out
+
+
+def construction_exit() -> str:
+    id_ = "construction-exit-track-out"
+    wa = lambda d: _arrow(d, WATER, 5).replace('url(#ah)', 'url(#ahw)')
+    b = [ARROW_DEFS, _title("Construction exits and track-out",
+                            "Seen from above: keep mud on the site, and clean up what gets out the same day")]
+    # site area
+    b.append(f'<rect x="40" y="130" width="560" height="440" rx="18" fill="{SOIL}" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(70, 170, "Construction site", 22, 800))
+    # perimeter control along the site edge except the exit
+    b.append(f'<path d="M600 160 V330 M600 450 V540" stroke="#2F3A46" stroke-width="8" stroke-dasharray="16 8"/>')
+    # stabilized exit pad
+    b.append(f'<rect x="420" y="330" width="180" height="120" fill="#B9C2CC" stroke="{INK}" stroke-width="3"/>')
+    for i in range(36):
+        cx, cy = 432 + (i % 9) * 19, 344 + (i // 9) * 26
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="6" fill="#8D99A6" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(_lines(70, 486, ["Stabilized exit (gray pad):", "stone over geotextile, or turf mats"], 17, 800))
+    b.append(_arrow("M330 476 Q390 470 414 440", INK, 3))
+    # road
+    b.append(f'<rect x="600" y="130" width="140" height="440" fill="#7C8794" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M670 140 V560" stroke="{SUN}" stroke-width="5" stroke-dasharray="24 18"/>')
+    b.append(_t(670, 600, "Paved road", 18, 800, INK, "middle"))
+    # truck
+    b.append(f'<g transform="translate(470,372)"><rect x="0" y="0" width="90" height="40" rx="6" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+             f'<rect x="90" y="6" width="34" height="28" rx="5" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+             f'<circle cx="20" cy="42" r="9" fill="{INK}"/><circle cx="70" cy="42" r="9" fill="{INK}"/><circle cx="108" cy="42" r="9" fill="{INK}"/></g>')
+    # track-out smudges on road
+    for (x, y) in ((620, 392), (640, 404), (662, 388), (690, 400), (712, 394)):
+        b.append(f'<ellipse cx="{x}" cy="{y}" rx="10" ry="5" fill="{SOIL_DARK}"/>')
+    # inlet with no-hose sign
+    b.append(f'<rect x="704" y="470" width="30" height="40" fill="{INK}"/>')
+    b.append(f'<path d="M690 440 L748 528 M748 440 L690 528" stroke="{CORAL}" stroke-width="6" stroke-linecap="round"/>')
+    # rules panel
+    rx = 780
+    rules = [("1", "Use only the designated exits", ["Keep vehicles to the exit points", "you planned"]),
+             ("2", "Stabilize every exit onto pavement", ["Stone over geotextile or filter", "fabric, or turf mats"]),
+             ("3", "Add controls if mud still gets out", ["Wheel washing, rumble strips,", "rattle plates"]),
+             ("4", "Remove track-out by end of day", ["Same business day, or the next one", "if it happens on a non-business day:", "sweep, shovel or vacuum"]),
+             ("5", "Never hose or sweep it into drains", ["Not into an inlet, a drainage", "feature or a stream"])]
+    y = 150
+    for n, h, lines in rules:
+        b.append(_num(rx + 18, y + 6, n))
+        b.append(_t(rx + 48, y + 12, h, 19, 800))
+        b.append(_lines(rx + 48, y + 38, lines, 16, 500, MUTED))
+        y += 54 + len(lines) * 21
+    b.append(rainy_g(1130, 680, 1.0, "happy"))
+    return _doc(id_, "Construction exits and track-out",
+                "Plan view of a construction site beside a paved road. A truck leaves over a stabilized exit pad of stone. "
+                "Mud tracked onto the road is shown, and a storm drain inlet is crossed out to show sediment must never be hosed "
+                "or swept into it. A list gives five rules: use only designated exits; stabilize every exit onto pavement with "
+                "stone over geotextile or turf mats; add wheel washing, rumble strips or rattle plates if needed; remove "
+                "track-out by the end of the same business day (or the next business day if it happens on a non-business day) "
+                "by sweeping, shoveling or vacuuming; and never hose or sweep it into drains or waters.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA 2022 CGP Part 2.2.4, pp. 13-14")
+
+
+# --------------------------------------------------------------------------------------------
+# 9. Storm drain inlet protection
+
+
+def inlet_protection() -> str:
+    id_ = "inlet-protection"
+    b = [ARROW_DEFS, _title("Storm drain inlet protection",
+                            "Catch sediment before it enters an inlet that carries site runoff to a stream")]
+    # cross-section of a drop inlet with protection
+    b.append(f'<rect x="40" y="130" width="560" height="480" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    gy = 360
+    b.append(f'<path d="M40 {gy} H250 V610 H40 Z M350 {gy} H600 V610 H350 Z" fill="{SOIL}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<rect x="250" y="{gy}" width="100" height="{610 - gy}" fill="#AEB8C2" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<rect x="240" y="{gy - 6}" width="120" height="10" fill="{INK}"/>')
+    b.append(f'<path d="M350 520 H600" stroke="{INK}" stroke-width="26"/><path d="M350 520 H600" stroke="#AEB8C2" stroke-width="18"/>')
+    b.append(_t(470, 560, "To the stream", 17, 700, INK, "middle"))
+    # filter fabric frame around the inlet
+    b.append(f'<path d="M226 {gy} V{gy - 70} M374 {gy} V{gy - 70}" stroke="#8A5A34" stroke-width="8"/>')
+    b.append(f'<path d="M230 {gy - 66} V{gy} M370 {gy - 66} V{gy}" stroke="#2F3A46" stroke-width="5"/>')
+    # sediment and water ponding outside
+    b.append(f'<path d="M80 {gy} Q160 {gy - 26} 226 {gy - 30} V{gy} Z" fill="{SOIL_DARK}"/>')
+    b.append(f'<path d="M110 {gy - 16} Q170 {gy - 50} 226 {gy - 56} V{gy - 30} Q160 {gy - 26} 110 {gy - 16} Z" fill="{BROWN_WATER}" opacity="0.85"/>')
+    b.append(_arrow(f"M70 {gy - 70} Q140 {gy - 90} 200 {gy - 70}", WATER, 5).replace('url(#ah)', 'url(#ahw)'))
+    b.append(_arrow(f"M300 {gy - 40} V{gy + 60}", WATER, 5).replace('url(#ah)', 'url(#ahw)'))
+    b.append(_lines(70, 190, ["Muddy runoff ponds against the", "filter; cleaner water drops in"], 18, 700))
+    b.append(_t(300, gy - 84, "Filter around the inlet", 17, 800, INK, "middle"))
+    b.append(rainy_g(520, 220, 1.1, "curious"))
+    # rules
+    rx = 640
+    rules = [("Install it", ["On every storm drain inlet that carries", "runoff from your site to a stream, if", "you have authority to access it"]),
+             ("Unless it's already treated", ["Not needed for inlets that drain to a", "sediment basin, sediment trap or", "similarly effective control"]),
+             ("Keep it working", ["Clean it, or remove and replace it, as", "sediment builds up, the filter clogs or", "performance drops"]),
+             ("Clear sediment beside it", ["By the end of the same business day,", "or the next business day if same-day", "removal isn't feasible"])]
+    y = 150
+    for i, (h, lines) in enumerate(rules):
+        b.append(f'<rect x="{rx}" y="{y}" width="520" height="{40 + len(lines) * 22}" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+        b.append(_num(rx + 4, y + 4, i + 1))
+        b.append(_t(rx + 34, y + 30, h, 20, 800))
+        b.append(_lines(rx + 34, y + 56, lines, 16, 500, MUTED))
+        y += 60 + len(lines) * 22
+    return _doc(id_, "Storm drain inlet protection",
+                "Cross-section of a storm drain inlet with a filter fence around it. Muddy runoff ponds against the filter and "
+                "drops its sediment; cleaner water enters the inlet and travels by pipe to a stream. Four rules: install "
+                "protection on every inlet that carries site runoff to a receiving water if you have authority to access it; it "
+                "is not needed for inlets that drain to a sediment basin, trap or similar control; clean or replace it as "
+                "sediment builds up or it clogs; remove sediment beside it by the end of the same business day, or the next "
+                "business day if same-day removal is not feasible.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA 2022 CGP Part 2.2.10, p. 15")
+
+
+# --------------------------------------------------------------------------------------------
+# 10. Erosion prevention vs sediment control
+
+
+def erosion_vs_sediment() -> str:
+    id_ = "erosion-vs-sediment-control"
+    b = [ARROW_DEFS, _title("Erosion prevention first, sediment control as backup",
+                            "Keep soil in place, then catch what moves anyway")]
+    panels = [(40, "#DDF3E8", "Erosion prevention", "Keeps soil in place",
+               ["Seeding protected until it grows", "Sod", "Mulch and hydromulch", "Erosion control blankets", "Gravel"]),
+              (620, "#FFF6DC", "Sediment control", "Catches soil that already moved",
+               ["Silt fence, compost filter socks, filter berms", "Gravel barriers", "Inlet protection", "Sediment basins", "Stabilized exits"])]
+    for x, col, head, sub, items in panels:
+        b.append(f'<rect x="{x}" y="130" width="540" height="480" rx="20" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_t(x + 28, 178, head, 28, 800, INK, family=DISPLAY))
+        b.append(_t(x + 28, 210, sub, 19, 600, MUTED))
+        # slope picture
+        b.append(f'<path d="M{x + 30} 260 Q{x + 200} 280 {x + 380} 370 L{x + 510} 380 V420 H{x + 30} Z" fill="{SOIL}" stroke="{INK}" stroke-width="3"/>')
+        for i, it in enumerate(items):
+            b.append(f'<circle cx="{x + 42}" cy="{458 + i * 30}" r="6" fill="{INK}"/>' + _t(x + 58, 464 + i * 30, it, 18, 600))
+    # left: grass tufts on slope; right: silt fence at toe with sediment
+    for i in range(9):
+        xx = 80 + i * 38
+        yy = 266 + (i * 38) ** 1.25 / 18
+        b.append(f'<path d="M{xx} {yy} q-4 -14 -2 -22 M{xx} {yy} q4 -14 10 -20" fill="none" stroke="{GREEN}" stroke-width="4" stroke-linecap="round"/>')
+    b.append(f'<path d="M1040 300 V384" stroke="#2F3A46" stroke-width="8"/><path d="M930 372 Q990 362 1036 352 V384 Z" fill="{SOIL_DARK}"/>')
+    b.append(_arrow("M700 280 Q820 300 930 352", BROWN_WATER, 6))
+    b.append(rainy_g(1120, 672, 1.0, "happy"))
+    b.append(_lines(40, 650, ["EPA calls silt fence a \u201clast line of defense\u201d: consider pairing it with a sediment basin or other primary control."], 18, 700))
+    return _doc(id_, "Erosion prevention first, sediment control as backup",
+                "Two panels. Erosion prevention keeps soil in place: seeding protected until it grows, sod, mulch and hydromulch, "
+                "erosion control blankets, gravel; the slope is shown covered in grass. Sediment control catches soil that has "
+                "already moved: silt fence, compost filter socks and filter berms, gravel barriers, inlet protection, sediment basins and stabilized exits; "
+                "the slope is bare and a silt fence at the bottom holds back sediment.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: EPA 2022 CGP Part 2.2; EPA Silt Fences fact sheet (2021)")
+
+
+# --------------------------------------------------------------------------------------------
+# 11. Salt storage and handling
+
+
+def salt_storage() -> str:
+    id_ = "salt-storage"
+    b = [ARROW_DEFS, _title("Storing road salt so it stays out of streams",
+                            "Salt dissolves, so keeping it dry and contained is the main control")]
+    # floodplain ground with stream
+    b.append(f'<rect x="40" y="130" width="640" height="470" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M40 430 H460 Q520 430 560 500 H680 V600 H40 Z" fill="#9ED9B8" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M560 500 H680 V540 H560 Z" fill="{WATER}" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<path d="M480 482 H680" stroke="{CORAL}" stroke-width="3" stroke-dasharray="10 8"/>')
+    b.append(_lines(580, 448, ["100-year", "floodplain"], 15, 800, CORAL))
+    # dome shed
+    b.append(f'<path d="M80 430 Q80 250 230 250 Q380 250 380 430 Z" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    b.append(f'<path d="M180 430 V350 H280 V430" fill="#6B7B8C" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M190 430 Q230 360 270 430 Z" fill="#F1F4F7" stroke="{INK}" stroke-width="2"/>')
+    # wash pad + truck
+    b.append(f'<rect x="390" y="420" width="80" height="14" fill="#B9C2CC" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<g transform="translate(392,384)"><rect x="0" y="0" width="50" height="32" rx="5" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+             f'<rect x="50" y="6" width="22" height="26" rx="4" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+             f'<circle cx="14" cy="34" r="7" fill="{INK}"/><circle cx="56" cy="34" r="7" fill="{INK}"/></g>')
+    b.append(_lines(230, 230, ["Covered all year"], 18, 800, INK, "middle"))
+    b.append(_lines(430, 458, ["Wash area"], 14, 800, INK, "middle"))
+    b.append(rainy_g(620, 210, 1.0, "happy"))
+    # rules
+    rx = 710
+    rules = [("Cover it all year", ["In a barn, dome, silo or other", "permanent structure"]),
+             ("Build above the flood", ["Site storage outside the", "100-year floodplain"]),
+             ("Clean up as you load", ["Put spilled salt back in the", "shed right away"]),
+             ("Wash and capture", ["Wash spreaders after each use;", "capture, treat or reuse the water"]),
+             ("Fix it off-season", ["Repair leaks, weak spots and", "corrosion in the building"])]
+    y = 140
+    for i, (h, lines) in enumerate(rules):
+        b.append(_num(rx + 18, y + 6, i + 1))
+        b.append(_t(rx + 48, y + 12, h, 20, 800))
+        b.append(_lines(rx + 48, y + 38, lines, 16, 500, MUTED))
+        y += 94
+    b.append(_lines(40, 640, ["Salt use has led states, mostly in the Northeast and Midwest, to list thousands of miles of streams",
+                              "and thousands of acres of lakes as threatened or impaired for chloride."], 17, 500, MUTED))
+    return _doc(id_, "Storing road salt so it stays out of streams",
+                "A covered salt dome on high ground with a wash area and a spreader truck beside it; a dashed line marks the "
+                "100-year floodplain near a stream below. Five practices: cover salt all year in a permanent structure; site "
+                "storage outside the 100-year floodplain; put salt spilled during loading back in the shed right away; wash "
+                "spreaders after each use and capture, treat or reuse the wash water; repair leaks, weak spots and corrosion in "
+                "the off-season.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA MS4 fact sheet, Deicing Material Application and Storage (2021)")
+
+
 DIAGRAMS = {
     "runoff-to-creek": runoff_to_creek,
     "six-minimum-control-measures": six_mcms,
@@ -455,6 +690,11 @@ DIAGRAMS = {
     "outfall-screening-indicators": outfall_indicators,
     "outfall-designations": outfall_designations,
     "ms4-permit-cycle": ms4_permit_cycle,
+    "stabilization-deadlines": stabilization_deadlines,
+    "construction-exit-track-out": construction_exit,
+    "inlet-protection": inlet_protection,
+    "erosion-vs-sediment-control": erosion_vs_sediment,
+    "salt-storage": salt_storage,
 }
 
 

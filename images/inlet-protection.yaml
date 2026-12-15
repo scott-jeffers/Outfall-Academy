@@ -1,0 +1,25 @@
+id: inlet-protection
+title: "Storm drain inlet protection"
+kind: diagram
+file: inlet-protection.svg
+alt: >-
+  Cross-section of a storm drain inlet with a filter fence around it. Muddy runoff ponds against the
+  filter and drops its sediment, and cleaner water falls into the inlet and flows by pipe toward a
+  stream. Four numbered rules sit beside it.
+caption: >-
+  Under EPA's 2022 CGP, protect every storm drain inlet that carries site runoff to a receiving water
+  if you have authority to access it, unless it already drains to a sediment basin, trap or similar
+  control. Keep it clean and working, and remove sediment beside it by the end of the same business
+  day, or the next business day if that is not feasible.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+cites:
+  - id: epa-cgp-2022-text
+    section: "Part 2.2.10"
+    pages: "15"
+    note: where inlet protection is required, the basin/trap exception, cleaning and replacement, same-day sediment removal
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
+  notes: The filter is drawn as fabric on posts; the permit does not prescribe a type of inlet protection.
