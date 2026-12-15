@@ -48,7 +48,7 @@ wording, so check the permit.
 | 1. Apply | Apply on ECI's Certification Portal, with transcripts or license proof. Reviewed within 30 days. Approved applicants get a digital *General Principles Review Manual*. | $370, non-refundable |
 | 2. Review course (optional) | An 8-hour ECI review course. It's not required to sit the exam. Bring the manual. | $385 (ECI-sponsored); the printed manual is extra |
 | 3. Exam | At a Prometric testing center, after approval. The bundle includes "Part A" (the rules and regulations section, for anyone without a current ECI certification), a CESSWI video and the proctored exam. Bring No. 2 pencils, a clear ruler, an eraser and a calculator with no internet, camera or recording features. | $345 bundle |
-| 4. Keep it | Renew **every year** and log **6 professional development hours (PDHs)**. CESSWI-IT needs 3 PDHs a year. ECI audits at least 1 percent of PDH records. | $160 a year ($100 for IT); $75 late fee |
+| 4. Keep it | Renew **every year** and log **6 professional development hours (PDHs)**. CESSWI-IT needs 3 PDHs a year. ECI audits at least 1 percent of PDH records. | $160 a year ($100 for IT); $75 late fee. The Sept 2026 fee schedule lists $105 for IT renewals and an $80 late fee. |
 
 Fees are from ECI's September 2026 fee schedule. Check ECI's site before you budget, since they
 change.
