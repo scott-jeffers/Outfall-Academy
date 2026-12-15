@@ -1,0 +1,26 @@
+# Narrated overview of lesson 9. Every line restates the lesson; each scene cites where it comes from.
+lesson: study-plan-and-practice
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: A four-week plan
+    points:
+      - "Week 1: the credential and EPA's rules"
+      - "Week 2: erosion basics and site inspection"
+      - "Week 3: the SWPPP and sediment controls"
+      - "Week 4: erosion controls, reports and the quiz"
+    cite: {id: ieca-cisec-usa-portal, note: section names and training modules}
+    say:
+      - Here's a four-week plan. In week 1, study the credential and the EPA rules, and read Parts 4 and 6.3 of EPA's permit yourself.
+      - In week 2, study erosion basics, and the core course on construction site inspection.
+      - In week 3, study the SWPPP and sediment controls. Get a real SWPPP and site map, and find every item on the site map list.
+      - In week 4, finish erosion controls and reports, take this module's quiz, and finish Ecopliant's training modules. For In-Training Part 1, weeks 1, 2 and 4 matter most.
+  - heading: Go see it
+    points:
+      - Some questions need field experience
+      - Walk a site with an experienced inspector
+    cite: {id: ieca-cisec-training-package, note: "Ecopliant's note that some questions need field experience"}
+    say:
+      - Ecopliant says some exam questions can only be answered with field experience.
+      - So before the exam, walk at least one active site with an experienced inspector, and fill in a report with them.

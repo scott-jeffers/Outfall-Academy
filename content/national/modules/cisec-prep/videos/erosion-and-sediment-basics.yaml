@@ -1,0 +1,47 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: erosion-and-sediment-basics
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Three words to keep apart
+    image: erosion-vs-sediment-control
+    cite: {id: epa-swppp-guide, section: "Chapter 1, erosion versus sedimentation; Chapter 4, erosion control versus sediment control", pages: "3, 17"}
+    say:
+      - In this lesson, we look at erosion, sediment, and what drives them. Erosion is the land surface being worn away by water or wind. Sediment is the soil particles once they've been loosened and moved. Sedimentation is those particles settling out of the water.
+      - That gives two families of controls. Erosion controls, like mulch, blankets and vegetation, keep soil in place. Sediment controls, like silt fence, traps and basins, catch soil that has already moved.
+      - EPA's SWPPP guide says preventing erosion is usually easier and cheaper. Erosion controls are the heart of a good SWPPP, and sediment controls are the backup.
+  - heading: Five kinds of erosion
+    points:
+      - Raindrop splash
+      - Sheet
+      - Rill
+      - Gully
+      - Streambank
+    cite: {id: epa-swppp-guide, section: "Chapter 1, Figure 3", pages: "7"}
+    say:
+      - Erosion comes in five kinds, from small to big. Raindrops knock particles loose. Sheet erosion removes a thin, even layer. Rills are many small channels where runoff concentrates.
+      - Gullies are cut deep by highly concentrated flow, and streambank erosion wears away unstable banks.
+      - On an inspection, rills mean runoff is already concentrating. Left alone, concentrated flow cuts gullies.
+  - heading: What makes a site erode
+    points:
+      - "Climate: frequent, intense, long rains"
+      - "Topography: longer and steeper slopes"
+      - "Soils: texture, structure, compaction"
+      - "Cover: removing vegetation"
+    cite: {id: epa-swppp-guide, section: "Chapter 1, erosion factors", pages: "3"}
+    say:
+      - Climate is the main driver, with frequent, intense and long rains.
+      - Longer and steeper slopes erode more. Break them up with diversions or fiber rolls.
+      - A soil's texture, structure, organic matter, compaction and permeability all change how fast it erodes.
+      - And removing vegetation raises the risk, because plants absorb raindrop energy, slow runoff and hold soil together.
+  - heading: Treatment chemicals
+    points:
+      - Conventional controls before and after
+      - Chemicals suited to the site's soils
+      - Covered, contained storage, and trained handlers
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.13", pages: "16"}
+    say:
+      - Polymers, flocculants and coagulants make fine particles clump and settle faster. If a site uses them, the CGP says to use normal controls before and after the chemicals, and send treated water to a sediment control before it leaves.
+      - Pick chemicals that suit the site's soils, and the expected turbidity, pH and flow.
+      - Store them in leak-proof containers, under cover, in secondary containment, and train everyone who handles them, including on dosing. Cationic chemicals need EPA's specific authorization.

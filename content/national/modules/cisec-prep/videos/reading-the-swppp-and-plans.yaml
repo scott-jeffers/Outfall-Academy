@@ -1,0 +1,35 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: reading-the-swppp-and-plans
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The SWPPP is your answer key
+    image: swppp-contents
+    cite: {id: epa-cgp-2022-text, section: "Parts 7.2.1-7.2.11", pages: "41-48"}
+    say:
+      - Section 2 of the CISEC exam is about the SWPPP and its drawings. On the job, the SWPPP is your answer key. You inspect the site against what it promises.
+      - It names every operator and the stormwater team, describes the work and its schedule, and includes the site map.
+      - For each control, it gives what it is, its design specs, its routine maintenance specs and its install schedule. That's the standard you measure each control against. It also holds your own inspection procedures, and the schedule the site chose.
+  - heading: What the site map must show
+    points:
+      - Disturbance areas and phasing, and steep slopes
+      - Stockpiles, exits and receiving waters
+      - Drainage patterns and discharge points
+      - Every stormwater control
+    cite: {id: epa-cgp-2022-text, section: "Part 7.2.4", pages: "42-44"}
+    say:
+      - Check that you can find these on the drawings. Where earth disturbance will happen, with any phasing, and steep slopes.
+      - Stockpile locations, vehicle exits onto paved roads, and receiving waters on the site and within one mile downstream.
+      - Drainage patterns before and after grading, and every discharge point.
+      - And every stormwater control, including natural buffers, plus pollutant-generating activities like washout and fueling areas.
+  - heading: Compare the plan to the ground
+    points:
+      - Is each BMP actually in place?
+      - Was it installed and maintained correctly?
+      - Does a spot need a BMP the plan doesn't show?
+    cite: {id: epa-swppp-guide, section: "Chapter 7, Recommended inspection sequence", pages: "32, 35"}
+    say:
+      - EPA's SWPPP guide suggests three checks on every walk. Is each BMP in the plan actually in place?
+      - Was it installed and maintained correctly?
+      - And is there a spot that needs a BMP the plan doesn't show? If the ground and the plan don't match, the SWPPP is out of date. Under the CGP, the operator updates it, including the site map, within 7 days of the change.

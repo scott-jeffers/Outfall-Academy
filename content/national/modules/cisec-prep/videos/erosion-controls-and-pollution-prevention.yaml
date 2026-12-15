@@ -1,0 +1,41 @@
+# Narrated overview of lesson 7. Every line restates the lesson; each scene cites where it comes from.
+lesson: erosion-controls-and-pollution-prevention
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Stabilization deadlines
+    image: stabilization-deadlines
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.14", pages: "16-18"}
+    say:
+      - In this lesson, we look at erosion controls and pollution prevention. First, silt fence and other sediment controls don't count as stabilization. Stabilization means cover on the soil, like seed, mulch, blankets or sod.
+      - Start stabilizing immediately wherever work has stopped for good, or will stop for 14 or more days. Finish within 14 days when 5 acres or less are disturbed at once, or within 7 days above 5 acres, or near impaired or high-quality waters.
+      - Final stabilization means perennial vegetation covering 70 percent or more of the native cover, or permanent non-vegetative cover.
+  - heading: What failing erosion controls look like
+    points:
+      - "Mulch: loose or missing after rain"
+      - "Blankets and mats: lifting off the ground"
+      - "Seeding: bare or washed-out spots"
+    cite: {id: epa-bmp-menu-construction, section: "Mulching; Geotextiles, Matting and Netting"}
+    say:
+      - Look for loose or missing mulch, especially after rain. On windy sites, straw should be anchored with netting, crimping or tackifier.
+      - Blankets, mats and geotextiles fail when they lift off the ground, so water runs underneath, or when they tear.
+      - And in seeded areas, look for bare or washed-out spots. Reseed and re-mulch them, and keep inspecting until vegetation is established.
+  - heading: Pollution prevention
+    points:
+      - Spill kits and drip pans at fueling areas
+      - Materials and chemicals covered and contained
+      - Portable toilets secured, away from inlets
+      - Trash contained
+    cite: {id: epa-cgp-2022-text, section: "Part 2.3", pages: "20-23"}
+    say:
+      - EPA lists poor waste handling among the most common problems inspectors find. At fueling and maintenance areas, check for spill kits, and drip pans or absorbents under leaking equipment.
+      - Building materials, chemicals and waste should be covered, with secondary containment for hazardous materials like oil and paint.
+      - Portable toilets should be secured, and kept away from waters, inlets and drainage features.
+      - And trash should be contained and cleaned up.
+  - heading: Washouts
+    image: concrete-washout
+    cite: {id: epa-bmp-menu-construction, section: "Concrete Washout"}
+    say:
+      - Washouts for concrete, paint and stucco need a leak-proof container or lined pit that won't overflow, clearly marked and big enough. Liquid wash waste never goes into an inlet, or into the ground.
+      - EPA's concrete washout fact sheet says to check them daily and after heavy rain, and to pump down any washout that's more than 75 percent full.
