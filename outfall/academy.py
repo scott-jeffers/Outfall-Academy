@@ -269,7 +269,7 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <div class="nav-links">{nav}</div>
 <div class="nav-end">
 <label class="state-switch" data-state-switch><span>Your state</span>
-<select data-state-pick aria-label="Your state"><option value="">Choose</option>{_state_options()}</select></label>
+<select data-state-pick aria-label="Your state"><option value="">Pick your state</option>{_state_options()}</select></label>
 <a class="btn search small" href="{up}search/index.html"{CURRENT if active == "search" else ""}>Search</a>
 {my_link}</div>
 </nav></div>{art.wave()}</header>""" if chrome else '<a class="skip" href="#main">Skip to content</a>'

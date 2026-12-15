@@ -379,6 +379,10 @@ table.data tr:last-child td { border-bottom: 0; }
 table.data th { background: var(--sky-wash); }
 .scroll-x { overflow-x: auto; }
 
+@media (min-width: 1241px) and (max-width: 1340px) {
+  .state-switch > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .head-row { gap: 14px; }
+}
 @media (max-width: 1240px) {
   .js .menu-btn { display: inline-flex; }
   .js .site-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 12px; padding: 8px 0 12px; }

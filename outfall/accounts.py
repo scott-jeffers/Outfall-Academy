@@ -33,6 +33,7 @@ def account_html(up: str) -> str:
     return f"""<div class="wrap page" style="max-width:960px">
 <h1 class="title squiggle">My learning</h1>
 {_off(up)}
+<div data-my-learning style="margin-bottom:32px"></div>
 <div data-signed-out hidden>
 <div class="acct-intro">{art.rainy(72, "curious")}<div><p class="lede">Sign in to keep your progress on every device and
 earn certificates of completion you can print and anyone can verify.</p>
@@ -60,7 +61,7 @@ Nothing else: no password, no tracking, no ads. You can delete your account and 
 <div data-org-block hidden><h2 class="h2" style="margin-top:40px">Your programs</h2>
 <ul class="plain-list" data-org-list style="margin-top:14px"></ul></div>
 
-<h2 class="h2" style="margin-top:40px">Progress</h2>
+<h2 class="h2" style="margin-top:40px">Quiz scores</h2>
 <div data-my-progress style="margin-top:14px"></div>
 
 <div class="acct-end">
