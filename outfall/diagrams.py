@@ -1573,6 +1573,170 @@ def green_roof() -> str:
                 "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Green Roofs fact sheet (2021), pp. 2-3")
 
 
+# --------------------------------------------------------------------------------------------
+# 28. From the Clean Water Act to your permit
+
+
+def cwa_to_permit() -> str:
+    id_ = "clean-water-act-to-permits"
+    b = [ARROW_DEFS, _title("From the Clean Water Act to your stormwater permit",
+                            "How federal law becomes the permit a city, contractor or facility follows")]
+    # top: CWA box
+    b.append(f'<rect x="40" y="126" width="1120" height="142" rx="18" fill="#E3F4FC" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(64, 162, "Clean Water Act section 402(p), added in 1987", 22, 800, INK, family=DISPLAY))
+    b.append(_t(64, 192, "Brings stormwater into the NPDES permit program. MS4 permits must:", 16, 600))
+    b.append(_num(84, 216, 1, SUN) + _t(112, 222, "Effectively prohibit non-stormwater discharges into storm sewers", 16, 800))
+    b.append(_num(84, 246, 2, SUN) + _t(112, 252, "Reduce pollutants to the maximum extent practicable", 16, 800))
+    b.append(_arrow("M600 270 V290"))
+    # middle: NPDES issuer
+    b.append(f'<rect x="300" y="294" width="600" height="80" rx="16" fill="#FFF6DC" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(600, 326, "NPDES permits, issued by EPA or an authorized state", 18, 800, INK, "middle"))
+    b.append(_t(600, 354, "Rules in 40 CFR 122.26 (most states run their own program)", 15, 500, MUTED, "middle"))
+    for x in (200, 600, 1000):
+        b.append(_arrow(f"M600 376 Q600 396 {x} 412 V424"))
+    # bottom: three permits
+    cols = [("MS4 permit", "Held by the city or county",
+             ["Phase I (1990): cities and certain", "counties of 100,000 or more;", "usually individual permits", "",
+              "Phase II (1999): small MS4s in", "urbanized areas, plus systems the", "permitting authority designates"], "#DDF3E8"),
+            ("Construction permit", "Held by site operators",
+             ["Construction disturbing 1 acre", "or more, including smaller lots", "in a larger common plan", "",
+              "Usually a general permit (CGP)", "with a SWPPP"], "#FFE3DC"),
+            ("Industrial permit", "Held by facilities",
+             ["Stormwater from the industrial", "activities listed in the rule", "", "Usually a multi-sector or state", "general permit"], "#F1E8FF")]
+    for i, (h, who, lines, col) in enumerate(cols):
+        x = 40 + i * 380
+        b.append(f'<rect x="{x}" y="428" width="360" height="230" rx="16" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_t(x + 20, 462, h, 21, 800, INK, family=DISPLAY))
+        b.append(_t(x + 20, 488, who, 15, 700, MUTED))
+        yy = 518
+        for ln in lines:
+            if ln:
+                b.append(_t(x + 20, yy, ln, 15, 600)); yy += 21
+            else:
+                yy += 10
+    b.append(rainy_g(1110, 340, 1.0, "happy"))
+    return _doc(id_, "From the Clean Water Act to your stormwater permit",
+                "A three-level chart. Top: Clean Water Act section 402(p), added in 1987, brings stormwater into the NPDES "
+                "permit program and requires MS4 permits to effectively prohibit non-stormwater discharges into storm sewers "
+                "and reduce pollutants to the maximum extent practicable. Middle: NPDES permits are issued by EPA or an "
+                "authorized state under 40 CFR 122.26. Bottom: three kinds of stormwater permits. MS4 permits, held by cities "
+                "and counties: Phase I since 1990 for cities and certain counties of 100,000 or more, Phase II since 1999 for "
+                "small MS4s in urbanized areas and designated systems. Construction permits, held by site operators, for "
+                "disturbance of 1 acre or more including smaller parts of a larger plan, usually a general permit with a SWPPP. "
+                "Industrial permits, held by facilities, for listed industrial activities.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: CWA 402(p) (33 U.S.C. 1342(p)); 40 CFR 122.26; EPA MS4 program page")
+
+
+# --------------------------------------------------------------------------------------------
+# 29. MS4 annual reporting
+
+
+def ms4_annual_report() -> str:
+    id_ = "ms4-annual-report-cycle"
+    b = [ARROW_DEFS, _title("The MS4 annual report, step by step",
+                            "What the federal small MS4 rule (40 CFR 122.34(d) and 122.22) asks for")]
+    steps = [("Evaluate", "#DDF3E8", ["Permit compliance", "How well each part of", "the program works", "Progress on the permit's", "measurable requirements"]),
+             ("Keep records", "#FFF6DC", ["At least 3 years", "Send them when asked", "Open to the public in", "business hours, including", "the written program"]),
+             ("Report", "#E3F4FC", ["Every year in the first", "permit term, then years 2", "and 4 of later terms,", "unless your permit asks", "for more"]),
+             ("Sign and submit", "#FFE3DC", ["Principal executive or", "ranking elected official,", "or a duly authorized", "representative; file", "electronically"])]
+    for i, (h, col, lines) in enumerate(steps):
+        x = 40 + i * 284
+        b.append(f'<rect x="{x}" y="130" width="264" height="250" rx="18" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_num(x + 30, 166, i + 1))
+        b.append(_t(x + 58, 174, h, 22, 800, INK, family=DISPLAY))
+        b.append(_lines(x + 24, 216, lines, 16, 600))
+        if i < 3:
+            b.append(_arrow(f"M{x + 266} 255 h16", INK, 4))
+    # report contents
+    b.append(f'<rect x="40" y="404" width="700" height="250" rx="18" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(64, 440, "Every report must include", 21, 800, INK, family=DISPLAY))
+    items = ["Status of compliance with the permit's terms and conditions",
+             "Results of information collected and analyzed, including monitoring",
+             "A summary of the stormwater activities planned for the next cycle",
+             "Any changes made to the stormwater management program",
+             "Notice if you rely on another entity for some obligations"]
+    for i, it in enumerate(items):
+        b.append(_num(80, 476 + i * 36, i + 1, AQUA) + _t(110, 482 + i * 36, it, 16, 600))
+    # authorized rep box
+    b.append(f'<rect x="770" y="404" width="390" height="250" rx="18" fill="#FFE3DC" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(792, 440, "A duly authorized rep needs:", 18, 800))
+    b.append(_lines(792, 474, ["✔ Written authorization from", "   the official", "✔ A named individual or position", "   responsible for the activity", "✔ That authorization on file with", "   the permitting authority"], 15, 600))
+    b.append(_lines(792, 616, ["Signer certifies the report is true,", "accurate and complete."], 14, 700, MUTED))
+    b.append(_lines(40, 686, ["Electronic filing under 40 CFR part 127 applies from December 21, 2025 (or an EPA-approved alternative date). State permits often ask for more."], 14.5, 500, MUTED))
+    return _doc(id_, "The MS4 annual report, step by step",
+                "Four steps from the federal small MS4 rule. Evaluate permit compliance, the effectiveness of program parts and "
+                "progress on measurable requirements. Keep records at least 3 years, provide them on request and make them "
+                "available to the public. Report every year in the first permit term, then in years 2 and 4 of later terms "
+                "unless the permit requires more. Sign and submit electronically, by a principal executive officer or ranking "
+                "elected official or a duly authorized representative. Every report includes compliance status, results of "
+                "information collected, planned activities, program changes and notice of reliance on another entity. A duly "
+                "authorized representative needs written authorization, a named individual or position, and the authorization "
+                "submitted to the permitting authority.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: 40 CFR 122.34(d); 40 CFR 122.22(b)-(d)")
+
+
+# --------------------------------------------------------------------------------------------
+# 30. SWMM model objects and routing
+
+
+def swmm_objects() -> str:
+    id_ = "swmm-model-objects"
+    b = [ARROW_DEFS, _title("How SWMM sees a drainage system",
+                            "Rain falls on subcatchments, runs off to nodes, and is routed through links")]
+    b.append(f'<rect x="40" y="126" width="700" height="446" rx="18" fill="#F4F8FB" stroke="{INK}" stroke-width="2.5"/>')
+    # rain gage
+    b.append(f'<rect x="70" y="150" width="40" height="56" rx="6" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M78 160 h24 l-6 16 h-12 z" fill="#8FD3FF" stroke="{INK}" stroke-width="2"/>')
+    b.append(_t(120, 176, "Rain gage", 15, 800))
+    b.append(_rain(130, 420, 190, 230, 10))
+    # subcatchments
+    subs = [(90, 250, 220, 150, "S1"), (330, 250, 190, 150, "S2")]
+    for x, y, w, h, n in subs:
+        b.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#CFE8C9" stroke="{INK}" stroke-width="2.5" stroke-dasharray="10 6"/>')
+        b.append(f'<rect x="{x + 16}" y="{y + 16}" width="{w * 0.45:.0f}" height="{h * 0.4:.0f}" fill="#B9C2CC" stroke="{INK}" stroke-width="1.5"/>')
+        b.append(_t(x + w - 14, y + 28, n, 16, 800, INK, "end"))
+    # nodes & links
+    nodes = [(260, 450, "J1"), (470, 450, "J2"), (600, 360, None)]
+    b.append(_arrow("M200 400 L252 440", WATER, 3).replace('url(#ah)', 'url(#ahw)'))
+    b.append(_arrow("M425 400 L462 440", WATER, 3).replace('url(#ah)', 'url(#ahw)'))
+    b.append(f'<path d="M260 450 H470 L560 450" stroke="{INK}" stroke-width="8"/>')
+    b.append(f'<rect x="560" y="420" width="90" height="60" rx="6" fill="#8FD3FF" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(605, 500, "Storage unit", 13.5, 800, INK, "middle"))
+    b.append(f'<path d="M650 450 H700" stroke="{INK}" stroke-width="6"/>')
+    b.append(f'<path d="M700 434 L722 450 L700 466 Z" fill="{CORAL}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(712, 486, "Outfall", 13.5, 800, INK, "middle"))
+    for x, y, n in nodes[:2]:
+        b.append(f'<circle cx="{x}" cy="{y}" r="13" fill="{SUN}" stroke="{INK}" stroke-width="3"/>' + _t(x, y + 36, n, 14, 800, INK, "middle"))
+    b.append(_t(365, 440, "Conduit (link)", 13.5, 800, INK, "middle"))
+    b.append(_lines(70, 524, ["Subcatchments = land draining to one point, with pervious and impervious parts  ·", "Junctions = nodes (manholes, pipe joins)  ·  Conduits = links (pipes, channels)  ·",
+                              "orifices, weirs, outlets and pumps are links too"], 13.5, 600, MUTED))
+    b.append(rainy_g(660, 210, 0.95, "curious"))
+    # routing table
+    rx = 770
+    b.append(_t(rx, 156, "Three ways to route flow", 20, 800, INK))
+    rows = [("Steady flow", "#E3F4FC", ["No real routing: inflow is passed", "straight through. Branching", "networks only; for quick, long-", "term screening."]),
+            ("Kinematic wave", "#FFF6DC", ["Water surface slope = pipe slope.", "No backwater, flow reversal or", "pressurized flow. Steps of about", "1-5 minutes."]),
+            ("Dynamic wave", "#FFE3DC", ["Full Saint Venant equations:", "backwater, reversal, surcharge,", "loops. Steps of about 30 s or", "less."])]
+    y = 176
+    for h, col, lines in rows:
+        b.append(f'<rect x="{rx}" y="{y}" width="390" height="124" rx="14" fill="{col}" stroke="{INK}" stroke-width="2.5"/>')
+        b.append(_t(rx + 18, y + 30, h, 18, 800))
+        b.append(_lines(rx + 18, y + 56, lines, 14, 500, INK))
+        y += 136
+    b.append(_lines(40, 600, ["Every routing method uses Manning's equation to relate flow to depth. Hydrology inputs (area, width, slope,",
+                              "imperviousness, infiltration) live on subcatchments; hydraulic inputs (inverts, shapes, roughness) live on nodes and links."], 15, 500, MUTED))
+    return _doc(id_, "How SWMM sees a drainage system",
+                "A schematic of SWMM objects. A rain gage supplies rainfall to two subcatchments, land areas with pervious and "
+                "impervious parts that each drain to one point. Runoff enters junction nodes, flows through a conduit link to a "
+                "storage unit and on to an outfall. A note lists links: conduits, orifices, weirs, outlets and pumps. A table "
+                "compares routing methods: steady flow passes inflow straight through and suits branching networks and quick "
+                "long-term screening; kinematic wave assumes the water surface slope equals the pipe slope, cannot handle "
+                "backwater, flow reversal or pressurized flow, and uses steps of about 1 to 5 minutes; dynamic wave solves the "
+                "full Saint Venant equations, handles backwater, reversal, surcharge and loops, and needs steps of about 30 "
+                "seconds or less.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA SWMM 5.1 User's Manual, Sec. 3.2 and 3.4.5, pp. 46-50, 75-77")
+
+
 DIAGRAMS = {
     "runoff-to-creek": runoff_to_creek,
     "six-minimum-control-measures": six_mcms,
@@ -1601,6 +1765,9 @@ DIAGRAMS = {
     "grassed-swale": grassed_swale,
     "sand-filter": sand_filter,
     "green-roof-layers": green_roof,
+    "clean-water-act-to-permits": cwa_to_permit,
+    "ms4-annual-report-cycle": ms4_annual_report,
+    "swmm-model-objects": swmm_objects,
 }
 
 

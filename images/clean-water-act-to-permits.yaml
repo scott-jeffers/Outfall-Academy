@@ -1,0 +1,28 @@
+id: clean-water-act-to-permits
+title: "From the Clean Water Act to your stormwater permit"
+kind: diagram
+file: clean-water-act-to-permits.svg
+alt: >-
+  Three-level chart. Top: Clean Water Act section 402(p) brings stormwater into NPDES and sets two MS4
+  duties. Middle: NPDES permits issued by EPA or an authorized state under 40 CFR 122.26. Bottom: MS4,
+  construction and industrial permits and who holds each.
+caption: >-
+  Section 402(p) of the Clean Water Act put stormwater into the NPDES program. EPA's rules in 40 CFR
+  122.26 then define who needs a permit: cities and counties (MS4s), construction sites of an acre or
+  more, and listed industrial activities.
+topics: [ms4-program]
+modules: [stormwater-regulatory-foundations]
+cites:
+  - id: cwa-402p
+    section: "402(p)(3)(B)(ii)-(iii)"
+    note: added 1987; MS4 permits must effectively prohibit non-stormwater discharges and reduce pollutants to the maximum extent practicable
+  - id: cfr-40-122-26
+    section: "122.26(b)(14)(x), (b)(15)"
+    note: construction disturbing 1 acre or more, including smaller parts of a larger common plan; industrial activity categories
+  - id: epa-ms4-program
+    section: Phase I and Phase II
+    note: Phase I (1990) medium and large MS4s serving 100,000 or more; Phase II (1999) small MS4s in urbanized areas plus designated systems; most states are authorized
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
