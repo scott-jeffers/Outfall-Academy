@@ -1,0 +1,24 @@
+id: idde-flow-chart-method
+title: "The flow chart method for identifying dry-weather flows"
+kind: diagram
+file: idde-flow-chart-method.svg
+alt: >-
+  A decision flow chart. A dry-weather sample goes to step 1, a surfactants or boron test. Yes leads
+  to step 2, the ammonia to potassium ratio, which ends at possible sewage or possible wash water. No
+  leads to step 3, a fluoride test, which ends at likely tap or irrigation water or likely natural
+  water.
+caption: >-
+  The Center for Watershed Protection's recommended flow chart method sorts a dry-weather flow into
+  one of four types with a few cheap, safe tests. The cutoffs came from Alabama research and should
+  be adjusted locally.
+topics: [idde]
+modules: [ms4-idde-field-screening, illicit-discharge-detection]
+cites:
+  - id: cwp-idde-2004
+    section: "12.4 and Figure 47"
+    pages: "130-131"
+    note: surfactant 0.25 and boron 0.35 mg/L, ammonia/potassium ratio 1.0, fluoride 0.25 (figure) vs 0.60 and 0.13-0.60 (text), local adjustment
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

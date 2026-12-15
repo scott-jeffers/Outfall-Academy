@@ -1,0 +1,27 @@
+id: construction-dewatering
+title: "Pumping water out of an excavation (dewatering)"
+kind: diagram
+file: construction-dewatering.svg
+alt: >-
+  A pump draws muddy water out of a trench through a hose into a filter bag on a flat stone pad.
+  Filtered water spreads across grass before discharging. A box lists what the discharge must not
+  have, and six numbered rules sit beside the drawing.
+caption: >-
+  EPA's 2022 CGP dewatering rules: treat the water first, discharge with no visual turbidity, foam or
+  sheen, use stable discharge points, never use a stream for treatment, maintain the filters, and
+  inspect each day you discharge.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+cites:
+  - id: epa-cgp-2022-text
+    section: "Part 2.4 (footnotes 55-56)"
+    pages: "24-25"
+    note: dewatering definition, sediment control, visual turbidity, floating solids, sheen, oil-water separator, vegetated upland, no treatment in receiving waters, stable discharge, steep slopes, backwash, filter media
+  - id: epa-cgp-2022-text
+    section: "Part 4.3.2"
+    pages: "32"
+    note: inspect once per day on which dewatering discharge occurs
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
