@@ -1,23 +1,18 @@
 id: al-qcip-prep
-title: 'Qualified Credentialed Inspector Program (QCIP): exam prep'
-summary: 'Preparation for Qualified Credentialed Inspector Program (QCIP), issued by ADEM-recognized training
-  providers. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- al-qcip
+title: "Alabama Qualified Credentialed Inspector (QCI): prep"
+summary: Get ready for an ADEM-recognized 8-hour QCI course and its proctored test, and for the monthly and rain-event inspections a QCI performs under Alabama's construction permit.
+audiences: [inspector, contractor, field_crew, municipal_staff]
+prepares_for: [al-qcip]
+prerequisites: [al-stormwater-credentials]
 objectives:
-- Explain who issues Qualified Credentialed Inspector Program (QCIP), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know who can be a QCI, the course format, test score and refresher cycle.
+  - Describe what a QCI inspects, records and corrects under ALR100000.
+  - Plan training with your employer and keep the certificate current.
+lessons: [about-the-credential, the-inspection-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; ADEM-recognized training providers certify QCIs. Course fees vary by provider and were not checked.
