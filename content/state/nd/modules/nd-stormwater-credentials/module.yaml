@@ -1,22 +1,18 @@
 id: nd-stormwater-credentials
-title: North Dakota stormwater credentials
-summary: 'Who must hold a stormwater credential or training in North Dakota, for which roles, and how
-  to get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: North Dakota stormwater permits, credentials and deadlines
+summary: How North Dakota's 2025 construction stormwater general permit (NDR11) works, who may inspect, and what the 2026 small MS4 permit (NDR04) asks of cities.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in North Dakota, and for which roles.
-- Identify the credentials North Dakota accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NOI timing, inspection, stabilization and termination rules under North Dakota's NDR11 permit.
+  - Name where North Dakota's construction permit differs from EPA's 2022 CGP.
+  - State North Dakota's inspector and training expectations.
+  - Describe the construction, post-construction, training and reporting duties of North Dakota small MS4s.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: NDR11 runs to March 31, 2030 and NDR04 to March 31, 2031. Both permits are cited by their "Page N of X" numbers.

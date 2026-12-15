@@ -1,7 +1,8 @@
 id: state/la
 name: Louisiana
 kind: state
-description: Louisiana permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Louisiana permits and credentials: LDEQ's construction stormwater general permits LAR100000 (5 acres
+  or more, 2024-2029) and LAR200000 (1 to 5 acres), and the small MS4 general permit LAR040000
+  (2023-2028).
+requires: [core]

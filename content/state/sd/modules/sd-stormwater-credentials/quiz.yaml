@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: sd-noi
+    type: single
+    prompt: How far ahead must the owner file the NOI under South Dakota's construction permit?
+    choices: ["At least 15 calendar days before construction starts", "The day construction starts", "Within 30 days after construction starts", "Only for sites over 5 acres"]
+    answer: 0
+    explanation: Part 2.4 requires a complete NOI, signed by the owner, at least 15 calendar days before construction begins.
+    source: {id: sd-construction-permit, section: "Part 2.4", pages: "9"}
+  - id: sd-contractor
+    type: single
+    prompt: What must a South Dakota earthwork contractor file once it is identified?
+    choices: ["A Contractor Authorization Form", "Its own separate NOI and SWPPP", "Nothing", "A bond with the city"]
+    answer: 0
+    explanation: Part 2.4.1 requires a Contractor Authorization Form from each entity responsible for earthwork or stormwater controls.
+    source: {id: sd-construction-permit, section: "Part 2.4.1", pages: "9"}
+  - id: sd-snowmelt
+    type: single
+    prompt: A site uses the 14-day inspection option. What else triggers an inspection within 24 hours?
+    choices: ["More than 0.25 inch of rain or snowmelt that produces runoff", "Any cloudy day", "Only rain over 1 inch", "A complaint from a neighbor"]
+    answer: 0
+    explanation: Part 4.2 counts precipitation over 0.25 inch or snowmelt that generates runoff.
+    source: {id: sd-construction-permit, section: "Part 4.2", pages: "24"}
+  - id: sd-stab
+    type: single
+    prompt: Grading stops on part of a South Dakota site for three weeks. When must stabilization begin?
+    choices: ["By the following workday", "Within 14 days", "Within 30 days", "Only before winter"]
+    answer: 0
+    explanation: Part 3.18.1 requires stabilization to begin by the next workday once earth disturbance has temporarily or permanently ceased.
+    source: {id: sd-construction-permit, section: "Part 3.18.1", pages: "17"}
+  - id: sd-repair
+    type: single
+    prompt: An inspection finds a silt fence that must be replaced. What is South Dakota's deadline?
+    choices: ["Before the next anticipated runoff event or within 7 days, whichever comes first", "Within 30 days", "By the next monthly inspection", "There is no deadline"]
+    answer: 0
+    explanation: Part 3.19.2.b requires new or repaired controls before the next runoff event or within seven days, whichever is first.
+    source: {id: sd-construction-permit, section: "Part 3.19.2.b", pages: "20"}
+  - id: sd-inspector
+    type: single
+    prompt: Who may inspect a South Dakota construction site?
+    choices: ["Your staff or a third party who knows erosion and sediment control and can assess the controls", "Only a state-licensed inspector", "Only a professional engineer", "Only DANR staff"]
+    answer: 0
+    explanation: Part 4.1 allows staff or a third party, and makes the permittee responsible for their knowledge and skills.
+    source: {id: sd-construction-permit, section: "Part 4.1", pages: "24"}
+  - id: sd-ms4-report
+    type: single
+    prompt: When is a South Dakota small MS4 annual report due?
+    choices: ["March 10", "December 1", "June 30", "September 30"]
+    answer: 0
+    explanation: Part 3.9 of the small MS4 permit sets March 10 of each year.
+    source: {id: sd-ms4-permit, section: "Part 3.9", pages: "10"}
