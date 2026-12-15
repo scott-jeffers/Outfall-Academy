@@ -1,0 +1,22 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: keeping-scms-working
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Four tools
+    points:
+      - "A recorded maintenance agreement"
+      - "A right of access, and a remedy"
+      - "Owner inspection reports"
+      - "An SCM inventory"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(5)"}
+    say:
+      - In this lesson, we look at agreements, access, and tracking. Most permanent SCMs are on private property. The program doesn't maintain them, but it's responsible for making sure they are maintained.
+      - A maintenance agreement recorded with the property passes the duty to the next owner. A right of access lets staff inspect, with a remedy if the owner doesn't maintain. Owners submit inspection reports. And an inventory tracks every SCM, its owner, and its findings.
+  - heading: Program inspections
+    image: bioretention-maintenance-walkthrough
+    cite: {id: cfr-40-122-34, section: "122.34(b)(5)"}
+    say:
+      - Owner reports aren't enough on their own. Programs inspect SCMs themselves on a cycle set by their permit, and prioritize those with poor reports, complaints, or a history of problems.
+      - This picture walks a bioretention cell from the inlet to the overflow, the order a program inspection usually follows. Your state module gives the specific frequency your permit requires.

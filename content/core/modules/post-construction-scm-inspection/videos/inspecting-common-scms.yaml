@@ -1,0 +1,40 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: inspecting-common-scms
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Checks for almost every SCM
+    points:
+      - "Is water reaching it, or bypassing it?"
+      - "Pretreatment: how full of sediment?"
+      - "Standing water long after rain?"
+      - "Outlets clear, no erosion below"
+    cite: {id: epa-bioretention-handbook-2023, section: "bioretention inspection and maintenance"}
+    say:
+      - In this lesson, we look at inspecting common SCMs. Inspect against the approved plans when you have them. The design drawdown, ponding depth, and outlet elevations tell you what working looks like.
+      - Is water reaching the SCM, or bypassing it? How full is the pretreatment? Is water standing long after rain? Most infiltration and filtration practices drain within a set time, often 72 hours or less. Standing water beyond that suggests clogging.
+  - heading: Inlets and overflows
+    image: curb-extension-emeryville
+    cite: {id: epa-bioretention-handbook-2023, section: "bioretention inspection and maintenance"}
+    say:
+      - Here's a bioretention curb extension in Emeryville, California, with its overflow grate inside the planting. Check that outlets and overflows are clear, with no scour downstream, and look for settling, slumping slopes, and woody growth on embankments.
+  - heading: Type-specific signs
+    image: dry-detention-outlet-greendale
+    cite: {id: epa-bioretention-handbook-2023, section: "bioretention inspection and maintenance"}
+    say:
+      - Each type has its own signs. For bioretention, look for a sealed surface, washed-out mulch, and dead plants. For permeable pavement, ponding and sediment-filled joints. For wet ponds, forebay depth and trees on the embankment.
+      - For dry detention, a clear low-flow channel and outlet, like this one in Greendale, Wisconsin, where drilled boards act as stoplogs. For manufactured devices, sediment depth against the cleanout level.
+  - heading: What plants tell you
+    image: bioretention-plant-health
+    cite: {id: epa-bioretention-handbook-2023, section: "bioretention inspection and maintenance"}
+    say:
+      - This picture sums up what plants, mulch, and water tell you in a bioretention cell.
+  - heading: Rate and record
+    points:
+      - "Good, routine maintenance, repair, failing"
+      - "Photos from the same points"
+      - "Action needed, and when it's due"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(5)"}
+    say:
+      - Use a consistent scale, like good, needs routine maintenance, needs repair, or failing. Attach photos from the same points each time, and note the corrective action and its due date.
