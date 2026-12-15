@@ -1,22 +1,18 @@
 id: nj-stormwater-credentials
-title: New Jersey stormwater credentials
-summary: 'Who must hold a stormwater credential or training in New Jersey, for which roles, and how to
-  get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: New Jersey stormwater permits, credentials and deadlines
+summary: How New Jersey's 5G3 construction permit works with Soil Conservation Districts, and the mandatory NJDEP training the Tier A MS4 permit requires of coordinators, design reviewers, board members and staff.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in New Jersey, and for which roles.
-- Identify the credentials New Jersey accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe how 5G3 coverage, the soil erosion and sediment control plan, and weekly inspections fit together.
+  - Name where New Jersey's construction permit differs from EPA's 2022 CGP.
+  - List the trainings the Tier A permit requires and who must take them.
+  - Describe New Jersey's key construction and MS4 dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: 5G3 expires February 28, 2027 and the Tier A permit December 31, 2027; check NJDEP for renewals. The Tier A text comes from the copy issued to Readington Township; confirm against NJDEP's master permit.

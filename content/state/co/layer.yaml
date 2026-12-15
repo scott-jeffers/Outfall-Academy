@@ -1,7 +1,7 @@
 id: state/co
 name: Colorado
 kind: state
-description: Colorado permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Colorado permits and credentials: CDPHE's construction general permit COR400000 (2024) with its
+  Qualified Stormwater Manager rule, and the small MS4 general permit COR090000.
+requires: [core]

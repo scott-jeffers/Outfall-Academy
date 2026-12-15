@@ -1,22 +1,18 @@
 id: co-stormwater-credentials
-title: Colorado stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Colorado, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Colorado stormwater permits, credentials and deadlines
+summary: How Colorado's COR400000 construction permit works, what a Qualified Stormwater Manager is, and what the small MS4 permit asks of cities and counties.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Colorado, and for which roles.
-- Identify the credentials Colorado accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe application timing, inspection, corrective action and stabilization rules under COR400000.
+  - Name where Colorado's construction permit differs from EPA's 2022 CGP.
+  - Explain what makes someone a Qualified Stormwater Manager.
+  - Describe the construction oversight and reporting duties of Colorado small MS4s, and Colorado's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: COR090000 expired June 30, 2021 and is administratively extended while CDPHE renews it. Lesson 3 cites a public-notice copy of the 2018 modification; confirm against the final permit and update when the renewal is issued.

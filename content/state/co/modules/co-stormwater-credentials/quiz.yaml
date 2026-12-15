@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: co-apply
+    type: single
+    prompt: How far ahead of construction must most Colorado sites apply for COR400000 coverage?
+    choices: ["48 hours", "At least 10 days", "30 days", "After construction starts"]
+    answer: 1
+    explanation: Part I.A.3 requires an application at least 10 days before construction, except public emergency sites, which have 14 days after starting.
+    source: {id: co-construction-permit, section: "Part I.A.3", pages: "3"}
+  - id: co-copermittee
+    type: single
+    prompt: Who signs a COR400000 application?
+    choices: ["Only the general contractor", "Both the owner and the operator, who become co-permittees", "Only the engineer of record", "The local MS4"]
+    answer: 1
+    explanation: Both owner and operator sign and are co-permittees with the same duties, though an owner who manages both roles may sign for both.
+    source: {id: co-construction-permit, section: "Part I.A.3", pages: "3"}
+  - id: co-schedule
+    type: single
+    prompt: A Colorado site uses the 14-day inspection schedule. Snowmelt causes surface erosion. When must the site be inspected?
+    choices: ["Within 24 hours after the event ends", "Within 7 days", "At the next 14-day inspection", "Snowmelt never triggers an inspection"]
+    answer: 0
+    explanation: Part I.D.2 pairs the 14-day schedule with post-storm inspections within 24 hours after any precipitation or snowmelt that causes surface erosion.
+    source: {id: co-construction-permit, section: "Part I.D.2", pages: "15"}
+  - id: co-outstanding
+    type: single
+    prompt: Which Colorado sites must use the 7-day inspection schedule?
+    choices: ["Sites that discharge to an Outstanding Water", "Sites under five acres", "Sites in winter", "Sites with a Qualified Stormwater Manager on staff"]
+    answer: 0
+    explanation: Part I.D.3 requires inspections at least every 7 calendar days for sites that discharge to an Outstanding Water.
+    source: {id: co-construction-permit, section: "Part I.D.3", pages: "16"}
+  - id: co-qsm
+    type: single
+    prompt: What makes someone a Qualified Stormwater Manager under COR400000?
+    choices: ["A Colorado-issued license", "Knowledge of erosion and sediment control and pollution prevention, and the skills to assess site conditions and control effectiveness", "Being the property owner", "Five years as a contractor"]
+    answer: 1
+    explanation: Definition 28 sets a knowledge-and-skills standard rather than naming a credential.
+    source: {id: co-construction-permit, section: "Part I.E, definition 28", pages: "20"}
+  - id: co-stabilize
+    type: single
+    prompt: Work stops on part of a Colorado site. After how long must temporary stabilization go on?
+    choices: ["More than 14 calendar days", "7 days", "30 days", "Only at final grade"]
+    answer: 0
+    explanation: Part I.B.1.a requires temporary stabilization where work has stopped for more than 14 calendar days, unless the plan documents an alternative schedule.
+    source: {id: co-construction-permit, section: "Part I.B.1.a.iii", pages: "9"}
+  - id: co-ms4
+    type: multiple
+    prompt: What does Colorado's COR090000 require of small MS4s? Select all that apply.
+    choices: ["A program description document", "Routine construction site inspections at least every 45 days", "An annual report by March 10", "A state inspector license for every builder"]
+    answer: [0, 1, 2]
+    explanation: Part I.C requires the program description document, Part I.E.3 sets the 45-day routine inspection, and Part I.I.1 sets the March 10 annual report.
+    source: {id: co-post-construction-inspectors-rule, section: "Parts I.C, I.E.3 and I.I.1", pages: "8, 21, 46"}

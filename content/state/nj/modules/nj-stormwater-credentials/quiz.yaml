@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: nj-scd
+    type: single
+    prompt: Under 5G3, what usually has to happen before NJDEP certifies a construction site's request for authorization?
+    choices: ["The Soil Conservation District certifies the site's soil erosion and sediment control plan", "EPA approves the SWPPP", "The contractor passes a state exam", "The MS4 issues a certificate of occupancy"]
+    answer: 0
+    explanation: Part D.5 ties RFA certification to plan certification by the Soil Conservation District, the State Soil Conservation Committee, or an exempt municipality's approval.
+    source: {id: nj-construction-permit, section: "Part D.5", pages: "5"}
+  - id: nj-inspect
+    type: single
+    prompt: How often must a New Jersey 5G3 site be inspected?
+    choices: ["Weekly", "Every 14 days plus after a 0.25-inch storm", "Monthly", "Only after storms"]
+    answer: 0
+    explanation: Part E.5 requires documented weekly inspections; the Soil Conservation District can approve monthly or suspended inspections if work stops six months or more.
+    source: {id: nj-construction-permit, section: "Part E.5", pages: "7"}
+  - id: nj-sppp
+    type: single
+    prompt: How long must a 5G3 permittee keep the SPPP?
+    choices: ["At least 5 years after construction is completed", "1 year", "Until the NOT is filed", "3 years after the permit expires"]
+    answer: 0
+    explanation: Part E.1 requires the SPPP to be kept at least five years after construction is completed.
+    source: {id: nj-construction-permit, section: "Part E.1", pages: "5"}
+  - id: nj-swmdr
+    type: single
+    prompt: Under the Tier A permit, how often must a municipal review engineer complete NJDEP's Stormwater Management Design Review course?
+    choices: ["At least once every five years", "Once in a career", "Every year", "Only when hired"]
+    answer: 0
+    explanation: Part IV.F.8 requires the SWMDR course at least once every five years, and Part IV.E.1.f requires it within the last five years for the review engineer.
+    source: {id: nj-tier-a-permit, section: "Parts IV.E.1.f and IV.F.8", pages: "10, 24"}
+  - id: nj-board
+    type: single
+    prompt: A new planning board member joins a Tier A municipality. When must they complete NJDEP's stormwater review training tool?
+    choices: ["Within six months of starting duties", "Within 30 days", "Before the next election", "It is optional"]
+    answer: 0
+    explanation: Part IV.F.10 requires new board and governing body members to complete the training within six months of commencing duties.
+    source: {id: nj-tier-a-permit, section: "Part IV.F.10", pages: "24-25"}
+  - id: nj-annual
+    type: single
+    prompt: When is the Tier A MS4 Annual Report and Certification due?
+    choices: ["On or before May 2 each year", "March 10", "December 31", "Every five years"]
+    answer: 0
+    explanation: Part IV.K requires the Annual Report and Certification on or before May 2 annually, certified by the SPC.
+    source: {id: nj-tier-a-permit, section: "Part IV.K", pages: "31"}
+  - id: nj-staff
+    type: multiple
+    prompt: Which are true of Tier A employee training? Select all that apply.
+    choices: ["It happens within 3 months of starting duties", "It repeats annually", "Records include names, dates and topics", "It is only for the SPC"]
+    answer: [0, 1, 2]
+    explanation: Part IV.F.7 requires duty-specific training within 3 months of starting and annually, for many roles, with documented records.
+    source: {id: nj-tier-a-permit, section: "Part IV.F.7", pages: "23"}

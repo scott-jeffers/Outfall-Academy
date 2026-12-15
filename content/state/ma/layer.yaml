@@ -1,7 +1,7 @@
 id: state/ma
 name: Massachusetts
 kind: state
-description: Massachusetts permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  Massachusetts permits and credentials: EPA's 2022 Construction General Permit with the Massachusetts
+  conditions in Part 9.1.2, and the 2016 Massachusetts small MS4 general permit issued by EPA and MassDEP.
+requires: [core]

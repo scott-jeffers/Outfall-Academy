@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ks-prep
+    type: multiple
+    prompt: Under the Kansas CSGP, who may prepare or supervise a SWP2 Plan? Select all that apply.
+    choices: ["A Kansas-licensed professional engineer", "A Certified Professional in Erosion and Sediment Control (CPESC)", "A Kansas-licensed landscape architect", "Any equipment operator"]
+    answer: [0, 1, 2]
+    explanation: Part 7.1 allows a licensed Kansas professional engineer, geologist, architect or landscape architect, or a CPESC.
+    source: {id: ks-construction-permit, section: "Part 7.1", pages: "10"}
+  - id: ks-rain
+    type: single
+    prompt: A Kansas site inspects every 14 days. It rains 0.6 inch on Saturday. When is the rain event inspection due?
+    choices: ["By the end of Monday, the next standard weekday", "Within 24 hours, on Sunday", "At the next 14-day inspection", "Within 7 days"]
+    answer: 0
+    explanation: Part 7.2.10 requires an inspection by the end of the next standard weekday (Monday to Friday, excluding federal holidays) after rain of 0.5 inch or more.
+    source: {id: ks-construction-permit, section: "Part 7.2.10", pages: "13"}
+  - id: ks-fix
+    type: single
+    prompt: How long does a Kansas permittee have to correct a deficiency found during an inspection?
+    choices: ["Seven calendar days, unless infeasible and documented", "24 hours", "14 days", "30 days"]
+    answer: 0
+    explanation: Part 7.2.10 requires correction within seven calendar days; if infeasible, the report explains why and sets a timeframe.
+    source: {id: ks-construction-permit, section: "Part 7.2.10", pages: "14"}
+  - id: ks-noi
+    type: single
+    prompt: A Kansas builder filed the NOI 60 days ago and has heard nothing. May work begin?
+    choices: ["No. Coverage begins only when KDHE authorizes it", "Yes. Coverage is automatic after 60 days", "Yes, if the fee was paid", "Yes, if the MS4 agrees"]
+    answer: 0
+    explanation: Part 4 says filing, even 60 days in advance, does not provide automatic coverage; coverage begins when KDHE authorizes the discharge.
+    source: {id: ks-construction-permit, section: "Part 4", pages: "7"}
+  - id: ks-basin
+    type: single
+    prompt: What sediment basin storage does the Kansas CSGP call for, where feasible, when 10 or more acres drain to one point?
+    choices: ["3,600 cubic feet per acre drained", "1,000 cubic feet per acre", "One inch of runoff", "No basin is required"]
+    answer: 0
+    explanation: Part 7.2.7 calls for at least 3,600 cubic feet of storage per acre drained for drainage areas with 10 or more acres disturbed at one time.
+    source: {id: ks-construction-permit, section: "Part 7.2.7", pages: "12"}
+  - id: ks-records
+    type: single
+    prompt: How long must Kansas CSGP records be kept?
+    choices: ["Three years after the date on the NOT", "One year", "Until the permit expires", "Ten years"]
+    answer: 0
+    explanation: Part 10.1 requires records to be kept for three years following the date on the Notice of Termination.
+    source: {id: ks-construction-permit, section: "Part 10.1", pages: "16"}
+  - id: ks-ms4
+    type: single
+    prompt: What must a Kansas construction site inside an MS4 give the local MS4?
+    choices: ["A copy of its KDHE authorization and supporting documents", "Nothing", "Its weekly inspection reports by email", "A CPESC certificate"]
+    answer: 0
+    explanation: Part 4 requires sites within an MS4 to submit a copy of the KDHE authorization and supporting documentation to the local MS4 operator and get any local approvals.
+    source: {id: ks-construction-permit, section: "Part 4", pages: "7"}
