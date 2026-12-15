@@ -1,7 +1,8 @@
 id: state/nj
 name: New Jersey
 kind: state
-description: New Jersey permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  New Jersey permits and credentials: NJDEP's construction general permit 5G3 (2022), tied to Soil
+  Conservation District plan certification, and the Tier A MS4 permit (2023) with its mandatory NJDEP
+  training for coordinators, plan reviewers and board members.
+requires: [core]

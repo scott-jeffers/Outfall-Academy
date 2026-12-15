@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ma-who
+    type: single
+    prompt: Who issues construction stormwater permit coverage in Massachusetts?
+    choices: ["U.S. EPA, under its 2022 Construction General Permit", "MassDEP under a state permit", "Each city", "The Army Corps of Engineers"]
+    answer: 0
+    explanation: Massachusetts is covered by EPA's CGP, with Massachusetts conditions in Part 9.1.2 (MAR100000).
+    source: {id: epa-cgp-2022, section: "Part 9.1.2", pages: "55"}
+  - id: ma-orw
+    type: multiple
+    prompt: A site near an Outstanding Resource Water files for CGP coverage. What must also go to MassDEP? Select all that apply.
+    choices: ["A copy of the SWPPP", "A copy of the EPA NOI", "MassDEP's Stormwater BMP Checklist", "A bond for the full project cost"]
+    answer: [0, 1, 2]
+    explanation: Part 9.1.2 requires the SWPPP, NOI and BMP checklist to go to MassDEP at the same time they go to EPA.
+    source: {id: epa-cgp-2022, section: "Part 9.1.2", pages: "55"}
+  - id: ma-dewater
+    type: single
+    prompt: Can a Massachusetts Superfund site discharge dewatering water under the CGP?
+    choices: ["No. It needs another route, such as EPA's Remediation General Permit", "Yes, with a weekly inspection", "Yes, if the water looks clear", "Only in winter"]
+    answer: 0
+    explanation: Part 9.1.2 prohibits CGP dewatering discharges from sites designated as Superfund/CERCLA or RCRA.
+    source: {id: epa-cgp-2022, section: "Part 9.1.2", pages: "55"}
+  - id: ma-inspector
+    type: single
+    prompt: What training must a Massachusetts construction site inspector have under EPA's CGP?
+    choices: ["Pass EPA's construction inspector training or hold an equivalent current certification", "A MassDEP license", "None", "A professional engineering license"]
+    answer: 0
+    explanation: Part 6.3 of EPA's CGP sets this rule for projects covered on or after February 17, 2023.
+    source: {id: epa-cgp-2022, section: "Part 6.3", pages: "39"}
+  - id: ma-tss
+    type: single
+    prompt: Under the Massachusetts MS4 permit, what TSS removal must new development meet (unless it retains 1 inch of runoff)?
+    choices: ["90 percent of the average annual load", "50 percent", "80 percent", "100 percent of every storm"]
+    answer: 0
+    explanation: Part 2.3.6 requires 90 percent TSS and 60 percent phosphorus removal for new development; redevelopment is 80 and 50 percent.
+    source: {id: ma-post-construction-rule, section: "Part 2.3.6.a.ii", pages: "45"}
+  - id: ma-cb
+    type: single
+    prompt: How full may a municipal catch basin sump get under the Massachusetts MS4 permit?
+    choices: ["No more than 50 percent full at any time", "75 percent", "Completely full before cleaning", "There is no limit"]
+    answer: 0
+    explanation: Part 2.3.7 requires cleaning so that no catch basin is ever more than 50 percent full.
+    source: {id: ma-post-construction-rule, section: "Part 2.3.7.a.iii", pages: "49"}
+  - id: ma-report
+    type: single
+    prompt: When is a Massachusetts MS4 annual report due?
+    choices: ["90 days after the end of each reporting year", "March 10", "January 1", "Every five years"]
+    answer: 0
+    explanation: Part 4.4 makes each annual report due ninety days from the close of the reporting period.
+    source: {id: ma-post-construction-rule, section: "Part 4.4", pages: "56-57"}

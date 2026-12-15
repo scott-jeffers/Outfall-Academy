@@ -1,7 +1,7 @@
 id: state/ks
 name: Kansas
 kind: state
-description: Kansas permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Kansas permits and credentials: KDHE's construction stormwater general permit S-MCST-2208-1 (2022),
+  which requires plans prepared under a licensed professional or a CPESC, and KDHE's MS4 program.
+requires: [core]

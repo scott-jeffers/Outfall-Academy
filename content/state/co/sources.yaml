@@ -1,26 +1,33 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Colorado layer. COR400000 is cited by its printed "Page N of 31" (printed = PDF page - 1).
+# The COR090000 copy is cited by its printed "Page N of 63".
 sources:
 - id: co-construction-permit
-  title: COR400000 General Permit (effective April 1, 2024)
-  publisher: State of Colorado
+  title: "CDPS General Permit COR400000, Stormwater Discharges Associated with Construction Activity"
+  short: Colorado construction general permit (COR400000)
+  publisher: Colorado Department of Public Health and Environment (CDPHE), Water Quality Control Division
   kind: permit
+  url: https://oitco.hylandcloud.com/CDPHERMPublicAccess/api/Document/AQfwokluDriUFw9rLI8HeKnA3FOQD9oxLj2WtUV%C3%896urJ3JjLHBBWZPGaal9FHPt1L9vF9iX3AMKBHphEdDOVvyQ%3D/
+  edition: "Issued January 31, 2024; effective April 1, 2024; expires March 31, 2029"
+  retrieved: '2026-12-15'
+- id: co-construction-program-page
+  title: "COR400000 stormwater discharge associated with construction activities"
+  short: CDPHE construction stormwater permit page
+  publisher: Colorado Department of Public Health and Environment (CDPHE)
+  kind: web_page
   url: https://cdphe.colorado.gov/cor400000-stormwater-discharge
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: co-construction-site-inspectors-rule
-  title: COR400000 (2024), definition 28
-  publisher: State of Colorado
+- id: co-ms4-program-page
+  title: "MS4 general permits"
+  short: CDPHE MS4 general permits page
+  publisher: Colorado Department of Public Health and Environment (CDPHE)
   kind: web_page
-  url: https://oitco.hylandcloud.com/CDPHERMPublicAccess/api/Document/AQfwokluDriUFw9rLI8HeKnA3FOQD9oxLj2WtUV%C3%896urJ3JjLHBBWZPGaal9FHPt1L9vF9iX3AMKBHphEdDOVvyQ%3D/
+  url: https://cdphe.colorado.gov/wq-municipal-ms4-general-permits
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: co-post-construction-inspectors-rule
-  title: CDPS MS4 general permit COR090000 (copy hosted by the City of Pueblo)
-  publisher: State of Colorado
+  title: "CDPS General Permit COR090000, Stormwater Discharges Associated with Municipal Separate Storm Sewer Systems (copy posted by the City of Pueblo)"
+  short: Colorado small MS4 general permit (COR090000)
+  publisher: Colorado Department of Public Health and Environment (CDPHE), posted by the City of Pueblo
   kind: permit
   url: https://www.pueblo.us/DocumentCenter/View/34906
+  edition: "Public-notice version of a 2018 modification; permit effective July 1, 2016, expired June 30, 2021, administratively extended"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

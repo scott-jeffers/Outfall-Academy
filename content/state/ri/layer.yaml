@@ -1,7 +1,8 @@
 id: state/ri
 name: Rhode Island
 kind: state
-description: Rhode Island permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  Rhode Island permits and credentials: RIDEM's 2026 RIPDES Construction General Permit, which names
+  CISEC and CPESC as recognized inspector certifications and requires stamped SESC plans, and the
+  RIPDES small MS4 general permit.
+requires: [core]

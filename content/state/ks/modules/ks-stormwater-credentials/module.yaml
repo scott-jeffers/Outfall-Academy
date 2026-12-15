@@ -1,23 +1,18 @@
 id: ks-stormwater-credentials
-title: Kansas stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Kansas, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- contractor
-- engineer
-- inspector
-- field_crew
+title: Kansas stormwater permits, credentials and deadlines
+summary: How Kansas's 2022 construction stormwater general permit works, who may prepare the SWP2 Plan, and what KDHE expects of MS4 cities and counties.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Kansas, and for which roles.
-- Identify the credentials Kansas accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- swppp-preparers
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NOI timing, inspection, correction and stabilization rules under the Kansas CSGP.
+  - Name where Kansas's construction permit differs from EPA's 2022 CGP.
+  - State who may prepare or supervise a Kansas SWP2 Plan.
+  - Describe how Kansas MS4s and construction sites connect, and Kansas's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: The CSGP expires July 31, 2027; check KDHE for the reissued permit. Kansas MS4s hold individual permits; lesson 3 stays general and should be checked against a sample KDHE MS4 permit.

@@ -1,26 +1,26 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Rhode Island layer. The 2026 CGP is cited by its printed page numbers
+# (printed = PDF page - 4; the cover and contents pages are unnumbered).
 sources:
 - id: ri-construction-permit
-  title: RIPDES Construction General Permit
-  publisher: State of Rhode Island
+  title: "RIPDES General Permit for Stormwater Discharge Associated with Construction Activity (2026 CGP)"
+  short: Rhode Island construction general permit (2026 RIPDES CGP)
+  publisher: Rhode Island Department of Environmental Management (RIDEM), Office of Water Resources
   kind: permit
-  url: https://dem.ri.gov/programs/water/permits/ripdes/stormwater/construction.php
+  url: https://dem.ri.gov/sites/g/files/xkgbur861/files/2026-09/cgp-092726_0.pdf
+  edition: "Signed September 23, 2026; effective September 27, 2026; expires September 27, 2031"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ri-swppp-preparers-rule
-  title: RIPDES CGP (effective September 26, 2025)
-  publisher: State of Rhode Island
-  kind: permit
-  url: https://dem.ri.gov/media/85076/download
+  notes: RIDEM's site blocks automated requests; read from a copy downloaded in a browser.
+- id: ri-construction-program-page
+  title: "Stormwater Construction Permitting Information"
+  short: RIDEM construction stormwater page
+  publisher: Rhode Island Department of Environmental Management (RIDEM)
+  kind: web_page
+  url: https://dem.ri.gov/environmental-protection-bureau/water-resources/permitting/stormwater-permitting/construction
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ri-post-construction-inspectors-rule
-  title: RIPDES small MS4 general permit RIR040000 (2003; administratively continued)
-  publisher: State of Rhode Island
-  kind: regulation
-  url: https://dem.ri.gov/pubs/regs/regs/water/ms4final.pdf
+- id: ri-ms4-program-page
+  title: "RIPDES Stormwater Municipal Separate Storm Sewer Systems (MS4s)"
+  short: RIDEM MS4 program page
+  publisher: Rhode Island Department of Environmental Management (RIDEM)
+  kind: web_page
+  url: https://dem.ri.gov/environmental-protection-bureau/water-resources/permitting/stormwater-permitting/municipal-ripdes
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

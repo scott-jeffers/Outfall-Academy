@@ -1,26 +1,25 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Kansas layer. The CSGP is cited by its printed "Page N of 21" footer (printed = PDF page).
 sources:
 - id: ks-construction-permit
-  title: Construction Stormwater General Permit S-MCST-2208-1 (effective August 1, 2022)
-  publisher: State of Kansas
-  kind: permit
-  url: https://www.kdhe.ks.gov/757/Construction-Stormwater-Program
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ks-swppp-preparers-rule
-  title: S-MCST-2208-1, Part 7.1
-  publisher: State of Kansas
+  title: "Kansas NPDES General Permit for Stormwater Runoff from Construction Activities, S-MCST-2208-1 (KSR100000)"
+  short: Kansas construction stormwater general permit (CSGP 2022)
+  publisher: Kansas Department of Health and Environment (KDHE)
   kind: permit
   url: https://www.kdhe.ks.gov/DocumentCenter/View/24184/KDHE-CSGP-2022-PermitPDF
+  edition: "Effective August 1, 2022 through July 31, 2027"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ks-post-construction-rule
-  title: KDHE stormwater programs
-  publisher: State of Kansas
+  notes: KDHE's site blocks automated requests; read from a copy downloaded in a browser.
+- id: ks-construction-program-page
+  title: "NPDES Construction Stormwater Program"
+  short: KDHE construction stormwater page
+  publisher: Kansas Department of Health and Environment (KDHE)
   kind: web_page
-  url: https://www.kdhe.ks.gov/756/Stormwater-Programs
+  url: https://www.kdhe.ks.gov/757/Construction-Stormwater-Program
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
+- id: ks-ms4-program-page
+  title: "Municipal Separate Storm Sewer System (MS4)"
+  short: KDHE MS4 program page
+  publisher: Kansas Department of Health and Environment (KDHE)
+  kind: web_page
+  url: https://www.kdhe.ks.gov/1051/Municipal-Stormwater-Program
+  retrieved: '2026-12-15'
