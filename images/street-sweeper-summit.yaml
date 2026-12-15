@@ -1,0 +1,25 @@
+id: street-sweeper-summit
+title: Street sweeper working a residential street in Summit, New Jersey
+kind: photo
+file: street-sweeper-summit.jpg
+alt: >-
+  Seen from above through bare tree branches, a yellow three-wheel street sweeper with side brooms
+  works along the curb of a wet residential street, with parked cars and houses behind it.
+caption: >-
+  A municipal street sweeper working along the curb of a residential street in Summit, New Jersey
+  (2013).
+topics: [good-housekeeping]
+modules: [ms4-good-housekeeping, municipal-pollution-prevention]
+license: CC0-1.0
+credit: "Photo: Tomwsulcer, CC0"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Street_sweeper_in_Summit_NJ.jpg
+  author: Tomwsulcer
+  publisher: Wikimedia Commons
+  date: "2013-02-01"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  license_check: >-
+    Commons file page marks it as the uploader's own work ({{own}}) and releases it {{self|cc-zero}}.
+changes: Downloaded at 1141 px wide; not resized.
+review: {status: draft}

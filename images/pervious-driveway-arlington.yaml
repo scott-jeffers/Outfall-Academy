@@ -1,0 +1,27 @@
+id: pervious-driveway-arlington
+title: Permeable paver driveway in Arlington, Virginia
+kind: photo
+file: pervious-driveway-arlington.jpg
+alt: >-
+  A driveway of gray and tan concrete pavers with narrow joints, edged by a light stone border, running
+  between planted beds of shrubs and grasses toward a small garage with pink doors.
+caption: >-
+  A pervious paver driveway built through Arlington County's StormwaterWise Landscapes program, which
+  funds projects that reduce runoff from private property (2017).
+topics: [post-construction]
+modules: [post-construction-scm-inspection, ngicp-prep]
+license: CC-BY-SA-2.0
+credit: "Photo: Arlington County, CC BY-SA 2.0"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Pervious_driveway_(after).jpg
+  original_url: https://www.flickr.com/photos/38511994@N07/40248900321/
+  author: Arlington County
+  publisher: Flickr, via Wikimedia Commons
+  date: "2017-09-28"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/2.0/
+  license_check: >-
+    Commons file page tags it cc-by-sa-2.0, and FlickreviewR 2 confirmed the CC BY-SA 2.0 license on
+    Arlington County's Flickr page (reviewed 2020-09-02).
+changes: Resized to 1280 px wide.
+review: {status: draft}
