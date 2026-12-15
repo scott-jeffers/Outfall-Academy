@@ -1,0 +1,154 @@
+passing_score: 80
+questions:
+  - id: federal-requirement
+    type: single
+    prompt: What does 40 CFR 122.34(b)(6)(i) require every small MS4 permit to include for good housekeeping?
+    choices:
+      - An operation and maintenance program with a training component, aimed at preventing or reducing pollutant runoff from municipal operations
+      - Weekly street sweeping of every arterial road
+      - An industrial stormwater permit for every municipal building
+      - Covered storage for all deicing salt
+    answer: 0
+    explanation: The rule requires an O&M program that includes employee training. Specific practices such as sweeping schedules or covered salt come from EPA's recommendations and from state permits.
+    source: {id: cfr-40-122-34, section: "122.34(b)(6)(i)"}
+  - id: recommended-areas
+    type: multiple
+    prompt: Which areas does EPA's guidance in 122.34(b)(6)(ii) recommend the permit address with controls?
+    choices:
+      - Municipal parking lots
+      - Salt/sand storage locations
+      - Waste transfer stations
+      - Private residential driveways
+    answer: [0, 1, 2]
+    explanation: The guidance lists streets, roads, highways, municipal parking lots, maintenance and storage yards, fleet shops with outdoor storage, salt/sand storage, snow disposal areas and waste transfer stations. Private driveways aren't on the list.
+    source: {id: cfr-40-122-34, section: "122.34(b)(6)(ii)"}
+  - id: industrial-permit
+    type: true_false
+    prompt: A municipal facility such as a landfill may need its own industrial stormwater permit if its activities fall in one of the federal categories of industrial activity.
+    answer: true
+    explanation: EPA's facilities fact sheet says a municipal facility with activities in one of the 11 categories in 40 CFR 122.26(b)(14)(i)-(xi) may need industrial stormwater coverage.
+    source: {id: epa-bmp-municipal-facilities, section: "Applicability", pages: "1"}
+  - id: swppp-phases
+    type: single
+    prompt: In EPA's five phases for a facility pollution prevention plan, what comes right after planning and organization?
+    choices: [Implementation, Assessment, BMP selection, Evaluation and site inspection]
+    answer: 1
+    explanation: The phases are planning and organization, assessment, BMP selection, implementation, and evaluation and site inspection.
+    source: {id: epa-bmp-municipal-facilities, section: "Implementation", pages: "2"}
+  - id: sweep-minimum
+    type: single
+    prompt: According to EPA's street sweeping fact sheet, how often should a sweeping schedule cover streets at a minimum?
+    choices: [At least once a year, At least once a month, Only after snowmelt, Only when residents complain]
+    answer: 0
+    explanation: The fact sheet says schedules should include sweeping at least once a year, with more in areas of concern and soon after snowmelt in cold climates.
+    source: {id: epa-bmp-street-sweeping, section: "Schedule and Reporting", pages: "1"}
+  - id: sweeper-fines
+    type: multiple
+    prompt: Which sweeper types does EPA's fact sheet say are much more effective at removing particles down to about 10 microns?
+    choices: [Mechanical broom, Regenerative air, Vacuum]
+    answer: [1, 2]
+    explanation: Regenerative air and vacuum sweepers pick up fine particles much better. Mechanical brooms suit large particles and wet surfaces but make more dust.
+    source: {id: epa-bmp-street-sweeping, section: "Street Sweepers", pages: "2"}
+  - id: pounds-per-mile
+    type: single
+    prompt: A crew sweeps 80 curb-miles in a month and collects 12 tons of material. What is the collection rate in pounds per curb-mile?
+    choices: ["150", "300", "960", "6,667"]
+    answer: 1
+    explanation: 12 tons is 24,000 pounds. 24,000 ÷ 80 curb-miles = 300 pounds per curb-mile. The fact sheet suggests logging curb-miles and material collected to track results this way.
+    source: {id: epa-bmp-street-sweeping, section: "Schedule and Reporting", pages: "1-2"}
+  - id: cleaning-cycle
+    type: single
+    prompt: A city with 2,000 catch basins wants to clean its whole system every 5 years, as Brighton, Colorado's guidelines recommend. About how many catch basins does it need to clean each year?
+    choices: ["200", "400", "1,000", "2,000"]
+    answer: 1
+    explanation: A 5-year cycle means about 20 percent a year. 20 percent of 2,000 is 400.
+    source: {id: epa-bmp-storm-drain-cleaning, section: "Cleaning Programs", pages: "1"}
+  - id: cleaning-order
+    type: single
+    prompt: Which storm drain cleaning method does EPA's fact sheet say to do first?
+    choices:
+      - Dry cleaning, by hand or with shovels and vacuums
+      - Wet cleaning with jetting and flushing
+      - Chemical root treatment
+      - Flushing to the next downstream inlet
+    answer: 0
+    explanation: The dry method should be performed first, followed by wet methods such as jetting and flushing.
+    source: {id: epa-bmp-storm-drain-cleaning, section: "Cleaning Methods", pages: "1"}
+  - id: rinse-water
+    type: true_false
+    prompt: Rinse water from wet storm drain cleaning can be released back into the storm drain because it is mostly water.
+    answer: false
+    explanation: The fact sheet says to contain, collect and properly dispose of rinse water, because its sediment and debris may qualify as hazardous waste.
+    source: {id: epa-bmp-storm-drain-cleaning, section: "Cleaning Methods", pages: "2"}
+  - id: fueling-cleanup
+    type: single
+    prompt: Fuel has dripped on the pavement at the fueling island. What does EPA's fueling fact sheet say to do?
+    choices:
+      - Hose it toward the nearest inlet
+      - Use dry methods such as absorbents and rags, and damp mops for routine cleaning
+      - Apply detergent and rinse it into the landscaping
+      - Leave it to evaporate
+    answer: 1
+    explanation: The sheet says to use dry cleanup methods, not water, and to use damp cloths and mops rather than hoses for routine cleaning.
+    source: {id: epa-bmp-vehicle-fueling, section: "Operation and Maintenance", pages: "2"}
+  - id: wash-water
+    type: multiple
+    prompt: Which are acceptable ways to handle municipal vehicle wash water, according to EPA's fact sheet?
+    choices:
+      - Drain the wash area to a sump connected to the sanitary sewer, with the sewer authority's permission
+      - Send it to a holding tank or recycling system
+      - Berm a field wash area and pick up the water with a wet/dry vacuum
+      - Let it run to the nearest storm drain if the soap is biodegradable
+    answer: [0, 1, 2]
+    explanation: The sheet says to contain, treat or reuse wash water. Biodegradable soap doesn't make a storm drain discharge acceptable.
+    source: {id: epa-bmp-vehicle-washing, section: "Wash Areas", pages: "2"}
+  - id: dry-shop
+    type: single
+    prompt: What is a "dry shop" in EPA's vehicle maintenance fact sheet?
+    choices:
+      - A shop that does all maintenance indoors or under cover and cleans spills without water when possible
+      - A shop that has no running water
+      - A shop that only works on vehicles in dry weather
+      - A shop that sends all its waste to a landfill
+    answer: 0
+    explanation: Dry shop techniques keep wastes from mixing with stormwater or wash water by working under cover and cleaning up without water.
+    source: {id: epa-bmp-vehicle-maintenance, section: "Siting and Design Considerations", pages: "1"}
+  - id: salt-storage
+    type: multiple
+    prompt: Which practices does EPA's deicing fact sheet recommend for salt storage?
+    choices:
+      - Keep piles covered and protected from weather all year
+      - Site storage structures outside the 100-year floodplain
+      - Return material spilled during loading to the shed right away
+      - Store piles uncovered in summer so they dry out
+    answer: [0, 1, 2]
+    explanation: The sheet says to cover piles year-round, site sheds outside the 100-year floodplain, and pick up spilled material immediately during active months.
+    source: {id: epa-bmp-deicing, section: "Storage; Maintenance Considerations", pages: "3"}
+  - id: salt-cost
+    type: single
+    prompt: Using the fact sheet's median sodium chloride price of $51 a ton, how much material cost does a city save by cutting its application rate from 400 to 300 pounds per lane mile on 600 lane miles, for one pass?
+    choices: ["$765", "$1,530", "$3,060", "$15,300"]
+    answer: 1
+    explanation: 100 pounds less × 600 lane miles = 60,000 pounds, or 30 tons. 30 tons × $51 = $1,530.
+    source: {id: epa-bmp-deicing, section: "Table 1; Cost Considerations", pages: "1, 3"}
+  - id: tn-training
+    type: single
+    prompt: Under Tennessee's 2022 small MS4 permit, how soon must a new employee in a covered job category be trained?
+    choices: [Within 30 days, Within six months, Within the permit term, Before their first day]
+    answer: 1
+    explanation: New employees must be trained within six months of starting or moving into an applicable job category. All responsible employees must be trained or retrained within the permit term.
+    source: {id: tns000000-2022, section: "Part 4.2.6.1", pages: "46"}
+  - id: tn-inspections
+    type: single
+    prompt: How often does Tennessee's 2022 small MS4 permit require facility site inspections at applicable municipal facilities?
+    choices: [Monthly, Quarterly, At least once every 12 months, Once per permit term]
+    answer: 2
+    explanation: Facility site inspections must happen at least once every 12 months, and the annual report counts facilities not inspected in the previous 12 months.
+    source: {id: tns000000-2022, section: "Part 4.2.6.2", pages: "47-48"}
+  - id: record-retention
+    type: single
+    prompt: Under 40 CFR 122.34(d)(2), how long must a small MS4 keep the records its permit requires?
+    choices: [1 year, At least 3 years, 5 years, Permanently]
+    answer: 1
+    explanation: Records must be kept for at least 3 years and given to the permitting authority when asked.
+    source: {id: cfr-40-122-34, section: "122.34(d)(2)"}

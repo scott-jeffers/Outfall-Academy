@@ -1,0 +1,34 @@
+id: ms4-good-housekeeping
+title: "MS4 deep dive: good housekeeping for municipal operations"
+summary: >
+  For MS4 staff who run the pollution prevention and good housekeeping program: what the permit
+  requires, building a facility inventory and plans, street sweeping and storm drain cleaning,
+  fleet fueling, washing and maintenance, salt and hazardous materials storage, spill plans,
+  yearly facility inspections, training and the records that back up the annual report.
+audiences: [municipal_staff, program_manager, field_crew, inspector]
+prerequisites: [municipal-pollution-prevention]
+objectives:
+  - Name what 40 CFR 122.34(b)(6) requires of every small MS4 and what EPA recommends the permit add.
+  - Build a facility inventory and a pollution prevention plan for a municipal facility using EPA's five phases.
+  - Set a street sweeping and storm drain cleaning program with schedules, logs and the numbers to report.
+  - Lay out fueling, washing and maintenance practices that keep fleet pollutants out of the storm drain.
+  - Store deicing salt and hazardous materials so rain can't reach them, and calibrate how much salt goes out.
+  - Write a spill response plan, run yearly facility inspections and keep training and records that hold up.
+lessons:
+  - the-permit-and-the-program
+  - streets-and-storm-drains
+  - fleet-fueling-washing-and-maintenance
+  - salt-and-stored-materials
+  - spills-inspections-and-records
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: >
+    Written 2026-12-15 from 40 CFR 122.34, EPA's December 2021 good housekeeping BMP fact sheets
+    (EPA-832-F-21-030 series), and Tennessee's 2022 small MS4 general permit (TNS000000) Part 4.2.6
+    as the state example. Cost figures are the fact sheets' cited examples (some from 2005 to 2020
+    surveys) and are shown as examples, not current prices. A reviewer who runs a public works or
+    MS4 operations program should check it.
