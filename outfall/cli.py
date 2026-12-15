@@ -1,0 +1,149 @@
+"""outfall: command-line tools for Outfall Academy content.
+
+  outfall validate                    check all content and client manifests
+  outfall list                        list layers and modules
+  outfall build clients/<id>          build a client's program into dist/<id>/
+  outfall impact <source-id> [--section 4.6]
+                                      list every lesson/question citing a source (for revisions)
+  outfall credentials <STATE>         show a state's credential requirements (Stormwater Atlas data)
+  outfall new-client <id>             start clients/<id>/ from the intake template
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from .model import REPO_ROOT, ContentError, Library, resolve_program
+from .validate import validate_repo
+
+
+def cmd_validate(args) -> int:
+    report = validate_repo()
+    for w in report.warnings:
+        print(f"warning: {w}")
+    for e in report.errors:
+        print(f"error: {e}")
+    if report.stats:
+        s = report.stats
+        print(f"{s['layers']} layers, {s['modules']} modules, {s['lessons']} lessons, "
+              f"{s['questions']} quiz questions, {s['sources']} sources; review status {s['review_status']}")
+    print("OK" if report.ok else f"{len(report.errors)} error(s)")
+    return 0 if report.ok else 1
+
+
+def cmd_list(args) -> int:
+    lib = Library()
+    for lid, layer in lib.layers.items():
+        print(f"{lid}  ({layer.meta['kind']}: {layer.meta['name']})")
+        for mid, m in layer.modules.items():
+            mins = sum(l.meta["minutes"] for l in m.lessons)
+            print(f"  {mid:44} {len(m.lessons)} lessons, {mins:3d} min, {m.meta['review']['status']}")
+        for ov in layer.overlays:
+            print(f"  overlay -> {ov.target}")
+    return 0
+
+
+def cmd_build(args) -> int:
+    from .export import build
+    from .render import program_data
+
+    report = validate_repo()
+    if not report.ok:
+        for e in report.errors:
+            print(f"error: {e}")
+        print("Fix validation errors before building.")
+        return 1
+    lib = Library()
+    manifest = Path(args.client)
+    if not manifest.exists() and (REPO_ROOT / "clients" / args.client).exists():
+        manifest = REPO_ROOT / "clients" / args.client
+    program = resolve_program(lib, manifest)
+    data = program_data(program)
+    formats = args.formats.split(",") if args.formats else (program.manifest.get("delivery") or {}).get(
+        "formats", ["html", "scorm12"])
+    out = Path(args.out) if args.out else REPO_ROOT / "dist" / program.client["id"]
+    written = build(data, program, out, formats)
+    print(f"Built {program.client['name']}: {len(data['modules'])} modules, {len(data['tracks'])} tracks -> {out}")
+    for p in written:
+        print(f"  {p.relative_to(out)}")
+    return 0
+
+
+def cmd_impact(args) -> int:
+    from .reports import impact_markdown
+
+    print(impact_markdown(Library(), args.source, args.section))
+    return 0
+
+
+def cmd_credentials(args) -> int:
+    data = json.loads((REPO_ROOT / "data" / "stormwater-atlas" / "requirements.json").read_text())
+    st = args.state.upper()
+    progs = {p["id"]: p for p in data["programs"]}
+    found = [s for s in data["states"] if s["state"] == st]
+    if not found:
+        print(f"No entry for {st}.")
+        return 1
+    s = found[0]
+    print(f"{st}: {data['statuses'].get(s['status'], s['status'])}")
+    print(s["headline"])
+    print(f"Permit: {s['permit']['name']} <{s['permit']['url']}>  (checked {s.get('checked')})")
+    for r in s.get("roles", []):
+        print(f"\n  {data['roles'].get(r['role'], r['role'])}: {r['rule']}")
+        for pid in r.get("programs", []):
+            p = progs.get(pid, {"name": pid, "url": ""})
+            print(f"    - {p['name']} <{p.get('url', '')}>")
+        if r.get("quote"):
+            print(f"    quote: \"{r['quote']}\"")
+            print(f"    source: {r['source']['label']} <{r['source']['url']}>")
+    print("\nData: Stormwater Atlas (stormwateratlas.com/training), CC BY 4.0. See data/stormwater-atlas/README.md.")
+    return 0
+
+
+def cmd_new_client(args) -> int:
+    dest = REPO_ROOT / "clients" / args.id
+    if dest.exists():
+        print(f"{dest} already exists")
+        return 1
+    dest.mkdir(parents=True)
+    text = (REPO_ROOT / "templates" / "intake.yaml").read_text().replace("client-id-here", args.id)
+    (dest / "intake.yaml").write_text(text)
+    shutil.copy(REPO_ROOT / "templates" / "manifest.yaml", dest / "manifest.draft.yaml")
+    print(f"Created {dest}/intake.yaml and manifest.draft.yaml. Fill the intake during the interview,")
+    print("then rename manifest.draft.yaml to manifest.yaml once its modules are chosen.")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="outfall", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("validate").set_defaults(fn=cmd_validate)
+    sub.add_parser("list").set_defaults(fn=cmd_list)
+    b = sub.add_parser("build")
+    b.add_argument("client", help="clients/<id> folder or manifest file")
+    b.add_argument("--formats", help="comma list of html,scorm12,cmi5 (default: manifest delivery.formats)")
+    b.add_argument("--out", help="output folder (default dist/<client-id>)")
+    b.set_defaults(fn=cmd_build)
+    i = sub.add_parser("impact")
+    i.add_argument("source", nargs="?", help="source id; omit for all sources")
+    i.add_argument("--section", help="only citations whose section starts with this, e.g. 4.6")
+    i.set_defaults(fn=cmd_impact)
+    c = sub.add_parser("credentials")
+    c.add_argument("state", help="two-letter state code")
+    c.set_defaults(fn=cmd_credentials)
+    n = sub.add_parser("new-client")
+    n.add_argument("id")
+    n.set_defaults(fn=cmd_new_client)
+    args = ap.parse_args(argv)
+    try:
+        return args.fn(args)
+    except ContentError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

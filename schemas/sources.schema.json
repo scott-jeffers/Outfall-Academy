@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/sources.schema.json",
+  "title": "Source registry (sources.yaml)",
+  "type": "object",
+  "required": ["sources"],
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "publisher", "url", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/id"},
+          "title": {"type": "string"},
+          "short": {"type": "string", "description": "Short name used in rendered citations"},
+          "publisher": {"type": "string"},
+          "kind": {"enum": ["statute", "regulation", "permit", "manual", "guidance", "ordinance", "dataset", "software", "web_page", "course"]},
+          "edition": {"type": "string"},
+          "effective": {"type": "string", "format": "date"},
+          "expires": {"type": "string", "format": "date"},
+          "url": {"type": "string", "format": "uri"},
+          "license": {"type": "string", "description": "Reuse terms. Quote short passages only unless the license allows more."},
+          "retrieved": {"type": "string", "format": "date"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

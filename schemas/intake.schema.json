@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/intake.schema.json",
+  "title": "Client intake (clients/<id>/intake.yaml)",
+  "type": "object",
+  "required": ["client", "interview", "permit", "roles"],
+  "properties": {
+    "client": {
+      "type": "object",
+      "required": ["id", "name", "state"],
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/id"},
+        "name": {"type": "string"},
+        "state": {"type": "string", "pattern": "^[A-Z]{2}$"},
+        "jurisdiction_type": {"enum": ["city", "county", "town", "utility", "state_agency", "university", "military", "other", null]},
+        "population": {"type": ["integer", "null"]},
+        "primary_contact": {"type": "object"},
+        "region_layer": {"type": ["string", "null"]}
+      }
+    },
+    "interview": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["scheduled", "in_progress", "complete", "example"]},
+        "date": {"type": ["string", "null"]},
+        "interviewers": {"type": "array", "items": {"type": "string"}},
+        "attendees": {"type": "array"}
+      }
+    },
+    "permit": {"type": "object"},
+    "documents": {"type": "array", "items": {"type": "object", "required": ["title"]}},
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "audience"],
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/id"},
+          "title": {"type": "string"},
+          "audience": {"$ref": "common.schema.json#/$defs/audience"},
+          "headcount": {"type": ["integer", "null"]}
+        }
+      }
+    },
+    "priorities": {"type": "array"},
+    "delivery": {"type": "object"},
+    "constraints": {"type": "object"},
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  }
+}
