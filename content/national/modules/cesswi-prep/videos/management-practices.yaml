@@ -1,0 +1,52 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: management-practices
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Four categories
+    points:
+      - "Erosion prevention: keep soil in place"
+      - "Runoff control: slow, divert and spread water"
+      - "Sediment control: catch soil that moved"
+      - "Pollution prevention: keep other pollutants out"
+    cite: {id: envirocert-cesswi-jta, section: "Exam blueprint, Management practices", pages: "42"}
+    say:
+      - Management practices are the biggest part of the CESSWI exam. Learn them by category first. Erosion prevention, or stabilization, keeps soil in place.
+      - Runoff control slows, diverts and spreads water so it can't pick up soil.
+      - Sediment control catches soil that has already moved.
+      - And pollution prevention, or good housekeeping, keeps other pollutants out of runoff.
+  - heading: Erosion prevention comes first
+    image: erosion-vs-sediment-control
+    cite: {id: stormwater-atlas-model-manual, section: "13.3, 14.1-14.5, 15"}
+    say:
+      - Erosion prevention comes first. As the Stormwater Atlas model manual explains, keeping soil in place is cheaper and more reliable than catching it afterward.
+      - Sediment controls are the backstop. The model manual's draft rule of thumb uses silt fence for sheet flow from small areas, a sediment trap for up to 5 acres, and a sediment basin above that. Always follow the approved plan and the permit.
+  - heading: How silt fence fails
+    image: silt-fence-installation
+    cite: {id: epa-bmp-menu-construction, section: "Silt Fences"}
+    say:
+      - Then learn how each practice fails. A working silt fence is on the contour, with its ends turned upslope and its bottom edge trenched into the ground.
+      - A failing one runs downhill, has water flowing around its ends or under its toe, has torn fabric or leaning posts, or is full of sediment near the top.
+  - heading: Other practices to check
+    points:
+      - "Entrances: stone clogged, or mud on the street"
+      - "Inlet protection: clogged, bypassed or flooding"
+      - "Traps and basins: full, or eroded spillways"
+      - "Washouts: overflowing or torn liners"
+    cite: {id: epa-bmp-menu-construction, section: "Construction Track-out Controls; Storm Drain Inlet Protection"}
+    say:
+      - At a construction entrance, watch for stone clogged with mud, vehicles going around the pad, and sediment on the road.
+      - Inlet protection fails when it's clogged, bypassed, or flooding the street.
+      - Sediment traps and basins fail when they're full of sediment, when water short-circuits from inlet to outlet, or when the spillway erodes.
+      - A concrete washout fails when it overflows, its liner tears, or washing happens on bare ground or near an inlet.
+  - heading: Clean before they fill
+    points:
+      - "Perimeter controls: clean at half height (CGP)"
+      - "Basins: keep half the design capacity (CGP)"
+      - Use the number in the site's permit or plan
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.2.3 and 2.2.12", pages: "13-15"}
+    say:
+      - Expect the exam to test that controls are cleaned before they fill. EPA's CGP says to remove sediment from perimeter controls before it reaches half the above-ground height.
+      - It says to clean sediment basins to keep at least half the design capacity.
+      - When a question names a number, use the one in the site's permit or plan. And when a question shows a failing practice, the inspector's answer is usually to document it, with a photo and its location, and report it.

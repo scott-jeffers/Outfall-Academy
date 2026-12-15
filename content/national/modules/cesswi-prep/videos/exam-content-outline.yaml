@@ -1,0 +1,33 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: exam-content-outline
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The two biggest domains
+    points:
+      - "Management practices: 32 to 39 percent"
+      - "Documentation, communication and safety: 22 to 27 percent"
+    cite: {id: envirocert-cesswi-jta, section: "Exam blueprint", pages: "40-42"}
+    say:
+      - In this lesson, we look at what the CESSWI exam covers. ECI publishes the exam blueprint in its Job Task Analysis. The biggest domain is management practices, at 32 to 39 percent of the exam.
+      - Next is documentation, communication and safety, at 22 to 27 percent. Together, those two make up more than half the exam.
+  - heading: The smaller domains
+    points:
+      - "Inspection fundamentals and duties: 12 to 15 percent"
+      - "Plan and site management: 9 to 11 percent"
+      - "Inspection elements for construction: 7 to 9 percent"
+      - "Permits, monitoring and hydrology: 1 to 6 percent each"
+    cite: {id: envirocert-cesswi-jta, section: "Exam blueprint", pages: "40-42"}
+    say:
+      - Inspection fundamentals and duties make up 12 to 15 percent.
+      - Plan and site management is 9 to 11 percent.
+      - Inspection elements for construction, like preconstruction meetings and final inspections, are 7 to 9 percent.
+      - General permits, monitoring and sampling, and hydrology are each 6 percent or less. Rules and regulations are a separate section for candidates without a current ECI certification.
+  - heading: Observe and document
+    image: silt-fence-station-number
+    cite: {id: envirocert-cesswi-sample-questions, note: "the answer key's view of the inspector's role"}
+    say:
+      - The blueprint, and the answer key to ECI's example questions, frame the inspector as someone who observes and documents, not someone who designs.
+      - Expect questions where the best answer is to record what you see and report it, rather than redesign the practice.
+      - Soils and climate are listed at 0 percent, but they explain why practices fail, so study them as background. And work through ECI's example questions once you finish this module.

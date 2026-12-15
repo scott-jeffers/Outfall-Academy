@@ -162,7 +162,7 @@ def _plain(h: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
-def search_index(courses: list[Course], creds: dict, atlas: dict, images: list[dict] = ()) -> str:
+def search_index(courses: list[Course], creds: dict, atlas: dict, images: list[dict] = (), videos: list[dict] = ()) -> str:
     """Everything a visitor might look for: courses, lessons (full text), credentials, states and images."""
     items = []
     for c in courses:
@@ -189,6 +189,9 @@ def search_index(courses: list[Course], creds: dict, atlas: dict, images: list[d
     for r in images:
         items.append({"k": "Diagram" if r["kind"] == "diagram" else "Photo", "t": r["title"],
                       "h": f"images/{r['id']}/index.html", "x": r["caption"]})
+    for x in videos:
+        items.append({"k": "Video", "t": x["lesson_title"], "h": f"videos/index.html#{x['video']['name']}",
+                      "c": x["course_title"], "x": " ".join(" ".join(sc["say"]) for sc in x["video"]["script"].data["scenes"])})
     return json.dumps(items, separators=(",", ":"))
 
 

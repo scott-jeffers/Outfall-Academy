@@ -1,0 +1,47 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: documentation-communication-and-safety
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: What a report must hold
+    points:
+      - Date, and inspectors' names and titles
+      - Summary of findings
+      - Rainfall reading, if a storm triggered it
+      - Areas that were unsafe to inspect
+    cite: {id: epa-cgp-2022-text, section: "Part 4.7", pages: "35-36"}
+    say:
+      - This domain is about a quarter of the CESSWI exam. It tests whether you can turn what you see into a record that gets problems fixed. Under EPA's CGP, a report needs at least the date, and the inspectors' names and titles,
+      - a summary of findings,
+      - the rainfall reading if a storm triggered the inspection,
+      - and any areas that were unsafe to inspect. Finish it within 24 hours.
+  - heading: Write each finding the same way
+    image: silt-fence-station-number
+    cite: {id: epa-bmp-menu-construction, section: "Municipal Construction Inspection Program", note: objective documentation}
+    say:
+      - EPA asks inspectors to document findings objectively, with forms, photographs, notes and logs.
+      - Write each finding the same way. Where it is, matching the site map. What the practice is and its condition. Photos as evidence. And the action needed.
+      - Write facts, not opinions. Sediment plume visible at outfall 2 is a fact. Contractor is careless is an opinion, and it doesn't belong in the report.
+  - heading: Plan, walk and talk
+    points:
+      - Review the permit, site map and past reports
+      - Walk from the low point uphill
+      - Check discharge points and downstream
+      - Build a working relationship with the site
+    cite: {id: epa-bmp-menu-construction, section: "Erosion and Sediment Control Inspection and Maintenance", note: inspection process}
+    say:
+      - Before you go, review the permit requirements, a site map with the controls marked, and past inspection reports.
+      - Walk the site from the low point uphill, noting every discharge point, and compare the controls on the ground with the plan.
+      - Check discharge points and downstream areas, walking off site if needed.
+      - Throughout, take a professional approach and build a working relationship with construction staff. The exam tests meetings and hard conversations directly.
+  - heading: Safety and PPE
+    points:
+      - The employer provides PPE where needed
+      - Foot, head, hearing, eye and face protection
+      - You don't have to inspect unsafe areas
+    cite: {id: osha-1926-subpart-e, section: "1926.95, 1926.96, 1926.100-1926.102"}
+    say:
+      - OSHA's construction standards require the employer to provide protective equipment where the work's hazards call for it.
+      - That includes foot protection, head protection, hearing protection, and eye and face protection.
+      - Follow the site's own safety rules too. EPA's CGP doesn't require you to inspect areas that are unsafe at the time. Record which areas you skipped, and why.
