@@ -1,0 +1,44 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: the-permit-and-the-program
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The federal floor
+    image: six-minimum-control-measures
+    cite: {id: cfr-40-122-34, section: "122.34(b)(6), (d)(2)"}
+    say:
+      - In this lesson, we look at what the permit asks for good housekeeping, and where to start. It's the sixth minimum control measure. Every small MS4 permit must require an operation and maintenance program to prevent or reduce pollutant runoff from municipal operations.
+      - It must include employee training, for work like park maintenance, fleet and building maintenance, construction, and storm sewer maintenance.
+  - heading: What EPA recommends adding
+    points:
+      - "Controls for streets, yards, shops, salt storage"
+      - "Disposal of waste removed from the system"
+      - "Water quality in flood projects"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(6), (d)(2)"}
+    say:
+      - EPA also recommends controls for streets, parking lots, storage yards, fleet shops, salt storage, snow disposal, and transfer stations, and procedures for disposing of the waste removed from the system. Whether a recommendation becomes a requirement depends on your state's permit.
+  - heading: Where states differ
+    points:
+      - "Tennessee: most of EPA's list is required"
+      - "Facility inspections every 12 months"
+      - "An O&M Facility Plan for each facility"
+    cite: {id: tns000000-2022, section: "Part 4.2.6"}
+    say:
+      - Tennessee's permit turns most of that list into requirements, including facility site inspections at least once every 12 months, and a facility plan for each applicable facility.
+  - heading: Start with an inventory
+    points:
+      - "Every facility and its activities"
+      - "Some need their own industrial permit"
+    cite: {id: epa-bmp-municipal-facilities, section: "Description; Implementation"}
+    say:
+      - Start by listing every municipal facility and the activities at each one, since each has different pollutants of concern. Some facilities, like landfills or transportation facilities, may need their own industrial stormwater permit.
+  - heading: Five phases of a facility plan
+    points:
+      - "Plan and organize; assess the site"
+      - "Select BMPs; implement and train"
+      - "Evaluate and inspect"
+    cite: {id: epa-bmp-municipal-facilities, section: "Description; Implementation"}
+    say:
+      - EPA builds a facility plan in five phases. Planning and organization. Assessment, mapping sources, drains, and materials. BMP selection. Implementation and training. And evaluation, with regular inspections.
+      - Rainy's field tip. Keep the facility list with the plans and inspection dates. A list with those three columns answers the annual report in a minute.

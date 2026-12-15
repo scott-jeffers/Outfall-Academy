@@ -1,0 +1,41 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: streets-and-storm-drains
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: What sweeping removes
+    image: street-sweeper-ann-arbor
+    cite: {id: epa-bmp-street-sweeping, section: "Applicability; Implementation; Cost Considerations"}
+    say:
+      - In this lesson, we look at street sweeping and storm drain cleaning. Sweeping picks up sediment, debris, yard waste, trash, deicing materials, and trace metals, and it cuts how often catch basins need cleaning.
+      - Sweep at least once a year, with more in areas of concern, chosen by traffic, land use, buildup, and closeness to water. In snowy places, sweep as soon as possible after the snow melts.
+  - heading: Sweeper types
+    points:
+      - "Mechanical broom: large particles, cheapest"
+      - "Regenerative air: fines to about 10 microns"
+      - "Vacuum: fines to about 10 microns"
+    cite: {id: epa-bmp-street-sweeping, section: "Applicability; Implementation; Cost Considerations"}
+    say:
+      - Mechanical broom sweepers handle large particles and wet surfaces, and are usually cheapest. Regenerative air and vacuum sweepers pick up fine particles down to about 10 microns, but cost more.
+  - heading: Keep a log
+    points:
+      - "Curb-miles swept, amount collected"
+      - "18 tons ÷ 120 curb-miles = 300 lb per mile"
+    cite: {id: epa-bmp-street-sweeping, section: "Applicability; Implementation; Cost Considerations"}
+    say:
+      - Record the curb-miles swept and the amount collected, so you can find the roads that keep collecting more per mile.
+      - Rainy's field tip. If your crew swept 120 curb-miles and the truck dumped 18 tons, that's 300 pounds per curb-mile. Track it by route, and sweep more often where it climbs.
+  - heading: Storm drain cleaning
+    image: storm-drain-cleaning
+    cite: {id: epa-bmp-storm-drain-cleaning, section: "Implementation; Cost Considerations"}
+    say:
+      - Uncleaned pipes and inlets clog, flood, smell, and lower oxygen downstream. One city's guideline cleans the whole system every 5 years, about 20 percent each year.
+      - Clean dry first, then wet, by jetting and flushing. Contain the rinse water, since its sediment may be hazardous. And log the staff, location, date, structures cleaned, and material removed.
+  - heading: Where states differ
+    points:
+      - "Tennessee: streets and parking lots are covered"
+      - "No sweeping frequency set"
+    cite: {id: tns000000-2022, section: "Part 4.2.6.2"}
+    say:
+      - Tennessee's program must cover streets and municipal parking lots, but that part doesn't set a sweeping or cleaning frequency. Check your own permit before you set a cycle.
