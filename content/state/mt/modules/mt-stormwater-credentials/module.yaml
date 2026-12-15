@@ -1,24 +1,18 @@
 id: mt-stormwater-credentials
-title: Montana stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Montana, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- engineer
-- field_crew
+title: Montana stormwater permits, credentials and deadlines
+summary: How Montana's MTR100000 construction permit works, why every site needs a certified SWPPP Preparer and SWPPP Administrator, and what the MTR040000 small MS4 permit asks of cities and counties.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Montana, and for which roles.
-- Identify the credentials Montana accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- swppp-preparers
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, inspection, maintenance and stabilization rules under MTR100000.
+  - Name where Montana's construction permit differs from EPA's 2022 CGP.
+  - Explain the SWPPP Preparer and SWPPP Administrator roles and their certification.
+  - Describe MTR040000's construction, post-construction and training duties, and Montana's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: MTR100000 expires December 31, 2027 and MTR040000 on March 31, 2027; check DEQ for reissued permits before review. Part numbers for some MTR100000 provisions are inferred from cross-references, because the PDF text layer drops list numbering.

@@ -1,7 +1,8 @@
 id: state/mt
 name: Montana
 kind: state
-description: Montana permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Montana permits and credentials: DEQ's construction general permit MTR100000 (2023) with its certified
+  SWPPP Preparer and SWPPP Administrator roles, the small MS4 permit MTR040000 (2022), and the
+  DEQ-approved courses that certify both roles.
+requires: [core]

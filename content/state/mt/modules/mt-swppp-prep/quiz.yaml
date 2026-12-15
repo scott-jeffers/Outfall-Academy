@@ -1,0 +1,37 @@
+passing_score: 80
+questions:
+  - id: mt-prep-approver
+    type: single
+    prompt: Who approves the courses that certify Montana SWPPP Preparers and Administrators?
+    choices: ["EPA", "Montana DEQ", "The county", "The general contractor"]
+    answer: 1
+    explanation: Part 3.2 requires certification from a course approved by DEQ.
+    source: {id: mt-construction-permit, section: "Part 3.2", pages: "18"}
+  - id: mt-prep-when
+    type: single
+    prompt: When must a new employee be certified before acting as SWPPP Administrator on a running project?
+    choices: ["Within 90 days", "Before assuming the Administrator responsibilities", "By the end of the project", "Certification is optional for new hires"]
+    answer: 1
+    explanation: Part 3.2.3 says new employees must complete the requirements and valid certification before assuming Administrator responsibilities.
+    source: {id: mt-construction-permit, section: "Part 3.2.3", pages: "19-20"}
+  - id: mt-prep-topics
+    type: multiple
+    prompt: Which topics must a DEQ-approved course cover? Select all that apply.
+    choices: ["Sage Grouse requirements", "SWPPP site maps", "Inspection and corrective action procedures", "Crane operator safety"]
+    answer: [0, 1, 2]
+    explanation: Part 3.2.1 lists Sage Grouse requirements, site maps, and inspection, corrective action and record keeping among the required concepts.
+    source: {id: mt-construction-permit, section: "Part 3.2.1", pages: "19"}
+  - id: mt-prep-new-bmp
+    type: single
+    prompt: An Administrator finds a new BMP is needed. How long does MTR100000 allow to install it?
+    choices: ["Close of the next business day", "7 calendar days from discovery", "14 calendar days", "30 days"]
+    answer: 1
+    explanation: New or replacement BMPs must be installed no later than 7 calendar days from discovery, unless infeasible and documented.
+    source: {id: mt-construction-permit, section: "Part 2.3 (BMP maintenance)", pages: "16"}
+  - id: mt-prep-records
+    type: single
+    prompt: How long must Montana site records, including certificates, be kept after termination?
+    choices: ["1 year", "3 years", "5 years", "They can be discarded at termination"]
+    answer: 1
+    explanation: The records must be maintained for three years from the date of termination.
+    source: {id: mt-construction-permit, section: "Records", pages: "17"}
