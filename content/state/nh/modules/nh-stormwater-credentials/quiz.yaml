@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: nh-who
+    type: single
+    prompt: Who issues construction stormwater permit coverage in New Hampshire?
+    choices: ["U.S. EPA, under its 2022 Construction General Permit", "NHDES under a state general permit", "Each town", "The Army Corps of Engineers"]
+    answer: 0
+    explanation: New Hampshire is covered by EPA's CGP, with New Hampshire conditions in Part 9.1.1 (NHR100000).
+    source: {id: epa-cgp-2022, section: "Part 9.1.1", pages: "51"}
+  - id: nh-aot
+    type: single
+    prompt: Outside the protected shoreland, what contiguous disturbance generally brings in New Hampshire's Alteration of Terrain permit?
+    choices: ["100,000 square feet or more", "1 acre", "5,000 square feet", "10 acres"]
+    answer: 0
+    explanation: Part 9.1.1 points to RSA 485-A:17 and Env-Wq 1500 at 100,000 square feet (50,000 in the protected shoreland).
+    source: {id: epa-cgp-2022, section: "Part 9.1.1", pages: "51"}
+  - id: nh-plume
+    type: single
+    prompt: During an inspection you see a sediment plume in the stream below your site. Besides corrective action, what does Part 9.1.1 require?
+    choices: ["Daily monitoring of the receiving water, with photos, until the plume is gone", "Nothing more until the next weekly inspection", "A new NOI", "Stopping all work for 30 days"]
+    answer: 0
+    explanation: Part 9.1.1 requires immediate corrective action and daily monitoring, including photographs, until no visible turbidity or deposits remain.
+    source: {id: epa-cgp-2022, section: "Part 9.1.1", pages: "52"}
+  - id: nh-ntu
+    type: single
+    prompt: A site has 6 acres open. At what turbidity in a controlled discharge must it start receiving-water sampling (if there is no visible plume)?
+    choices: ["Above 50 NTU", "Above 10 NTU", "Above 250 NTU", "Never; New Hampshire has no number"]
+    answer: 0
+    explanation: For sites with 5 or more acres disturbed, controlled discharges at or below 50 NTU are presumed to meet standards; above that, sampling begins.
+    source: {id: epa-cgp-2022, section: "Part 9.1.1", pages: "53"}
+  - id: nh-inspector
+    type: single
+    prompt: What training must a New Hampshire construction site inspector have?
+    choices: ["Pass EPA's construction inspector training or hold an equivalent current certification", "An NHDES inspector license", "None", "A professional engineering license"]
+    answer: 0
+    explanation: Part 6.3 of EPA's CGP sets this rule for projects covered on or after February 17, 2023.
+    source: {id: epa-cgp-2022, section: "Part 6.3", pages: "39"}
+  - id: nh-asbuilt
+    type: single
+    prompt: Under the New Hampshire MS4 permit, how soon after a project is complete must the town require as-built drawings?
+    choices: ["Within two years at most", "Within 30 days", "Within ten years", "Only if asked by EPA"]
+    answer: 0
+    explanation: Part 2.3.6.b requires as-built drawings within a time frame not exceeding two years from completion.
+    source: {id: nh-ms4-permit, section: "Part 2.3.6.b", pages: "47"}
+  - id: nh-cb
+    type: single
+    prompt: How full may a town catch basin sump get under the New Hampshire MS4 permit?
+    choices: ["No more than 50 percent full at any time", "75 percent", "Completely full before cleaning", "There is no limit"]
+    answer: 0
+    explanation: Part 2.3.7.1.d.ii sets a cleaning schedule goal that no catch basin is ever more than 50 percent full.
+    source: {id: nh-ms4-permit, section: "Part 2.3.7.1.d.ii", pages: "50"}

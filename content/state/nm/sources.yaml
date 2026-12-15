@@ -1,18 +1,27 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the New Mexico layer. EPA issues both the construction and MS4 permits here.
+# The construction rules are in the core source epa-cgp-2022 (Part 9.6.1).
+# The Middle Rio Grande permit is cited by its "Page N of Part X" numbers.
 sources:
-- id: nm-construction-permit
-  title: EPA 2022 Construction General Permit (as modified)
-  publisher: State of New Mexico
+- id: nm-mrg-ms4-permit
+  title: "NPDES General Permit for Municipal Separate Storm Sewer Systems in the Middle Rio Grande Watershed (NMR04A000)"
+  short: Middle Rio Grande MS4 general permit
+  publisher: U.S. EPA Region 6
   kind: permit
-  url: https://www.epa.gov/system/files/documents/2025-04/2022-cgp-permit-as-modified.pdf
+  url: https://www.epa.gov/sites/default/files/2018-10/documents/r6-npdes-middle-rio-grande-ms4-nmr04a000-final-permit-2014.pdf
+  edition: "Effective December 22, 2014; expired December 19, 2019"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: nm-post-construction-rule
-  title: NMR04B000 statewide MS4 general permit (EPA Region 6, 2026)
-  publisher: State of New Mexico
-  kind: permit
-  url: https://www.epa.gov/system/files/documents/2026-03/new-mexico-statewide-ms4-permit-2-24-26_0.pdf
+- id: nm-mrg-program-page
+  title: "NPDES Stormwater General Permit for MS4s in the Middle Rio Grande Watershed in New Mexico"
+  short: EPA Middle Rio Grande MS4 permit page
+  publisher: U.S. EPA Region 6
+  kind: web_page
+  url: https://www.epa.gov/node/202051
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: nm-ms4-proposal-notice
+  title: "New Mexico Statewide Municipal Separate Storm Sewer System (MS4) General Permit Proposal"
+  short: Federal Register notice of the proposed NMR04B000
+  publisher: U.S. EPA Region 6 (Federal Register, March 4, 2026; docket EPA-R06-OW-2026-1289)
+  kind: web_page
+  url: https://public-inspection.federalregister.gov/2026-04322.pdf
+  edition: "Notice of availability of a proposed permit, scheduled for publication March 4, 2026"
+  retrieved: '2026-12-15'

@@ -1,7 +1,7 @@
 id: state/nh
 name: New Hampshire
 kind: state
-description: New Hampshire permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  New Hampshire permits and credentials: EPA's 2022 Construction General Permit with NHDES conditions
+  in Part 9.1.1 (NHR100000), and EPA's 2017 New Hampshire small MS4 general permit.
+requires: [core]

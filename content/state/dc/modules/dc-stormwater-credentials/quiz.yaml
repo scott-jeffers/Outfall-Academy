@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: dc-who
+    type: single
+    prompt: Who issues construction stormwater permit coverage in the District of Columbia?
+    choices: ["U.S. EPA, under its 2022 Construction General Permit", "DOEE under a District general permit", "DC Water", "The National Park Service"]
+    answer: 0
+    explanation: EPA issues NPDES permits in DC; construction sites use the CGP with District conditions in Part 9.3.1 (DCR100000).
+    source: {id: epa-cgp-2022, section: "Part 9.3.1", pages: "62"}
+  - id: dc-swppp
+    type: single
+    prompt: Under Part 9.3.1, when does a DC operator send DOEE a copy of the SWPPP?
+    choices: ["During review of the DOEE erosion and sediment control plan", "Only after the project ends", "Never; it stays on site", "Every month"]
+    answer: 0
+    explanation: Part 9.3.1 requires a SWPPP copy to DOEE's Regulatory Review Division during review and approval of the erosion and sediment control plan.
+    source: {id: epa-cgp-2022, section: "Part 9.3.1", pages: "63"}
+  - id: dc-50sf
+    type: single
+    prompt: How small a project do DC's erosion and sediment control regulations reach, as the MS4 permit describes them?
+    choices: ["50 square feet or larger", "1 acre or larger", "5 acres or larger", "Only federal projects"]
+    answer: 0
+    explanation: Part 3.5.1 has the District implement its erosion and sediment control regulations for all projects of 50 square feet or larger.
+    source: {id: dc-ms4-permit, section: "Part 3.5.1", pages: "25"}
+  - id: dc-cgp-proof
+    type: single
+    prompt: What must DOEE see before it authorizes a construction project of 1 acre or more?
+    choices: ["Documentation of coverage under EPA's CGP", "A paid bond only", "A neighbor's signature", "Nothing more than the building permit"]
+    answer: 0
+    explanation: Part 3.5.2 says these projects are not authorized until DOEE receives documentation of CGP coverage.
+    source: {id: dc-ms4-permit, section: "Part 3.5.2", pages: "26"}
+  - id: dc-arcsa
+    type: single
+    prompt: According to DOEE's self-inspection manual, who must perform maintenance on a rainwater harvesting (cistern) system?
+    choices: ["An Inspector Specialist certified by the American Rainwater Catchment Systems Association", "Any building tenant", "A licensed electrician", "DC Water staff only"]
+    answer: 0
+    explanation: The manual says rainwater harvesting maintenance tasks must be performed by an ARCSA-certified Inspector Specialist.
+    source: {id: dc-post-construction-inspectors-rule, section: "Rainwater Harvesting", pages: "16"}
+  - id: dc-catch-basin
+    type: single
+    prompt: Under the DC MS4 permit, how quickly must a catch basin found to need cleaning be cleaned?
+    choices: ["As soon as possible, and within 30 days", "Within one year", "At the next annual inspection", "Only after a complaint"]
+    answer: 0
+    explanation: Part 3.3.4.1 requires each catch basin to be inspected yearly and cleaned within 30 days if needed.
+    source: {id: dc-ms4-permit, section: "Part 3.3.4.1", pages: "23"}
+  - id: dc-report
+    type: single
+    prompt: When is the District's MS4 annual report due to EPA?
+    choices: ["December 1, covering July 1 to June 30", "March 31", "Every five years", "January 1, covering the calendar year"]
+    answer: 0
+    explanation: Part 5.2.1 sets a July-to-June reporting cycle with the report due by December 1.
+    source: {id: dc-ms4-permit, section: "Part 5.2.1", pages: "44"}

@@ -1,18 +1,18 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the New Hampshire layer. EPA issues both the construction and the small MS4 permits here.
+# The construction rules are in the core source epa-cgp-2022 (Part 9.1.1); the MS4 permit is cited by its printed page numbers.
 sources:
-- id: nh-construction-permit
-  title: EPA 2022 Construction General Permit (as modified)
-  publisher: State of New Hampshire
+- id: nh-ms4-permit
+  title: "General Permit for Stormwater Discharges from Small Municipal Separate Storm Sewer Systems in New Hampshire (as modified)"
+  short: 2017 New Hampshire small MS4 general permit
+  publisher: U.S. EPA Region 1
   kind: permit
-  url: https://www.epa.gov/system/files/documents/2025-04/2022-cgp-permit-as-modified.pdf
+  url: https://www.epa.gov/system/files/documents/2025-11/2017-small-ms4-general-permit-nh-mod.pdf
+  edition: "Issued January 18, 2017; effective July 1, 2018; modified effective January 6, 2021; expired June 30, 2023 and administratively continued"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: nh-post-construction-rule
-  title: Env-Wq 1500
-  publisher: State of New Hampshire
+- id: nh-ms4-program-page
+  title: "New Hampshire Small MS4 General Permit"
+  short: EPA New Hampshire MS4 permit page
+  publisher: U.S. EPA Region 1
   kind: web_page
-  url: https://gencourt.state.nh.us/rules/state_agencies/env-wq1500.html
+  url: https://www.epa.gov/npdes-permits/new-hampshire-small-ms4-general-permit
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
