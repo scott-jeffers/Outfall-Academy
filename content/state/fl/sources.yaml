@@ -1,42 +1,98 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Florida layer. Page numbers are each document's printed page numbers.
 sources:
 - id: fl-construction-permit
-  title: NPDES Construction Generic Permit, Rule 62-621.300(4)(a)
-  publisher: State of Florida
-  kind: regulation
+  title: "NPDES Generic Permit for Stormwater Discharge from Large and Small Construction Activities, DEP Document No. 62-621.300(4)(a)"
+  short: FL CGP (62-621.300(4)(a))
+  publisher: Florida Department of Environmental Protection
+  edition: "Effective February 2015"
+  kind: permit
+  url: https://floridadep.gov/sites/default/files/Construction_Generic_Permit_0.pdf
+  license: Public record; quote with attribution
+  retrieved: '2026-12-15'
+  notes: Printed page = PDF page minus 2. DEP has a rulemaking under way to replace it (draft rule dated July 22, 2026).
+- id: fl-construction-site-inspectors-rule
+  title: "Construction Activity (CGP) program page"
+  short: DEP construction activity page
+  publisher: Florida Department of Environmental Protection
+  kind: web_page
   url: https://floridadep.gov/water/stormwater/content/construction-activity
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: fl-construction-site-inspectors-rule
-  title: Construction Generic Permit (2015), definition 8.21
-  publisher: State of Florida
-  kind: permit
-  url: https://FLORIDADEP.GOV/sites/default/files/Construction_Generic_Permit_0.pdf
+  notes: NOI timing and fees, MS4 copy within 7 days, NOT within 14 days of final stabilization, five-year coverage term.
+- id: fl-cgp-rulemaking
+  title: "Construction Generic Permit Rulemaking Drafts"
+  short: DEP CGP rulemaking page
+  publisher: Florida Department of Environmental Protection
+  kind: web_page
+  url: https://floridadep.gov/water/stormwater/content/construction-generic-permit-rulemaking-drafts
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: fl-phase-ii-ms4-page
+  title: "Regulated Phase II MS4s"
+  short: DEP Phase II MS4 page
+  publisher: Florida Department of Environmental Protection
+  kind: web_page
+  url: https://floridadep.gov/water/stormwater/content/program-regulated-phase-ii-ms4s
+  retrieved: '2026-12-15'
+  notes: Generic permit DEP Document 62-621.300(7)(a), updated 2021 with minor changes on July 24, 2023; reporting schedule.
 - id: fl-post-construction-inspectors-rule
-  title: Florida DEP, Stormwater Rule Update (May 2024), Section 12
-  publisher: State of Florida
-  kind: regulation
+  title: "Stormwater Rule Update (summary presentation)"
+  short: DEP stormwater rule update (May 2024)
+  publisher: Florida Department of Environmental Protection
+  edition: "2024-05-28"
+  kind: web_page
   url: https://floridadep.gov/sites/default/files/Stormwater%20Rule%20Update%20052824%20-%20FINAL_0.pdf
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Slide 6 tabulates when each Applicant's Handbook section takes effect; cited as slide numbers.
+- id: fl-erp-stormwater-faq
+  title: "Frequently Asked ERP Stormwater Questions"
+  short: DEP ERP stormwater FAQ
+  publisher: Florida Department of Environmental Protection
+  kind: web_page
+  url: https://floridadep.gov/water/engineering-hydrology-geology/content/frequently-asked-erp-stormwater-questions
+  retrieved: '2026-12-15'
+  notes: Rule effective June 28, 2024 (SB 7040); qualified inspector required for inspections after June 28, 2025.
+- id: fl-erp-ah-vol1
+  title: "Environmental Resource Permit Applicant's Handbook Volume I (DEP comparison copy of the 2024 revisions)"
+  short: ERP Applicant's Handbook Vol. I
+  publisher: Florida Department of Environmental Protection
+  kind: manual
+  url: https://floridadep.gov/sites/default/files/AH%20Volume%20I%20comparison.docx
+  retrieved: '2026-12-15'
+  notes: Word comparison copy; cited by section. The adopted text is incorporated in Rule 62-330.010, F.A.C.
 - id: fl-fsesci-program
-  title: 'Florida Stormwater, Erosion, and Sedimentation Control Inspector (FSESCI): program page'
-  short: Florida Stormwater, Erosion, and Sedimentation Control Inspector (FSESCI)
-  publisher: Florida DEP
-  kind: course
-  url: https://floridadep.gov/DEAR/Florida-Stormwater-Erosion
+  title: "Florida Stormwater, Erosion, and Sedimentation Control Inspector Training & Certification Program"
+  short: DEP FSESCI page
+  publisher: Florida Department of Environmental Protection
+  kind: web_page
+  url: https://floridadep.gov/dear/florida-stormwater-erosion
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: fl-fsesci-training-page
+  title: "The Installer and Inspector Training Program Classes"
+  short: FSESCI training page
+  publisher: FSESCI program (administered for Florida DEP)
+  kind: web_page
+  url: https://www.fsesci.com/training/
+  retrieved: '2026-12-15'
+- id: fl-fsesci-tier2-manual
+  title: "Florida Stormwater, Erosion and Sedimentation Control Inspector's Manual, Tier II"
+  short: FSESCI Tier II manual
+  publisher: Florida Department of Environmental Protection
+  edition: "2018"
+  kind: manual
+  url: https://publicfiles.dep.state.fl.us/DEAR/DEARweb/Stormwater_training/Manual/FSESCI%20TIER%20II%20Manual%20100218.pdf
+  retrieved: '2026-12-15'
+- id: fl-fsesci-tier1-manual
+  title: "Florida Stormwater, Erosion and Sedimentation Control Inspector's Manual, Tier I"
+  short: FSESCI Tier I manual
+  publisher: Florida Department of Environmental Protection
+  edition: "2018"
+  kind: manual
+  url: https://publicfiles.dep.state.fl.us/DEAR/DEARweb/Stormwater_training/Manual/FSESCI%20TIER%20I%20Manual%20100318.pdf
+  retrieved: '2026-12-15'
 - id: fl-squint-program
-  title: 'Stormwater Qualified Inspector Training (SQuInT): program page'
-  short: Stormwater Qualified Inspector Training (SQuInT)
-  publisher: University of Florida IFAS
-  kind: course
-  url: https://blogs.ifas.ufl.edu/clue/?p=1927
+  title: "UF/IFAS Launches Online Stormwater Inspector Certification Course to Support New Florida Regulations"
+  short: UF/IFAS SQuInT announcement
+  publisher: UF/IFAS Center for Land Use Efficiency
+  edition: "2026-02-17"
+  kind: web_page
+  url: https://blogs.ifas.ufl.edu/clue/2026/02/17/uf-ifas-launches-online-stormwater-inspector-certification-course-to-support-new-florida-regulations/
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

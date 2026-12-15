@@ -1,24 +1,18 @@
 id: fl-fsesci-prep
-title: 'Florida Stormwater, Erosion, and Sedimentation Control Inspector (FSESCI): exam prep'
-summary: 'Preparation for Florida Stormwater, Erosion, and Sedimentation Control Inspector (FSESCI), issued
-  by Florida DEP. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- fl-fsesci
+title: "Florida Stormwater, Erosion, and Sedimentation Control Inspector (FSESCI): exam prep"
+summary: Prepare for DEP's FSESCI qualified inspector exam, with the Tier I and Tier II manual topics and the Florida CGP rules the class covers.
+audiences: [inspector, contractor, field_crew, municipal_staff]
+prepares_for: [fl-fsesci]
+prerequisites: [fl-stormwater-credentials]
 objectives:
-- Explain who issues Florida Stormwater, Erosion, and Sedimentation Control Inspector (FSESCI), who needs
-  it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Explain what the FSESCI qualification is, how the class and exam work, and what it lets you do.
+  - Map the Tier I (installer) and Tier II (inspector) manual chapters to study topics.
+  - Apply the Florida CGP inspection, reporting and corrective action rules the exam tests.
+lessons: [about-the-credential, what-the-exam-covers, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; Florida DEP's FSESCI program issues the qualification.

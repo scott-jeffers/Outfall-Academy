@@ -1,0 +1,54 @@
+passing_score: 80
+questions:
+  - id: fl-inspection-schedule
+    type: single
+    prompt: What inspection schedule does Florida's CGP require?
+    choices:
+      - "Every 14 days, or after a 0.25-inch storm"
+      - "Every 7 days and within 24 hours of the end of a 0.50-inch storm"
+      - "Monthly"
+      - "Every 7 days, or every 14 days plus after a 0.25-inch storm"
+    answer: 1
+    explanation: Florida requires inspections at least every seven calendar days and within 24 hours of the end of a 0.50-inch storm, even on weekends or holidays.
+    source: {id: fl-construction-permit, section: "Part 6.1", pages: "14"}
+  - id: fl-stabilization
+    type: single
+    prompt: When must stabilization begin after construction stops on part of a Florida site?
+    choices: ["Within 24 hours", "Within 7 calendar days", "Within 14 calendar days", "Within 30 days"]
+    answer: 1
+    explanation: Stabilization measures must be initiated within 7 calendar days after construction activities temporarily or permanently cease.
+    source: {id: fl-construction-permit, section: "Part 5.4", pages: "11"}
+  - id: fl-qualified-inspector
+    type: true_false
+    prompt: Under Florida's CGP, someone qualified by practical experience in erosion and sediment control can be a qualified inspector even without the FSESCI certificate.
+    answer: true
+    explanation: The definition accepts FSESCI, an equivalent formal program, or other training or practical experience.
+    source: {id: fl-construction-permit, section: "Part 8.21", pages: "19-20"}
+  - id: fl-corrective
+    type: single
+    prompt: How long does a Florida CGP operator have to complete corrective actions found in an inspection?
+    choices: ["By the end of the day", "No later than 7 calendar days", "14 calendar days", "Before the next storm only"]
+    answer: 1
+    explanation: Corrective actions must be done in a timely manner but no later than 7 calendar days after the inspection or identification of the issue.
+    source: {id: fl-construction-permit, section: "Part 6.4", pages: "14-15"}
+  - id: fl-erp-date
+    type: single
+    prompt: From when must a qualified inspector do required inspections of stormwater systems permitted after June 28, 2024?
+    choices: ["June 28, 2024", "June 28, 2025", "January 1, 2026", "When the permit is renewed"]
+    answer: 1
+    explanation: DEP's FAQ says permits issued after June 28, 2024 require a qualified inspector for inspections after June 28, 2025.
+    source: {id: fl-erp-stormwater-faq}
+  - id: fl-training-age
+    type: single
+    prompt: Under Applicant's Handbook 12.5(c), how recent must a non-registered inspector's qualifying training be?
+    choices: ["Within one year", "Within three years", "Within five years", "Any time"]
+    answer: 2
+    explanation: The training must have been completed no more than five years before the inspection.
+    source: {id: fl-erp-ah-vol1, section: "12.5(c)"}
+  - id: fl-ms4-reports
+    type: single
+    prompt: After its first five-year term, how often does a Florida Phase II MS4 submit annual reports?
+    choices: ["Every year", "In years 2 and 4", "Only at renewal", "Every quarter"]
+    answer: 1
+    explanation: In later terms, reports are due in years two and four unless DEP requests otherwise.
+    source: {id: fl-phase-ii-ms4-page}
