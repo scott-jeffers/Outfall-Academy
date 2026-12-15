@@ -73,6 +73,9 @@ def test_pages_site(tmp_path):
     assert "courses/index.html" in index and "noindex" in index
     assert (out / "assets" / "academy.css").exists() and (out / "assets" / "fonts" / "archivo-latin.woff2").exists()
     assert (out / ".nojekyll").exists() and (out / "404.html").exists()
+    # custom domain: CNAME written and the 404 page links from the site root
+    assert (out / "CNAME").read_text().strip() == "outfallacademy.org"
+    assert '<base href="/">' in (out / "404.html").read_text()
     # client review sites still build
     client_index = (out / "clients" / "shelby-county-tn" / "index.html").read_text()
     assert "Draft preview" in client_index

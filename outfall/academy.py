@@ -77,7 +77,7 @@ HERO_SVG = """<svg viewBox="0 0 560 500" role="img" aria-label="Drainage map of 
 # ---------------------------------------------------------------- data
 
 def load_site_config(path: Path = SITE_CONFIG) -> dict:
-    cfg = {"name": "Outfall Academy", "partner": None, "contact_email": None, "repo_url": None,
+    cfg = {"name": "Outfall Academy", "domain": None, "partner": None, "contact_email": None, "repo_url": None,
            "indexing": False, "preview": True}
     if path.exists():
         cfg.update({k: v for k, v in (read_yaml(path) or {}).items() if v is not None})
@@ -934,8 +934,12 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
                      '<p class="lede" style="margin-top:14px">That page has moved or does not exist. '
                      'Try <a href="index.html">the home page</a> or <a href="courses/index.html">the course catalog</a>.</p></div>', "")
     # GitHub Pages serves 404.html at whatever depth was asked for, so pin its links to the project site's root.
+    # On a custom domain the site sits at the root; on <owner>.github.io it sits under /<repo>/.
     m = re.match(r"https://github\.com/[^/]+/([^/]+?)/?$", cfg.get("repo_url") or "")
-    if m:
-        not_found = not_found.replace("<head>", f'<head><base href="/{m.group(1)}/">', 1)
+    base = "/" if cfg.get("domain") else (f"/{m.group(1)}/" if m else "")
+    if base:
+        not_found = not_found.replace("<head>", f'<head><base href="{base}">', 1)
     _write(out / "404.html", not_found)
+    if cfg.get("domain"):
+        _write(out / "CNAME", cfg["domain"].strip() + "\n")
     return counts

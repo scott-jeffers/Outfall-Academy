@@ -67,7 +67,7 @@ Open `dist/shelby-county-tn/site/index.html` in a browser to see the courses.
 
 `outfall pages` builds the public academy, a static site that GitHub Pages serves from
 `.github/workflows/pages.yml` on every push to `main`
-(<https://scott-jeffers.github.io/Outfall-Academy/>). Build it locally with
+(<https://outfallacademy.org/>; `outfallacademy.com` forwards there). Build it locally with
 `outfall pages --out _site`. It has:
 
 - **Courses** (`/courses/`): every module in the core, national, state and region layers. A course
