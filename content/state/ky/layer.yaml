@@ -1,7 +1,8 @@
 id: state/ky
 name: Kentucky
 kind: state
-description: Kentucky permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Kentucky permits and credentials: the KPDES construction general permit KYR10 (2025), its rule that
+  inspectors hold training such as KEPSC, the continued small MS4 permit KYG20, and the University of
+  Kentucky's KEPSC Inspector Qualification.
+requires: [core]
