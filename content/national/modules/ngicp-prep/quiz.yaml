@@ -1,0 +1,138 @@
+passing_score: 80
+questions:
+  - id: who-runs
+    type: single
+    prompt: Who administers the NGICP certification today?
+    choices: [U.S. EPA, EnviroCert International, Each city's water utility, The U.S. Green Building Council]
+    answer: 1
+    explanation: EnviroCert International (ECI) runs the NGICP. WEF commissioned its original job analysis, and 14 founding partners, mostly utilities, helped launch it.
+    source: {id: ngicp-program}
+  - id: category-a
+    type: single
+    prompt: A candidate with one year of green infrastructure experience applies for NGICP. How much ECI training is needed before the exam?
+    choices: [None, 16 hours, 35 hours, 80 hours]
+    answer: 2
+    explanation: Category A (under 2 years of experience) needs 35 hours of ECI training with a field or video part. Category B needs 16 to 19 hours; Category C submits a self-declaration with project photos.
+    source: {id: ngicp-program, note: "Professional Experience / Education Requirement"}
+  - id: renewal
+    type: single
+    prompt: How many professional development hours does an NGICP need each year?
+    choices: ["4", "7", "8", "12"]
+    answer: 1
+    explanation: NGICP certification lasts one year, and renewal requires 7 PDHs on constructing, inspecting or maintaining GI.
+    source: {id: envirocert-ngicp-checklist, note: "6. Maintenance of Certification"}
+  - id: biggest-section
+    type: single
+    prompt: Which section carries about half of the NGICP exam blueprint?
+    choices: [Watershed fundamentals, GI practices, GI methods and materials, GI functionality and appearance]
+    answer: 2
+    explanation: GI methods and materials is weighted at about 49 to 52 percent; GI practices about 23 percent, functionality and appearance about 16 percent and watershed fundamentals about 11 percent.
+    source: {id: envirocert-ngicp-jta, section: "Appendix G"}
+  - id: gi-verbs
+    type: multiple
+    prompt: Under the Clean Water Act's definition, green infrastructure manages stormwater by doing which of these?
+    choices: [Storing it, Infiltrating it, Evapotranspiring it, Piping it directly to the nearest stream]
+    answer: [0, 1, 2]
+    explanation: 33 U.S.C. 1362(27) defines green infrastructure as measures that store, infiltrate or evapotranspire stormwater and reduce flows to sewers or surface waters.
+    source: {id: usc-33-1362, section: "(27)"}
+  - id: rv
+    type: single
+    prompt: Using Rv = 0.05 + 0.009 × I, about what share of rainfall runs off a site that is 60 percent impervious?
+    choices: [About 6 percent, About 30 percent, About 59 percent, About 95 percent]
+    answer: 2
+    explanation: "Rv = 0.05 + 0.009 × 60 = 0.59, so about 59 percent of the rain becomes runoff."
+    source: {id: stormwater-atlas-model-manual, section: "4.2"}
+  - id: layer-order
+    type: single
+    prompt: In a typical bioretention cell, which layer sits directly between the engineered media and the stone storage layer?
+    choices: [Mulch, A choker course of small stone, Geotextile fabric, Sod]
+    answer: 1
+    explanation: A thin choker course of No. 8 or No. 89 stone keeps media from washing into the stone. The draft model manual says not to put geotextile between media and stone.
+    source: {id: stormwater-atlas-model-manual, section: "6.1.9, Appendix H"}
+  - id: underdrain
+    type: single
+    prompt: Under the draft model manual, when does an infiltration practice need an underdrain?
+    choices:
+      - Always
+      - When the tested infiltration rate is below 0.5 in/hr
+      - Only on green roofs
+      - When the drainage area is under 1 acre
+    answer: 1
+    explanation: The draft allows infiltration without an underdrain at 0.5 in/hr or more, requires an underdrain below that, and a liner below 0.1 in/hr. Local manuals govern.
+    source: {id: stormwater-atlas-model-manual, section: "5.2"}
+  - id: hotspot
+    type: true_false
+    prompt: Runoff from a gas station should be infiltrated directly into an infiltration trench without pretreatment.
+    answer: false
+    explanation: EPA's infiltration trench fact sheet says trenches should not receive runoff from stormwater hotspots unless it has already been treated, because of the risk to groundwater.
+    source: {id: epa-bmp-menu-post-construction, section: "Infiltration Trench"}
+  - id: protect-during-construction
+    type: multiple
+    prompt: Which practices protect a future infiltration area during construction?
+    choices:
+      - Keep equipment and traffic off it
+      - Use it as a temporary sediment trap to save space
+      - Build the infiltrating practice after its drainage area is stabilized
+      - Divert runoff from disturbed areas away from new permeable pavement
+    answer: [0, 2, 3]
+    explanation: Compaction and sediment ruin infiltration. The draft model manual says not to use infiltration areas for traps or staging and to build them last; EPA says to divert disturbed-area runoff from permeable pavement until stabilization.
+    source: {id: stormwater-atlas-model-manual, section: "9.1, 17.2-17.3"}
+  - id: pervious-concrete
+    type: single
+    prompt: What should a crew avoid when placing pervious concrete?
+    choices: [Using a screed, Floating and troweling the surface, Placing it within an hour of mixing, Using a non-vibratory roller]
+    answer: 1
+    explanation: EPA's fact sheet says floating and troweling can close the surface pores. Screeding, placing within about an hour and rolling with a non-vibratory roller are normal practice.
+    source: {id: epa-bmp-menu-post-construction, section: "Permeable Pavements"}
+  - id: media-volume
+    type: single
+    prompt: A rain garden is 20 ft by 27 ft with 18 in of media. About how many cubic yards of media are needed?
+    choices: [10 cubic yards, 20 cubic yards, 30 cubic yards, 540 cubic yards]
+    answer: 2
+    explanation: "20 × 27 = 540 sq ft; 540 × 1.5 ft = 810 cu ft; 810 ÷ 27 = 30 cu yd."
+    source: {id: stormwater-atlas-model-manual, section: "6.1.1"}
+  - id: trench-ladder
+    type: single
+    prompt: Under OSHA's excavation rules, at what trench depth must a ladder, stairway or ramp be provided within 25 feet of travel?
+    choices: [2 feet, 4 feet, 5 feet, 10 feet]
+    answer: 1
+    explanation: 1926.651(c)(2) requires a safe means of egress in trench excavations 4 ft or deeper, within 25 ft of lateral travel. Cave-in protection is required at 5 ft (1926.652).
+    source: {id: osha-1926-subpart-p, section: "1926.651(c)(2)"}
+  - id: utilities
+    type: true_false
+    prompt: OSHA requires the estimated location of underground utilities to be determined before an excavation is opened.
+    answer: true
+    explanation: 1926.651(b)(1) requires utility locations to be determined before opening an excavation, and (b)(2) requires contacting utility owners.
+    source: {id: osha-1926-subpart-p, section: "1926.651(b)"}
+  - id: plant-zones
+    type: single
+    prompt: In the draft model manual's three planting zones, plants at the bottom of a bioretention cell must tolerate what?
+    choices:
+      - Only full shade
+      - Frequent flooding for up to about 48 hours, and drought between storms
+      - Foot traffic and mowing every week
+      - Constant standing water all year
+    answer: 1
+    explanation: The bottom zone floods often and dries out between storms; side slopes are occasionally wet and the rim rarely wet.
+    source: {id: stormwater-atlas-model-manual, section: "Appendix H"}
+  - id: ponding-fix
+    type: single
+    prompt: Water stands in a bioretention cell more than 48 hours after rain. Under EPA's typical maintenance table, what is the usual fix?
+    choices: [Add more mulch, Replace the top few inches of filter media, Fertilize the plants, Raise the overflow]
+    answer: 1
+    explanation: EPA's bioretention fact sheet lists replacing the top few inches of media when ponding lasts more than 48 hours, since sediment buildup slows drainage.
+    source: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens), Table 1"}
+  - id: pavement-ice
+    type: multiple
+    prompt: Which help keep permeable pavement draining?
+    choices: [Vacuum sweeping, Sanding it in winter for traction, Keeping runoff from disturbed soil away, Letting fine sediment build up between cleanings]
+    answer: [0, 2]
+    explanation: EPA says clogging by fine sediment is the main maintenance concern, vacuum sweeping restores permeability, sand should not be used for snow or ice, and runoff from disturbed areas should be kept away.
+    source: {id: epa-bmp-menu-post-construction, section: "Permeable Pavements"}
+  - id: drawdown-calc
+    type: single
+    prompt: Ponded water in a rain garden drops from 8 in to 5 in over 6 hours. At that rate, how long after the first reading will it be empty?
+    choices: [10 hours, 16 hours, 24 hours, 48 hours]
+    answer: 1
+    explanation: "Rate = 3 in ÷ 6 h = 0.5 in/h. The remaining 5 in takes 10 h, so it empties 16 h after the first reading."
+    source: {id: stormwater-atlas-model-manual, section: "6.0.1"}
