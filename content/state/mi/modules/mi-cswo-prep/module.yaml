@@ -1,23 +1,18 @@
 id: mi-cswo-prep
-title: 'Construction Storm Water Operator Certification: exam prep'
-summary: 'Preparation for Construction Storm Water Operator Certification, issued by Michigan EGLE. Placeholder:
-  the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- mi-cswo
+title: "Michigan Construction Stormwater Operator (CSWO): prep"
+summary: Get ready for EGLE's online Construction Stormwater Operator exam and the weekly inspection job it qualifies you for under Michigan's Permit-by-Rule.
+audiences: [inspector, contractor, field_crew, municipal_staff]
+prepares_for: [mi-cswo]
+prerequisites: [mi-stormwater-credentials]
 objectives:
-- Explain who issues Construction Storm Water Operator Certification, who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know the CSWO eligibility, exam format, fee and passing score.
+  - Describe what a CSWO inspects, documents and reports under Permit-by-Rule.
+  - Plan registration, the exam and the five-year renewal cycle.
+lessons: [about-the-credential, what-the-cswo-does, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; EGLE certifies Construction Stormwater Operators. EGLE's self-training page refused automated reads on 2026-12-15.
