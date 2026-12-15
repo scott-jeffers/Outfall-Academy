@@ -256,8 +256,10 @@
     return form;
   }
 
-  function render() {
-    app.innerHTML = "";
+  // The module header is built once and stays put, so moving between lessons never changes the page above the lesson.
+  var headerEl = null;
+
+  function buildHeader() {
     var header = el("header", {}, [
       el("p", { "class": "program", text: DATA.program }),
       el("h1", { text: MOD.title }),
@@ -266,46 +268,64 @@
     if (MOD.review.status !== "approved") {
       header.appendChild(el("p", { "class": "banner", text: "Draft content (" + MOD.review.status + "): not yet approved by a subject-matter reviewer." }));
     }
+    return header;
+  }
+
+  function pageLabel(p) { return p.kind === "quiz" ? "Quiz" : p.lesson.title; }
+
+  function render() {
+    if (!headerEl) { headerEl = buildHeader(); }
+    app.innerHTML = "";
     var nav = el("nav", { "aria-label": "Module contents" });
     var ol = el("ol");
     pages.forEach(function (p, i) {
-      var label = p.kind === "quiz" ? "Quiz" : p.lesson.title;
-      var a = el("a", { href: "#", text: label, onclick: function (e) { e.preventDefault(); go(i); } });
+      var a = el("a", { href: "#", text: pageLabel(p), onclick: function (e) { e.preventDefault(); go(i); } });
       if (i === state.page) a.setAttribute("aria-current", "page");
       var li = el("li", {}, [a]);
       if (p.kind === "lesson" && state.visited[p.lesson.id]) li.className = "done";
       ol.appendChild(li);
     });
     nav.appendChild(ol);
-    if (state.page === 0 && MOD.objectives.length) {
+    var page = pages[state.page];
+    var content = page.kind === "quiz" ? renderQuiz() : renderLesson(page.lesson);
+    // Objectives open the first lesson instead of growing the header on that page only.
+    if (state.page === 0 && MOD.objectives.length && page.kind === "lesson") {
       var obj = el("details", { "class": "objectives", open: "open" }, [el("summary", { text: "What you will learn" })]);
       var ul = el("ul");
       MOD.objectives.forEach(function (o) { ul.appendChild(el("li", { text: o })); });
       obj.appendChild(ul);
-      header.appendChild(obj);
+      content.insertBefore(obj, content.children[2] || null);
     }
-    var page = pages[state.page];
-    var main = el("main", {}, [page.kind === "quiz" ? renderQuiz() : renderLesson(page.lesson)]);
+    var main = el("main", { id: "lesson-top", tabindex: "-1" }, [content]);
+    // Previous / Next ride along at the bottom of the screen while the lesson is in view.
+    var next = state.page < pages.length - 1 ? pages[state.page + 1] : null;
     var pager = el("div", { "class": "pager" }, [
-      state.page > 0 ? el("button", { type: "button", text: "← Previous", onclick: function () { go(state.page - 1); } }) : el("span"),
-      el("span", { "class": "meta", text: (state.page + 1) + " / " + pages.length }),
-      state.page < pages.length - 1 ? el("button", { type: "button", text: "Next →", onclick: function () { go(state.page + 1); } }) : el("span")
+      state.page > 0 ? el("button", { type: "button", "class": "prev", text: "← Previous", onclick: function () { go(state.page - 1); } }) : el("span"),
+      el("span", { "class": "meta", text: (state.page + 1) + " of " + pages.length }),
+      next ? el("button", { type: "button", "class": "next", text: "Next: " + pageLabel(next) + " →", onclick: function () { go(state.page + 1); } }) : el("span")
     ]);
     main.appendChild(pager);
     var done = MOD.lessons.filter(function (l) { return state.visited[l.id]; }).length;
-    var progress = el("div", { "class": "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(MOD.lessons.length), "aria-valuenow": String(done) },
+    var progress = el("div", { "class": "progress", role: "progressbar", "aria-label": "Lessons read", "aria-valuemin": "0", "aria-valuemax": String(MOD.lessons.length), "aria-valuenow": String(done) },
       [el("span", { style: "width:" + Math.round((100 * done) / MOD.lessons.length) + "%" })]);
-    app.appendChild(header);
+    app.appendChild(headerEl);
     app.appendChild(progress);
     app.appendChild(el("div", { "class": "layout" }, [nav, main]));
     app.appendChild(el("footer", { text: MOD.id + " v" + MOD.version + " · content " + DATA.built_from }));
     runtime.save();
+    return main;
   }
 
   function go(i) {
     state.page = Math.max(0, Math.min(pages.length - 1, i));
-    render();
-    window.scrollTo(0, 0);
+    var main = render();
+    // Land on the new lesson itself, not the top of the page, and only move if it starts above the screen.
+    var top = main.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) {
+      var smooth = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      main.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
+    }
+    main.focus({ preventScroll: true });
   }
 
   runtime.init();
