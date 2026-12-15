@@ -1,0 +1,18 @@
+id: tn-small-ms4-permit
+title: "Tennessee's Small MS4 General Permit"
+summary: What Tennessee's small MS4 permit (TNS000000) requires of a city or county program, with the deadlines and credentials staff are held to.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer]
+prerequisites: [stormwater-regulatory-foundations]
+permit_requirements: [tns000000-4.2.1.3, tns000000-4.2.3, tns000000-4.2.4, tns000000-4.2.6.1]
+objectives:
+  - Describe the structure of TNS000000 and the program documents it requires.
+  - State the training deadlines for new and existing employees and how they are tracked.
+  - State the credentials required of construction inspectors and plan reviewers.
+  - Apply the permit's timelines for illicit discharge complaints and construction inspections.
+lessons: [permit-at-a-glance, training-and-credentials, program-timelines]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

@@ -1,0 +1,36 @@
+passing_score: 80
+questions:
+  - id: design-storm
+    type: single
+    prompt: What design storm defines Tennessee's water quality treatment volume?
+    choices: ["2-year, 24-hour", "1-year, 24-hour", "25-year, 24-hour", The first half inch of any storm]
+    answer: 1
+    explanation: The WQTV design storm is the 1-year, 24-hour event from NOAA Atlas 14.
+    source: {id: tns000000-2022, section: "4.2.5.2 (c)", pages: "34"}
+  - id: bioretention-volume
+    type: single
+    prompt: A bioretention cell without an underdrain infiltrates its runoff. What WQTV must it treat?
+    choices: [First 1 inch of the design storm, First 1.25 inches, "First 2.5 inches or 75 percent, whichever is less", The entire design storm]
+    answer: 0
+    explanation: Infiltration, evapotranspiration and reuse practices treat the runoff from the first 1 inch of the design storm.
+    source: {id: tns000000-2022, section: "4.2.5.2 (c)", pages: "35"}
+  - id: drawdown
+    type: single
+    prompt: Within what time must an SCM recover full treatment capacity after rain ends?
+    choices: [24 hours, 48 hours, 72 hours, Seven days]
+    answer: 2
+    explanation: SCMs must provide full treatment capacity within 72 hours following the end of the preceding rain.
+    source: {id: tns000000-2022, section: "4.2.5.2 (b)", pages: "34"}
+  - id: treatment-train
+    type: single
+    prompt: Two manufactured devices in series remove 50 percent and 60 percent of TSS. Using the permit's formula, what is the overall removal?
+    choices: [55 percent, 80 percent, 110 percent, 30 percent]
+    answer: 1
+    explanation: R = A + B - (A x B)/100 = 50 + 60 - 30 = 80 percent, which meets the standard.
+    source: {id: tns000000-2022, section: "4.2.5.2", pages: "35"}
+  - id: five-year
+    type: true_false
+    prompt: Every permanent SCM must be inspected at least once every five years by the permittee or a qualified professional.
+    answer: true
+    explanation: Subpart 4.2.5.7 requires all SCMs to be inspected at least once every five years.
+    source: {id: tns000000-2022, section: "4.2.5.7", pages: "40"}

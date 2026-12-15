@@ -95,6 +95,12 @@ def _check_quiz(report: Report, quiz: dict, sources: dict, where: str):
                 report.errors.append(f"{qw}: answer must be a non-empty list of indexes into choices")
         if t in ("single", "multiple") and len(choices) < 2:
             report.errors.append(f"{qw}: needs at least two choices")
+        if len(choices) > 6:
+            report.errors.append(f"{qw}: more than six choices")
+        for c in choices:
+            if isinstance(c, str) and c[:1].islower():
+                report.errors.append(
+                    f"{qw}: choice '{c}' starts in lower case; if it was split at a comma in a [flow, list], quote it")
         if isinstance(q.get("source"), dict):
             _check_citation(report, q["source"], sources, qw)
 

@@ -1,0 +1,16 @@
+id: tn-permanent-stormwater-standards
+title: Tennessee permanent stormwater standards
+summary: "The water quality treatment volume, the 80 percent TSS standard and the maintenance, inspection and inventory rules for permanent SCMs under Tennessee's small MS4 permit."
+audiences: [plan_reviewer, engineer, inspector, program_manager]
+permit_requirements: [tns000000-4.2.5.2, tns000000-4.2.5.7, tns000000-4.2.5.8]
+objectives:
+  - Determine the water quality treatment volume for an SCM based on its treatment type.
+  - State the performance standards new development and redevelopment SCMs must meet.
+  - Describe the minimum SCM maintenance program and inventory the permit requires.
+lessons: [water-quality-treatment-volume, scm-maintenance-and-inventory]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

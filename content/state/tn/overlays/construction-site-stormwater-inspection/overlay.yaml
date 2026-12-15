@@ -1,0 +1,12 @@
+target: construction-site-stormwater-inspection
+reason: Tennessee operators inspect under the TN CGP (twice weekly), not EPA's CGP schedule, and municipal inspectors need TN EPSC Level 1.
+add_objectives:
+  - State the Tennessee inspection frequency and the credential Tennessee requires of inspectors.
+insert_lessons:
+  - lesson: tennessee-inspection-rules
+    after: inspecting-an-active-site
+quiz: quiz.yaml
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
