@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Schematic cross-section from west to east: the Mississippi River and flat Delta clay, the steep loess bluff, then rolling coastal plain uplands with a hard pan layer, cut by a straightened creek. Below lies a protective clay layer and, under it, the Memphis Sand aquifer, with a gap in the clay marked as a breach.">
+<rect x="0" y="0" width="1200" height="300" fill="#F2FAFD" rx="14"/>
+<path d="M0 230 L0 300 L1200 300 L1200 230 Z" fill="#E3F4FC"/>
+<g fill="#3FD0C9" opacity=".6"><circle cx="80" cy="262" r="3"/><circle cx="180" cy="278" r="3"/><circle cx="300" cy="258" r="3"/><circle cx="420" cy="280" r="3"/><circle cx="540" cy="262" r="3"/><circle cx="660" cy="282" r="3"/><circle cx="780" cy="260" r="3"/><circle cx="900" cy="278" r="3"/><circle cx="1020" cy="262" r="3"/><circle cx="1130" cy="280" r="3"/></g>
+<text x="24" y="290" font-family="Unbounded, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0E7A75">MEMPHIS SAND AQUIFER</text>
+<path d="M0 212 L760 212 L760 230 L0 230 Z M820 212 L1200 212 L1200 230 L820 230 Z" fill="#9AA7B4"/>
+<text x="1188" y="226" text-anchor="end" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="14" font-weight="800" fill="#13294B">protective clay</text>
+<path d="M790 196 L790 248" stroke="#C2452A" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="790" y="190" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="14" font-weight="800" fill="#C2452A">breach</text>
+<path d="M0 150 L120 150 L120 212 L0 212 Z" fill="#8A4B2A"/>
+<path d="M0 144 Q30 138 60 144 T120 144 L120 156 L0 156 Z" fill="#B9774F"/>
+<path d="M120 150 L360 150 L360 212 L120 212 Z" fill="#7C6A58"/>
+<path d="M360 150 C380 150 392 70 420 62 L520 60 L520 212 L360 212 Z" fill="#D9B77E"/>
+<path d="M520 60 C580 56 620 76 680 72 C740 68 760 92 790 110 L800 140 L860 140 L870 110 C900 92 960 70 1040 74 C1100 78 1150 66 1200 70 L1200 212 L520 212 Z" fill="#E2C48F"/>
+<path d="M800 140 L860 140 L854 152 L806 152 Z" fill="#1FA9A2"/>
+<path d="M520 96 C600 92 700 104 780 120 M880 120 C960 100 1100 98 1200 100" fill="none" stroke="#B8894A" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="1196" y="90" text-anchor="end" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="14" font-weight="800" fill="#7A5523">hard pan (fragipan)</text>
+<text x="20" y="128" font-family="Unbounded, system-ui, sans-serif" font-size="14" font-weight="700" fill="#8A4B2A">MISSISSIPPI</text>
+<text x="150" y="140" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="15" font-weight="800" fill="#13294B">Delta (Sharkey clay)</text>
+<text x="392" y="46" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="15" font-weight="800" fill="#13294B">the bluff (loess)</text>
+<text x="830" y="176" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="14" font-weight="800" fill="#0E7A75">straightened creek</text>
+<text x="1000" y="56" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="15" font-weight="800" fill="#13294B">coastal plain uplands</text>
+<text x="20" y="26" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="13" font-weight="700" fill="#4A6283">West</text>
+<text x="1180" y="26" text-anchor="end" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="13" font-weight="700" fill="#4A6283">East · schematic, not to scale</text>
+</svg>

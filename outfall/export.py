@@ -8,8 +8,9 @@ import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
+from .client_page import client_home_html
 from .gift import module_gift
-from .render import ASSETS, player_html, site_index_html
+from .render import ASSETS, player_html
 from .reports import citations_markdown, matrix_markdown
 
 ACTIVITY_BASE = "https://outfall.academy/activities"
@@ -136,7 +137,9 @@ def build(data: dict, program, out: Path, formats: list[str]) -> list[Path]:
     if "html" in formats:
         site = out / "site"
         _copy_assets(site)
-        _write(site / "index.html", site_index_html(data))
+        shutil.copy(ASSETS / "client.css", site / "client.css")
+        shutil.copytree(ASSETS / "fonts", site / "fonts", dirs_exist_ok=True)
+        _write(site / "index.html", client_home_html(data))
         for mid, mod in data["modules"].items():
             _copy_assets(site / mid)
             _write(site / mid / "index.html", player_html(mod, data, "standalone"))

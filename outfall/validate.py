@@ -10,6 +10,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
+from .client_page import page_problems
 from .scaffold import PLACEHOLDER_MARK
 from .model import (
     REPO_ROOT,
@@ -229,9 +230,21 @@ def validate_repo(root: Path = REPO_ROOT, today: dt.date | None = None) -> Repor
         if report.errors:
             continue
         try:
-            resolve_program(lib, mf)
+            program = resolve_program(lib, mf)
         except ContentError as exc:
             report.errors.append(str(exc))
+            continue
+        page_name = (data.get("branding") or {}).get("page")
+        if page_name:
+            page_path = mf.parent / page_name
+            if not page_path.exists():
+                report.errors.append(f"{rel(mf)}: branding.page '{page_name}' not found")
+                continue
+            page = read_yaml(page_path)
+            before = len(report.errors)
+            report.check("client-page", page, rel(page_path))
+            if len(report.errors) == before:
+                report.errors.extend(page_problems(page, program, page_path))
     for intake in sorted((root / "clients").glob("*/intake.yaml")):
         report.check("intake", read_yaml(intake), rel(intake))
     return report

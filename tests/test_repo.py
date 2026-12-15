@@ -197,3 +197,27 @@ def test_account_header_when_api_on(tmp_path):
     home = (out / "index.html").read_text()
     assert '<meta name="oa-api" content="https://api.outfallacademy.org">' in home
     assert "account/index.html" in home and "assets/account.js" in home
+
+
+def test_shelby_county_home_page(tmp_path):
+    lib = Library(REPO)
+    program = resolve_program(lib, REPO / "clients" / "shelby-county-tn")
+    data = program_data(program)
+    build(data, program, tmp_path, ["html"])
+    page = (tmp_path / "site" / "index.html").read_text()
+    for text in ("From the bluff to the big river.", "Know your ground", "Where the Shelby manual applies",
+                 "Sources for this page", "Unincorporated Shelby County"):
+        assert text in page
+    # Every track is listed with a start link, and every module is linked.
+    for t in data["tracks"]:
+        assert f'id="track-{t["id"]}"' in page
+    for mid in data["modules"]:
+        assert f'href="{mid}/index.html"' in page
+    # Every citation chip points at an entry in the page's source list.
+    import re
+    chips = set(re.findall(r'class="cite" href="#source-([a-z0-9-]+)"', page))
+    listed = set(re.findall(r'<li id="source-([a-z0-9-]+)"', page))
+    assert chips and chips <= listed
+    assert (tmp_path / "site" / "client.css").exists()
+    assert (tmp_path / "site" / "fonts" / "unbounded-latin.woff2").exists()
+    assert "<script" not in page and "seal" not in page.lower()

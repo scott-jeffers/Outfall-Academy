@@ -27,7 +27,8 @@
       "properties": {
         "title": {"type": "string"},
         "primary_color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
-        "logo": {"type": "string"}
+        "logo": {"type": "string"},
+        "page": {"type": "string", "pattern": "^[A-Za-z0-9_./-]+\\.yaml$", "description": "Client home page and theme, a path under clients/<id>/ (client-page.schema.json)"}
       }
     },
     "tracks": {

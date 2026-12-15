@@ -1,0 +1,234 @@
+# Home page of the Shelby County program: a per-client theme on the Learn with Rainy look.
+# Every fact on the page cites a source: registered content sources (e.g. shelby-manual-3e) or the
+# page sources listed at the bottom of this file. `outfall validate` checks each citation.
+# No County seal, logo or flag is used; the wordmark is plain text until the County approves co-branding.
+
+palette:
+  accent: "#8A4B2A"      # river silt brown: sediment, the Mississippi
+  earth: "#E2C48F"       # loess bluff tan
+  earth_dark: "#B8894A"
+  earth_ink: "#7A5523"   # tan text that passes contrast on white and on earth_wash
+  earth_wash: "#F7EEDC"
+  green: "#2F6B4F"       # bottomland cypress
+  deep: "#1E4D5C"        # Wolf River dark water
+
+wordmark:
+  name: Shelby County, Tennessee
+  tagline: Stormwater training program
+
+hero:
+  eyebrow: Shelby County staff training
+  headline: From the bluff to the big river.
+  lede: >-
+    Stormwater training for the people who inspect, review, maintain and manage Shelby County's
+    drainage system, built on the Shelby manual, Tennessee's MS4 permit and the ground you work on.
+  rainy:
+    text: >-
+      Almost every drop that lands here runs to the Loosahatchie, the Wolf or the Nonconnah, then on
+      to the Mississippi. Your work decides what it carries.
+    cites: [{id: shelby-manual-3e, section: "1.6", pages: "8"}]
+
+map:
+  title: Where Shelby County's water goes
+  note: Schematic, not to scale
+  svg: art/map.svg
+  caption:
+    text: >-
+      The three rivers cross the county from east to west. When the Mississippi is high it backs water
+      up all three, so a creek can flood with little rain of its own.
+    cites: [{id: shelby-manual-3e, section: "1.5.2", pages: "4-5"}]
+
+facts:
+  - value: "784"
+    unit: sq mi
+    label: of county, about 306 of them inside Memphis
+    cites: [{id: shelby-manual-3e, section: "1.5.1", pages: "4"}]
+  - value: "~54"
+    unit: in a year
+    label: of rain at the airport gage, heaviest in winter and spring
+    cites: [{id: shelby-manual-3e, section: "1.5.3", pages: "5"}]
+  - value: "200-440"
+    unit: ft
+    label: of elevation, from the Delta floor to the high ground
+    cites: [{id: shelby-manual-3e, section: "1.5.1", pages: "4"}]
+  - value: Sediment
+    label: is the county's biggest water-quality problem
+    tone: earth
+    cites: [{id: shelby-manual-3e, section: "1.5.6", pages: "7"}]
+  - value: "1900-1970"
+    label: when most of the county's channels were dug straight
+    cites: [{id: shelby-manual-3e, section: "1.5.5", pages: "6"}]
+
+tracks:
+  heading: Pick your track
+  intro: >-
+    Five tracks, one for each kind of work the County does. Like the creeks, they start in different
+    places and end at the same river: a program that meets the permit.
+  outlet: "All tracks reach the river: a trained, documented workforce for the permit"
+
+ground:
+  heading: Know your ground
+  intro: >-
+    The Shelby manual describes three landscapes. Each behaves differently in a storm. Under all three
+    sits the Memphis aquifer, the County's drinking water.
+  svg: art/ground.svg
+  cards:
+    - title: Bluff and uplands
+      tone: earth
+      text: >-
+        Deep, silty, highly erodible soil. Some of it has a hard pan that stops water soaking down, so an
+        infiltration SCM needs a real soils check.
+      cites: [{id: shelby-manual-3e, section: "1.5.4", pages: "5-6"}]
+    - title: Creek and river bottoms
+      tone: water
+      text: >-
+        Collins, Convent, Falaya and Waverly soils drain slowly and can flood. Most channels here were
+        straightened, and they still cut back into yards and fields.
+      cites: [{id: shelby-manual-3e, section: "1.5.4.2", pages: "6"}, {id: shelby-manual-3e, section: "1.5.5", pages: "6-7"}]
+    - title: The Delta
+      tone: accent
+      text: >-
+        Sharkey clay has a heavy topsoil and a low infiltration rate, so water stands instead of soaking in.
+      cites: [{id: shelby-manual-3e, section: "1.5.4.2", pages: "6"}]
+    - title: The Memphis aquifer
+      tone: aquifer
+      text: >-
+        "Safeguard the Memphis Aquifer" is one of the manual's policy objectives. Infiltration near
+        wellheads is strictly controlled, and gaps in the protective clay are a known risk.
+      cites: [{id: shelby-manual-3e, section: "2.4.1", pages: "16"}, {id: shelby-manual-3e, section: "2.5.7", pages: "19"}, {id: caeser-memphis-aquifer}]
+
+history:
+  heading: Why it matters here
+  intro: >-
+    County staff have worked through these storms. The training uses them as worked examples, so the
+    rules connect to places people remember.
+  events:
+    - year: "1987"
+      title: Big Creek floods Millington
+      text: The December 1987 storm hit northern Shelby County hardest; Big Creek overflowed into much of Millington.
+      cites: [{id: usgs-wri-89-4019}]
+    - year: "2010"
+      title: May 2010 storms
+      text: Storms brought flooding, straight-line winds and tornadoes. HUD later sent Memphis and the County $6.7 million for recovery.
+      cites: [{id: cohen-2010-flood-funds}]
+    - year: "2011"
+      title: The river at 47.87 ft
+      tone: accent
+      text: >-
+        The Mississippi crested on May 10, second only to 1937. Wolf and Loosahatchie water reached the
+        suburbs, and the County declared an emergency.
+      cites: [{id: nasa-memphis-flood-2011}, {id: nbc-memphis-flood-2011}]
+    - year: "2016"
+      title: $60 million for resilience
+      tone: green
+      text: HUD funded Big Creek, Wolf River and South Cypress Creek projects after the 2011 floods.
+      cites: [{id: cohen-2016-resilience-grant}]
+    - year: "2025"
+      title: Shelby manual 3.0
+      tone: ink
+      text: The Third Edition takes effect on February 1, 2025, for new development applications.
+      cites: [{id: shelby-manual-3e}, {id: memphis-manual-page}]
+    - year: "2025"
+      title: Record April rain
+      tone: sun
+      text: >-
+        5.47 in. fell at the airport on April 5, the wettest April day on record. The Wolf at Germantown
+        crested at 25.29 ft, its fourth highest.
+      cites: [{id: actionnews5-april-2025}, {id: daily-memphian-april-2025}]
+  tip:
+    text: >-
+      A cloudburst over a patch as small as one square mile can overwhelm a well-designed system and flood
+      ground far from any channel, outside the FEMA floodplain. If someone says "it never floods here,"
+      check the drainage area, not just the map.
+    cites: [{id: shelby-manual-3e, section: "1.5.3", pages: "5"}]
+
+jurisdiction:
+  heading: Where the Shelby manual applies
+  text: >-
+    The Memphis/Shelby County Stormwater Management Manual, Third Edition, applies inside the City of
+    Memphis and in unincorporated Shelby County: on public rights-of-way, drainage easements and every
+    privately owned stormwater facility.
+  cites: [{id: shelby-manual-3e, section: "2.2.8", pages: "13"}]
+  applies: [City of Memphis, Unincorporated Shelby County]
+  note:
+    text: "The County's own MS4 area drains to four HUC-8 watersheds: Loosahatchie, Wolf, Nonconnah and the Mississippi."
+    cites: [{id: shelby-ms4-monitoring-2018}]
+  check_first:
+    heading: Near a city line? Check first.
+    text: >-
+      These six municipalities run their own stormwater programs. Confirm jurisdiction before you act
+      on a complaint or a site.
+    places: [Arlington, Bartlett, Collierville, Germantown, Lakeland, Millington]
+    cites: [{id: ctas-shelby-county}]
+
+sources:
+  - id: caeser-memphis-aquifer
+    title: The Memphis aquifer
+    short: CAESER, University of Memphis
+    publisher: Center for Applied Earth Science and Engineering Research, University of Memphis
+    kind: web_page
+    url: https://caeser.memphis.edu/resources/memphis-aquifer/
+    retrieved: 2026-12-15
+  - id: usgs-wri-89-4019
+    title: Water-Resources Investigations Report 89-4019 (December 24-25, 1987 flood, Millington area; prepared in cooperation with Shelby County)
+    short: USGS WRI 89-4019
+    publisher: U.S. Geological Survey
+    kind: dataset
+    url: https://pubs.usgs.gov/wri/1989/4019/report.pdf
+    retrieved: 2026-12-15
+  - id: cohen-2010-flood-funds
+    title: Cohen announces $6.7 million for flooding and storm damage in Memphis and Shelby County (February 11, 2011)
+    short: Rep. Cohen, 2010 flood funds
+    publisher: Office of U.S. Representative Steve Cohen
+    kind: web_page
+    url: https://cohen.house.gov/press-release/cohen-announces-67-million-flooding-and-storm-damage-memphis-and-shelby-county
+    retrieved: 2026-12-15
+  - id: nasa-memphis-flood-2011
+    title: Flooding in Memphis
+    short: NASA Earth Observatory, 2011
+    publisher: NASA Earth Observatory
+    kind: web_page
+    url: https://www.earthobservatory.nasa.gov/images/50549/flooding-in-memphis
+    retrieved: 2026-12-15
+  - id: nbc-memphis-flood-2011
+    title: Levee blast saves town, flood focus now on Memphis (May 3, 2011)
+    short: NBC News/AP, May 2011
+    publisher: NBC News (Associated Press)
+    kind: web_page
+    url: https://www.nbcnews.com/news/amp/wbna42873438
+    retrieved: 2026-12-15
+  - id: cohen-2016-resilience-grant
+    title: Congressman Cohen announces $60 million flooding disaster recovery and prevention grant for Shelby County (January 21, 2016)
+    short: Rep. Cohen, 2016 resilience grant
+    publisher: Office of U.S. Representative Steve Cohen
+    kind: web_page
+    url: https://cohen.house.gov/press-release/congressman-cohen-announces-60-million-flooding-disaster-recovery-and-prevention-grant
+    retrieved: 2026-12-15
+  - id: actionnews5-april-2025
+    title: Saturday marks record rainfall for Memphis in April
+    short: Action News 5, April 2025
+    publisher: WMC Action News 5
+    kind: web_page
+    url: https://www.actionnews5.com/2025/04/06/saturday-marks-record-rainfall-memphis-april
+    retrieved: 2026-12-15
+  - id: daily-memphian-april-2025
+    title: Shelby Farms closed due to flooding
+    short: Daily Memphian, April 2025
+    publisher: The Daily Memphian
+    kind: web_page
+    url: https://dailymemphian.com/article/51029
+    retrieved: 2026-12-15
+  - id: shelby-ms4-monitoring-2018
+    title: 2018 Shelby County MS4 Monitoring Plan
+    short: County MS4 Monitoring Plan, 2018
+    publisher: Shelby County Government, Tennessee
+    kind: guidance
+    url: https://www.shelbycountytn.gov/DocumentCenter/View/34052/2018-Shelby-County-MS4-Monitoring-Plan
+    retrieved: 2026-12-15
+  - id: ctas-shelby-county
+    title: Shelby County profile
+    short: CTAS, Shelby County
+    publisher: County Technical Assistance Service, University of Tennessee
+    kind: web_page
+    url: https://www.ctas.tennessee.edu/county/shelby
+    retrieved: 2026-12-15
