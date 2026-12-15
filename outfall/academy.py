@@ -995,7 +995,7 @@ def state_html(cfg, code: str, lib, atlas, roles, creds, courses) -> str:
             f'<li><a href="{up}credentials/{e(p)}/index.html">{e(creds[p]["name"])}</a></li>' if p in creds else f"<li>{e(p)}</li>"
             for p in r.get("programs", []))
         src = r.get("source") or {}
-        rules.append(f"""<li><h3 class="h3" style="font-size:19px">{e(roles.get(r['role'], r['role']))}</h3>
+        rules.append(f"""<li><h3 class="h3" style="font-size:var(--t-h3)">{e(roles.get(r['role'], r['role']))}</h3>
 <p style="margin-top:6px">{e(r.get('rule', ''))}</p>
 {'<blockquote class="quote">' + e(r['quote']) + '</blockquote>' if r.get('quote') else ''}
 {'<p class="small muted" style="margin-top:8px">Source: <a href="' + e(src['url']) + '">' + e(src.get('label') or src['url']) + '</a></p>' if src.get('url') else ''}
@@ -1004,7 +1004,7 @@ def state_html(cfg, code: str, lib, atlas, roles, creds, courses) -> str:
     here = [c for c in courses if c.mod.layer == lid or any(v.layer == lid for v in c.versions[1:])]
     course_items = "".join(
         f'<li><a class="course" href="{up}courses/{e(c.id)}/{(code.lower() + "/") if c.mod.layer != lid else ""}index.html">'
-        f'<span class="c-main"><span class="c-title" style="font-size:19px">{e(c.mod.title)}</span>'
+        f'<span class="c-main"><span class="c-title">{e(c.mod.title)}</span>'
         f'<span class="c-sum">{e(c.mod.meta.get("summary", ""))}</span></span><span class="c-meta">{_review_badge(_status(c.mod))}</span></a></li>'
         for c in here)
     checked = f" Checked {e(_date(st['checked']))}." if st.get("checked") else ""
@@ -1063,7 +1063,7 @@ def about_html(cfg, counts) -> str:
                "for program requests, partner licenses or anything else.</p>\n") if cfg.get("contact_email") else ""
     body = f"""<div class="wrap page reading">
 <h1 class="title squiggle">About Outfall Academy</h1>
-<div class="prose" style="font-size:19px">
+<div class="prose">
 <p>{partner} It exists because the people who inspect sites, review plans and keep municipal stormwater systems working
 deserve good training that costs them nothing.</p>
 <h2>How courses are made</h2>
@@ -1148,7 +1148,7 @@ def license_html(cfg) -> str:
              f'<a href="{repo}/blob/main/LICENSE">code (MIT)</a>.</p>')
     body = f"""<div class="wrap page reading">
 <h1 class="title squiggle">Licensing and reuse</h1>
-<div class="prose" style="font-size:19px">{md(text)}</div>{links}</div>"""
+<div class="prose">{md(text)}</div>{links}</div>"""
     return page(cfg, "Licensing and reuse", body, up, "", "How Outfall Academy content and code may be reused.")
 
 
