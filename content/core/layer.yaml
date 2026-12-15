@@ -1,0 +1,11 @@
+id: core
+name: Core stormwater curriculum
+kind: core
+description: >
+  Federal framework and practice that applies everywhere: the Clean Water Act and NPDES,
+  MS4 program basics, field skills (IDDE, construction and post-construction inspection,
+  municipal pollution prevention) and EPA SWMM5 / OpenSWMM modeling.
+vars:
+  program_name: "your stormwater program"
+  report_line: "your program's illicit discharge reporting line"
+  supervisor_title: "your supervisor"

@@ -1,0 +1,44 @@
+passing_score: 80
+questions:
+  - id: infiltration-family
+    type: single
+    prompt: Which SCM reduces runoff volume by letting water soak into the ground?
+    choices: [Hydrodynamic separator, Bioretention, Baffle box, Concrete-lined channel]
+    answer: 1
+    explanation: Bioretention is an infiltration and evapotranspiration practice; the others are flow-through or conveyance features.
+    source: {id: epa-bioretention-handbook-2023}
+  - id: standing-water
+    type: true_false
+    prompt: Standing water in a bioretention cell several days after rain is a normal sign it is working well.
+    answer: false
+    explanation: Bioretention is designed to drain within a set time; prolonged standing water suggests clogged media or a blocked underdrain.
+    source: {id: epa-bioretention-handbook-2023}
+  - id: embankment-trees
+    type: single
+    prompt: What should an inspector record about a tree growing on a pond embankment?
+    choices:
+      - Nothing; trees stabilize embankments.
+      - It is a deficiency, since woody growth and roots can weaken the embankment.
+      - Only record it if the tree is dead.
+      - Record it only for wet ponds.
+    answer: 1
+    explanation: Woody vegetation on dams and embankments is a structural concern and should be removed.
+    source: {id: cfr-40-122-34, section: "122.34(b)(5)"}
+  - id: agreement-purpose
+    type: single
+    prompt: Why record a maintenance agreement with the property?
+    choices:
+      - So the duty to maintain passes to future owners.
+      - So the city takes over maintenance.
+      - Because it replaces inspections.
+      - To exempt the SCM from the inventory.
+    answer: 0
+    explanation: Recording the agreement ties the maintenance duty to the property so that it survives a sale.
+    source: {id: cfr-40-122-34, section: "122.34(b)(5)"}
+  - id: inventory-contents
+    type: multiple
+    prompt: What belongs in an SCM inventory?
+    choices: [Location and type, Responsible party contact, Inspection dates and findings, The designer's home address]
+    answer: [0, 1, 2]
+    explanation: The inventory tracks each SCM, who is responsible, and its inspection and maintenance history.
+    source: {id: cfr-40-122-34, section: "122.34(b)(5)"}

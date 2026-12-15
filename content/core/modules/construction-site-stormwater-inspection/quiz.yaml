@@ -1,0 +1,48 @@
+passing_score: 80
+questions:
+  - id: erosion-first
+    type: single
+    prompt: Why is erosion prevention preferred over sediment control?
+    choices:
+      - Sediment controls are not allowed by most permits.
+      - Keeping soil in place is more effective, since sediment controls only capture part of what moves.
+      - Erosion prevention is cheaper to inspect.
+      - Sediment controls are only for sites over 50 acres.
+    answer: 1
+    explanation: Sediment controls are a backstop; fine particles pass through many of them. Keeping soil covered and in place prevents the problem.
+    source: {id: epa-cgp-2022, section: "Part 2.2"}
+  - id: which-erosion
+    type: multiple
+    prompt: Which of these are erosion prevention measures?
+    choices: [Mulch and temporary seeding, Silt fence, Erosion control blanket on a slope, Inlet protection]
+    answer: [0, 2]
+    explanation: Mulch, seeding and blankets keep soil in place. Silt fence and inlet protection catch sediment that has already moved.
+    source: {id: epa-cgp-2022, section: "Part 2.2"}
+  - id: epa-frequency
+    type: single
+    prompt: Under EPA's 2022 CGP, which inspection schedule may an operator use?
+    choices:
+      - Once a month
+      - At least once every 7 calendar days, or every 14 days plus within 24 hours of a 0.25-inch storm
+      - Only after storms of 1 inch or more
+      - Once at the start and once at the end of the project
+    answer: 1
+    explanation: The 2022 CGP sets a 7-day schedule, or a 14-day schedule with inspections within 24 hours of a 0.25-inch storm. State permits differ.
+    source: {id: epa-cgp-2022, section: "Part 4"}
+  - id: track-out
+    type: true_false
+    prompt: Sediment tracked onto a public street at the site exit is a deficiency to record even if no rain is falling.
+    answer: true
+    explanation: Track-out is sediment leaving the site; it washes into inlets with the next rain.
+    source: {id: epa-cgp-2022, section: "Part 4"}
+  - id: municipal-vs-operator
+    type: single
+    prompt: What sets the municipal inspector apart from the operator's own inspector?
+    choices:
+      - Only the municipal inspector needs to look at silt fence.
+      - The municipal inspector checks compliance with local ordinance and the approved plan and can take enforcement action.
+      - The operator's inspector does not need to document anything.
+      - There is no difference.
+    answer: 1
+    explanation: Operators inspect under their construction permit; the MS4 inspects under its own program and enforces through its ordinance.
+    source: {id: cfr-40-122-34, section: "122.34(b)(4)"}

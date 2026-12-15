@@ -1,0 +1,16 @@
+id: stormwater-regulatory-foundations
+title: Stormwater regulatory foundations
+summary: Why municipal stormwater is regulated, what an MS4 permit asks of a city or county, and how the six minimum control measures organize the work.
+audiences: [municipal_staff, program_manager, inspector, plan_reviewer, engineer, field_crew, elected_official]
+objectives:
+  - Explain how the Clean Water Act and NPDES apply to stormwater from municipal storm sewers.
+  - Define an MS4 and tell Phase I from Phase II (small) MS4s.
+  - Name the six minimum control measures and give an example activity for each.
+  - Describe the "maximum extent practicable" standard and why permits are written as programs.
+lessons: [clean-water-act-and-npdes, what-is-an-ms4, six-minimum-control-measures]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

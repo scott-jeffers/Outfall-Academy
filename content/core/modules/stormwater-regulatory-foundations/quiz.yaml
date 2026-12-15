@@ -1,0 +1,52 @@
+passing_score: 80
+questions:
+  - id: npdes-purpose
+    type: single
+    prompt: What does an NPDES permit do?
+    choices:
+      - It funds local stormwater utilities.
+      - It authorizes a point-source discharge of pollutants and sets the conditions for it.
+      - It designates floodplains for insurance purposes.
+      - It certifies erosion control inspectors.
+    answer: 1
+    explanation: The Clean Water Act prohibits point-source discharges without a permit; NPDES is the permit program that authorizes them under conditions.
+    source: {id: cwa-402p, section: "402(p)"}
+  - id: ms4-duties
+    type: multiple
+    prompt: Which two duties does the Clean Water Act place on municipal stormwater permits?
+    choices:
+      - Effectively prohibit non-stormwater discharges into the storm sewers
+      - Treat all stormwater at a central plant
+      - Reduce pollutants to the maximum extent practicable
+      - Eliminate all flooding
+    answer: [0, 2]
+    explanation: Section 402(p)(3)(B) requires municipal permits to effectively prohibit non-stormwater discharges and to reduce pollutants to the maximum extent practicable.
+    source: {id: cwa-402p, section: "402(p)(3)(B)"}
+  - id: separate-meaning
+    type: true_false
+    prompt: A combined sewer that carries both sanitary sewage and stormwater is an MS4.
+    answer: false
+    explanation: The definition excludes combined sewers; "separate" means the system carries stormwater apart from sewage.
+    source: {id: cfr-40-122-26, section: "122.26(b)(8)"}
+  - id: mcm-idde
+    type: single
+    prompt: Responding to a report of paint being poured into a storm drain falls under which minimum control measure?
+    choices:
+      - Public involvement and participation
+      - Illicit discharge detection and elimination
+      - Post-construction stormwater management
+      - Construction site runoff control
+    answer: 1
+    explanation: Detecting, tracing and stopping non-stormwater discharges is the IDDE measure.
+    source: {id: cfr-40-122-34, section: "122.34(b)(3)"}
+  - id: mcm-training
+    type: single
+    prompt: Which minimum control measure expressly calls for training employees whose work could pollute stormwater?
+    choices:
+      - Public education and outreach
+      - Pollution prevention and good housekeeping for municipal operations
+      - Construction site runoff control
+      - Public involvement and participation
+    answer: 1
+    explanation: The pollution prevention and good housekeeping measure includes an employee training component.
+    source: {id: cfr-40-122-34, section: "122.34(b)(6)"}

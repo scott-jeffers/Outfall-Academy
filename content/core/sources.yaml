@@ -1,0 +1,123 @@
+sources:
+  - id: cwa-402p
+    title: "Clean Water Act section 402(p), Municipal and industrial stormwater discharges (33 U.S.C. 1342(p))"
+    short: "CWA §402(p)"
+    publisher: U.S. Congress (via Cornell LII)
+    kind: statute
+    url: https://www.law.cornell.edu/uscode/text/33/1342
+    license: Public domain (U.S. law)
+  - id: cfr-40-122-26
+    title: "40 CFR 122.26, Storm water discharges"
+    short: "40 CFR 122.26"
+    publisher: U.S. EPA (eCFR)
+    kind: regulation
+    url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-122/subpart-B/section-122.26
+    license: Public domain (U.S. regulation)
+  - id: cfr-40-122-34
+    title: "40 CFR 122.34, Permit requirements for regulated small MS4 permits"
+    short: "40 CFR 122.34"
+    publisher: U.S. EPA (eCFR)
+    kind: regulation
+    url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-122/subpart-B/section-122.34
+    license: Public domain (U.S. regulation)
+  - id: epa-ms4-program
+    title: "Stormwater Discharges from Municipal Sources"
+    short: "EPA, MS4 program page"
+    publisher: U.S. EPA
+    kind: web_page
+    url: https://www.epa.gov/npdes/stormwater-discharges-municipal-sources
+    license: Public domain (17 U.S.C. 105)
+    retrieved: 2026-12-15
+  - id: cwp-idde-2004
+    title: "Illicit Discharge Detection and Elimination: A Guidance Manual for Program Development and Technical Assessments"
+    short: "IDDE Guidance Manual (CWP 2004)"
+    publisher: Center for Watershed Protection and University of Alabama, for U.S. EPA
+    edition: October 2004
+    kind: guidance
+    url: https://www.epa.gov/sites/default/files/2015-11/documents/idde_manualwithappendices_0.pdf
+    license: Prepared under EPA cooperative agreement X-82907801-0; quote short passages with attribution
+  - id: epa-cgp-2022
+    title: "2022 Construction General Permit (CGP)"
+    short: "EPA 2022 CGP"
+    publisher: U.S. EPA
+    edition: "2022, as modified"
+    effective: 2022-02-17
+    expires: 2027-02-16
+    kind: permit
+    url: https://www.epa.gov/npdes/2022-construction-general-permit-cgp
+    license: Public domain (17 U.S.C. 105)
+    notes: Applies where EPA is the permitting authority; states with delegated programs (such as Tennessee) issue their own CGP.
+  - id: epa-cgp-inspector-course
+    title: "Construction General Permit Inspector Training"
+    short: "EPA CGP Inspector Training"
+    publisher: U.S. EPA
+    kind: course
+    url: https://www.epa.gov/npdes/construction-inspection-training-course
+    license: Public domain (17 U.S.C. 105)
+  - id: epa-bmp-municipal-employee-training
+    title: "MS4 BMP fact sheet: Municipal Employee Training and Education"
+    short: "EPA BMP fact sheet, employee training"
+    publisher: U.S. EPA
+    edition: "2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-municipal-employee-training-and-education.pdf
+    license: Public domain (17 U.S.C. 105)
+  - id: stormwater-atlas-training
+    title: "Stormwater Atlas: training and credential requirements dataset"
+    short: "Stormwater Atlas, training data"
+    publisher: Stormwater Atlas
+    edition: "dataset 2026.12.41 (requirements.json generated 2026-12-04)"
+    kind: dataset
+    url: https://www.stormwateratlas.com/training/
+    license: CC BY 4.0; attribution required (see data/stormwater-atlas/README.md)
+    retrieved: 2026-12-15
+  - id: epa-swmm
+    title: "Storm Water Management Model (SWMM)"
+    short: "EPA SWMM page"
+    publisher: U.S. EPA Office of Research and Development
+    kind: software
+    url: https://www.epa.gov/water-research/storm-water-management-model-swmm
+    license: Public domain software
+    retrieved: 2026-12-15
+  - id: swmm-users-manual-5-1
+    title: "Storm Water Management Model User's Manual Version 5.1 (EPA/600/R-14/413b)"
+    short: "SWMM 5.1 User's Manual"
+    publisher: U.S. EPA (Rossman)
+    edition: "Revised September 2015"
+    kind: manual
+    url: https://www.epa.gov/sites/default/files/2019-02/documents/epaswmm5_1_manual_master_8-2-15.pdf
+    notes: The user's manual EPA links from its SWMM page. SWMM 5.2 keeps the same object model and options; check EPA's release notes for 5.2 changes.
+    license: Public domain (17 U.S.C. 105)
+  - id: swmm-reference-hydrology
+    title: "Storm Water Management Model Reference Manual Volume I: Hydrology (Revised) (EPA/600/R-15/162A)"
+    short: "SWMM Reference Manual Vol. I"
+    publisher: U.S. EPA (Rossman and Huber)
+    edition: "2016"
+    kind: manual
+    url: https://www.epa.gov/water-research/storm-water-management-model-swmm
+    license: Public domain (17 U.S.C. 105)
+  - id: swmm-reference-hydraulics
+    title: "Storm Water Management Model Reference Manual Volume II: Hydraulics (EPA/600/R-17/111)"
+    short: "SWMM Reference Manual Vol. II"
+    publisher: U.S. EPA (Rossman)
+    edition: "2017"
+    kind: manual
+    url: https://www.epa.gov/water-research/storm-water-management-model-swmm
+    license: Public domain (17 U.S.C. 105)
+  - id: openswmm-engine
+    title: "OpenSWMM Engine: next-generation computational engine for SWMM"
+    short: "OpenSWMM Engine"
+    publisher: HydroCouple
+    edition: "6.0 pre-release (Python package openswmm 6.0.0a4.dev3 as retrieved)"
+    kind: software
+    url: https://github.com/hydrocouple/openswmm.engine
+    license: Apache-2.0
+    retrieved: 2026-12-15
+  - id: epa-bioretention-handbook-2023
+    title: "Bioretention Design Handbook: Designing Holistic Bioretention for Performance and Longevity"
+    short: "EPA Bioretention Design Handbook"
+    publisher: U.S. EPA
+    edition: November 2023
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2023-11/bioretentiondesignhandbook_plainnov2023.pdf
+    license: Public domain (17 U.S.C. 105)

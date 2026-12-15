@@ -1,0 +1,16 @@
+id: illicit-discharge-detection
+title: Illicit discharge detection and elimination (IDDE)
+summary: How to recognize, screen for, trace and stop non-stormwater discharges, from a single complaint to a system-wide outfall inventory.
+audiences: [municipal_staff, program_manager, inspector, field_crew]
+objectives:
+  - Tell stormwater from illicit discharges, and continuous from intermittent and transitory flows.
+  - Run a dry-weather outfall screening visit and record the physical indicators.
+  - Assign an outfall designation from screening results and choose a next step.
+  - Describe the main methods for tracing a discharge to its source and getting it fixed.
+lessons: [what-counts-as-illicit, outfall-screening, tracing-and-elimination]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
