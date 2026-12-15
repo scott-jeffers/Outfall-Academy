@@ -3,7 +3,8 @@ quizzes, the credential finder, state and credential pages, and the municipal pr
 
 Everything is static HTML generated from the content in this repo, so it can be hosted anywhere
 (GitHub Pages today). Visitors need no account: lesson and quiz progress is kept in their own browser.
-Accounts, city workspaces and manager dashboards come later as a separate web app.
+Optional accounts, certificates and city programs come from the small API in api/ when site.yaml sets
+`api_url`; their pages are in accounts.py and assets/account.js.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import art
+from . import accounts, art
 from .model import REPO_ROOT, Library, Module, read_yaml, resolve_program
 from .render import ASSETS, module_data
 from .scaffold import STATE_NAMES
@@ -245,10 +246,13 @@ def _state_options(selected: str = "") -> str:
 
 
 def page(cfg: dict, title: str, body: str, up: str, active: str = "", description: str = "",
-         body_attrs: str = "", head_extra: str = "", chrome: bool = True) -> str:
+         body_attrs: str = "", head_extra: str = "", chrome: bool = True, account_page: bool = False) -> str:
     robots = "" if cfg.get("indexing") else '<meta name="robots" content="noindex">\n'
     nav = "".join(
         f'<a href="{up}{href}"{CURRENT if key == active else ""}>{label}</a>' for href, label, key in NAV)
+    my_current = CURRENT if active == "learning" else ""
+    my_link = (f'<a class="btn dark small" href="{up}account/index.html"{my_current}>My learning</a>' if cfg.get("api_url")
+               else f'<a class="btn dark small" href="{up}progress/index.html"{my_current}>My learning</a>')
     preview = ""
     if cfg.get("preview"):
         preview = ('<div class="preview-note"><span class="long">Preview. Courses are written from the cited sources and are being reviewed '
@@ -264,7 +268,7 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <label class="state-switch" data-state-switch><span>Your state</span>
 <select data-state-pick aria-label="Your state"><option value="">Choose</option>{_state_options()}</select></label>
 <a class="btn search small" href="{up}courses/index.html#search" aria-label="Search courses">Search</a>
-<a class="btn dark small" href="{up}progress/index.html"{CURRENT if active == "learning" else ""}>My learning</a></div>
+{my_link}</div>
 </nav></div>{art.wave()}</header>""" if chrome else '<a class="skip" href="#main">Skip to content</a>'
     partner = f"A free program of {e(cfg['partner'])} for the stormwater community." if cfg.get("partner") else \
         "Free training for the stormwater community."
@@ -277,17 +281,19 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <a href="{up}license/index.html">Licensing and reuse</a>.</p></div>
 <nav class="cols" aria-label="Site map">
 <div><b>Learn</b><a href="{up}courses/index.html">All courses</a><a href="{up}courses/index.html#exam-prep">Exam prep</a>
-<a href="{up}progress/index.html">My learning</a></div>
+<a href="{up}{'account' if cfg.get('api_url') else 'progress'}/index.html">My learning</a></div>
 <div><b>Get certified</b><a href="{up}credentials/index.html">Credential finder</a><a href="{up}states/index.html">Requirements by state</a>
 <a href="{up}credentials/index.html#all">All credentials</a></div>
 <div><b>About</b><a href="{up}municipalities/index.html">For programs</a><a href="{up}about/index.html">About and accessibility</a>
 <a href="{up}license/index.html">Licensing</a><a href="{up}clients/index.html">Client review sites</a></div></nav>
 </div></div></footer>"""
     desc = f'<meta name="description" content="{e(description)}">\n' if description else ""
+    api_meta = f'<meta name="oa-api" content="{e(cfg["api_url"].rstrip("/"))}">\n' if cfg.get("api_url") else ""
+    account_js = f'\n<script src="{up}assets/account.js" defer></script>' if cfg.get("api_url") or account_page else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | {e(cfg['name'])}</title>
-{desc}{robots}<link rel="stylesheet" href="{up}assets/academy.css">
+{desc}{robots}{api_meta}<link rel="stylesheet" href="{up}assets/academy.css">
 <link rel="icon" href="data:image/svg+xml,{urllib.parse.quote(FAVICON)}">
 <script>document.documentElement.classList.add("js")</script>
 {head_extra}</head>
@@ -297,7 +303,7 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 {body}
 </main>
 {footer}
-<script src="{up}assets/academy.js" defer></script>
+<script src="{up}assets/academy.js" defer></script>{account_js}
 </body></html>
 """
 
@@ -738,12 +744,30 @@ the source it comes from.</p>
 <noscript><p class="banner">Checking answers needs JavaScript.</p></noscript>
 </form>
 <div data-quiz-result hidden tabindex="-1" role="status"><p class="h3" data-score></p><p style="margin-top:8px" data-outcome></p>
-<div data-record hidden style="margin-top:14px"><p class="small">Certificates you can verify will come with accounts.
-For now, print this page as your record.</p>
+<div data-record hidden style="margin-top:14px"><p class="small" data-record-note>Sign in on <a href="{up}account/index.html">My learning</a>
+and pass the quiz there to earn a certificate you can verify. Or print this page as your record.</p>
 <p style="margin-top:10px"><button class="btn small" type="button" onclick="window.print()">Print my result</button>
-<a class="btn small" href="{up}progress/index.html">My progress</a></p></div></div>
+<a class="btn small" href="{up}progress/index.html">My learning</a></p></div></div>
 </div>"""
     return page(cfg, f"Quiz: {course.mod.title}", body, up, "courses")
+
+
+def quiz_keys(courses: list[Course]) -> dict:
+    """Answer keys the API grades against: /data/quizzes.json. The same answers are already in each quiz page."""
+    out = {}
+    for c in courses:
+        for v in c.versions:
+            q = v.data["quiz"]
+            if not q:
+                continue
+            out[f"{c.id}/{v.slug or 'base'}"] = {
+                "title": c.mod.title + (f" ({v.label})" if v.slug else ""),
+                "minutes": v.data["minutes"],
+                "pass": q["passing_score"],
+                "status": _status(c.mod),
+                "answers": [list(x["answer"]) for x in q["questions"]],
+            }
+    return out
 
 
 def stub_html(cfg, course: Course, lib, creds) -> str:
@@ -934,6 +958,9 @@ def about_html(cfg, counts) -> str:
     up = "../"
     partner = f"Outfall Academy is a free program of {e(cfg['partner'])}." if cfg.get("partner") else \
         "Outfall Academy is a free program run with a stormwater nonprofit."
+    privacy_accounts = (" An account is optional. If you make one, we keep your email address, the name you choose for "
+                        "certificates, the lessons you read, your quiz results and any city program you join, and nothing "
+                        "else. You can delete your account and all of it from My learning.") if cfg.get("api_url") else ""
     body = f"""<div class="wrap page" style="max-width:860px">
 <h1 class="title squiggle">About Outfall Academy</h1>
 <div class="prose" style="font-size:19px">
@@ -950,8 +977,8 @@ reviewed. Until then it carries an "In expert review" label.</p>
 <p>Each source has an effective date and, where it has one, an expiry. When a permit is reissued or a manual is revised,
 every lesson that cites it is re-checked. You can report a problem from any lesson.</p>
 <h2>Your privacy</h2>
-<p>There are no ads and no tracking. Your lesson and quiz progress is stored only in your own browser; clearing your
-browser data, or the button on the My progress page, removes it.</p>
+<p>There are no ads and no tracking. Without an account, your lesson and quiz progress is stored only in your own
+browser; clearing your browser data, or the button on the My progress page, removes it.{privacy_accounts}</p>
 <h2>Accessibility</h2>
 <p>We aim to meet WCAG 2.2 AA. Pages work with a keyboard and screen readers, text can be enlarged, motion is reduced
 when your device asks for it, and every lesson prints cleanly. If something does not work for you, please report it.</p>
@@ -971,8 +998,8 @@ def progress_html(cfg) -> str:
     body = """<div class="wrap page" style="max-width:900px">
 <h1 class="title squiggle">My progress</h1>
 <div data-my-progress style="margin-top:20px"><noscript><p>Progress tracking needs JavaScript.</p></noscript></div>
-<p class="small muted" style="margin-top:40px">Progress is kept in this browser only. Accounts, which keep progress across
-devices and issue certificates you can verify, are coming.</p>
+<p class="small muted" style="margin-top:40px">Progress on this page is kept in this browser only.
+<span data-api-on hidden><a href="../account/index.html">Sign in</a> to keep it on every device and earn certificates you can verify.</span></p>
 <p style="margin-top:12px"><button type="button" class="btn small" data-clear-progress>Clear my progress</button></p>
 </div>"""
     return page(cfg, "My learning", body, up, "learning")
@@ -1037,7 +1064,7 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
 
     assets = out / "assets"
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
-    for name in ("academy.css", "academy.js"):
+    for name in ("academy.css", "academy.js", "account.js", "qrcode.js"):
         shutil.copy(ASSETS / name, assets / name)
     for f in (ASSETS / "fonts").iterdir():
         shutil.copy(f, assets / "fonts" / f.name)
@@ -1073,6 +1100,13 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
     _write(out / "about" / "index.html", about_html(cfg, counts))
     _write(out / "license" / "index.html", license_html(cfg))
     _write(out / "progress" / "index.html", progress_html(cfg))
+    for slug, title, fn in (("account", "My learning", accounts.account_html), ("certificate", "Certificate", accounts.certificate_html),
+                            ("verify", "Verify a certificate", accounts.verify_html), ("join", "Join a program", accounts.join_html),
+                            ("manage", "Program dashboard", accounts.manage_html)):
+        extra = '<script src="../assets/qrcode.js" defer></script>' if slug == "certificate" else ""
+        _write(out / slug / "index.html", page(cfg, title, fn("../"), "../", "learning" if slug == "account" else "",
+                                                     account_page=True, head_extra=extra))
+    _write(out / "data" / "quizzes.json", json.dumps(quiz_keys(courses), separators=(",", ":"), sort_keys=True))
     not_found = page(cfg, "Page not found", '<div class="wrap page"><h1 class="title">Page not found</h1>'
                      '<p class="lede" style="margin-top:14px">That page has moved or does not exist. '
                      'Try <a href="index.html">the home page</a> or <a href="courses/index.html">the course catalog</a>.</p></div>', "")

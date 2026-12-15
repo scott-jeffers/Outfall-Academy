@@ -143,3 +143,35 @@ def test_licensing_pages(tmp_path):
     assert "CC BY-NC 4.0" in home and "license/index.html" in home
     faq = (out / "license" / "index.html").read_text()
     assert "always welcome" in faq and "public domain" in faq and "Stormwater Atlas" in faq
+
+
+def test_account_pages_and_quiz_keys(tmp_path):
+    out = _pages(tmp_path)
+    for slug in ("account", "certificate", "verify", "join", "manage"):
+        t = (out / slug / "index.html").read_text()
+        assert "assets/account.js" in t and "data-api-off" in t
+    cert = (out / "certificate" / "index.html").read_text()
+    assert "assets/qrcode.js" in cert and "not a license" in cert
+    # accounts are off until site.yaml sets api_url: no API meta tag, header keeps My progress
+    home = (out / "index.html").read_text()
+    assert 'name="oa-api"' not in home and "progress/index.html" in home and "assets/account.js" not in home
+    # the API grades against these keys; they must match the quiz pages
+    keys = json.loads((out / "data" / "quizzes.json").read_text())
+    assert "cesswi-prep/base" in keys and "construction-site-stormwater-inspection/tn" in keys
+    q = keys["construction-site-stormwater-inspection/tn"]
+    assert q["pass"] > 0 and q["minutes"] > 0 and q["status"] in ("draft", "in_review", "approved")
+    page = (out / "courses" / "construction-site-stormwater-inspection" / "tn" / "quiz" / "index.html").read_text()
+    import re
+    on_page = [[int(x) for x in a.split(",")] for a in re.findall(r'data-answer="([^"]+)"', page)]
+    assert [sorted(a) for a in on_page] == [sorted(a) for a in q["answers"]]
+
+
+def test_account_header_when_api_on(tmp_path):
+    from outfall.academy import load_site_config, write_academy
+
+    cfg = dict(load_site_config(), api_url="https://api.outfallacademy.org/")
+    out = tmp_path / "site"
+    write_academy(out, cfg=cfg)
+    home = (out / "index.html").read_text()
+    assert '<meta name="oa-api" content="https://api.outfallacademy.org">' in home
+    assert "account/index.html" in home and "assets/account.js" in home
