@@ -213,11 +213,11 @@ def test_shelby_county_home_page(tmp_path):
         assert f'id="track-{t["id"]}"' in page
     for mid in data["modules"]:
         assert f'href="{mid}/index.html"' in page
-    # Every citation chip points at an entry in the page's source list.
+    # Every citation marker points at an entry in the page's numbered source list.
     import re
-    chips = set(re.findall(r'class="cite" href="#source-([a-z0-9-]+)"', page))
-    listed = set(re.findall(r'<li id="source-([a-z0-9-]+)"', page))
-    assert chips and chips <= listed
+    marks = set(re.findall(r'<a href="#note-(\d+)"', page))
+    listed = set(re.findall(r'<li id="note-(\d+)"', page))
+    assert marks and marks <= listed
     assert (tmp_path / "site" / "client.css").exists()
     assert (tmp_path / "site" / "fonts" / "unbounded-latin.woff2").exists()
     assert "<script" not in page and "seal" not in page.lower()
