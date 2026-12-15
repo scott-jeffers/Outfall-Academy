@@ -1,22 +1,18 @@
 id: wi-stormwater-credentials
-title: Wisconsin stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Wisconsin, for which roles, and how to
-  get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Wisconsin stormwater permits, credentials and deadlines
+summary: How Wisconsin's construction site storm water permit works for landowners, the state Soil Erosion Inspector certification DNR recommends for municipal inspectors, and what the MS4 permit asks of communities.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Wisconsin, and for which roles.
-- Identify the credentials Wisconsin accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, inspection, repair and record rules under WI-S067831-6.
+  - Name where Wisconsin's construction permit differs from EPA's 2022 CGP.
+  - Identify the Soil Erosion Inspector certification and when DNR recommends it.
+  - Describe construction oversight, training and reporting under the Wisconsin MS4 permit, and Wisconsin's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: WI-S067831-6 lists an expiration date of September 30, 2026 and WI-S050075-3 April 30, 2024; DNR is reissuing both. Update lessons 1, 3 and 4 when the reissued permits are final.

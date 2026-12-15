@@ -1,7 +1,8 @@
 id: state/wi
 name: Wisconsin
 kind: state
-description: Wisconsin permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Wisconsin permits and credentials: DNR's construction site storm water general permit WI-S067831-6,
+  held by the landowner, and the MS4 general permit WI-S050075-3, which recommends the state Soil Erosion
+  Inspector certification for municipal inspectors.
+requires: [core]

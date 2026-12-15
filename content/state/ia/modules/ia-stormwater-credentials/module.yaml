@@ -1,22 +1,18 @@
 id: ia-stormwater-credentials
-title: Iowa stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Iowa, for which roles, and how to get it.
-  Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Iowa stormwater permits, credentials and deadlines
+summary: How Iowa's General Permit No. 2 works, from the newspaper notice to co-permittee contractors and weekly inspections by qualified personnel, and which Iowa communities need MS4 permits.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Iowa, and for which roles.
-- Identify the credentials Iowa accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NOI, inspection, SWPPP update and stabilization rules under Iowa's GP2.
+  - Name where Iowa's construction permit differs from EPA's 2022 CGP.
+  - Explain Iowa's "qualified personnel" standard and the contractor co-permittee certification.
+  - Identify who needs an Iowa MS4 permit and Iowa's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: GP2 expires February 29, 2028; DNR has posted a 2028-2033 version (media/9518) to check when it takes effect. Iowa MS4s hold individual permits; lesson 3 stays general and should be checked against a sample permit.

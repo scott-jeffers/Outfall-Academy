@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ia-start
+    type: single
+    prompt: When may construction start on an Iowa site needing GP2 coverage?
+    choices: ["After DNR issues an authorization for the project", "As soon as the NOI is mailed", "After 14 days", "After the first inspection"]
+    answer: 0
+    explanation: Part II.A says construction may not commence until DNR issues an authorization for the project.
+    source: {id: ia-construction-permit, section: "Part II.A", pages: "2"}
+  - id: ia-notice
+    type: single
+    prompt: What public notice does an Iowa GP2 NOI need?
+    choices: ["Proof of a notice published at least one day in the area's largest-circulation newspaper", "A sign at the site only", "None", "A city council resolution"]
+    answer: 0
+    explanation: Part II.C.3 requires a demonstration that the public notice ran at least one day in the newspaper with the largest circulation in the area.
+    source: {id: ia-construction-permit, section: "Part II.C.3", pages: "3"}
+  - id: ia-inspect
+    type: single
+    prompt: How often must Iowa GP2 sites be inspected?
+    choices: ["At least once every seven calendar days", "Every 14 days plus after storms", "Monthly", "Only after 0.5 inch of rain"]
+    answer: 0
+    explanation: Part IV.D.4 requires qualified personnel to inspect at least once every seven calendar days.
+    source: {id: ia-construction-permit, section: "Part IV.D.4", pages: "9"}
+  - id: ia-swppp
+    type: single
+    prompt: An Iowa inspection shows the SWPPP needs changes. By when must they be added to the SWPPP?
+    choices: ["Within 7 calendar days of the inspection", "24 hours", "30 days", "At permit renewal"]
+    answer: 0
+    explanation: Part IV.D.4.b requires revisions to be added to the SWPPP within seven calendar days of the inspection.
+    source: {id: ia-construction-permit, section: "Part IV.D.4.b", pages: "9"}
+  - id: ia-copermittee
+    type: single
+    prompt: What happens when an Iowa subcontractor signs the GP2 certification statement?
+    choices: ["They become a co-permittee with the owner", "Nothing; it is optional", "They replace the owner as permittee", "They become the inspector"]
+    answer: 0
+    explanation: Part IV.D.7 makes contractors and subcontractors who sign the certification co-permittees with the owner.
+    source: {id: ia-construction-permit, section: "Part IV.D.7", pages: "10"}
+  - id: ia-records
+    type: single
+    prompt: How long are Iowa GP2 inspection reports kept?
+    choices: ["At least three years after final stabilization", "One year", "Until the NOI is filed", "Ten years"]
+    answer: 0
+    explanation: Part IV.D.4.c keeps reports with the SWPPP for at least three years after final stabilization.
+    source: {id: ia-construction-permit, section: "Part IV.D.4.c", pages: "9"}
+  - id: ia-ms4
+    type: multiple
+    prompt: Which are on Iowa DNR's list of required MS4 permittees? Select all that apply.
+    choices: ["Iowa State University", "Des Moines", "University of Northern Iowa", "Every county in Iowa"]
+    answer: [0, 1, 2]
+    explanation: DNR's MS4 permittee list includes cities such as Des Moines and three universities, not every county.
+    source: {id: ia-post-construction-rule}

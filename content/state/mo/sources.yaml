@@ -1,26 +1,19 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Missouri layer. The MORA permit is cited by its printed "Page N of 14" header
+# (printed = PDF page - 4 in this copy, which starts with a cover letter). MO-R04C000 by "Page N of 28".
 sources:
-- id: mo-construction-permit
-  title: Construction or Land Disturbance Master General Permit MORA00000
-  publisher: State of Missouri
-  kind: permit
-  url: https://dnr.mo.gov/water/construction-or-land-disturbance-master-general-stormwater-permit-mora00000
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: mo-construction-site-inspectors-rule
-  title: Issued Missouri land disturbance permit RA29579
-  publisher: State of Missouri
+  title: "Missouri State Operating Permit, Master General Permit MORA (land disturbance), as issued to permit MORA29579"
+  short: Missouri land disturbance master general permit (MORA)
+  publisher: Missouri Department of Natural Resources (DNR), Water Protection Program
   kind: permit
   url: https://dnrservices.mo.gov/env/wpp/permits/issued/docs/RA29579.pdf
+  edition: "Coverage issued February 20, 2026; expiration date February 7, 2027"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: mo-post-construction-rule
-  title: Missouri small MS4 general permit MOR04C (copy hosted by Wentzville)
-  publisher: State of Missouri
+  title: "Missouri State Operating Permit MO-R04C000, Regulated Phase II MS4s (copy posted by the City of Wentzville)"
+  short: Missouri small MS4 general permit (MO-R04C000)
+  publisher: Missouri Department of Natural Resources (DNR), posted by the City of Wentzville
   kind: permit
   url: https://www.wentzvillemo.gov/wp-content/uploads/2024/01/MOR04C_2026-2031.pdf
+  edition: "Effective October 1, 2026; expires September 30, 2031"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

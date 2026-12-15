@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: wi-holder
+    type: single
+    prompt: Who holds coverage under Wisconsin's construction site storm water permit?
+    choices: ["The landowner", "Each subcontractor", "The local MS4", "The design engineer"]
+    answer: 0
+    explanation: Part 1.3 limits coverage to a landowner or a person who becomes a qualified landowner; contractors may help under an agreement.
+    source: {id: wi-construction-permit, section: "Part 1.3", pages: "6"}
+  - id: wi-start
+    type: single
+    prompt: When does Wisconsin construction permit coverage begin?
+    choices: ["14 working days after DNR receives a complete NOI, unless DNR says otherwise", "The day the NOI is mailed", "30 days after filing", "When the MS4 approves the plan"]
+    answer: 0
+    explanation: Part 2.5 makes coverage effective 14 working days after DNR receives a complete NOI.
+    source: {id: wi-construction-permit, section: "Part 2.5", pages: "9"}
+  - id: wi-rain
+    type: single
+    prompt: Besides weekly inspections, when must a Wisconsin site be inspected?
+    choices: ["Within 24 hours after 0.5 inch of rain in a continuous 24-hour period", "After any rain", "Within 7 days after 1 inch of rain", "Only at the end of the project"]
+    answer: 0
+    explanation: Part 4.5.1 requires weekly inspections and inspections within 24 hours after a rainfall event of 0.5 inch or more.
+    source: {id: wi-construction-permit, section: "Part 4.5.1", pages: "22"}
+  - id: wi-repair
+    type: single
+    prompt: How fast must a Wisconsin permittee repair or replace a failed erosion control after an inspection?
+    choices: ["Within 24 hours", "Within 7 days", "Within 14 days", "At the next weekly inspection"]
+    answer: 0
+    explanation: Part 4.5.2 requires repair or replacement within 24 hours of an inspection or notification.
+    source: {id: wi-construction-permit, section: "Part 4.5.2", pages: "22"}
+  - id: wi-term
+    type: single
+    prompt: How long can one Wisconsin NOI keep a project covered?
+    choices: ["Up to 3 years, unless coverage is renewed", "5 years", "Until the permit expires", "1 year"]
+    answer: 0
+    explanation: Part 2.8 limits coverage to three years per NOI unless renewal is requested before the period ends.
+    source: {id: wi-construction-permit, section: "Part 2.8", pages: "10"}
+  - id: wi-sei
+    type: single
+    prompt: Which certification does Wisconsin's MS4 permit recommend for municipal construction site inspectors?
+    choices: ["Soil Erosion Inspector under s. SPS 305.63", "CPSWQ", "Professional Engineer", "None"]
+    answer: 0
+    explanation: A note in Part 2.4 recommends that municipal construction site inspectors obtain Soil Erosion Inspector certification under s. SPS 305.63.
+    source: {id: wi-post-construction-rule, section: "Part 2.4", pages: "15"}
+  - id: wi-ms4
+    type: multiple
+    prompt: Under WI-S050075-3, how often must an MS4 inspect construction sites of one acre or more? Select all that apply.
+    choices: ["Within the first two weeks of land disturbance", "At least every 45 days while active", "At least every 60 days while inactive", "Only when a complaint is received"]
+    answer: [0, 1, 2]
+    explanation: Table 3 in Part 2.4 sets these minimum frequencies, plus follow-up and final inspections.
+    source: {id: wi-post-construction-rule, section: "Part 2.4, Table 3", pages: "15"}
