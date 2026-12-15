@@ -1,0 +1,27 @@
+// Outfall Academy API: accounts, progress, certificates and city programs.
+// Runs on Cloudflare Workers with a D1 database. See README.md for the one-time setup.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "outfall-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "api.outfallacademy.org", "custom_domain": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "outfall-academy",
+      // Replace with the id that `wrangler d1 create outfall-academy` prints.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "SITE_URL": "https://outfallacademy.org",
+    "API_URL": "https://api.outfallacademy.org",
+    "EMAIL_FROM": "signin@outfallacademy.org",
+    "EMAIL_FROM_NAME": "Outfall Academy"
+  }
+  // Secret, set with `wrangler secret put ADMIN_TOKEN`: lets the team create city programs.
+}
