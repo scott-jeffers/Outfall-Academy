@@ -1,22 +1,18 @@
 id: sd-stormwater-credentials
-title: South Dakota stormwater credentials
-summary: 'Who must hold a stormwater credential or training in South Dakota, for which roles, and how
-  to get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: South Dakota stormwater permits, credentials and deadlines
+summary: How South Dakota's 2023 construction stormwater general permit works, who may inspect, how fast problems must be fixed, and what the small MS4 permit asks of cities.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in South Dakota, and for which roles.
-- Identify the credentials South Dakota accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NOI timing, inspection, stabilization, maintenance and termination rules under South Dakota's construction permit.
+  - Name where South Dakota's construction permit differs from EPA's 2022 CGP.
+  - State South Dakota's inspector and training expectations.
+  - Describe the six minimum measures in South Dakota's small MS4 permit and its reporting date.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: The only MS4 permit DANR posts is the 2003 permit, which expired December 31, 2007; Part 6.2 continues an expired general permit until a new one is issued. Confirm with DANR whether a newer MS4 permit exists before relying on lesson 3.

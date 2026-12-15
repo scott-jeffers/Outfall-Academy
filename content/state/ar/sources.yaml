@@ -1,18 +1,18 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Arkansas layer. Both permits are cited by their "Page N of Part X" numbers.
 sources:
 - id: ar-construction-permit
-  title: ARR150000 Construction Stormwater General Permit (effective November 1, 2026)
-  publisher: State of Arkansas
+  title: "Authorization to Discharge Stormwater Associated with Construction Activity (Construction General Permit ARR150000)"
+  short: Arkansas construction general permit ARR150000
+  publisher: Arkansas Department of Energy and Environment, Division of Environmental Quality (DEQ)
   kind: permit
   url: https://www.adeq.state.ar.us/water/permits/npdes/stormwater/pdfs/construction/arr150000-final-permit_2026-11-01.pdf
+  edition: "Issued January 6, 2026; effective November 1, 2026; expires October 31, 2031"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ar-post-construction-rule
-  title: ARR040000 (2023)
-  publisher: State of Arkansas
+  title: "General Permit for Regulated Small Municipal Separate Storm Sewer Systems (ARR040000)"
+  short: Arkansas small MS4 general permit ARR040000
+  publisher: Arkansas Department of Energy and Environment, Division of Environmental Quality (DEQ)
   kind: permit
   url: https://www.adeq.state.ar.us/water/permits/npdes/stormwater/pdfs/ms4/arr040000-final-permit-20230915.pdf
+  edition: "Effective August 1, 2024; expires July 31, 2029"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

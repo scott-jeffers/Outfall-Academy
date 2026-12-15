@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: la-size
+    type: single
+    prompt: A Louisiana project will disturb 3 acres. Which construction general permit covers it?
+    choices: ["LAR200000, for 1 to less than 5 acres", "LAR100000, for 5 acres or more", "EPA's CGP", "No permit is needed"]
+    answer: 0
+    explanation: LDEQ issues LAR200000 for small construction of 1 to less than 5 acres; LAR100000 is for 5 acres or more.
+    source: {id: la-general-permits-page}
+  - id: la-fee
+    type: single
+    prompt: How are LAR100000 fees paid?
+    choices: ["Up front with the NOI, for every year of coverage chosen", "By annual invoice", "Only when the site closes", "There is no fee"]
+    answer: 0
+    explanation: Part I.C requires payment of the annual fee for the entire selected coverage period with the NOI; no annual invoices are sent.
+    source: {id: la-construction-permit, section: "Part I.C", pages: "13"}
+  - id: la-start
+    type: single
+    prompt: When does LAR100000 coverage begin, unless LDEQ says otherwise?
+    choices: ["48 hours after LDEQ receives a complete NOI with payment", "Immediately on mailing", "14 days after the NOI", "30 days after the NOI"]
+    answer: 0
+    explanation: Part I.B.3 authorizes discharges 48 hours after receipt of a complete NOI with the fee.
+    source: {id: la-construction-permit, section: "Part I.B.3", pages: "12"}
+  - id: la-noe
+    type: single
+    prompt: Your coverage years are about to run out but the site is not stabilized. What do you file, and when?
+    choices: ["A Notice of Extension with the fee, 30 days before coverage ends", "A new SWPPP the day after", "Nothing; coverage continues", "A Notice of Termination"]
+    answer: 0
+    explanation: Part I.D requires a Notice of Extension with payment 30 days before the coverage expiration date.
+    source: {id: la-construction-permit, section: "Part I.D", pages: "14"}
+  - id: la-rain
+    type: single
+    prompt: Under LAR100000's 14-day inspection option, what storm size triggers an inspection within 24 hours?
+    choices: ["0.5 inch or more", "0.25 inch or more", "1 inch or more", "Any rain"]
+    answer: 0
+    explanation: Part IV.D.4 sets inspections within 24 hours of the end of a storm of 0.5 inches or greater under the 14-day option.
+    source: {id: la-construction-permit, section: "Part IV.D.4", pages: "35"}
+  - id: la-qualified
+    type: single
+    prompt: Who may inspect a Louisiana construction site under LAR100000?
+    choices: ["Qualified personnel who know erosion and sediment control and can assess the controls", "Only a state-licensed inspector", "Only a professional engineer", "Only LDEQ staff"]
+    answer: 0
+    explanation: Part IV.D.4 requires qualified personnel, and Part VIII defines them by knowledge and skills rather than a license.
+    source: {id: la-construction-permit, section: "Part VIII (Qualified Personnel)", pages: "68"}
+  - id: la-ms4-report
+    type: single
+    prompt: When is a Louisiana small MS4 annual report due?
+    choices: ["Postmarked by March 10, for the previous calendar year", "December 1", "September 30", "Every five years"]
+    answer: 0
+    explanation: Part V.C requires the report, covering the preceding calendar year, by March 10.
+    source: {id: la-post-construction-rule, section: "Part V.C", pages: "2 of Part V"}

@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ar-small
+    type: single
+    prompt: A 2-acre Arkansas site is not in a Qualifying Local Program. How does it get coverage under ARR150000?
+    choices: ["Automatically, by preparing a SWPPP and posting the Notice of Coverage before work starts", "By mailing an NOI and fee to DEQ", "It needs an individual permit", "It needs no permit"]
+    answer: 0
+    explanation: Part I.B.6.A gives small sites automatic coverage without an NOI, SWPPP submittal or fee, provided the NOC is posted and a SWPPP is prepared.
+    source: {id: ar-construction-permit, section: "Part I.B.6.A", pages: "11 of Part I"}
+  - id: ar-large
+    type: single
+    prompt: How far ahead must a large Arkansas site (5 acres or more) submit its NOI, SWPPP and fee?
+    choices: ["At least 10 business days before construction", "The day construction starts", "30 days after construction starts", "Only when DEQ asks"]
+    answer: 0
+    explanation: Part I.B.6.B requires the NOI, complete SWPPP and initial fee at least ten business days before construction begins.
+    source: {id: ar-construction-permit, section: "Part I.B.6.B", pages: "11 of Part I"}
+  - id: ar-qlp
+    type: single
+    prompt: A small construction site lies inside a DEQ-approved Qualifying Local Program. Whose requirements does it follow?
+    choices: ["The Qualifying Local Program's", "Only EPA's CGP", "Both, with DEQ fees", "None"]
+    answer: 0
+    explanation: Part I.B.5 says small sites in a QLP's jurisdiction discharge under the QLP's permit requirements only.
+    source: {id: ar-construction-permit, section: "Part I.B.5", pages: "11 of Part I"}
+  - id: ar-repair
+    type: single
+    prompt: Under ARR150000, how long can a needed repair wait after it is found (unless the delay is documented)?
+    choices: ["No later than 3 business days, and before the next storm when practicable", "7 calendar days", "14 days", "Until the next inspection"]
+    answer: 0
+    explanation: Part II.A.4.O requires repairs before the next storm when practicable and no later than three business days from discovery.
+    source: {id: ar-construction-permit, section: "Part II.A.4.O", pages: "11-12 of Part II"}
+  - id: ar-training
+    type: single
+    prompt: When must the Arkansas stormwater team be trained on the permit and their responsibilities?
+    choices: ["Before construction activities begin", "Within a year of starting", "Only if DEQ finds a violation", "Never; training is optional"]
+    answer: 0
+    explanation: Part II.A.4.P.1 requires stormwater team members to understand the permit and their responsibilities before construction begins.
+    source: {id: ar-construction-permit, section: "Part II.A.4.P", pages: "12 of Part II"}
+  - id: ar-ms4-inspect
+    type: single
+    prompt: How often must an Arkansas small MS4 inspect construction sites of 1 acre or more?
+    choices: ["At least monthly", "Once a year", "Only on complaint", "Every 7 days"]
+    answer: 0
+    explanation: Part III.D.c requires 100 percent pre-construction SWPPP review and at least monthly inspections of these sites.
+    source: {id: ar-post-construction-rule, section: "Part III.D.c", pages: "18-19 of Part III"}
+  - id: ar-ms4-report
+    type: single
+    prompt: When is an existing Arkansas small MS4's annual report due?
+    choices: ["March 31, covering the previous calendar year", "December 1", "July 31", "Every five years"]
+    answer: 0
+    explanation: Part IV.3.A has existing permittees report on January to December, due by March 31 of the following year.
+    source: {id: ar-post-construction-rule, section: "Part IV.3.A", pages: "30-31 of Part IV"}

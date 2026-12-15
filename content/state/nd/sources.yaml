@@ -1,26 +1,18 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the North Dakota layer. Both permits are cited by their "Page N of X" numbers.
 sources:
 - id: nd-construction-permit
-  title: NDPDES Construction General Permit NDR11 (April 1, 2025)
-  publisher: State of North Dakota
+  title: "Authorization to Discharge Stormwater Associated with Construction Activity (NDR11-0000)"
+  short: North Dakota construction general permit NDR11
+  publisher: North Dakota Department of Environmental Quality (NDDEQ)
   kind: permit
-  url: https://deq.nd.gov/WQ/2_NDPDES_Permits/8_Stormwater/StW.aspx
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: nd-construction-site-inspectors-rule
-  title: NDR11 (2025)
-  publisher: State of North Dakota
-  kind: web_page
   url: https://deq.nd.gov/publications/wq/2_NDPDES/Stormwater/Construction/NDR11per20250401F.pdf
+  edition: "Effective April 1, 2025; expires March 31, 2030"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: nd-post-construction-rule
-  title: NDR04 (effective April 1, 2026)
-  publisher: State of North Dakota
+- id: nd-ms4-permit
+  title: "Authorization to Discharge from Small Municipal Separate Storm Sewer Systems (NDR04-0000)"
+  short: North Dakota small MS4 general permit NDR04
+  publisher: North Dakota Department of Environmental Quality (NDDEQ)
   kind: permit
   url: https://deq.nd.gov/publications/wq/2_NDPDES/Stormwater/MS4/NDR04per20260401F.pdf
+  edition: "Effective April 1, 2026; expires March 31, 2031"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

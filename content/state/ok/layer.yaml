@@ -1,7 +1,7 @@
 id: state/ok
 name: Oklahoma
 kind: state
-description: Oklahoma permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Oklahoma permits and credentials: DEQ's construction stormwater general permit OKR10 (2022, modified
+  2023, expires 2027) and the small MS4 general permit OKR04 (2021, modified December 2025).
+requires: [core]

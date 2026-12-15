@@ -1,22 +1,18 @@
 id: ar-stormwater-credentials
-title: Arkansas stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Arkansas, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Arkansas stormwater permits, credentials and deadlines
+summary: How Arkansas's 2026 construction stormwater general permit treats small and large sites, its 3-business-day repair rule and training duties, and what the small MS4 permit asks of cities, including monthly site inspections.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Arkansas, and for which roles.
-- Identify the credentials Arkansas accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Tell how small and large Arkansas construction sites get coverage under ARR150000.
+  - Describe inspection, repair, stabilization and training rules under ARR150000.
+  - Name where Arkansas's construction permit differs from EPA's 2022 CGP.
+  - Describe the construction, post-construction and reporting duties of Arkansas small MS4s.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: ARR150000 took effect November 1, 2026, replacing the earlier construction permit. The MS4 PDF's file name says 2023-09-15 but the permit shows an effective date of August 1, 2024.

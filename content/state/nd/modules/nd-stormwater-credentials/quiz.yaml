@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: nd-who-files
+    type: single
+    prompt: Who files the NOI for a North Dakota construction site under NDR11?
+    choices: ["The owner, alone or jointly with the operator", "Only the city", "Each subcontractor separately", "NDDEQ files it for the owner"]
+    answer: 0
+    explanation: Part I.D.2.a has the owner, or the owner jointly with the operator, submit the NOI; the owner is responsible for compliance.
+    source: {id: nd-construction-permit, section: "Part I.D.2.a", pages: "5"}
+  - id: nd-coverage
+    type: single
+    prompt: When does NDR11 coverage begin?
+    choices: ["7 days after NDDEQ receives a complete NOI", "The day the NOI is mailed", "30 days after the NOI", "When the city issues a grading permit"]
+    answer: 0
+    explanation: Part I.C.2 makes coverage effective seven days after a complete NOI, unless NDDEQ says otherwise.
+    source: {id: nd-construction-permit, section: "Part I.C.2", pages: "5"}
+  - id: nd-inspect
+    type: single
+    prompt: What is the routine inspection schedule under North Dakota's NDR11?
+    choices: ["Every 14 calendar days and within 24 hours after a storm over 0.25 inch", "Every 7 days only", "Monthly", "Only after storms of 1 inch"]
+    answer: 0
+    explanation: Part III.A.2 sets 14-day inspections plus inspections within 24 hours after a storm over 0.25 inch in 24 hours.
+    source: {id: nd-construction-permit, section: "Part III.A.2", pages: "15"}
+  - id: nd-slope
+    type: single
+    prompt: Work stops on a 3:1 slope. Once stabilization starts, how long does North Dakota allow to finish it?
+    choices: ["7 calendar days", "14 calendar days", "30 days", "Until the next growing season"]
+    answer: 0
+    explanation: Appendix 1.A.4.a requires stabilization of 3:1 or steeper slopes to finish within seven days.
+    source: {id: nd-construction-permit, section: "Appendix 1.A.4.a", pages: "25"}
+  - id: nd-inspector
+    type: single
+    prompt: What does NDR11 require of construction site inspectors?
+    choices: ["Familiarity with the permit and controls, knowledge of their SWPPP role, and annual training", "A state inspector license", "A professional engineering license", "Nothing; anyone may inspect"]
+    answer: 0
+    explanation: Part II.C.7 requires inspectors to know the permit and their SWPPP role; Part II.C.3.e requires annual training.
+    source: {id: nd-construction-permit, section: "Part II.C.7", pages: "13"}
+  - id: nd-ms4-inspect
+    type: single
+    prompt: How often must a North Dakota small MS4 inspect each construction site of 1 acre or more in its jurisdiction?
+    choices: ["At least once each calendar year (100 percent of sites)", "Only on complaint", "Every five years", "Only public projects"]
+    answer: 0
+    explanation: Part IV.F.4.f requires inspecting 100 percent of these public and private sites at least once from January through December.
+    source: {id: nd-ms4-permit, section: "Part IV.F.4.f", pages: "19"}
+  - id: nd-ms4-report
+    type: single
+    prompt: When are North Dakota small MS4 annual reports due?
+    choices: ["March 28", "December 1", "July 1", "September 30"]
+    answer: 0
+    explanation: Part V.D sets March 28, or another date NDDEQ sets, for each year of the permit term.
+    source: {id: nd-ms4-permit, section: "Part V.D", pages: "23"}

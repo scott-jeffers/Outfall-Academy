@@ -1,7 +1,7 @@
 id: state/sd
 name: South Dakota
 kind: state
-description: South Dakota permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  South Dakota permits and credentials: DANR's construction stormwater general permit SDR100000
+  (2023-2028) and its small MS4 general permit.
+requires: [core]
