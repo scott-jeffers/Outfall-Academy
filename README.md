@@ -87,6 +87,7 @@ indexing, preview banner) are in `site.yaml`. Fonts (Unbounded, Bricolage Grotes
 ## Documentation
 
 - [Architecture](docs/architecture.md): the layer model, tracks, outputs and why the LMS is swappable
+- [Licensing FAQ](docs/licensing.md): what the MIT and CC BY-NC 4.0 licenses cover, partner licenses, third-party sources
 - [Authoring guide](docs/authoring-guide.md): writing modules, lessons, quizzes, sources and overlays
 - [Certification program](docs/certification-program.md): the credential catalog, national and
   state prep modules, and how to turn a placeholder into a course
@@ -109,3 +110,11 @@ TDEC training material, and the Shelby manual. Credential requirement data comes
 
 Outfall Academy prepares people for credentials such as TNEPSC Level I, CESSWI and CPESC; those
 credentials are issued by their own programs (TDEC, the TNEPSC program, EnviroCert), not by us.
+
+## License
+
+The code is under the [MIT License](LICENSE). The training content (`content/`, `catalog/`,
+`clients/`, `templates/`, `docs/`) is under [CC BY-NC 4.0](LICENSE-CONTENT.md). Cities, agencies and
+nonprofits training their own staff are always welcome. Commercial use needs a partner license. Permits
+and manuals that lessons quote belong to their owners, and Stormwater Atlas data stays CC BY 4.0. See the
+[licensing FAQ](docs/licensing.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
