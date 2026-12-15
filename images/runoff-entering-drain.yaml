@@ -1,0 +1,25 @@
+id: runoff-entering-drain
+title: Runoff flowing into a storm drain grate
+kind: photo
+file: runoff-entering-drain.jpg
+alt: >-
+  Rainwater runs across wet paving stones and over the lip of a rusty metal storm drain grate. A few
+  leaves and twigs sit on the grate bars.
+caption: >-
+  Runoff from paving flows into a storm drain after rain. Whatever it picks up on the way goes with
+  it.
+topics: [runoff-basics]
+license: CC-BY-SA-3.0
+credit: "Photo: Evangelidis, CC BY-SA 3.0"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Stormdrainrunoff.JPG
+  author: Evangelidis
+  publisher: Wikimedia Commons
+  date: "2012-01-28"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+  license_check: >-
+    Commons file page marks it as the uploader's own work ({{own}}, Sony DSC-W510 camera category) and
+    licenses it {{self|cc-by-sa-3.0}}.
+changes: Resized to 1280 px wide.
+review: {status: draft}

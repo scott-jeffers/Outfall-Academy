@@ -1,0 +1,23 @@
+id: permeable-pavement-layers
+title: "Permeable pavement, layer by layer"
+kind: diagram
+file: permeable-pavement-layers.svg
+alt: >-
+  Cross-section of permeable pavement with rain passing down through it. Labeled layers from top:
+  permeable surface with pavers, choker or bedding course, filter course, a thick stone subbase
+  holding stored water and an optional underdrain, and native subgrade soil. A note at the bottom
+  lists ways to prevent clogging.
+caption: >-
+  Typical layers and thicknesses from EPA's permeable pavement fact sheet. Actual designs vary with
+  storage needs, traffic and soils. Clogging is the main maintenance concern.
+topics: [post-construction]
+modules: [post-construction-scm-inspection]
+cites:
+  - id: epa-bmp-menu-post-construction
+    section: Permeable Pavements
+    pages: "1-4"
+    note: surface types and thicknesses, choker, filter course, subbase, optional underdrain, uncompacted subgrade, clogging and key siting and maintenance issues
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

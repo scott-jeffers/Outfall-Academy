@@ -1,0 +1,25 @@
+id: cgp-inspection-schedule
+title: "How often to inspect a construction site under EPA's 2022 CGP"
+kind: diagram
+file: cgp-inspection-schedule.svg
+alt: >-
+  Two 14-day calendar strips. Option A has routine inspections on days 1 and 8. Option B has a
+  routine inspection on day 1 and a storm inspection on day 6, after 0.25 inches of rain on day 5.
+  Below, a red box describes sites that must inspect more often and a green box describes sites
+  that may inspect less often.
+caption: >-
+  Under EPA's 2022 CGP, inspect at least every 7 days, or every 14 days plus within 24 hours of a
+  0.25-inch rain or a 3.25-inch-snow snowmelt discharge. Discharges to impaired or high quality waters
+  need both. Stabilized areas, arid areas in the dry season and frozen sites can qualify for less.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+cites:
+  - id: epa-cgp-2022-text
+    section: "Parts 4.2, 4.3 and 4.4 (footnotes 67-68)"
+    pages: "30-33"
+    note: two standard schedules, 0.25 in. rain and 3.25 in. snow triggers, rain gauge or weather station, 24-hour rule, increased frequency for impaired and Tier 2/2.5/3 waters, reductions for stabilized, arid and frozen conditions
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
+  notes: Part 4.3.1 also covers discharges within Lands of Exclusive Federal Jurisdiction and Part 4.3.2 covers dewatering; the diagram leaves those out for space.
