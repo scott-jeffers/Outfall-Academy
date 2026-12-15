@@ -1,0 +1,30 @@
+id: ms4-public-outreach
+title: "MS4 deep dive: public education, outreach and involvement"
+summary: >
+  For MS4 staff who run the first two minimum control measures: what the permit requires, building
+  an outreach strategy around real audiences and behaviors, choosing products that reach people,
+  bringing the public into the program and volunteer work, and tracking it all for the report.
+audiences: [program_manager, municipal_staff]
+prerequisites: [stormwater-regulatory-foundations]
+objectives:
+  - State what 40 CFR 122.34(b)(1) and (b)(2) require and what EPA recommends for each measure.
+  - Build an outreach strategy with goals, audiences, barriers and benefits, specific messages and metrics.
+  - Choose outreach formats and make materials accessible to the people you need to reach.
+  - Pick ways to involve the public, from comment forms to advisory committees and volunteer programs.
+  - Track activities and results in a form the annual report can use.
+lessons:
+  - what-the-permit-requires
+  - building-an-outreach-strategy
+  - products-that-reach-people
+  - involving-the-public
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: >
+    Written 2026-12-15 from 40 CFR 122.34(b)(1)-(2) and (d), EPA's February 2023 public education
+    and involvement BMP fact sheets (EPA-832-F-21-032 and -033 series), EPA's Measurable Goals
+    Guidance, and Tennessee's 2022 small MS4 general permit (TNS000000) Parts 4.2.1-4.2.2 as the
+    state example. A reviewer who runs an MS4 outreach program should check it.

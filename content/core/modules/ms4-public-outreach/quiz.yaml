@@ -1,0 +1,154 @@
+passing_score: 80
+questions:
+  - id: education-requirement
+    type: single
+    prompt: Under 40 CFR 122.34(b)(1)(i), what must a small MS4's public education program cover?
+    choices:
+      - The impacts of stormwater discharges on water bodies and the steps the public can take to reduce pollutants in runoff
+      - Only construction site rules
+      - The MS4's budget and staffing
+      - Flood insurance requirements
+    answer: 0
+    explanation: The rule requires education about stormwater impacts on water bodies and the steps the public can take to reduce pollutants.
+    source: {id: cfr-40-122-34, section: "122.34(b)(1)(i)"}
+  - id: borrowed-materials
+    type: true_false
+    prompt: The federal rule's guidance says an MS4 may use stormwater education materials from the state, EPA, other organizations or other MS4s.
+    answer: true
+    explanation: 122.34(b)(1)(ii) lists the state, tribe, EPA, environmental, public interest or trade organizations, and other MS4s as sources.
+    source: {id: cfr-40-122-34, section: "122.34(b)(1)(ii)"}
+  - id: targeted-businesses
+    type: multiple
+    prompt: Which examples of targeted business outreach does the federal rule's guidance give?
+    choices:
+      - Restaurants, about grease clogging storm drains
+      - Garages, about oil discharges
+      - Banks, about stormwater fees
+    answer: [0, 1]
+    explanation: The guidance names restaurants and grease, and garages and oil.
+    source: {id: cfr-40-122-34, section: "122.34(b)(1)(ii)"}
+  - id: involvement-requirement
+    type: single
+    prompt: Under 122.34(b)(2)(i), the public involvement and participation program must comply with what?
+    choices:
+      - State, tribal and local public notice requirements
+      - Federal Communications Commission rules
+      - A minimum of 12 public meetings a year
+      - The National Environmental Policy Act
+    answer: 0
+    explanation: The rule requires a program that complies with state, tribal and local public notice requirements.
+    source: {id: cfr-40-122-34, section: "122.34(b)(2)(i)"}
+  - id: barriers
+    type: single
+    prompt: Dog owners know they should pick up pet waste but find it inconvenient at the park. According to EPA's outreach strategy fact sheet, what addresses this barrier?
+    choices:
+      - A longer brochure explaining bacteria
+      - A pet waste station with motivational signs
+      - Higher fines only
+      - A radio ad about nonpoint source pollution
+    answer: 1
+    explanation: The fact sheet's example is that knowledge isn't the barrier; a pet waste station with signs makes the behavior easier.
+    source: {id: epa-bmp-outreach-strategies, section: "Barriers and Benefits", pages: "2"}
+  - id: specific-message
+    type: single
+    prompt: Which message best fits EPA's advice to give a specific call to action?
+    choices:
+      - We all contribute to nonpoint source pollution
+      - Stormwater matters
+      - Test your soil before you fertilize your lawn
+      - Protect our watershed
+    answer: 2
+    explanation: The fact sheet says clear, specific messages that ask for an action work better than vague ones, and gives soil testing before fertilizing as an example.
+    source: {id: epa-bmp-outreach-strategies, section: "Create Your Messages", pages: "2"}
+  - id: process-vs-outcome
+    type: single
+    prompt: Which is an outcome metric, as EPA's outreach strategy fact sheet uses the term?
+    choices:
+      - Number of brochures distributed
+      - Social media followers
+      - Reduced fecal coliform levels in a waterbody
+      - Workshop attendance
+    answer: 2
+    explanation: Process metrics count exposure, like brochures and followers. Outcomes are results, such as lower nutrient or fecal coliform levels.
+    source: {id: epa-bmp-outreach-strategies, section: "Evaluate Results and Refine the Strategy", pages: "3"}
+  - id: impressions
+    type: single
+    prompt: Using the measurable goals guidance's rate of about 3 impressions per person per year, how many impressions a year should a town of 18,000 aim for?
+    choices: ["6,000", "18,000", "36,000", "54,000"]
+    answer: 3
+    explanation: 18,000 people × 3 impressions = 54,000 impressions a year. Smalltown used the same rate for 10,000 people and 30,000 impressions.
+    source: {id: epa-measurable-goals, section: "Part 3, public education example", pages: "12-13"}
+  - id: accessibility
+    type: multiple
+    prompt: Which accessibility practices does EPA's outreach products fact sheet recommend?
+    choices:
+      - Sans serif fonts at 11 point or larger for print
+      - Avoid red-green color combinations
+      - Meaningful alt text for images, tables and charts
+      - Put all text in images so it can't be copied
+    answer: [0, 1, 2]
+    explanation: The sheet recommends readable print, avoiding red-green pairs, alt text, and selectable text so it can be screen-read or translated.
+    source: {id: epa-bmp-outreach-products, section: "Accessibility", pages: "2"}
+  - id: website-only
+    type: true_false
+    prompt: EPA's outreach strategy fact sheet says posting information on your website and waiting for people to find it is as effective as taking messages to where people are.
+    answer: false
+    explanation: The fact sheet says simply posting on your website is not as effective as getting materials to people where they are.
+    source: {id: epa-bmp-outreach-strategies, section: "Decide on Formats and Distribute Your Messages", pages: "2"}
+  - id: survey-limits
+    type: single
+    prompt: What limitation does EPA's public opinion fact sheet note for surveys and questionnaires?
+    choices:
+      - They can only be done in person
+      - They usually have low response rates and draw people already interested, so results may not be representative
+      - They are illegal to use in annual reports
+      - They always cost more than public meetings
+    answer: 1
+    explanation: The sheet notes low response rates and self-selection, though survey results can also be used in the annual report to show change.
+    source: {id: epa-bmp-soliciting-public-opinion, section: "Form-Based Tools", pages: "3"}
+  - id: open-house
+    type: single
+    prompt: Why does EPA's fact sheet suggest two staff members at each open house station?
+    choices:
+      - One can talk with participants while the other records input
+      - For security
+      - Because the rule requires it
+      - So one can hand out brochures and one can take photos
+    answer: 0
+    explanation: It's good practice to have one person speak with participants while the other records what they say.
+    source: {id: epa-bmp-soliciting-public-opinion, section: "Meeting with the Public", pages: "3"}
+  - id: monitoring-trends
+    type: single
+    prompt: To produce volunteer monitoring data that can show trends, what does EPA's volunteer programs fact sheet recommend?
+    choices:
+      - Sample a new site at every visit
+      - Monitor repeatedly at the same sampling locations
+      - Only sample after big storms
+      - Let each volunteer choose their own method
+    answer: 1
+    explanation: Volunteers should monitor repeatedly, annually or several times a year, at the same locations.
+    source: {id: epa-bmp-volunteer-programs, section: "Volunteer Stream Monitoring", pages: "4"}
+  - id: marker-upkeep
+    type: true_false
+    prompt: Storm drain stencils and markers need periodic repainting or replacement because of weather, traffic and vandalism.
+    answer: true
+    explanation: The volunteer programs fact sheet says stenciled messages and permanent signs need periodic repainting or replacement.
+    source: {id: epa-bmp-volunteer-programs, section: "Storm Drain Marking", pages: "5"}
+  - id: tn-minimum
+    type: single
+    prompt: Under Tennessee's 2022 small MS4 permit, how many public education activities per reporting year must an MS4 of 60,000 people conduct or sponsor?
+    choices: ["1", "2", "3", "6"]
+    answer: 3
+    explanation: MS4s over 50,000 people must hold at least 6 public activities each reporting year.
+    source: {id: tns000000-2022, section: "Part 4.2.1.1", pages: "16"}
+  - id: tn-reporting-mechanism
+    type: single
+    prompt: Which does Tennessee's permit require in the public involvement program?
+    choices:
+      - A mechanism for citizens to report illegal spills, dumping or disposal into the MS4
+      - A paid public relations firm
+      - A weekly newsletter
+      - A public meeting in every neighborhood each year
+    answer: 0
+    explanation: Part 4.2.2 requires a citizen reporting mechanism, among other items; the annual report counts the reports received.
+    source: {id: tns000000-2022, section: "Part 4.2.2", pages: "18, 20"}
