@@ -30,7 +30,7 @@ def _signin_form(intro: str) -> str:
 
 
 def account_html(up: str) -> str:
-    return f"""<div class="wrap page" style="max-width:960px">
+    return f"""<div class="wrap page reading">
 <h1 class="title squiggle">My learning</h1>
 {_off(up)}
 <div data-my-learning style="margin-bottom:32px"></div>
@@ -105,7 +105,7 @@ def certificate_html(up: str) -> str:
 
 
 def verify_html(up: str) -> str:
-    return f"""<div class="wrap page" style="max-width:820px">
+    return f"""<div class="wrap page reading">
 <h1 class="title squiggle">Verify a certificate</h1>
 <p class="lede" style="margin-top:14px">Enter the code printed on an Outfall Academy certificate, or scan its QR code.</p>
 {_off(up)}
@@ -118,7 +118,7 @@ def verify_html(up: str) -> str:
 
 
 def join_html(up: str) -> str:
-    return f"""<div class="wrap page" style="max-width:820px">
+    return f"""<div class="wrap page reading">
 <h1 class="title squiggle">Join a program</h1>
 {_off(up)}
 <div data-join role="status" aria-live="polite" style="margin-top:18px"></div>

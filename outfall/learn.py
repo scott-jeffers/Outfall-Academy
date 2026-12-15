@@ -188,7 +188,7 @@ def search_index(courses: list[Course], creds: dict, atlas: dict) -> str:
 
 def search_page(cfg) -> str:
     up = "../"
-    body = f"""<div class="wrap page" style="max-width:900px">
+    body = f"""<div class="wrap page reading">
 <h1 class="title squiggle">Search</h1>
 <form class="search-form" role="search" data-site-search action="index.html" method="get">
 <label for="q" class="sr-only">Search courses, lessons, credentials and states</label>

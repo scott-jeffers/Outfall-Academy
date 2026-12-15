@@ -72,3 +72,16 @@ fieldset { border: 2px solid var(--line); border-radius: 16px; }
 .result { border-radius: 14px; }
 footer { max-width: 80rem; margin: 0 auto; border-top: 0; }
 @media (max-width: 760px) { .cp-bar .divider { display: none; } .cp-links { margin-left: 0; } main { border-radius: 18px; } }
+
+/* Same layout box as the main site (site review PR 1): 1240px content, 40px gutters (20px on phones),
+   a 260px outline at the left edge and a 720px reading column. */
+.cp-row { max-width: 1320px; padding: 12px 40px; }
+#app > header { padding-inline: max(40px, calc((100% - 1240px) / 2)); }
+#app > header > * { max-width: 1240px; }
+.layout { max-width: 1320px; padding: 1.5rem 40px; grid-template-columns: 260px minmax(0, 720px); gap: 48px; }
+footer { max-width: 1320px; padding-inline: 40px; }
+@media (max-width: 760px) {
+  .cp-row, .layout, footer { padding-inline: 20px; }
+  #app > header { padding-inline: 20px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
