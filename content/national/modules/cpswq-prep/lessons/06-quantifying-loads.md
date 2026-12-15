@@ -53,6 +53,10 @@ L  = 0.226 × 27.5 × 0.3 × 20 = 37 lb of phosphorus per year
 **Removal.** If a BMP treating that area removes 50 percent of the phosphorus, the load reduction
 is 0.5 × 37 = about 19 lb a year.
 
+Fig. 1 compares the two common ways to get the concentration: a grab sample from one moment or a flow-weighted composite over the storm.
+
+!!! figure "grab-vs-composite-sampling"
+
 ### Performance targets
 
 The model manual (a draft) proposes that the part of the water-quality volume that can't be

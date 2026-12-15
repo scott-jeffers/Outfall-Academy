@@ -30,6 +30,10 @@ It also proposes native or regionally adapted species, **salt-tolerant** plants 
 is used, **no invasive species**, no trees over underdrains, and at least **80 percent cover within
 two growing seasons**.
 
+Fig. 1 shows dense, mixed plantings in a Portland, Oregon rain garden.
+
+!!! figure "bioretention-portland"
+
 ### Establishment and care
 
 EPA's bioretention fact sheet gives a typical schedule. Local manuals have the final word.
@@ -45,6 +49,10 @@ EPA's bioretention fact sheet gives a typical schedule. Local manuals have the f
 Green roofs need watering in the first season if rain is short, then about a yearly inspection
 and light fertilizing for extensive roofs. EPA warns that over-fertilizing, or fertilizing out of
 season, can wash nutrients off the roof.
+
+Fig. 2 shows how to tell a struggling cell from a healthy one, including dormant plants that only look dead.
+
+!!! figure "bioretention-plant-health"
 
 ### Equipment
 

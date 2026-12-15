@@ -25,3 +25,7 @@ permit, and prioritize those with poor reports, complaints or a history of probl
 
 > **Check your state:** your state module and your municipal module give the specific inspection
 > frequency, agreement contents and reporting your permit requires.
+
+Fig. 1 walks a bioretention cell from the inlet to the overflow, the order a program inspection usually follows.
+
+!!! figure "bioretention-maintenance-walkthrough"

@@ -12,7 +12,7 @@ caption: >-
   freeboard 2-6 inches, ponding 6-12 inches (18 maximum), soil media 2-4 feet, and a choker layer of
   at least 3 inches. Local design manuals set the actual values.
 topics: [post-construction]
-modules: [post-construction-scm-inspection]
+modules: [post-construction-scm-inspection, ngicp-prep]
 cites:
   - id: epa-bioretention-handbook-2023
     section: "2.1 Bioretention Design Elements"

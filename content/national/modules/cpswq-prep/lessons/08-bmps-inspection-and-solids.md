@@ -59,3 +59,7 @@ keep.
 > permits and manuals. All 17 state manuals in Stormwater Atlas that set a routine construction
 > inspection interval use 7 days, while the model manual found an annual
 > post-construction inspection stated in 120 of 253 manuals.
+
+Fig. 1 shows the parts of a wet pond, including the forebay where sediment settles first.
+
+!!! figure "wet-pond"

@@ -23,6 +23,10 @@ A SWMM model is a set of objects that describe how water moves.
 | Conduit | A pipe or channel | Shape and size, length, roughness, inlet and outlet offsets |
 | Orifice, weir, outlet, pump | Control structures | Geometry, coefficients, rating or pump curves |
 
+Fig. 1 shows how these objects fit together: subcatchments make runoff, nodes collect it and links carry it.
+
+!!! figure "swmm-model-objects"
+
 ### Subcatchments are nonlinear reservoirs
 
 Each subcatchment is treated as a reservoir that fills with rain, loses water to evaporation and

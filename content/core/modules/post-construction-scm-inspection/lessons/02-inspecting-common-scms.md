@@ -23,6 +23,10 @@ outlet elevations and planting plan tell you what "working" looks like.
 - **Vegetation**: healthy cover where designed; no woody growth on dams and embankments.
 - **Sediment and trash**: accumulation that reduces storage or blocks flow.
 
+Fig. 1 shows a bioretention curb extension in Emeryville, California, with its overflow grate inside the planting. Its inlet and overflow are two of the checks listed above.
+
+!!! figure "curb-extension-emeryville"
+
 ### Type-specific signs
 
 | SCM | Look for |
@@ -32,6 +36,12 @@ outlet elevations and planting plan tell you what "working" looks like.
 | Wet pond | Forebay depth, algae and odor, outlet structure clear, embankment trees |
 | Dry detention | Low-flow channel and outlet clear, standing water, mowing access |
 | Manufactured device | Sediment depth against the manufacturer's cleanout level, oil, floatables |
+
+Fig. 2 shows a dry detention outlet in Greendale, Wisconsin, where boards with drilled holes act as stoplogs, and Fig. 3 sums up what plants, mulch and water tell you in a bioretention cell.
+
+!!! figure "dry-detention-outlet-greendale"
+
+!!! figure "bioretention-plant-health"
 
 ### Rate and record
 

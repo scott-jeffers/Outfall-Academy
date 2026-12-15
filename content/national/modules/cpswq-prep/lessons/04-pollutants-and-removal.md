@@ -36,6 +36,10 @@ nonpoint sources.
 At industrial sites, EPA explains, the problem is **exposure**: material handling and storage,
 equipment maintenance and cleaning happen outdoors, and runoff picks up what it touches.
 
+Fig. 1 maps the pollutants EPA lists for urban runoff to where they come from.
+
+!!! figure "common-stormwater-pollutants"
+
 ### Removal mechanisms
 
 BMPs remove pollutants with a handful of mechanisms. Matching the mechanism to the pollutant is
@@ -55,6 +59,10 @@ Two cautions from the fact sheets:
 - **Fine particles settle slowly.** Short detention times don't remove silts and clays well.
 - **Infiltration can move pollutants to groundwater.** That's why runoff from **hotspots** such as
   gas stations shouldn't be infiltrated without pretreatment.
+
+Fig. 2 shows settling and filtration working together in a sand filter.
+
+!!! figure "sand-filter"
 
 ### Source control first
 

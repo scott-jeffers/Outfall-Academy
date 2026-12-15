@@ -10,7 +10,7 @@ caption: >-
   Sand and organic filters settle out coarse sediment, then strain finer particles through filter
   media. EPA's fact sheet covers drainage area limits, head needed, and when to clean or replace parts.
 topics: [post-construction]
-modules: [post-construction-scm-inspection]
+modules: [post-construction-scm-inspection, cpswq-prep]
 cites:
   - id: epa-bmp-menu-post-construction
     section: Sand and Organic Filters

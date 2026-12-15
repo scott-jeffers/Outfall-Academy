@@ -11,7 +11,7 @@ caption: >-
   measures. The construction measure covers sites that disturb one acre or more, and the good
   housekeeping measure includes training for municipal staff.
 topics: [ms4-program]
-modules: [stormwater-regulatory-foundations, ms4-annual-reporting, ms4-public-outreach, ms4-good-housekeeping]
+modules: [stormwater-regulatory-foundations, ms4-annual-reporting, ms4-public-outreach, ms4-good-housekeeping, cpswq-prep]
 cites:
   - id: cfr-40-122-34
     section: "122.34(b)(1)-(6)"

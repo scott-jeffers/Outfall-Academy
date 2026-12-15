@@ -24,6 +24,12 @@ and what it's called.
 | **Grassed swale** (grass channel, dry swale, bioswale) | A vegetated channel that slows water so sediment settles and water filters and soaks in. | Along roads; drainage areas under about 1 acre; slopes of about 1 to 2 percent. |
 | **Infiltration trench** | A stone-filled trench that stores runoff while it soaks in. | Drainage areas under 5 acres with permeable soils; never in karst. |
 
+Fig. 1 shows the layers of permeable pavement and Fig. 2 the layers of a green roof, with EPA's typical values.
+
+!!! figure "permeable-pavement-layers"
+
+!!! figure "green-roof-layers"
+
 ### The parts of a bioretention cell
 
 Learn the layers from top to bottom. These are typical values from the Stormwater Atlas model
@@ -43,6 +49,10 @@ manual (a draft); your project's plans govern.
 Two rules worth remembering from the draft: **no geotextile between the media and the stone** or
 on the bottom of an infiltrating practice, and an **underdrain where the soil infiltrates less than
 0.5 in/hr**.
+
+Fig. 3 shows the same layers with EPA's typical depths for street planters and boxes, which differ from the draft values in the table. That is a good reminder that the plans govern.
+
+!!! figure "bioretention-cross-section"
 
 ### Siting limits
 

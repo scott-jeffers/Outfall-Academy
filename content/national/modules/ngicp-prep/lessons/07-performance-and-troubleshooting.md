@@ -51,6 +51,10 @@ The model manual's draft proposes these triggers:
 - **Restore infiltration** when drawdown exceeds the maximum drawdown time.
 - Inspect **at least annually** and after major storms, and keep records for the agency.
 
+Fig. 1 puts these checks in walking order, from the inlet to the overflow.
+
+!!! figure "bioretention-maintenance-walkthrough"
+
 ### Documentation
 
 Write each record so the next person can act without visiting the site. Record the **practice and its location**, the **date and recent rain**, what you saw against what the
