@@ -1,0 +1,31 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: what-swmm-is
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The Storm Water Management Model
+    points:
+      - "EPA's rainfall-runoff and drainage model"
+      - "Developed since the early 1970s"
+      - "SWMM 5: public domain"
+    cite: {id: epa-swmm}
+    say:
+      - In this lesson, we look at what SWMM is, and when to use it. The Storm Water Management Model is EPA's dynamic rainfall-runoff and drainage simulation model. It's been developed since the early 1970s, and the current generation, SWMM 5, is public domain.
+  - heading: What it simulates
+    points:
+      - "Runoff, infiltration, groundwater, snowmelt"
+      - "Routing through pipes, ponds, pumps, weirs"
+      - "Water quality and low impact development"
+    cite: {id: swmm-users-manual-5-1, section: "Ch. 1"}
+    say:
+      - It simulates runoff from subcatchments, with infiltration, groundwater, and snowmelt. It routes that runoff through pipes, channels, storage, pumps, orifices, and weirs, including backwater and surcharge. It models pollutant buildup and washoff, and low impact development controls like bioretention and green roofs.
+      - It can run a single design storm, or years of continuous rainfall.
+  - heading: When it's the right tool
+    points:
+      - "Backwater, surcharge or looped networks"
+      - "Routing a pond through a staged outlet"
+      - "Continuous simulation of green infrastructure"
+    cite: {id: swmm-users-manual-5-1, section: "Ch. 1"}
+    say:
+      - It's a good fit when backwater, surcharge, or looped networks matter, when a pond routes through a staged outlet, or when you need to see how green infrastructure changes runoff over a year. For the peak flow from one small area, a simpler method may be enough.
