@@ -1,0 +1,35 @@
+# Narrated overview of lesson 8. Every line restates the lesson; each scene cites where it comes from.
+lesson: reports-and-corrective-actions
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The inspection report
+    image: inspection-report-anatomy
+    cite: {id: epa-cgp-2022-text, section: "Part 4.7", pages: "35-36"}
+    say:
+      - Inspector duties are a named part of the CISEC exam. Find problems, write them down clearly, and make sure the right people know the deadline to fix them. Under EPA's CGP, finish the report within 24 hours of the inspection.
+      - It needs the date, the inspectors' names and titles, a summary of findings, the rain reading if a storm triggered the inspection, and any areas that were unsafe to inspect.
+      - The operator's signatory signs it, and reports are kept at least 3 years after coverage ends.
+  - heading: Routine maintenance or corrective action?
+    points:
+      - "Routine: minor upkeep, done by the next business day"
+      - "Corrective: significant repair, new control, or never installed right"
+      - "Third time: the same routine fix becomes corrective"
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.1.4 and 5", pages: "11-12, 36-38"}
+    say:
+      - This is the most important call an inspector makes, because the deadlines differ. Routine maintenance is minor upkeep that keeps a control working. Finish it by the close of the next business day, or within 7 days if you document why.
+      - Corrective action covers a significant repair or new control, a control never installed or installed wrong, a prohibited discharge, or discharges that don't meet water quality standards. Finish within 7 calendar days, and log the problem and the fix, each within 24 hours.
+      - If the same routine fix is needed at the same spot three or more times, it becomes a corrective action, unless you document why it's still routine.
+  - heading: Findings someone can act on
+    points:
+      - Where it is
+      - What you saw, measured
+      - Which kind of problem
+      - The deadline that applies
+    cite: {id: ecopliant-cisec-full-exam, note: communication and written documentation expected of a CISEC}
+    say:
+      - Ecopliant expects a CISEC to communicate clearly in speech and in writing. For each finding, write down where it is, by station, sheet or landmark.
+      - What you saw, measured, not guessed.
+      - Which kind of problem it is, routine maintenance or corrective action.
+      - And the deadline that applies.

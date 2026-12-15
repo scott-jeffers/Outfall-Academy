@@ -1,0 +1,41 @@
+# Narrated overview of lesson 6. Every line restates the lesson; each scene cites where it comes from.
+lesson: inspecting-sediment-controls
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Walk in a set order
+    points:
+      - Discharge points and downstream
+      - Perimeter controls and slopes
+      - Exits, then traps and basins
+      - Pollution prevention areas
+    cite: {id: epa-swppp-guide, section: "Chapter 7, Recommended inspection sequence", pages: "35"}
+    say:
+      - Sediment controls are the site's last line of defense. For each one, ask whether it's there, installed right, and working. EPA's SWPPP guide suggests the same route every time, starting at the lowest point. First, discharge points and downstream. Walk the street, and look for sediment in gutters.
+      - Next, perimeter controls and slopes, comparing the plan with the ground.
+      - Then construction exits, and sediment traps and basins.
+      - And finally, pollution prevention areas.
+  - heading: Silt fence
+    image: silt-fence-installation
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.3", pages: "13"}
+    say:
+      - Perimeter controls go downslope of disturbed soil, on the contour, with both ends turned upslope like a crescent.
+      - Remove sediment before it reaches half the above-ground height. After a storm, fix any undercutting, or any place where water went around the ends.
+      - EPA's silt fence fact sheet adds the failure signs. Sagging fabric, leaning posts, fabric torn at the posts, and fence that overflows after a moderate storm, which means there isn't enough fence for the drainage area.
+  - heading: Inlet protection
+    image: inlet-cover-ferndale
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.10", pages: "15"}
+    say:
+      - Every inlet that carries site runoff to a receiving water, where you have access, must be protected. Clean or replace the protection when it fills or clogs.
+      - Remove sediment piled next to it by the end of the same business day. Watch for damage from trucks, and for filters that cover only part of the grate.
+  - heading: Exits, stockpiles and basins
+    points:
+      - Designated, stabilized exits, and no unofficial ones
+      - "Stockpiles unused 14 days or more: covered"
+      - "Basins: keep at least half the design capacity"
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.2.4, 2.2.5 and 2.2.12", pages: "13-16"}
+    say:
+      - Vehicles leave only by designated, stabilized exits. Track-out on paved roads is removed by the end of the same business day, and never hosed into an inlet. Look for unofficial exits that aren't in the SWPPP.
+      - Stockpiles stay out of buffers and drainage paths, with a sediment barrier downslope. Piles unused for 14 or more days must be covered or stabilized.
+      - Sediment basins are sized for the 2-year, 24-hour storm, or 3,600 cubic feet per acre drained. Remove sediment to keep at least half the design capacity.

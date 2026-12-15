@@ -1,0 +1,32 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: exam-content-outline
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The two sections
+    points:
+      - "Section 1: EPA rules, inspector duties, BMPs and pollutants"
+      - "Section 2: the SWPPP, its plans, and inspecting BMPs"
+    cite: {id: ieca-cisec-usa-portal, note: section names}
+    say:
+      - In this lesson, we look at what the CISEC exam covers. Ecopliant doesn't publish a weighted blueprint, but it does name each section. Section 1 covers EPA regulations, inspector duties, and BMPs and pollutants.
+      - Section 2 covers the SWPPP narrative and plans, and inspecting BMPs. The In-Training path splits the same material across Parts 1 and 2.
+  - heading: The four training modules
+    points:
+      - EPA rules and regulations
+      - Background of an inspector
+      - Inspecting BMPs
+      - Conducting construction site inspections
+    cite: {id: ieca-cisec-training-package, note: four module titles and topic lists}
+    say:
+      - Ecopliant's training follows four modules, and their topics make a good checklist. First, EPA rules, from the Clean Water Act to what EPA's Construction General Permit asks of inspectors.
+      - Second, the background of an inspector, including erosion and sedimentation, hydrology, reading a SWPPP, and the CISEC code of ethics.
+      - Third, inspecting BMPs, from sediment and erosion controls to waste materials and writing reports.
+      - Fourth, conducting a site inspection, practicing documentation, communication and reading the plans.
+  - heading: What Ecopliant expects
+    image: swppp-contents
+    cite: {id: ecopliant-cisec-full-exam, note: the background Ecopliant expects of a full CISEC}
+    say:
+      - Ecopliant describes a full CISEC as someone who understands how erosion and sediment move, can meet EPA's idea of a qualified inspector, can read a site's plans, and can communicate findings clearly, in speech and in writing.
+      - It also says some questions can only be answered with field experience. Section 2 hands you a SWPPP and plan sheets, so practice reading real ones.
