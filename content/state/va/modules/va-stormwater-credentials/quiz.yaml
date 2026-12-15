@@ -1,0 +1,71 @@
+passing_score: 80
+questions:
+  - id: va-qualified-personnel
+    type: single
+    prompt: Since July 1, 2025, which of these qualifies a person to do Virginia CGP inspections?
+    choices:
+      - "Any construction supervisor with five years of experience"
+      - "A DEQ Dual Inspector certification"
+      - "A Responsible Land Disturber certificate alone"
+      - "A pesticide applicator license"
+    answer: 1
+    explanation: The definition lists DEQ Dual Inspector, both DEQ ESC and SWM inspector certifications, a DEQ or VDOT CGP Qualified Personnel Certificate, or EPA's Construction Inspection Training Course.
+    source: {id: va-cgp-definitions, section: "9VAC25-880-1, \"qualified personnel\""}
+  - id: va-routine-schedule
+    type: single
+    prompt: For a site draining to an ordinary (not impaired) water, which inspection schedule meets VAR10?
+    choices:
+      - "Every 7 calendar days"
+      - "Every 5 business days"
+      - "Every 14 calendar days with no storm inspections"
+      - "Once a month"
+    answer: 1
+    explanation: Part II G 2 b allows every 5 business days, or every 10 business days plus within 24 hours of a measurable storm.
+    source: {id: va-construction-permit, section: "9VAC25-880-70, Part II G 2 b"}
+  - id: va-impaired
+    type: single
+    prompt: What changes when a Virginia construction site drains to an impaired or exceptional water?
+    choices:
+      - "Nothing changes"
+      - "Inspections every 4 business days (or 5 plus after storms) and no representative inspections"
+      - "Inspections become monthly"
+      - "Only the RLD may inspect"
+    answer: 1
+    explanation: Part II G 2 a tightens the schedule and bars representative inspections on linear projects.
+    source: {id: va-construction-permit, section: "9VAC25-880-70, Part II G 2 a"}
+  - id: va-corrective
+    type: single
+    prompt: How long does a Virginia operator have to finish corrective actions found in an inspection, unless the VESMP authority approves longer?
+    choices: ["24 hours", "5 business days", "14 calendar days", "30 days"]
+    answer: 1
+    explanation: Part II H 1 requires corrective actions as soon as practicable and no later than five business days after discovery.
+    source: {id: va-construction-permit, section: "9VAC25-880-70, Part II H 1"}
+  - id: va-rld
+    type: single
+    prompt: When must the owner give the VESMP authority the name of a certified Responsible Land Disturber?
+    choices:
+      - "Before engaging in the approved land-disturbing activity"
+      - "Within 30 days after work starts"
+      - "Only when filing the notice of termination"
+      - "Never; it is voluntary"
+    answer: 0
+    explanation: The statute makes naming the RLD a prerequisite to engaging in approved land disturbance.
+    source: {id: va-responsible-person-on-site-rule, section: "§ 62.1-44.15:34 A"}
+  - id: va-ms4-report
+    type: single
+    prompt: When is a Virginia small MS4's annual report due, and what period does it cover?
+    choices:
+      - "February 15, for the previous calendar year"
+      - "October 1, for July 1 through June 30"
+      - "June 30, for the previous fiscal year"
+      - "Only at permit renewal"
+    answer: 1
+    explanation: Part I D 1 sets an October 1 deadline covering July 1 to June 30.
+    source: {id: va-small-ms4-permit, section: "9VAC25-890-40, Part I D 1"}
+  - id: va-ms4-training
+    type: single
+    prompt: How often must VAR04 field staff be trained on recognizing and eliminating illicit discharges?
+    choices: ["Every year", "At least once every 24 months", "Once, at hire", "Every five years"]
+    answer: 1
+    explanation: Part I E 6 d (1) requires the training no less often than once per 24 months.
+    source: {id: va-small-ms4-permit, section: "9VAC25-890-40, Part I E 6 d (1)"}

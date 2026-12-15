@@ -1,51 +1,108 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Virginia layer. Regulations are cited by section from the Virginia
+# Administrative Code online (law.lis.virginia.gov), which has no page numbers.
 sources:
 - id: va-construction-permit
-  title: Virginia Erosion and Stormwater Management Act and 9VAC25-875
-  publisher: State of Virginia
-  kind: statute
-  url: https://deq.virginia.gov/our-programs/training-certification/responsible-land-disturber
+  title: "9VAC25-880-70. General VPDES Permit for Discharges of Stormwater from Construction Activities (VAR10)"
+  short: VA CGP (VAR10)
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
+  edition: "Text effective 2024-07-01"
+  effective: 2024-07-01
+  expires: 2029-06-30
+  kind: permit
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter880/section70/
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Effective and expiration dates are set in 9VAC25-880-20. Cite by Part (e.g., Part II G).
+- id: va-cgp-effective-date
+  title: "9VAC25-880-20. Effective date of general permit"
+  short: 9VAC25-880-20
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
+  kind: regulation
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter880/section20/
+  retrieved: '2026-12-15'
+- id: va-cgp-definitions
+  title: "9VAC25-880-1. Definitions (construction general permit)"
+  short: 9VAC25-880-1
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
+  kind: regulation
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter880/section1/
+  retrieved: '2026-12-15'
+  notes: Defines "qualified personnel", including the certification required on or after July 1, 2025.
 - id: va-responsible-person-on-site-rule
-  title: Code of Virginia § 62.1-44.15:34
-  publisher: State of Virginia
+  title: "Code of Virginia § 62.1-44.15:34. Regulated land-disturbing activities; submission and approval of soil erosion control and stormwater management plan"
+  short: Va. Code § 62.1-44.15:34
+  publisher: Commonwealth of Virginia
   kind: statute
   url: https://law.lis.virginia.gov/vacode/62.1-44.15:34/
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: va-deq-esc-swm-program
+  title: "9VAC25-875-400. Certificates and certifications"
+  short: 9VAC25-875-400
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
+  kind: regulation
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter875/section400/
+  retrieved: '2026-12-15'
+  notes: Lists the twelve DEQ certification classifications and the RLD certificate.
 - id: va-agency-program-staff-rule
-  title: 9VAC25-875-410
-  publisher: State of Virginia
+  title: "9VAC25-875-410. Eligibility requirements"
+  short: 9VAC25-875-410
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
   kind: regulation
   url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter875/section410/
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: va-cert-compliance-rule
+  title: "9VAC25-875-420. Classification acknowledgment for the purposes of program compliance reviews"
+  short: 9VAC25-875-420
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
+  kind: regulation
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter875/section420/
+  retrieved: '2026-12-15'
 - id: va-post-construction-rule
-  title: 9VAC25-875-535
-  publisher: State of Virginia
+  title: "9VAC25-875-535. Long-term maintenance of stormwater management facilities"
+  short: 9VAC25-875-535
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
   kind: regulation
   url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter875/section535/
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: va-deq-esc-swm-program
-  title: 'Erosion and Stormwater Management program certifications (administrator, plan reviewer, inspector):
-    program page'
-  short: Erosion and Stormwater Management program certifications (administrator, plan reviewer, inspector)
-  publisher: Virginia DEQ
-  kind: course
-  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter875/section410/
+- id: va-minimum-standards
+  title: "9VAC25-875-560. Minimum standards (erosion and sediment control)"
+  short: 9VAC25-875-560
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
+  kind: regulation
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter875/section560/
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: va-small-ms4-permit
+  title: "9VAC25-890-40. General VPDES Permit for Discharges of Stormwater from Small Municipal Separate Storm Sewer Systems (VAR04)"
+  short: VA small MS4 GP (VAR04)
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
+  effective: 2023-11-01
+  expires: 2028-10-31
+  kind: permit
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter890/section40/
+  license: Public record; quote with attribution
+  retrieved: '2026-12-15'
+  notes: Effective and expiration dates are set in 9VAC25-890-15. Cite by Part (e.g., Part I E 6 d).
+- id: va-small-ms4-effective-date
+  title: "9VAC25-890-15. Applicability of incorporated references based on the dates that they became effective"
+  short: 9VAC25-890-15
+  publisher: Virginia State Water Control Board (via the Virginia Administrative Code)
+  kind: regulation
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter890/section15/
+  retrieved: '2026-12-15'
+  notes: Subsection B sets the VAR04 effective date (November 1, 2023) and expiration (October 31, 2028).
 - id: va-rld-program
-  title: 'Responsible Land Disturber (RLD) certificate: program page'
-  short: Responsible Land Disturber (RLD) certificate
-  publisher: Virginia DEQ
-  kind: course
-  url: https://deq.virginia.gov/our-programs/training-certification/responsible-land-disturber
+  title: "Responsible Land Disturber"
+  short: DEQ RLD page
+  publisher: Virginia Department of Environmental Quality (DEQ)
+  kind: web_page
+  url: https://www.deq.virginia.gov/our-programs/training-certification/responsible-land-disturber
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: DEQ's site refuses automated requests; fees and course details were not readable on 2026-12-15. Confirm by hand during review.
+- id: va-certification-modernization
+  title: "Modernization of Virginia's Erosion and Stormwater Certification Program"
+  short: ECOS member news (2015)
+  publisher: Environmental Council of the States (ECOS)
+  kind: web_page
+  url: https://www.ecos.org/news-and-updates/modernization-of-virginias-erosion-and-stormwater-certification-program/
+  retrieved: '2026-12-15'
+  notes: Published 2015-12-30. Historical context only; confirm current course format with DEQ.

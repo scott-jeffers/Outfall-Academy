@@ -1,23 +1,18 @@
 id: va-rld-prep
-title: 'Responsible Land Disturber (RLD) certificate: exam prep'
-summary: 'Preparation for Responsible Land Disturber (RLD) certificate, issued by Virginia DEQ. Placeholder:
-  the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- va-rld
+title: "Responsible Land Disturber (RLD) certificate: prep"
+summary: Get ready for Virginia's Responsible Land Disturber certificate, the person an owner names before land disturbance starts, and the erosion control rules an RLD is expected to know.
+audiences: [contractor, field_crew, inspector, engineer]
+prepares_for: [va-rld]
+prerequisites: [va-stormwater-credentials]
 objectives:
-- Explain who issues Responsible Land Disturber (RLD) certificate, who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Explain what the RLD certificate is, who must name one, and who is exempt.
+  - Review the Virginia erosion and sediment control rules an RLD works under on site.
+  - Plan training and renewal so the certificate never lapses on an active job.
+lessons: [about-the-credential, what-the-rld-does, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; Virginia DEQ issues the RLD certificate through its approved training. DEQ's site blocked automated reads on 2026-12-15, so course format and fees need a manual check.

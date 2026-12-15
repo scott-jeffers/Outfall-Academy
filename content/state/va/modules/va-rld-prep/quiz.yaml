@@ -1,0 +1,45 @@
+passing_score: 80
+questions:
+  - id: va-rld-issuer
+    type: single
+    prompt: Who issues the Responsible Land Disturber certificate?
+    choices: ["The local building official", "Virginia DEQ", "EPA", "The Virginia Department of Health"]
+    answer: 1
+    explanation: 9VAC25-875-400 C says the department (DEQ) issues the RLD certificate.
+    source: {id: va-deq-esc-swm-program, section: "9VAC25-875-400 C"}
+  - id: va-rld-term
+    type: single
+    prompt: How long is an RLD certificate valid?
+    choices: ["One year", "Two years", "Three years", "For life"]
+    answer: 2
+    explanation: The RLD certificate and each renewal are valid for three years.
+    source: {id: va-agency-program-staff-rule, section: "9VAC25-875-410 D 1"}
+  - id: va-rld-exempt
+    type: single
+    prompt: Which of these people is deemed to meet the RLD requirement without separate RLD training?
+    choices:
+      - "A Virginia-registered professional engineer"
+      - "A certified pesticide applicator"
+      - "Any employee of the owner"
+      - "A building inspector"
+    answer: 0
+    explanation: Registered engineers, architects, landscape architects, land surveyors and professional soil scientists are deemed to satisfy the RLD requirement.
+    source: {id: va-agency-program-staff-rule, section: "9VAC25-875-410 D 3"}
+  - id: va-rld-ms1
+    type: single
+    prompt: Under Minimum Standard 1, how soon must an area at final grade be stabilized?
+    choices: ["24 hours", "7 days", "14 days", "30 days"]
+    answer: 1
+    explanation: MS-1 requires stabilization within seven days after final grade is reached.
+    source: {id: va-minimum-standards, section: "9VAC25-875-560, Minimum Standard 1"}
+  - id: va-rld-waiver
+    type: single
+    prompt: When may a locality waive the RLD requirement?
+    choices:
+      - "For any project under 10 acres"
+      - "For an agreement in lieu of a plan"
+      - "Whenever the contractor is licensed"
+      - "Never"
+    answer: 1
+    explanation: The statute allows a waiver for an agreement in lieu of a plan, but a violation then requires naming an RLD.
+    source: {id: va-responsible-person-on-site-rule, section: "§ 62.1-44.15:34 A"}
