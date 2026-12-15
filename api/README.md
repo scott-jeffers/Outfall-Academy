@@ -68,32 +68,17 @@ any address.
    **DNS only**, with a grey cloud.
 2. **Email sending.** In the dashboard, go to Email Service, then Email Sending, then Onboard domain,
    and add `outfallacademy.org`. Cloudflare adds the SPF, DKIM and DMARC records itself.
-3. **Database.**
-
-   ```sh
-   npx wrangler d1 create outfall-academy
-   ```
-
-   Put the `database_id` it prints into `wrangler.jsonc`, then apply the migrations:
-
-   ```sh
-   npx wrangler d1 migrations apply outfall-academy --remote
-   ```
-
-4. **Admin token.**
-
-   ```sh
-   npx wrangler secret put ADMIN_TOKEN
-   ```
-
-   Use a long random value of at least 24 characters, and keep it in the team's password manager.
-5. **Deploy.**
-
-   ```sh
-   npx wrangler deploy
-   ```
-
-   This also attaches the custom domain `api.outfallacademy.org`.
+3. **Database.** `outfall-academy` exists, and its id is in `wrangler.jsonc`. To make it again, run
+   `npx wrangler d1 create outfall-academy` and put the new id in `wrangler.jsonc`.
+4. **Deploy from GitHub.** `.github/workflows/api-deploy.yml` runs on every push to `main` that changes
+   `api/`, and you can also start it by hand. It runs the tests, applies the migrations and deploys. The
+   deploy also attaches `api.outfallacademy.org`. The workflow needs a repository secret called
+   `CLOUDFLARE_API_TOKEN`. Make the token in Cloudflare from the "Edit Cloudflare Workers" template, and
+   add **Account, D1, Edit** and **Zone, DNS, Edit** for outfallacademy.org.
+5. **Admin token.** In the Cloudflare dashboard, go to Workers, then outfall-api, then Settings, then
+   Variables and secrets. Add a secret named `ADMIN_TOKEN` with a long random value of at least 24
+   characters, and keep it in the team's password manager. You can also set it with
+   `npx wrangler secret put ADMIN_TOKEN`.
 6. **Switch accounts on in the site.** Set `api_url: https://api.outfallacademy.org` in `site.yaml`
    and merge. The header then shows **My learning**, and quizzes issue certificates.
 
