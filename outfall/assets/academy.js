@@ -18,6 +18,30 @@
     return n;
   }
 
+  // Height of whatever is pinned to the top (site header, or the lesson bar in the player), for sticky offsets
+  var pinned = document.querySelector(".player .lesson-bar") || document.querySelector(".site-head");
+  var setPin = function () { if (pinned) document.documentElement.style.setProperty("--pin-h", pinned.offsetHeight + "px"); };
+  setPin();
+  window.addEventListener("resize", setPin);
+
+  // Lesson outline: mark the section being read
+  var onPage = document.querySelector("[data-on-page]");
+  if (onPage && "IntersectionObserver" in window) {
+    var links = $all("a", onPage), byId = {};
+    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+    var mark = function () {
+      var line = (pinned ? pinned.offsetHeight : 0) + 120, cur = null;
+      heads.forEach(function (h) { if (h.getBoundingClientRect().top <= line) cur = h; });
+      links.forEach(function (a) { a.removeAttribute("aria-current"); });
+      if (cur) byId[cur.id].setAttribute("aria-current", "location");
+    };
+    var io = new IntersectionObserver(mark, { rootMargin: "0px 0px -60% 0px" });
+    heads.forEach(function (h) { io.observe(h); });
+    window.addEventListener("scroll", function () { window.requestAnimationFrame(mark); }, { passive: true });
+    mark();
+  }
+
   // Menu button on narrow screens
   var head = document.querySelector("[data-head]"), menu = document.querySelector("[data-menu]");
   if (head && menu) {
@@ -88,6 +112,18 @@
     });
   }
   showTicks();
+
+  // Course pages: Start becomes Continue once you have read a lesson
+  $all("[data-course-plan]").forEach(function (box) {
+    var plan; try { plan = JSON.parse(box.getAttribute("data-course-plan")); } catch (e) { return; }
+    var p = load(), done = plan.filter(function (x) { return p.lessons[x.k]; }).length;
+    if (!done) return;
+    var next = plan.filter(function (x) { return !p.lessons[x.k]; })[0];
+    var btn = box.querySelector("[data-start]"), info = box.querySelector("[data-course-progress]");
+    if (info) info.textContent = done + " of " + plan.length + " lessons read";
+    if (btn && next) { btn.href = next.h; btn.textContent = "Continue: lesson " + (plan.indexOf(next) + 1); }
+    else if (btn) { btn.textContent = "Review the course"; }
+  });
 
   // Catalog filters
   var lists = $all("[data-course-list]");
