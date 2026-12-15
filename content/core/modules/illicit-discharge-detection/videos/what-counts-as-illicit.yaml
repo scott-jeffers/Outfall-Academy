@@ -1,0 +1,35 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: what-counts-as-illicit
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The definition
+    points:
+      - "Anything not entirely stormwater"
+      - "Except NPDES-permitted and firefighting flows"
+      - "Check your permit's list of allowed flows"
+    cite: {id: cfr-40-122-26, section: "122.26(b)(2)"}
+    say:
+      - In this lesson, we look at what counts as an illicit discharge. It's any discharge to the storm sewer that isn't made up entirely of stormwater, except discharges under their own permit, and from firefighting.
+      - Permits also list flows, like uncontaminated groundwater or landscape irrigation, that are allowed unless they're a significant source of pollutants. Learn your own permit's list. It's the first thing to check when you find flow in a pipe on a dry day.
+  - heading: Direct and indirect
+    image: oil-sheen-stormwater-ewing
+    cite: {id: cwp-idde-2004, section: "1.1"}
+    say:
+      - Direct connections are physical, like a sanitary lateral tied into a storm line, or a floor drain plumbed to the storm sewer.
+      - Indirect discharges enter through inlets or across the ground, like washwater, a leaking dumpster, or dumped oil. This rainbow sheen on stormwater along a street in New Jersey is one.
+  - heading: How often they flow
+    points:
+      - "Continuous: routine dry-weather screening"
+      - "Intermittent: repeat visits, brighteners, dams"
+      - "Transitory: complaints and hotline reports"
+    cite: {id: cwp-idde-2004, section: "1.1"}
+    say:
+      - Continuous flows run most of the time, like sewage cross-connections, and routine screening finds them. Intermittent flows run hours a day or a few days a year, and need repeat visits.
+      - Transitory discharges, like spills and dumping, are almost always found because someone saw them and called. That's why public reporting is part of every program.
+  - heading: Why it matters
+    image: runoff-to-creek
+    cite: {id: cwp-idde-2004, section: "1.1"}
+    say:
+      - Sewage in a storm drain brings bacteria and ammonia to a creek with no treatment at all. In a separate system, the street inlet leads to local waters, not to the treatment plant.

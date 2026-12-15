@@ -1,0 +1,40 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: tracing-and-elimination
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Narrow it down with indicators
+    points:
+      - "Ammonia: sewage or wash water"
+      - "Detergents, brighteners: wash water or sewage"
+      - "Fluoride, hardness: tap water or groundwater"
+      - "E. coli: sewage or animal waste"
+    cite: {id: cwp-idde-2004, section: "Ch. 12"}
+    say:
+      - In this lesson, we look at tracing a discharge to its source, and getting it fixed. Indicators help tell what kind of water you have. Ammonia points to sewage or wash water. Detergents and optical brighteners point to wash water or sewage. Fluoride and hardness separate tap water from groundwater.
+  - heading: The flow chart method
+    image: idde-flow-chart-method
+    cite: {id: cwp-idde-2004, section: "Ch. 12"}
+    say:
+      - The flow chart method uses those indicators to sort a dry-weather flow into one of four types.
+  - heading: Work upstream
+    image: idde-tracing-up-the-network
+    cite: {id: cwp-idde-2004, section: "Ch. 13"}
+    say:
+      - Then work upstream. Open manholes in sequence from the outfall, and check where the flow or the indicators stop. Splitting the network in halves saves time.
+      - Look at the land uses draining to the suspect pipe. Once you're down to a few properties, use dye testing, smoke testing, or a pipe camera to prove the connection.
+  - heading: Catching intermittent flows
+    points:
+      - "A sandbag or caulk dam at a junction"
+      - "An optical brightener pad, left a few days"
+    cite: {id: cwp-idde-2004, section: "Ch. 13"}
+    say:
+      - For intermittent flows, a sandbag or caulk dam, or an optical brightener pad left for a couple of days, can show whether flow passed while nobody was watching.
+  - heading: Fix and document
+    points:
+      - "Owner corrects the connection or practice"
+      - "Record every step, to the follow-up check"
+    cite: {id: cwp-idde-2004, section: "Ch. 14"}
+    say:
+      - Elimination usually means a property owner corrects a plumbing connection, stops a practice, or repairs a failing system. Document every step, from the date found to the follow-up check. That record is what the annual report is built from.

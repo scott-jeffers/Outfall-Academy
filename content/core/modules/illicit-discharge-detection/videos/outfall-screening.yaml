@@ -1,0 +1,39 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: outfall-screening
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: When to go
+    image: outfall-saskatoon
+    cite: {id: cwp-idde-2004, section: "11.1"}
+    say:
+      - In this lesson, we look at dry-weather outfall screening. Walk the streams and visit each mapped outfall in dry weather. Note whether it's flowing, and record what you see, smell, and measure.
+      - Screen at least 48 hours after the last rain that produced runoff. Any flow you then see is probably not stormwater.
+  - heading: What to record
+    points:
+      - "Date, crew, weather, recent rain"
+      - "Outfall ID, location, material, size"
+      - "Flow rate, by timing a known volume"
+    cite: {id: cwp-idde-2004, section: "11.6-11.8"}
+    say:
+      - At every outfall, record the date, crew, weather, and rainfall in the last 24 and 48 hours. Then the outfall's ID, location, material, and size. For a flowing outfall, estimate the rate, for example by timing how long it takes to fill a container of known volume.
+  - heading: Physical indicators
+    image: outfall-screening-indicators
+    cite: {id: cwp-idde-2004, section: "11.6-11.8"}
+    say:
+      - For flowing outfalls, rate the odor, color, turbidity, and floatables, from faint to severe. For any outfall, flowing or not, look for deposits and stains, abnormal vegetation, poor pool quality, pipe growth, and damage.
+  - heading: Designate and decide
+    image: outfall-designations
+    cite: {id: cwp-idde-2004, section: "Table 34"}
+    say:
+      - Then designate the outfall. An obvious discharge needs no sample, so start tracing now. A suspect discharge has a high-severity indicator, so sample and trace. A potential discharge has two or more indicators, so revisit. And unlikely means no flow and no indicators.
+  - heading: Safety first
+    points:
+      - "Work in pairs"
+      - "Never enter a pipe or confined space"
+      - "Treat unknown discharges as hazardous"
+    cite: {id: cwp-idde-2004, section: "11.1"}
+    say:
+      - Work in pairs, never enter a pipe or confined space, wear gloves, and treat any unknown discharge as hazardous. If a release could threaten people, leave and call for help.
+      - Field tip. Photograph every outfall from the same position each visit. A photo series is the fastest way to show a stain that keeps coming back.
