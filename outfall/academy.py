@@ -555,10 +555,9 @@ def course_html(cfg, course: Course, version: Version, lib, creds) -> str:
     for i, l in enumerate(d["lessons"], 1):
         local = l["layer"] != base_layer and bool(version.slug)
         key = f'{course.id}/{version.slug or "base"}/{l["id"]}'
-        meta = "; ".join(c["text"] for c in l["citations"][:2])
         lessons.append(
             f'<li{" class=local" if local else ""}><a href="{_course_href(course, version, up, l["id"])}">'
-            f'<span class="n">{i}</span><span class="t"><b>{e(l["title"])}</b><span>{"Added for " + e(version.label) + ". " if local else ""}{e(meta)}</span></span>'
+            f'<span class="n">{i}</span><span class="t"><b>{e(l["title"])}</b>{"<span>Added for " + e(version.label) + "</span>" if local else ""}</span>'
             f'<span class="m"><span class="done" data-progress-key="{e(key)}" hidden>Read. </span>{l["minutes"]} min</span></a></li>')
     if d["quiz"]:
         qkey = f'{course.id}/{version.slug or "base"}'
@@ -582,9 +581,12 @@ def course_html(cfg, course: Course, version: Version, lib, creds) -> str:
     first = d["lessons"][0]["id"] if d["lessons"] else "quiz"
     review = d["review"]
     status = review.get("status")
-    banner = "" if status == "approved" else (
-        '<p class="banner"><b>In expert review.</b> This course is written from the sources listed and is waiting for '
-        'approval by a subject-matter reviewer. Check the sources before relying on it.</p>')
+    # Lesson keys and links, so academy.js can turn Start into Continue and show how far along you are.
+    plan = [{"k": f'{course.id}/{version.slug or "base"}/{l["id"]}', "h": _course_href(course, version, up, l["id"]),
+             "t": l["title"]} for l in d["lessons"]]
+    plan_json = e(json.dumps(plan, separators=(",", ":")))
+    start_href = _course_href(course, version, up, first)
+    start_meta = f"{d['minutes']} min, {len(d['lessons'])} lessons{' and a quiz' if d['quiz'] else ''}"
     reviewed = (f"Reviewed by {e(str(review.get('reviewed_by')))}, {e(str(review.get('last_reviewed')))}."
                 if status == "approved" else "Review in progress.")
     place_kicker = "National course" if version.layer in ("core", "national") else f"{version.label} course"
@@ -599,27 +601,66 @@ def course_html(cfg, course: Course, version: Version, lib, creds) -> str:
 <div class="row">
 <div class="main-col">
 <div class="course-hero t-{topic_of(mod)}"><div>
-<p class="tags"><span class="tag">{e(TOPICS[topic_of(mod)])}</span><span class="tag{'' if not version.slug and base_layer in ('core', 'national') else ' local'}">{e(place_kicker)}{', with local versions' if len(course.versions) > 1 and not version.slug else ''}</span></p>
-<h1 class="title" style="margin-top:12px;max-width:18ch">{e(mod.title)}</h1>
+<p class="tags"><span class="tag">{e(TOPICS[topic_of(mod)])}</span><span class="tag{'' if not version.slug and base_layer in ('core', 'national') else ' local'}">{e(place_kicker)}{', with local versions' if len(course.versions) > 1 and not version.slug else ''}</span>{_review_tag(status, "course")}</p>
+<h1 class="title course-title">{_split_title(mod.title)}</h1>
 <p class="lede" style="margin-top:16px">{e(d['summary'])}</p></div>{art.icon(topic_of(mod), 120)}</div>
+<div class="start-mobile" data-course-plan="{plan_json}"><div><b data-course-progress>{e(start_meta)}</b></div>
+<a class="btn primary" data-start href="{start_href}">Start course</a></div>
 {nudges}
-{banner}
 {vlinks}
+<h2 class="h3 squiggle" style="margin-top:40px">Lessons</h2>
+<ol class="lesson-list">{''.join(lessons)}</ol>
 <h2 class="h3 squiggle" style="margin-top:44px">What you will be able to do</h2>
 <ul class="objectives">{objs}</ul>
-<h2 class="h3 squiggle" style="margin-top:44px">Lessons</h2>
-<ol class="lesson-list">{''.join(lessons)}</ol>
 </div>
 <aside class="side-col">
-<div class="panel start-panel">{art.rainy(48)}<p class="big-num">{d['minutes']} min</p>
-<p class="muted small">{len(d['lessons'])} lessons{' and a quiz' if d['quiz'] else ''}.</p>
-<p style="margin-top:20px"><a class="btn primary" style="display:block;text-align:center" href="{_course_href(course, version, up, first)}">Start course</a></p>
+<div class="panel start-panel" data-course-plan="{plan_json}">{art.rainy(48)}<p class="big-num">{d['minutes']} min</p>
+<p class="muted small" data-course-progress>{len(d['lessons'])} lessons{' and a quiz' if d['quiz'] else ''}.</p>
+<p style="margin-top:20px"><a class="btn primary" data-start style="display:block;text-align:center" href="{start_href}">Start course</a></p>
 <p class="small muted" style="margin-top:14px">No account needed. Progress is saved in this browser.</p></div>
 {prep_html}
-<div class="panel"><h2>Sources</h2><ul class="src-list">{src_html}</ul>
-<p class="small muted" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">{reviewed} Version {e(str(d['version']))}.</p></div>
+<details class="panel src-fold"><summary><h2>Sources</h2><span class="count">{len(srcs)}</span></summary><ul class="src-list">{src_html}</ul>
+<p class="small muted" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">{reviewed} Version {e(str(d['version']))}.</p></details>
 </aside></div></div>"""
     return page(cfg, f"{mod.title}{'' if not version.slug else ' (' + version.label + ')'}", body, up, "courses", d["summary"])
+
+
+def _split_title(title: str) -> str:
+    """Long course titles read better as a short name plus a subtitle: 'CESSWI: exam prep for ...'."""
+    head, sep, tail = title.partition(": ")
+    if not sep or len(head) > 60:
+        return e(title)
+    return f'{e(head)}<span class="t-sub">{e(tail[:1].upper() + tail[1:])}</span>'
+
+
+def _review_tag(status: str, what: str) -> str:
+    if status == "approved":
+        return ""
+    return (f'<span class="tag review" title="Written from the cited sources and waiting for approval by a '
+            f'subject-matter reviewer. Check the sources before relying on this {what}.">In expert review</span>')
+
+
+def _outline(html_text: str) -> tuple[str, list[tuple[str, str]]]:
+    """Give each lesson sub-heading an id, and return the (id, text) list for the 'On this page' outline."""
+    found: list[tuple[str, str]] = []
+    used: set[str] = set()
+
+    def fix(m):
+        attrs, inner = m.group(1) or "", m.group(2)
+        text = re.sub(r"<[^>]+>", "", inner).strip()
+        if "id=" in attrs:
+            hid = re.search(r'id="([^"]+)"', attrs).group(1)
+        else:
+            base = re.sub(r"[^a-z0-9]+", "-", html.unescape(text).lower()).strip("-")[:48] or "part"
+            hid, n = base, 2
+            while hid in used:
+                hid, n = f"{base}-{n}", n + 1
+            attrs = f' id="{hid}"' + attrs
+        used.add(hid)
+        found.append((hid, text))
+        return f"<h3{attrs}>{inner}</h3>"
+
+    return re.sub(r"<h3(\s[^>]*)?>(.*?)</h3>", fix, html_text, flags=re.S), found
 
 
 def _issue_link(cfg: dict, title: str, where: str) -> str:
@@ -638,13 +679,18 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
     l = lessons[idx]
     total = len(lessons) + (1 if d["quiz"] else 0)
     vkey = version.slug or "base"
+    lesson_body, parts = _outline(lessons[idx]["html"])
+    on_page = ""
+    if len(parts) >= 2:
+        on_page = ('<ol class="on-page" aria-label="On this page" data-on-page>' + "".join(
+            f'<li><a href="#{e(hid)}">{text}</a></li>' for hid, text in parts) + "</ol>")
     nav = []
     for i, x in enumerate(lessons):
         key = f"{course.id}/{vkey}/{x['id']}"
         cur = ' aria-current="page"' if i == idx else ""
         nav.append(f'<li><a href="{_course_href(course, version, up, x["id"])}"{cur}>'
                    f'<span class="tick" aria-hidden="true"><span data-progress-key="{e(key)}" hidden>&#10003;</span></span>'
-                   f'{e(x["title"])}</a></li>')
+                   f'{e(x["title"])}</a>{on_page if i == idx else ""}</li>')
     if d["quiz"]:
         nav.append(f'<li><a href="{_course_href(course, version, up, "quiz")}"><span class="tick"></span>Module quiz</a></li>')
     cites = []
@@ -662,39 +708,38 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
                      f'<p style="margin-top:8px"><a href="{e(c["url"])}" style="font-weight:600">Open the source</a></p>{exp}</li>')
     local = l["layer"] != course.mod.layer
     kicker = (f'<p class="tags"><span class="tag{" local" if local else ""}">{e(_place_label_from(version, l["layer"]))} lesson</span>'
-              f'<span class="muted small">{l["minutes"]} minutes</span></p>')
+              f'{_review_tag(d["review"].get("status"), "lesson")}<span class="muted small">{l["minutes"]} minutes</span></p>')
     prev_href = _course_href(course, version, up, lessons[idx - 1]["id"]) if idx > 0 else _course_href(course, version, up)
     prev_label = "Previous lesson" if idx > 0 else "Course overview"
     if idx + 1 < len(lessons):
-        nxt = f'<a class="btn primary" href="{_course_href(course, version, up, lessons[idx + 1]["id"])}">Next: {e(lessons[idx + 1]["title"])}</a>'
+        next_href, next_label = _course_href(course, version, up, lessons[idx + 1]["id"]), f"Next: {lessons[idx + 1]['title']}"
     elif d["quiz"]:
-        nxt = f'<a class="btn primary" href="{_course_href(course, version, up, "quiz")}">Next: module quiz</a>'
+        next_href, next_label = _course_href(course, version, up, "quiz"), "Next: module quiz"
     else:
-        nxt = f'<a class="btn primary" href="{_course_href(course, version, up)}">Back to the course</a>'
+        next_href, next_label = _course_href(course, version, up), "Back to the course"
+    nxt = f'<a class="btn primary" href="{next_href}">{e(next_label)}</a>'
+    bar_next = f'<a class="bar-next" href="{next_href}" aria-label="{e(next_label)}">{"Next" if idx + 1 < total else "Done"}</a>'
     pct = round(100 * (idx + 1) / total)
-    status = d["review"].get("status")
-    banner = "" if status == "approved" else '<p class="banner no-print">In expert review: check the cited sources before relying on this lesson.</p>'
     course_label = course.mod.title + (f" ({version.label})" if version.slug else "")
     body = f"""<div class="lesson-bar"><div class="wrap">
 {crumbs(up, [("courses/index.html", "Courses"), (_course_href(course, version, ""), course_label)], f"Lesson {idx + 1} of {total}")}
 <div class="meter" role="progressbar" aria-label="Place in course" aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:{pct}%"></div></div>
 <div style="display:flex;gap:8px"><button type="button" class="tool" data-text-size aria-label="Larger text">A+</button>
-<button type="button" class="tool" onclick="window.print()">Print</button></div>
+<button type="button" class="tool" onclick="window.print()">Print</button>{bar_next}</div>
 </div></div>
 <div class="wrap lesson-layout">
 <nav class="lesson-nav" aria-labelledby="ln-h"><h2 id="ln-h">In this course</h2><ol>{''.join(nav)}</ol></nav>
 <article class="lesson-main">
 {kicker}
 <h1 class="squiggle">{e(l['title'])}</h1>
-{banner}
-<div class="prose">{l['html']}</div>
+<div class="prose">{lesson_body}</div>
 <div class="pager"><a href="{prev_href}" style="font-weight:700">{prev_label}</a>
 {_issue_link(cfg, l['title'], f"courses/{course.id}/{version.slug + '/' if version.slug else ''}{l['id']}/")}
 {nxt}</div>
 </article>
 <aside class="sources-rail" aria-label="Sources for this lesson"><h2>Sources</h2><ol>{''.join(cites)}</ol></aside>
 </div>"""
-    return page(cfg, l["title"], body, up, "courses", body_attrs=f' data-lesson="{e(course.id)}/{e(vkey)}/{e(l["id"])}"')
+    return page(cfg, l["title"], body, up, "courses", body_attrs=f' class="player" data-lesson="{e(course.id)}/{e(vkey)}/{e(l["id"])}"')
 
 
 def _place_label_from(version: Version, layer: str) -> str:
@@ -749,7 +794,7 @@ and pass the quiz there to earn a certificate you can verify. Or print this page
 <p style="margin-top:10px"><button class="btn small" type="button" onclick="window.print()">Print my result</button>
 <a class="btn small" href="{up}progress/index.html">My learning</a></p></div></div>
 </div>"""
-    return page(cfg, f"Quiz: {course.mod.title}", body, up, "courses")
+    return page(cfg, f"Quiz: {course.mod.title}", body, up, "courses", body_attrs=' class="player"')
 
 
 def quiz_keys(courses: list[Course]) -> dict:
