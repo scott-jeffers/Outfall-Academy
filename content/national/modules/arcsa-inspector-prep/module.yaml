@@ -1,24 +1,39 @@
 id: arcsa-inspector-prep
-title: 'ARCSA Inspector Specialist (rainwater harvesting systems): exam prep'
-summary: 'Preparation for ARCSA Inspector Specialist (rainwater harvesting systems), issued by American
-  Rainwater Catchment Systems Association. Placeholder: the exam outline, study plan and practice questions
-  are still to be written.'
-audiences:
-- inspector
-prepares_for:
-- arcsa-inspector
+title: "Rainwater catchment inspector: exam prep for ARCSA training and ASSE 21130"
+summary: >
+  Preparation for the rainwater harvesting inspector credential that Stormwater Atlas lists as the
+  ARCSA Inspector Specialist: ARCSA's Inspector Class leading to ASSE International's 21130
+  Rainwater Catchment Systems Inspector certification. Covers the path and exam, how systems work
+  and how much they yield, cisterns as stormwater controls, inspection and maintenance tasks,
+  water quality, backflow and safety.
+audiences: [inspector, municipal_staff, contractor]
+prerequisites: [post-construction-scm-inspection]
+prepares_for: [arcsa-inspector]
 objectives:
-- Explain who issues ARCSA Inspector Specialist (rainwater harvesting systems), who needs it and how to
-  qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+  - Explain how ARCSA training and ASSE 21130 certification fit together, and what each step requires.
+  - Name the parts of a rainwater harvesting system and estimate roof yield and first-flush volume.
+  - Explain why a stormwater cistern must be drawn down between storms, and what that means for inspection.
+  - Split inspection and maintenance tasks between owners and qualified inspectors, and document an inspection.
+  - Recognize water quality, backflow and safety hazards in rainwater harvesting systems.
 lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - about-the-credential
+  - exam-content-outline
+  - how-systems-work
+  - rainwater-as-stormwater-control
+  - inspecting-a-system
+  - water-quality-backflow-and-safety
+  - study-plan-and-practice
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: >
+    Written 2026-12-15 from ARCSA's certification and classes pages, DOEE's 2018 self-inspection
+    manual and guidebook Appendix L, the Texas Manual on Rainwater Harvesting (2005), EPA's 2013
+    rainwater harvesting review and Stormwater Atlas data and model manual (CC BY 4.0, a draft).
+    The ARCSA manual and ARCSA/ASPE/ANSI 63 and 78 are copyrighted and were not used. Neither
+    ASSE nor ARCSA publishes an exam blueprint. Some TWDB and EPA code facts date from 2005 and
+    2013 and are labeled so. A reviewer holding ASSE 21130 should check it against the current
+    standards.
