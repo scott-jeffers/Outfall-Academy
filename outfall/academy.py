@@ -1045,6 +1045,8 @@ def about_html(cfg, counts) -> str:
     privacy_accounts = (" An account is optional. If you make one, we keep your email address, the name you choose for "
                         "certificates, the lessons you read, your quiz results and any city program you join, and nothing "
                         "else. You can delete your account and all of it from My learning.") if cfg.get("api_url") else ""
+    contact = (f'<h2>Contact</h2>\n<p>Email <a href="mailto:{e(cfg["contact_email"])}">{e(cfg["contact_email"])}</a> '
+               "for program requests, partner licenses or anything else.</p>\n") if cfg.get("contact_email") else ""
     body = f"""<div class="wrap page" style="max-width:860px">
 <h1 class="title squiggle">About Outfall Academy</h1>
 <div class="prose" style="font-size:19px">
@@ -1073,7 +1075,7 @@ under CC BY 4.0. Typefaces are Unbounded and Bricolage Grotesque, under the SIL 
 <p>Course content is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, and the
 code under the MIT License. Cities, agencies and nonprofits training their own staff are always welcome.
 See <a href="{up}license/index.html">licensing and reuse</a>.</p>
-</div></div>"""
+{contact}</div></div>"""
     return page(cfg, "About", body, up, "about")
 
 

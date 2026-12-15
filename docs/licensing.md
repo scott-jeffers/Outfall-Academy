@@ -23,8 +23,8 @@ too. In most cases we can say yes quickly.
 
 ## How do I get a partner license?
 
-Partner licensing contact details are coming soon. Until then, open an issue on the
-[repository](https://github.com/scott-jeffers/Outfall-Academy/issues).
+Email [contact@outfallacademy.org](mailto:contact@outfallacademy.org?subject=Partner%20license) and tell us
+who you are and how you plan to use the content.
 
 ## Who owns the permits and manuals the lessons quote?
 
