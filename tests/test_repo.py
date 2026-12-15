@@ -57,3 +57,16 @@ def test_shelby_manual_is_never_called_swmm():
         t = p.read_text()
         for bad in ("SWMM 3.0", "Third Edition SWMM", "Stormwater Management Manual (SWMM)"):
             assert bad not in t, f"{p} says '{bad}'"
+
+
+def test_pages_site(tmp_path):
+    from outfall.cli import main
+
+    out = tmp_path / "site"
+    assert main(["pages", "--out", str(out), "--repo-url", "https://example.org/repo"]) == 0
+    index = (out / "index.html").read_text()
+    assert "Draft preview" in index
+    assert (out / "clients" / "shelby-county-tn" / "index.html").exists()
+    client_index = (out / "clients" / "shelby-county-tn" / "index.html").read_text()
+    assert "Draft preview" in client_index
+    assert (out / "player.css").exists() and (out / ".nojekyll").exists()

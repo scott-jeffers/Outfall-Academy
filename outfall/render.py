@@ -148,12 +148,21 @@ def player_html(mod: dict, data: dict, runtime: str) -> str:
 """
 
 
+DRAFT_BANNER = (
+    "<p class=\"banner\" role=\"note\"><strong>Draft preview.</strong> {n} of {total} modules have not yet been "
+    "approved by a subject-matter reviewer. Do not rely on this content for compliance decisions.</p>"
+)
+
+
 def site_index_html(data: dict) -> str:
     title, color = _brand(data)
     mods = data["modules"]
     parts = [f"<h1>{html.escape(title)}</h1>",
              f"<p class=\"meta\">Built from content {html.escape(data['built_from'])} on {data['built_at']}. "
              f"Layers: {html.escape(' → '.join(data['layers']))}.</p>"]
+    drafts = sum(1 for m in mods.values() if m["review"]["status"] != "approved")
+    if drafts:
+        parts.insert(0, DRAFT_BANNER.format(n=drafts, total=len(mods)))
     for t in data["tracks"]:
         parts.append(f"<section class=\"track\"><h2>{html.escape(t['title'])}</h2>")
         if t.get("description"):
@@ -174,4 +183,35 @@ def site_index_html(data: dict) -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title><link rel="stylesheet" href="player.css"><style>:root {{ --brand: {color}; }}</style></head>
 <body><main class="index">{body}</main></body></html>
+"""
+
+
+def pages_index_html(programs: list[dict], repo_url: str | None) -> str:
+    """Landing page for the public preview site: one card per client program."""
+    items = []
+    for d in programs:
+        title, _ = _brand(d)
+        mods = d["modules"]
+        drafts = sum(1 for m in mods.values() if m["review"]["status"] != "approved")
+        minutes = sum(m["minutes"] for m in mods.values())
+        items.append(
+            f"<li><a href=\"clients/{html.escape(d['client']['id'])}/index.html\">{html.escape(title)}</a> "
+            f"<span class=\"meta\">{len(d['tracks'])} tracks · {len(mods)} modules · about {round(minutes / 60, 1)} h"
+            f"{' · ' + str(drafts) + ' draft' if drafts else ''}</span></li>")
+    built = programs[0]["built_from"] if programs else "unknown"
+    repo = f' Source: <a href="{html.escape(repo_url)}">{html.escape(repo_url)}</a>.' if repo_url else ""
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outfall Academy</title><link rel="stylesheet" href="player.css"></head>
+<body><main class="index">
+<h1>Outfall Academy</h1>
+<p class="banner" role="note"><strong>Draft preview.</strong> This site shows work-in-progress training content that
+has not yet been approved by subject-matter reviewers. Example client programs are drafted from public documents and
+have not been confirmed by those jurisdictions. Do not rely on it for compliance decisions.</p>
+<p>Custom stormwater training for municipal stormwater programs. Every lesson cites the section and page of the
+permit, rule or manual it teaches.</p>
+<h2>Client programs</h2>
+<ul>{''.join(items)}</ul>
+<p class="meta">Built from content {html.escape(built)}.{repo}</p>
+</main></body></html>
 """
