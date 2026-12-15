@@ -20,6 +20,13 @@ sources:
     kind: regulation
     url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-122/subpart-B/section-122.34
     license: Public domain (U.S. regulation)
+  - id: cfr-40-122-46
+    title: "40 CFR 122.46, Duration of permits"
+    short: "40 CFR 122.46"
+    publisher: U.S. EPA (via Cornell LII)
+    kind: regulation
+    url: https://www.law.cornell.edu/cfr/text/40/122.46
+    license: Public domain (U.S. regulation)
   - id: epa-ms4-program
     title: "Stormwater Discharges from Municipal Sources"
     short: "EPA, MS4 program page"

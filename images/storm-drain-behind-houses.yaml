@@ -1,0 +1,28 @@
+id: storm-drain-behind-houses
+title: Open storm drain channel behind houses
+kind: photo
+file: storm-drain-behind-houses.jpg
+alt: >-
+  A narrow stone-walled channel with shallow water and fallen leaves running behind houses,
+  with yellow forsythia and shrubs crowding its banks.
+caption: >-
+  A storm drain behind houses in Summit, New Jersey. Open channels like this are part of the storm
+  sewer system too, and they collect whatever washes off nearby yards.
+topics: [runoff-basics, idde]
+modules: [stormwater-regulatory-foundations, illicit-discharge-detection]
+cites:
+  - id: cfr-40-122-26
+    section: "122.26(b)(8)"
+    note: ditches and man-made channels are part of a municipal separate storm sewer
+license: CC0-1.0
+credit: "Photo: Tomwsulcer, CC0, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Storm_drain_Summit_NJ_behind_houses.jpg
+  author: Tomwsulcer
+  publisher: Wikimedia Commons
+  date: "2012-04-06"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  license_check: File page wikitext carries {{self|cc-zero}} with source {{own}}; released under CC0.
+changes: Resized to 1280 px wide.
+review: {status: draft}

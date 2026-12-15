@@ -1,0 +1,25 @@
+id: silt-fence-station-number
+title: Silt fence marked with a station number
+kind: photo
+file: silt-fence-station-number.jpg
+alt: >-
+  A black silt fence along the bottom of a grassy slope with bare red soil in front. "116+00" is
+  painted in white on the fabric, and yellow-topped stakes stand on the slope behind it.
+caption: >-
+  A silt fence on a construction project in Floyd County, Georgia, with the station number "116+00"
+  painted on the fabric. A station number gives an exact location to write in an inspection report.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, cesswi-prep, epa-cgp-inspector-prep]
+license: CC0-1.0
+credit: "Photo: Thomson200, CC0, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Station_number_on_a_silt_fence,_Floyd_County,_GA.jpg
+  author: Thomson200
+  publisher: Wikimedia Commons
+  date: "2017-03-31"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  license_check: File page wikitext carries {{self|cc-zero}} with source {{own}}, so the uploader is the photographer and released it under CC0.
+changes: Resized to 1280 px wide.
+review:
+  status: draft

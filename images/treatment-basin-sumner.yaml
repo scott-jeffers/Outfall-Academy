@@ -1,0 +1,24 @@
+id: treatment-basin-sumner
+title: Planted stormwater treatment basin beside a parking lot
+kind: photo
+file: treatment-basin-sumner.jpg
+alt: >-
+  A long planted strip of rounded shrubs and grasses below a curb, running between parking rows
+  with cars, and forested hills in the background.
+caption: >-
+  A stormwater treatment basin at the Gordon Family YMCA in Sumner, Washington, planted with
+  shrubs and grasses between parking rows.
+topics: [post-construction]
+modules: [post-construction-scm-inspection]
+license: CC-BY-4.0
+credit: "Photo: Mds08011, CC BY 4.0, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Stormwater_treatment_basin_Sumner_WA.jpg
+  author: Mds08011
+  publisher: Wikimedia Commons
+  date: "2019-05-05"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  license_check: File page wikitext carries {{self|cc-by-4.0}} with source {{own}}, so the uploader is the photographer.
+changes: Resized to 1280 px wide.
+review: {status: draft}

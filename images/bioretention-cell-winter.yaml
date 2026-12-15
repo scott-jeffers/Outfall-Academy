@@ -1,0 +1,25 @@
+id: bioretention-cell-winter
+title: Bioretention cell (rain garden) in winter
+kind: photo
+file: bioretention-cell-winter.jpg
+alt: >-
+  A shallow planted depression in a mown lawn, with dormant tan ornamental grasses and young trees,
+  next to a parking lot under a blue sky.
+caption: >-
+  A bioretention cell, also called a rain garden, in the United States, photographed in winter.
+  Plants are dormant, which makes the basin shape and edges easy to see during an inspection.
+topics: [post-construction]
+modules: [post-construction-scm-inspection]
+license: PD-self
+credit: "Photo: Moreau1, public domain, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Bioretention_cell_rain_garden_US_winter.jpg
+  author: Moreau1
+  publisher: Wikimedia Commons
+  date: "2007-12-24"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/publicdomain/mark/1.0/
+  license_check: File page wikitext carries {{PD-self}} with source {{Own}}; the photographer released it to the public domain.
+changes: Resized to 1280 px wide.
+review:
+  status: draft

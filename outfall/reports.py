@@ -22,6 +22,12 @@ def citation_index(lib: Library) -> dict[str, list[dict]]:
                 c = q["source"]
                 idx[c["id"]].append({"module": owner, "where": f"{rel(qpath)}#{q['id']}", "lesson": "quiz question",
                                      "section": c.get("section", ""), "pages": c.get("pages", "")})
+    # Diagrams in the image library cite sources too, so a source change flags the drawing.
+    from .images import load_images
+    for rec in load_images(lib.root):
+        for c in rec.get("cites", []):
+            idx[c["id"]].append({"module": "image library", "where": rel(rec["_path"]), "lesson": rec.get("title", ""),
+                                 "section": c.get("section", ""), "pages": c.get("pages", "")})
     return idx
 
 

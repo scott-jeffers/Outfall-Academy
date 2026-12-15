@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/image.schema.json",
+  "title": "Image library entry (images/<id>.yaml)",
+  "description": "One record per image file. Diagrams are drawn by Outfall Academy and must cite the sources for every fact they show. Photos come only from free sources and must record where they came from, who made them, and the license.",
+  "type": "object",
+  "required": ["id", "title", "kind", "file", "alt", "caption", "topics", "license", "credit", "review"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"$ref": "common.schema.json#/$defs/id"},
+    "title": {"type": "string", "minLength": 3, "maxLength": 90},
+    "kind": {"enum": ["diagram", "photo"], "description": "diagram = drawn by Outfall Academy; photo = a real photograph from a free source"},
+    "file": {"type": "string", "pattern": "^[a-z0-9-]+\\.(svg|jpg|png)$"},
+    "alt": {"type": "string", "minLength": 20, "maxLength": 400, "description": "What the image shows, for screen readers. Describe, don't interpret."},
+    "caption": {"type": "string", "minLength": 20, "description": "What a learner should notice. Every fact must be backed by `cites` (diagrams) or by the source record (photos)."},
+    "topics": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": ["runoff-basics", "ms4-program", "construction", "post-construction", "idde", "good-housekeeping", "outreach"]}
+    },
+    "modules": {"type": "array", "uniqueItems": true, "items": {"$ref": "common.schema.json#/$defs/id"}, "description": "Modules this image suits. Where it is actually placed in a lesson is decided later."},
+    "cites": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/citation"}, "description": "Registered sources behind the facts a diagram or caption states."},
+    "license": {
+      "enum": ["CC-BY-NC-4.0", "PD-USGov", "PD-self", "CC0-1.0", "CC-BY-2.0", "CC-BY-2.5", "CC-BY-3.0", "CC-BY-4.0",
+               "CC-BY-SA-2.0", "CC-BY-SA-2.5", "CC-BY-SA-3.0", "CC-BY-SA-4.0"],
+      "description": "CC-BY-NC-4.0 is only for Outfall Academy's own diagrams. Third-party photos must be public domain, CC0, CC BY or CC BY-SA (no NC or ND)."
+    },
+    "credit": {"type": "string", "minLength": 3, "description": "The credit line to show wherever the image is used, e.g. 'Photo: Jane Doe, CC BY-SA 4.0, via Wikimedia Commons'."},
+    "source": {
+      "type": "object",
+      "required": ["url", "author", "retrieved", "license_check"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"type": "string", "format": "uri", "description": "The page the image came from (for Commons, the File: page)."},
+        "original_url": {"type": "string", "format": "uri", "description": "The author's own upload, when the source page copied it from somewhere else (e.g. Flickr)."},
+        "author": {"type": "string", "minLength": 2},
+        "publisher": {"type": "string"},
+        "date": {"type": "string"},
+        "retrieved": {"type": "string", "format": "date"},
+        "license_url": {"type": "string", "format": "uri"},
+        "license_check": {"type": "string", "minLength": 20, "description": "How the license was confirmed. For public-domain U.S. government work, name the agency and why the author is a federal employee."}
+      }
+    },
+    "changes": {"type": "string", "description": "What we changed from the original (cropped, resized, recolored). Required by CC BY and CC BY-SA when changed."},
+    "review": {"$ref": "common.schema.json#/$defs/review"}
+  }
+}

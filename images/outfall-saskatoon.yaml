@@ -1,0 +1,30 @@
+id: outfall-saskatoon
+title: Storm sewer outfall on a river bank
+kind: photo
+file: outfall-saskatoon.jpg
+alt: >-
+  A concrete storm sewer outfall in a rock-lined bank across a calm river, with trees and a blue
+  sky with clouds above. The water in the foreground reflects the sky.
+caption: >-
+  A storm sewer outfall on the South Saskatchewan River at Saskatoon, Canada, seen from the water
+  in July 2022. Outfalls like this are where an IDDE crew records location, material, size and
+  any dry-weather flow.
+topics: [idde, runoff-basics]
+modules: [illicit-discharge-detection, ms4-idde-field-screening]
+cites:
+  - id: cwp-idde-2004
+    section: "11.5, ORI Section 2"
+    pages: "99-100"
+    note: outfall description recorded in the field
+license: CC-BY-SA-4.0
+credit: "Photo: Monica Morrison, CC BY-SA 4.0, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Storm_sewer_outfall_Saskatoon.jpg
+  author: Monica Morrison
+  publisher: Wikimedia Commons
+  date: "2022-07-29"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  license_check: File page wikitext carries {{self|cc-by-sa-4.0}} with source {{own}}, so the uploader is the photographer.
+changes: Resized to 1280 px tall.
+review: {status: draft}

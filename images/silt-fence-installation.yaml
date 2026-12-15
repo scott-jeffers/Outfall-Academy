@@ -1,0 +1,31 @@
+id: silt-fence-installation
+title: "Silt fence: installed to hold, cleaned before half full"
+kind: diagram
+file: silt-fence-installation.svg
+alt: >-
+  Cross-section of a silt fence at the bottom of a bare slope, drawn to scale. Sediment and water
+  pond behind the filter fabric. The fabric's bottom is buried about 12 inches and the posts go
+  about 2 feet into the ground. A dashed line marks half the fence height. An inset seen from above
+  shows the fence following the contour with both ends turned upslope.
+caption: >-
+  Silt fence works only if it is built to hold back several tons of water and sediment: fabric
+  buried in a slit about 12 inches deep with soil compacted on both sides, posts driven about
+  2 feet and spaced about 5 feet apart, placed on the contour with J-hook ends, and no more than
+  about a quarter acre draining to it. Remove sediment before it reaches half the fence height.
+  It is a last line of defense, not a substitute for stabilizing soil.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+cites:
+  - id: epa-bmp-menu-construction
+    section: Silt Fences
+    pages: "1-4, 6"
+    note: drainage area, J-hooks, last line of defense, post depth and spacing, static slicing, half-height cleanout
+  - id: epa-cgp-2022-text
+    section: "Part 2.2.3"
+    pages: "13"
+    note: remove sediment before it reaches one-half the above-ground height of a perimeter control
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
+  notes: The posts are drawn on the downslope side of the fabric, as in the fact sheet's photos; the fact sheet does not state a side.

@@ -1,0 +1,27 @@
+id: sediment-controls-near-creek
+title: Sediment logs between a work area and a creek
+kind: photo
+file: sediment-controls-near-creek.jpg
+alt: >-
+  Black tubular sediment logs laid along the ground under large willow and shade trees, with a
+  construction area and fencing in the background.
+caption: >-
+  Sediment logs laid along the edge of a work area to protect a nearby creek, as the uploader
+  describes it. Use it to talk about where perimeter controls go and what to check: continuous
+  contact with the ground and overlapped ends.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, cesswi-prep]
+license: CC-BY-SA-4.0
+credit: "Photo: Silver Dovelet, CC BY-SA 4.0, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Sediment_controls_for_nearby_creek.jpg
+  author: Silver Dovelet
+  publisher: Wikimedia Commons
+  date: "2025-09-20"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  license_check: File page wikitext carries {{self|cc-by-sa-4.0}} with source {{own}}, so the uploader is the photographer.
+changes: Resized to 1280 px wide.
+review:
+  status: draft
+  notes: The caption's checklist is a teaching prompt, not a claim about this site; confirm wording with the SME.

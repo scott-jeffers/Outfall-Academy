@@ -207,6 +207,17 @@ def validate_repo(root: Path = REPO_ROOT, today: dt.date | None = None) -> Repor
             if mid not in modules:
                 report.errors.append(f"catalog/credentials/{cid}.yaml: prep module '{mid}' does not exist")
 
+    # Image library: schema first, then the rules the schema can't express.
+    from .images import image_problems, load_images
+    images = load_images(root)
+    before = len(report.errors)
+    for rec in images:
+        report.check("image", {k: v for k, v in rec.items() if not k.startswith("_")}, rel(rec["_path"]))
+    if len(report.errors) == before:
+        report.errors.extend(image_problems(images, sources, modules, root))
+    for rec in images:
+        cited.update(c.get("id") for c in rec.get("cites", []))
+
     for sid in sorted(set(sources) - cited):
         report.warnings.append(f"source '{sid}' is registered but no lesson or question cites it")
 
@@ -221,6 +232,7 @@ def validate_repo(root: Path = REPO_ROOT, today: dt.date | None = None) -> Repor
         "questions": sum(len((m.quiz or {}).get("questions", [])) for m in modules.values()),
         "sources": len(sources),
         "credentials": len(catalog),
+        "images": len(images),
         "review_status": statuses,
     }
 

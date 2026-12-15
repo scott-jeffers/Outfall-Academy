@@ -1,0 +1,26 @@
+id: curb-extension-emeryville
+title: Bioretention curb extension with a storm drain marker
+kind: photo
+file: curb-extension-emeryville.jpg
+alt: >-
+  A planted bioretention area of tall grasses in a curb extension at a street corner, with an
+  overflow grate inside the planting and a curb marker reading "No dumping, drains to bay".
+caption: >-
+  A bioretention area built into a curb extension at Park and Hollis streets in Emeryville,
+  California. The overflow grate sits inside the planting, and the curb carries a "No dumping,
+  drains to bay" marker.
+topics: [post-construction, outreach]
+modules: [post-construction-scm-inspection, ms4-public-outreach]
+license: CC-BY-SA-4.0
+credit: "Photo: Psa1966, CC BY-SA 4.0, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Emeryville_California_Stormwater_Curb_Extension.jpg
+  author: Psa1966
+  publisher: Wikimedia Commons
+  date: "2013-11-09"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  license_check: File page wikitext carries {{self|cc-by-sa-4.0}} with source {{own}}, so the uploader is the photographer.
+changes: Resized to 1280 px wide.
+review:
+  status: draft

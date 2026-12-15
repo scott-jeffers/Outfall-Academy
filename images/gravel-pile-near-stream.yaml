@@ -1,0 +1,25 @@
+id: gravel-pile-near-stream
+title: Gravel stockpile beside a curb cut that drains to a stream
+kind: photo
+file: gravel-pile-near-stream.jpg
+alt: >-
+  A pile of gravel on asphalt next to an orange traffic cone, beside a curb cut in a wooded area.
+  No sediment barrier is visible between the pile and the curb cut.
+caption: >-
+  A gravel pile on a sidewalk project in Ferndale, California, next to a curb cut that the
+  photographer notes leads to a small stream. No sediment control is visible around the stockpile.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, cesswi-prep, epa-cgp-inspector-prep]
+license: PD-self
+credit: "Photo: Ellin Beltz, public domain, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:GravelByStream.jpg
+  author: Ellin Beltz
+  publisher: Wikimedia Commons
+  date: "2014-06-02"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/publicdomain/mark/1.0/
+  license_check: File page wikitext carries {{PD-self}} with source {{own}}; the photographer released it to the public domain.
+changes: Resized to 1280 px wide.
+review:
+  status: draft

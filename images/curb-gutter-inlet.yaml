@@ -1,0 +1,27 @@
+id: curb-gutter-inlet
+title: Curb, gutter and grated inlet
+kind: photo
+file: curb-gutter-inlet.jpg
+alt: >-
+  A concrete curb and gutter curving around a corner to a rusty grated inlet set in the gutter,
+  next to a sidewalk and grass.
+caption: >-
+  A curb, gutter and storm drain inlet in O'Fallon, Illinois. Curbs, gutters and catch basins are
+  all part of a municipal separate storm sewer.
+topics: [runoff-basics]
+modules: [stormwater-regulatory-foundations]
+cites:
+  - id: cfr-40-122-26
+    section: "122.26(b)(8)"
+license: CC-BY-SA-2.5
+credit: "Photo: Robert Lawton, CC BY-SA 2.5, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Curb_gutter_storm_drain.JPG
+  author: Robert Lawton
+  publisher: Wikimedia Commons
+  date: "2006"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/2.5/
+  license_check: File page wikitext carries {{cc-by-sa-2.5}} with source {{own}} and author Robert Lawton (the uploader).
+changes: Resized to 1280 px tall.
+review: {status: draft}
