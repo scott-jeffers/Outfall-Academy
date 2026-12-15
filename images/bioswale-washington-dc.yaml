@@ -1,0 +1,28 @@
+id: bioswale-washington-dc
+title: Planted bioswale beside a street in Washington, D.C.
+kind: photo
+file: bioswale-washington-dc.jpg
+alt: >-
+  A long planted strip between a wet street and a sidewalk on a rainy day, edged by a low concrete
+  curb with an opening where street runoff flows in. Grasses and low striped plants fill the strip,
+  and a short black fence runs along the sidewalk side.
+caption: >-
+  A bioswale on a rainy day near Meridian Hill in Washington, D.C. (2018). Street runoff enters
+  through an opening in the curb.
+topics: [post-construction]
+modules: [post-construction-scm-inspection]
+license: CC-BY-2.0
+credit: "Photo: Erica Fischer, CC BY 2.0"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Meridian_Hill_Bioswale.jpg
+  original_url: https://www.flickr.com/photos/walkingsf/40369762221/
+  author: Erica Fischer
+  publisher: Flickr, via Wikimedia Commons
+  date: "2018-02-04"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/2.0/
+  license_check: >-
+    Commons file page tags it cc-by-2.0, and FlickreviewR 2 confirmed the CC BY 2.0 license on the
+    photographer's Flickr page (reviewed 2022-08-10).
+changes: Resized to 1280 px wide.
+review: {status: draft}

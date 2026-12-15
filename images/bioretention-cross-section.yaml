@@ -1,0 +1,28 @@
+id: bioretention-cross-section
+title: "Inside a bioretention cell"
+kind: diagram
+file: bioretention-cross-section.svg
+alt: >-
+  Cross-section of a bioretention cell beside a street. Runoff enters through a curb cut over a
+  stone forebay and ponds above mulch and plants. Below are soil media, a choker layer, and a stone
+  layer with a perforated underdrain. An overflow riser sets the ponding level. Depth brackets mark
+  freeboard, ponding, soil media and choker.
+caption: >-
+  The parts of a bioretention cell and EPA's typical depths for street planters and boxes:
+  freeboard 2-6 inches, ponding 6-12 inches (18 maximum), soil media 2-4 feet, and a choker layer of
+  at least 3 inches. Local design manuals set the actual values.
+topics: [post-construction]
+modules: [post-construction-scm-inspection]
+cites:
+  - id: epa-bioretention-handbook-2023
+    section: "2.1 Bioretention Design Elements"
+    pages: "2-2 to 2-4"
+    note: inflow, pretreatment, mulch, vegetation, soil media, choker layer (3 inches minimum), stone layer, underdrain, overflow
+  - id: epa-bioretention-handbook-2023
+    section: "Table 5-1"
+    pages: "5-3"
+    note: typical BSM depth, ponding depth and freeboard for planters and boxes; most solids and metals captured in top 2-8 inches
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

@@ -1,0 +1,20 @@
+id: storm-drain-cleaning
+title: "Cleaning the storm drain system"
+kind: diagram
+file: storm-drain-cleaning.svg
+alt: >-
+  Cross-section of a catch basin and outlet pipe holding sediment, trash and leaves, with a vacuum
+  truck hose lowered into it. Six numbered steps sit beside it.
+caption: >-
+  EPA's storm drain cleaning fact sheet: map and prioritize the system, clean dry before wet,
+  contain the rinse water, protect and properly dispose of the debris, and record each cleaning.
+topics: [good-housekeeping]
+modules: [ms4-good-housekeeping, municipal-pollution-prevention]
+cites:
+  - id: epa-bmp-storm-drain-cleaning
+    pages: "1-2"
+    note: pre-inspection mapping and prioritizing, dry method first then wet, vactor trucks, rinse water may be hazardous waste, protected debris storage, recordkeeping items, Brighton 5-year cycle
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

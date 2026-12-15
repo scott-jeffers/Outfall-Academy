@@ -1,0 +1,23 @@
+id: spill-response-plan
+title: "What a spill response plan covers"
+kind: diagram
+file: spill-response-plan.svg
+alt: >-
+  Three colored columns headed Before a spill, During a spill and After a spill, each listing the
+  parts of a municipal spill response plan that apply at that stage.
+caption: >-
+  EPA's list of what a municipal spill response plan should include, grouped by when crews need it:
+  preparing before a spill, responding during one, and cleaning up, documenting and updating the
+  plan afterward.
+topics: [good-housekeeping]
+modules: [ms4-good-housekeeping, municipal-pollution-prevention]
+cites:
+  - id: epa-bmp-spill-response
+    section: Spill Response Plan
+    pages: "1-2"
+    note: plan components (spill areas, responsible people, safety, notification, containment, equipment, supplies in vehicles, contractor, private-property cost recovery, documentation), staff training, checklists and forms, updating the plan
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
+  notes: The before/during/after grouping is ours; the fact sheet gives one list.
