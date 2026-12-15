@@ -1,34 +1,43 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the North Carolina layer. Page numbers are each document's printed page numbers.
 sources:
-- id: nc-construction-permit
-  title: NPDES General Permit NCG010000 (expires March 31, 2029)
-  publisher: State of North Carolina
-  kind: permit
-  url: https://deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/npdes-construction-program
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: nc-construction-site-inspectors-rule
-  title: NCG010000, Part III Section A
-  publisher: State of North Carolina
+  title: "NPDES General Permit No. NCG010000 to Discharge Stormwater for Construction Activities that are also Subject to the North Carolina Sedimentation Pollution Control Act of 1973"
+  short: NC CGP (NCG010000)
+  publisher: North Carolina Department of Environmental Quality, Division of Energy, Mineral, and Land Resources (DEMLR)
+  effective: 2024-04-01
+  expires: 2029-03-31
   kind: permit
   url: https://www.deq.nc.gov/energy-mineral-and-land-resources/stormwater/npdes-general-permits/npdes-permit-ncg010000/open
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: nc-post-construction-rule
-  title: 15A NCAC 02H .1050 (copy hosted by Henderson County)
-  publisher: State of North Carolina
+  notes: Scanned permit; printed page numbers ("Page n of 35") match PDF pages.
+- id: nc-construction-permit
+  title: "NPDES Construction Program"
+  short: DEMLR construction program page
+  publisher: North Carolina Department of Environmental Quality
   kind: web_page
+  url: https://deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/npdes-construction-program
+  retrieved: '2026-12-15'
+- id: nc-ms4-program
+  title: "NPDES MS4 Program"
+  short: NCDEQ MS4 program page
+  publisher: North Carolina Department of Environmental Quality
+  kind: web_page
+  url: https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/npdes-ms4-program
+  retrieved: '2026-12-15'
+  notes: Six minimum measures plus listed municipal O&M program elements; DEQ audits 20 percent of MS4 permittees each year.
+- id: nc-post-construction-rule
+  title: "15A NCAC 02H .1050, Minimum Design Criteria for All Stormwater Control Measures"
+  short: 15A NCAC 02H .1050
+  publisher: North Carolina Environmental Management Commission
+  kind: regulation
   url: https://www.hendersoncountync.gov/sites/default/files/fileattachments/site_development_water_resources/page/119061/15a_ncac_02h_.1050_all.pdf
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Copy of the rule text hosted by Henderson County; cited by item number.
 - id: nc-scm-im-program
-  title: 'Stormwater Control Measure (SCM) Inspection and Maintenance Certification: program page'
-  short: Stormwater Control Measure (SCM) Inspection and Maintenance Certification
-  publisher: NC State University Cooperative Extension
+  title: "Stormwater Control Measure Inspection and Maintenance Certification"
+  short: NC State SCM I&M certification
+  publisher: NC State University Biological and Agricultural Engineering, NC Cooperative Extension
   kind: course
-  url: https://bae.ncsu.edu/workshops-conferences/stormwater-bmp
+  url: https://bae.ncsu.edu/workshops-conferences/stormwater-bmp/
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

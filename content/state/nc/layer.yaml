@@ -1,7 +1,8 @@
 id: state/nc
 name: North Carolina
 kind: state
-description: North Carolina permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  North Carolina permits and credentials: the construction general permit NCG010000 (2024),
+  tied to the Sedimentation Pollution Control Act, MS4 program basics, post-construction SCM
+  operation and maintenance rules, and NC State's voluntary SCM inspection certification.
+requires: [core]
