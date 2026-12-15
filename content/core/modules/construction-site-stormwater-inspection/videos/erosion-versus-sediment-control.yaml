@@ -1,0 +1,34 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: erosion-versus-sediment-control
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Two families of controls
+    image: erosion-vs-sediment-control
+    cite: {id: epa-cgp-2022, section: "Part 2.2"}
+    say:
+      - In this lesson, we look at erosion prevention versus sediment control. Construction strips the cover off soil and concentrates runoff. Controls fall into two families.
+      - Erosion prevention keeps soil in place, with phasing, mulch, seeding, blankets, and diverting clean water around the site. Sediment control catches soil that has already moved, with silt fence, traps and basins, inlet protection, and stabilized exits.
+  - heading: Erosion prevention comes first
+    points:
+      - "Sediment controls are a backstop"
+      - "Fine silt and clay pass through most of them"
+    cite: {id: epa-cgp-inspector-course}
+    say:
+      - Erosion prevention comes first. Sediment controls only catch part of what moves, and fine silt and clay can pass through most of them. A site that relies on silt fence alone, while large areas sit bare, will discharge sediment in the first big storm.
+  - heading: The usual order of a good plan
+    points:
+      - "Phase the work; keep vegetation and buffers"
+      - "Divert run-on; stabilize idle areas"
+      - "Install perimeter controls before grading"
+      - "Control concrete, fuel, chemicals and trash"
+    cite: {id: epa-cgp-2022, section: "Part 2.2"}
+    say:
+      - A good plan minimizes and phases the disturbed area, and keeps existing vegetation and buffers. It diverts run-on around disturbed ground, and stabilizes areas as soon as they're finished or idle.
+      - It protects slopes and channels, installs perimeter and sediment controls before grading, and controls other wastes, like concrete washout, fuel, chemicals, and trash.
+  - heading: Other wastes
+    image: concrete-washout-area-illinois
+    cite: {id: epa-cgp-2022, section: "Part 2.2"}
+    say:
+      - Here's a marked concrete washout area on a new development in Illinois, one of those other waste controls.

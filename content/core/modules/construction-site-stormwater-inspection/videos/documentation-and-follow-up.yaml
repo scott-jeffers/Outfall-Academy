@@ -1,0 +1,29 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: documentation-and-follow-up
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Write it down
+    image: inspection-report-anatomy
+    cite: {id: epa-cgp-2022, section: "Part 4.7 and Part 5"}
+    say:
+      - In this lesson, we look at documentation and follow-up. An inspection that isn't written down didn't happen. A good record lets someone who wasn't there see what you saw.
+      - Every report shows the site, permit number, date, and inspector, the weather, each location and its condition, each deficiency with a photo and the corrective action needed, and whether earlier problems were fixed.
+  - heading: Corrective action
+    points:
+      - "Write the deadline into the report"
+      - "Follow up"
+      - "Repeat problems escalate"
+    cite: {id: epa-cgp-2022, section: "Part 4.7 and Part 5"}
+    say:
+      - Permits set deadlines for fixing problems, often before the next storm, with an outer limit in days. Write the deadline into the report, and follow up.
+  - heading: Escalation and two kinds of inspection
+    points:
+      - "Notice, violation, stop-work, penalties"
+      - "Operator inspections: the construction permit"
+      - "Municipal inspections: local ordinance, with enforcement"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(4)"}
+    say:
+      - If a problem repeats, or sediment leaves the site, the MS4's enforcement plan sets the escalation, from a notice up to a stop-work order and penalties.
+      - Don't confuse the operator's routine inspections with the municipal ones. The municipal inspector checks compliance with local ordinance and the approved plan, and is the one who can enforce.

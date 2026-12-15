@@ -1,0 +1,40 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: inspecting-an-active-site
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: How often
+    image: cgp-inspection-schedule
+    cite: {id: epa-cgp-2022, section: "Part 4"}
+    say:
+      - In this lesson, we look at inspecting an active site. Inspections confirm that the controls in the SWPPP were installed, are maintained, and actually work.
+      - Under EPA's 2022 permit, the operator inspects at least once every 7 calendar days, or once every 14 days and within 24 hours of a 0.25-inch storm. State permits set their own schedule.
+  - heading: Before you go
+    points:
+      - "Read the site map and last report"
+      - "Check recent rainfall"
+      - "Bring the form, a camera, the permit number"
+    cite: {id: epa-cgp-inspector-course}
+    say:
+      - Before you go, read the SWPPP site map and the latest inspection report, check recent rainfall, and bring the inspection form, a camera, and the site's permit tracking number.
+  - heading: Walk the site the way water moves
+    points:
+      - "Outfalls, perimeter, exits, inlets"
+      - "Idle areas, slopes and channels"
+      - "Basins and traps, materials and waste"
+    cite: {id: epa-cgp-2022, section: "Part 4"}
+    say:
+      - Walk the site in the order water moves. Check outfalls and discharge points for sediment leaving the site. Check perimeter controls, exits for track-out, and inlet protection.
+      - Then idle areas that should already be stabilized, slopes and channels, sediment basins and traps, and finally materials and waste.
+  - heading: Mark exact locations
+    image: silt-fence-station-number
+    cite: {id: epa-cgp-inspector-course}
+    say:
+      - A small habit pays off in the report. A station number painted on the silt fence gives an exact location to write down.
+  - heading: Practice on this one
+    image: inlet-cover-ferndale
+    cite: {id: epa-cgp-inspector-course}
+    say:
+      - Here's a good photo to practice on. The filter sock covers only part of the grate, so most of the water can get past it.
+      - Field tip. A control that looks fine on a dry day can fail in the next storm. Look for evidence of the last one, like sediment fans past the fence, stained curb lines, and scour at outlets.
