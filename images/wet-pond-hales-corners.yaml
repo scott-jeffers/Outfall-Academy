@@ -1,0 +1,27 @@
+id: wet-pond-hales-corners
+kind: photo
+file: wet-pond-hales-corners.jpg
+title: Stormwater pond with cattails in Hales Corners, Wisconsin
+alt: >-
+  A pond of open water ringed and partly filled with tall cattails and grasses, with mowed lawn and
+  shade trees on the far side.
+caption: >-
+  A stormwater detention pond on Grange Avenue in Hales Corners, Wisconsin, built as part of a
+  Milwaukee Metropolitan Sewerage District flood control project (2006).
+topics: [post-construction]
+modules: [post-construction-scm-inspection, ngicp-prep]
+license: CC-BY-2.0
+credit: "Photo: Aaron Volkening, CC BY 2.0"
+source:
+  url: https://commons.wikimedia.org/wiki/File:HalesCorners_GrangePond1.jpg
+  original_url: https://www.flickr.com/photos/87297882@N03/8067189143/
+  author: Aaron Volkening
+  publisher: Flickr, via Wikimedia Commons
+  date: "2006-08-13"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/2.0/
+  license_check: >-
+    The photographer's own Flickr page shows CC BY 2.0, and the Commons copy carries the same license.
+    The caption follows the photographer's description.
+changes: Resized to 1280 px wide.
+review: {status: draft}

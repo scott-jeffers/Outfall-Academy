@@ -1,0 +1,23 @@
+id: storm-drain-marker-lexington
+kind: photo
+file: storm-drain-marker-lexington.jpg
+title: '"No Dumping, Drains to Stream" storm drain marker in Lexington, Massachusetts'
+alt: >-
+  A round teal and white metal marker set in pavement, showing a frog and the words "No Dumping" and
+  "Drains to Stream".
+caption: >-
+  A storm drain marker in Lexington, Massachusetts.
+topics: [outreach]
+modules: [ms4-public-outreach]
+license: CC0-1.0
+credit: "Photo: Daderot, CC0"
+source:
+  url: "https://commons.wikimedia.org/wiki/File:No_Dumping,_Drains_to_Stream_-_Lexington,_MA_-_DSC04417.jpg"
+  author: Daderot
+  publisher: Wikimedia Commons
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  license_check: >-
+    Commons file page marks it as the uploader's own work and releases it under CC0 1.0.
+changes: Re-saved from the 1280 px copy; not resized.
+review: {status: draft}

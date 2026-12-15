@@ -1,0 +1,24 @@
+id: oil-sheen-stormwater-ewing
+kind: photo
+file: oil-sheen-stormwater-ewing.jpg
+title: Rainbow oil sheen on stormwater along a street in Ewing Township, New Jersey
+alt: >-
+  Close view of a puddle of runoff on pavement with a swirling rainbow-colored oil sheen across it,
+  raindrop rings on the surface and a few weeds at the edge.
+caption: >-
+  A rainbow-colored oil slick in stormwater along Edwards Place in Ewing Township, New Jersey (June 2026).
+topics: [idde]
+modules: [ms4-idde-field-screening, illicit-discharge-detection]
+license: CC-BY-SA-4.0
+credit: "Photo: Famartin, CC BY-SA 4.0"
+source:
+  url: "https://commons.wikimedia.org/wiki/File:2026-06-23_13_39_11_A_rainbow-colored_oil_slick_in_storm_water_along_Edwards_Place_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg"
+  author: Famartin
+  publisher: Wikimedia Commons
+  date: "2026-06-23"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  license_check: >-
+    Commons file page marks it as the uploader's own work ({{own}}) and licenses it {{self|cc-by-sa-4.0}}.
+changes: Resized to 1280 px wide.
+review: {status: draft}

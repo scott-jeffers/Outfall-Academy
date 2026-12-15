@@ -1,0 +1,26 @@
+id: storm-drain-marker-uw-seattle
+kind: photo
+file: storm-drain-marker-uw-seattle.jpg
+title: '"No Dumping, Drains to Lake" marker on a storm drain at the University of Washington'
+alt: >-
+  A round blue and white marker with a fish and the words "No Dumping" and "Drains to Lake", set in
+  aggregate concrete just above a rusty storm drain grate.
+caption: >-
+  A storm drain marker on the University of Washington campus in Seattle. The drain leads to Lake
+  Washington (2020).
+topics: [outreach]
+modules: [ms4-public-outreach]
+license: CC-BY-SA-4.0
+credit: "Photo: Joe Mabel, CC BY-SA 4.0"
+source:
+  url: "https://commons.wikimedia.org/wiki/File:Sign_on_University_of_Washington_campus_reminding_people_that_storm_drains_drain_to_Lake_Washington.jpg"
+  author: Joe Mabel
+  publisher: Wikimedia Commons
+  date: "2020-05-06"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  license_check: >-
+    Commons file page credits the photo to the uploader, Joe Mabel, and licenses it
+    {{self|GFDL|cc-by-sa-4.0}}; used under CC BY-SA 4.0.
+changes: Resized to 1280 px wide.
+review: {status: draft}

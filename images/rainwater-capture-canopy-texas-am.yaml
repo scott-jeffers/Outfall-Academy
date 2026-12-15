@@ -1,0 +1,25 @@
+id: rainwater-capture-canopy-texas-am
+kind: photo
+file: rainwater-capture-canopy-texas-am.jpg
+title: Rainwater capture canopy at a Texas A&M University building
+alt: >-
+  A tall steel canopy roof on white columns extends from a multistory tan building over a walkway,
+  with a mowed lawn and small access lids in the grass in front.
+caption: >-
+  The rainwater capture canopy system at the Agriculture and Life Sciences Complex, Texas A&M
+  University (2016).
+topics: [post-construction]
+modules: [arcsa-inspector-prep]
+license: CC-BY-SA-4.0
+credit: "Photo: Patrick Creighton, CC BY-SA 4.0"
+source:
+  url: "https://commons.wikimedia.org/wiki/File:Rainwater_Capture_Canopy,_Agriculture_and_Life_Sciences_Complex.jpg"
+  author: Patrick Creighton
+  publisher: Wikimedia Commons
+  date: "2016-05-22"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  license_check: >-
+    Commons file page marks it as the uploader's own work ({{own}}) and licenses it {{self|cc-by-sa-4.0}}.
+changes: Resized to 1280 px wide.
+review: {status: draft}

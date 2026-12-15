@@ -1,0 +1,30 @@
+id: wolf-river-germantown
+kind: photo
+file: wolf-river-germantown.jpg
+title: The Wolf River at Germantown, Tennessee
+alt: >-
+  A calm, dark river reflects bare winter trees. Fallen branches and logs lie along a steep, eroded
+  dirt bank on the right.
+caption: >-
+  The Wolf River at Germantown, Tennessee, in early March 2007.
+topics: [runoff-basics]
+modules: [shelby-manual-orientation]
+cites:
+  - id: shelby-manual-3e
+    section: "1.5.2"
+    pages: "4-5"
+    note: The Wolf River is one of the Mississippi tributaries that drain Shelby County
+license: CC-BY-SA-2.5
+credit: "Photo: Thegreenj, CC BY-SA 2.5"
+source:
+  url: "https://commons.wikimedia.org/wiki/File:Wolfriver.jpg"
+  author: Thegreenj
+  publisher: Wikimedia Commons
+  date: "2007-03-03"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/2.5/
+  license_check: >-
+    Commons file page marks it as the uploader's own work ({{own}}) and licenses it
+    {{Self|GFDL|cc-by-sa-3.0-migrated|cc-by-sa-2.5}}; used under CC BY-SA 2.5.
+changes: Resized to 1280 px wide.
+review: {status: draft}
