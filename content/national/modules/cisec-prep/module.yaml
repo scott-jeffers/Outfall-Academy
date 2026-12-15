@@ -1,25 +1,41 @@
 id: cisec-prep
-title: 'Certified Inspector of Sediment and Erosion Control (CISEC): exam prep'
-summary: 'Preparation for Certified Inspector of Sediment and Erosion Control (CISEC), issued by International
-  Erosion Control Association (IECA). Placeholder: the exam outline, study plan and practice questions
-  are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- cisec
+title: "CISEC: exam prep for the Certified Inspector of Sediment and Erosion Control"
+summary: >
+  Preparation for the CISEC, administered by Ecopliant Environmental with registration through
+  IECA: the full and In-Training paths, fees and exam format; EPA rules for inspectors; erosion and
+  sediment basics; reading a SWPPP and its site map; inspecting sediment controls, erosion controls
+  and pollution prevention; and reports and corrective actions. A good first credential for field
+  crews.
+audiences: [field_crew, inspector, contractor]
+prerequisites: [construction-site-stormwater-inspection]
+prepares_for: [cisec]
 objectives:
-- Explain who issues Certified Inspector of Sediment and Erosion Control (CISEC), who needs it and how
-  to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+  - Explain who administers the CISEC, the full and In-Training paths, and what each costs.
+  - Explain when a construction site needs permit coverage and who counts as a qualified inspector under EPA's CGP.
+  - Tell erosion from sedimentation, name the five kinds of erosion and the factors that drive them.
+  - Read a SWPPP and site map and compare them with conditions on the ground.
+  - Inspect perimeter controls, check dams, inlet protection, exits, stockpiles, traps and basins against their maintenance triggers.
+  - Inspect stabilization and pollution prevention, and decide between routine maintenance and corrective action.
 lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - about-the-credential
+  - exam-content-outline
+  - epa-rules-for-inspectors
+  - erosion-and-sediment-basics
+  - reading-the-swppp-and-plans
+  - inspecting-sediment-controls
+  - erosion-controls-and-pollution-prevention
+  - reports-and-corrective-actions
+  - study-plan-and-practice
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: >
+    Written 2026-12-15 from the IECA eHub CISEC pages (USA portal, training package, full exam,
+    IT Part 1, IT Part 2 and re-activation), 33 U.S.C. 1342(p), 40 CFR 122.26, the EPA 2022 CGP,
+    EPA's SWPPP guide and construction BMP fact sheets, and Stormwater Atlas data (CC BY 4.0).
+    Ecopliant publishes section names and training topics but no weighted blueprint and no
+    renewal schedule. Ecopliant and IECA material is paraphrased, never copied. A reviewer
+    holding CISEC should check it against the current training modules.
