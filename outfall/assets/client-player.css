@@ -27,7 +27,7 @@ a { color: var(--water-ink); text-underline-offset: 3px; text-decoration-thickne
 #app > header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(var(--earth-dark), var(--earth-dark)) top / 100% 5px no-repeat, var(--accent); }
 #app > header > * { max-width: 72rem; }
 .program { color: var(--earth); font-size: .82rem; font-weight: 800; letter-spacing: .08em; }
-#app > header h1 { font: 800 clamp(1.6rem, 3.2vw, 2.4rem)/1.1 var(--display); margin: .4rem 0 .5rem; letter-spacing: -.01em; }
+#app > header h1 { font: 800 clamp(26px, 1.1vw + 18px, 34px)/1.1 var(--display); margin: .4rem 0 .5rem; letter-spacing: -.01em; }
 .summary { color: #D7ECFF; font-size: 1.05rem; }
 .banner { background: var(--sun-wash); color: var(--ink); border-left: 0; border-radius: 12px; display: inline-block; font-weight: 600; }
 .objectives { background: #1D3A63; border-radius: 16px; padding: .7rem 1rem; color: #FFFFFF; }
@@ -45,8 +45,8 @@ nav li.done a::before { content: "✓"; background: var(--ok); border-color: var
 nav a:hover { background: var(--sky-wash); }
 nav a[aria-current] { background: var(--earth-wash); color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
 main { background: #FFFFFF; border: 2px solid var(--line); border-radius: 24px; padding: clamp(1.2rem, 3vw, 2.2rem); }
-.lesson h2, .quiz h2 { font: 800 clamp(1.4rem, 2.4vw, 1.8rem)/1.15 var(--display); }
-.body h3 { font: 700 1.1rem var(--display); }
+.lesson h2, .quiz h2 { font: 800 clamp(20px, 0.5vw + 17px, 24px)/1.15 var(--display); }
+.body h3 { font: 700 18px var(--display); }
 .body th { background: var(--earth-wash); }
 .body blockquote { position: relative; border: 2px solid var(--sun); border-left: 2px solid var(--sun); background: var(--sun-wash); border-radius: 18px; padding: .8rem 1rem .8rem 4rem; }
 .body blockquote p:last-child { margin-bottom: 0; }
