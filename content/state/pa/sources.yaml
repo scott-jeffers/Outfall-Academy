@@ -1,34 +1,59 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Pennsylvania layer. Page numbers are each document's printed page numbers.
 sources:
 - id: pa-construction-permit
-  title: PAG-02 General Permit and Chapter 102
-  publisher: State of Pennsylvania
+  title: "PAG-02 General NPDES Permit for Discharges of Stormwater Associated with Construction Activities (3800-PM-BCW0405d, sample permit, Rev. 1/2026)"
+  short: PA PAG-02 (2024)
+  publisher: Pennsylvania Department of Environmental Protection (DEP)
+  effective: 2024-12-08
+  expires: 2029-12-07
   kind: permit
-  url: https://www.pa.gov/agencies/dep/programs-and-services/water/clean-water/stormwater-management/construction-stormwater/eands-resources.html
+  url: "https://greenport.pa.gov/elibrary/PDFProvider.ashx?action=PDFStream&docID=1561464&chksum=&revision=1&docName=04+-+PAG-02+SAMPLE+PERMIT&nativeExt=pdf&PromptToSave=False&Size=425640&ViewerMode=2&overlay=0"
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Printed page number = PDF page minus 1. Part A holds effluent limits and inspection, reporting rules; Part C holds special conditions.
+- id: pa-pag02-document-summary
+  title: "2024/2025 Chapter 102 Document Use Requirements"
+  short: DEP Chapter 102 document summary
+  publisher: Pennsylvania Department of Environmental Protection (DEP)
+  kind: guidance
+  url: https://crawler.dep.state.pa.us/Water/BPNPSM/StormwaterManagement/ConstructionStormwater/PAG-02_Document_Summary.pdf
+  retrieved: '2026-12-15'
 - id: pa-construction-site-inspectors-rule
-  title: DEP Alternative Qualifications List (revised April 15, 2026)
-  publisher: State of Pennsylvania
-  kind: web_page
+  title: "Other Qualifications for Conducting Visual Site Inspections on Project Sites with Chapter 102 NPDES Permits (Alternative Qualifications List)"
+  short: DEP Alternative Qualifications List
+  publisher: Pennsylvania Department of Environmental Protection (DEP)
+  edition: "Revised 2026-04-15"
+  kind: guidance
   url: https://files.dep.state.pa.us/water/BPNPSM/StormwaterManagement/ConstructionStormwater/Alternative_Qualifications_List.pdf
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: pa-post-construction-rule
-  title: 25 Pa. Code 102.8
-  publisher: State of Pennsylvania
+  title: "25 Pa. Code § 102.8. PCSM requirements"
+  short: 25 Pa. Code § 102.8
+  publisher: Commonwealth of Pennsylvania (via Cornell LII)
   kind: regulation
   url: https://www.law.cornell.edu/regulations/pennsylvania/25-Pa-Code-SS-102-8
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: pa-qvsi-program
-  title: 'Qualified Visual Site Inspector Training: program page'
-  short: Qualified Visual Site Inspector Training
-  publisher: Pennsylvania DEP Clean Water Academy
-  kind: course
-  url: https://files.dep.state.pa.us/water/BPNPSM/StormwaterManagement/ConstructionStormwater/Alternative_Qualifications_List.pdf
+- id: pa-stabilization-rule
+  title: "25 Pa. Code § 102.22. Site stabilization"
+  short: 25 Pa. Code § 102.22
+  publisher: Commonwealth of Pennsylvania (via Cornell LII)
+  kind: regulation
+  url: https://www.law.cornell.edu/regulations/pennsylvania/25-Pa-Code-SS-102-22
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: pa-qvsi-program
+  title: "Clean Water training (Pennsylvania Clean Water Academy)"
+  short: DEP Clean Water Academy
+  publisher: Pennsylvania Department of Environmental Protection (DEP)
+  kind: web_page
+  url: https://www.pa.gov/agencies/dep/programs-and-services/water/clean-water/training
+  retrieved: '2026-12-15'
+  notes: DEP's digital training library; some training is open to the public. Course list, cost and format of the QVSI program were not readable on 2026-12-15.
+- id: pa-ms4-faq
+  title: "MS4 NPDES Permits Frequently Asked Questions, Version 1.9"
+  short: DEP MS4 FAQ (2026)
+  publisher: Pennsylvania Department of Environmental Protection (DEP)
+  edition: "Revised 2026-04-15"
+  kind: guidance
+  url: https://files.dep.state.pa.us/water/BPNPSM/StormwaterManagement/MunicipalStormwater/MS4_FAQ.pdf
+  retrieved: '2026-12-15'
+  notes: Explains the 2018 PAG-13 (effective 2018-03-16), its 2024 extension, and reporting.
