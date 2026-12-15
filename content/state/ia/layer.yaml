@@ -1,0 +1,7 @@
+id: state/ia
+name: Iowa
+kind: state
+description: Iowa permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

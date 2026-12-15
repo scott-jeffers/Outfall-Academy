@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: mi-construction-permit
+  title: Part 31 Permit-by-Rule (with Part 91 SESC permit)
+  publisher: State of Michigan
+  kind: regulation
+  url: https://www.michigan.gov/egle/about/organization/water-resources/stormwater/construction/operator-certification
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: mi-post-construction-rule
+  title: Mich. Admin. Code R. 323.2161a
+  publisher: State of Michigan
+  kind: regulation
+  url: https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-323-2161a
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: mi-cswo-program
+  title: 'Construction Storm Water Operator Certification: program page'
+  short: Construction Storm Water Operator Certification
+  publisher: Michigan EGLE
+  kind: course
+  url: https://www.michigan.gov/egle/about/organization/water-resources/stormwater/construction/operator-certification
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

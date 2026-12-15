@@ -23,7 +23,7 @@
       "required": ["status"],
       "additionalProperties": false,
       "properties": {
-        "status": {"enum": ["draft", "in_review", "approved", "retired"]},
+        "status": {"enum": ["stub", "draft", "in_review", "approved", "retired"], "description": "stub = generated placeholder, not written yet; it cannot be used in a client program"},
         "reviewed_by": {"type": ["string", "null"]},
         "last_reviewed": {"type": ["string", "null"], "format": "date"},
         "notes": {"type": ["string", "null"]}

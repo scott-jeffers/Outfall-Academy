@@ -1,0 +1,27 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: il-construction-permit
+  title: ILR10 General NPDES Permit for Construction Site Activities (September 13, 2023 – August 31,
+    2028)
+  publisher: State of Illinois
+  kind: permit
+  url: https://epa.illinois.gov/topics/forms/water-permits/storm-water/general-permits.html
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: il-construction-site-inspectors-rule
+  title: ILR10 (2023), Part IV(D)(4)
+  publisher: State of Illinois
+  kind: permit
+  url: https://epa.illinois.gov/content/dam/soi/en/web/epa/topics/forms/water-permits/storm-water/documents/General-Npdes-Permit-ilr10-Construction.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: il-post-construction-rule
+  title: ILR40 small MS4 general permit (2016; copy hosted by Mt. Zion)
+  publisher: State of Illinois
+  kind: permit
+  url: https://mtzion.com/documents/70/NPDES_Permit_ILR40_2016-2021.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

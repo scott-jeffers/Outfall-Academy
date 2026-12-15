@@ -1,0 +1,7 @@
+id: state/ca
+name: California
+kind: state
+description: California permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

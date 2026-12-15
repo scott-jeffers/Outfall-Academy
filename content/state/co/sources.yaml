@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: co-construction-permit
+  title: COR400000 General Permit (effective April 1, 2024)
+  publisher: State of Colorado
+  kind: permit
+  url: https://cdphe.colorado.gov/cor400000-stormwater-discharge
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: co-construction-site-inspectors-rule
+  title: COR400000 (2024), definition 28
+  publisher: State of Colorado
+  kind: web_page
+  url: https://oitco.hylandcloud.com/CDPHERMPublicAccess/api/Document/AQfwokluDriUFw9rLI8HeKnA3FOQD9oxLj2WtUV%C3%896urJ3JjLHBBWZPGaal9FHPt1L9vF9iX3AMKBHphEdDOVvyQ%3D/
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: co-post-construction-inspectors-rule
+  title: CDPS MS4 general permit COR090000 (copy hosted by the City of Pueblo)
+  publisher: State of Colorado
+  kind: permit
+  url: https://www.pueblo.us/DocumentCenter/View/34906
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

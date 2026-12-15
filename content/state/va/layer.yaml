@@ -1,0 +1,7 @@
+id: state/va
+name: Virginia
+kind: state
+description: Virginia permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

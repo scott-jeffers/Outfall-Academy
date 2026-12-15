@@ -1,0 +1,22 @@
+id: or-stormwater-credentials
+title: Oregon stormwater credentials
+summary: 'Who must hold a stormwater credential or training in Oregon, for which roles, and how to get
+  it. Placeholder: lessons are still to be written.'
+audiences:
+- municipal_staff
+- inspector
+- contractor
+- field_crew
+objectives:
+- Name who must hold a stormwater credential or training in Oregon, and for which roles.
+- Identify the credentials Oregon accepts and where to get them.
+lessons:
+- who-needs-a-credential
+- construction-site-inspectors
+- post-construction-inspectors
+version: 0.0.0
+review:
+  status: stub
+  reviewed_by: null
+  last_reviewed: null
+  notes: Placeholder generated from Stormwater Atlas data; not written yet.

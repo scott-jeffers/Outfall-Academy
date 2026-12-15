@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: dc-construction-permit
+  title: EPA 2022 Construction General Permit (as modified)
+  publisher: District of Columbia
+  kind: permit
+  url: https://www.epa.gov/system/files/documents/2025-04/2022-cgp-permit-as-modified.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: dc-post-construction-inspectors-rule
+  title: DOEE, Stormwater Management Facility Self-Inspection and Self-Reporting Guidance Manual
+  publisher: District of Columbia
+  kind: web_page
+  url: https://doee.dc.gov/sites/default/files/dc/sites/ddoe/service_content/attachments/Stormwater%20Management%20Facility%20Self-Inspection%20and%20Self-Reporting%20Guidance%20Manual.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: hi-construction-permit
+  title: HAR 11-55 Appendix C (January 29, 2024)
+  publisher: State of Hawaii
+  kind: regulation
+  url: https://health.hawaii.gov/cwb/files/2024/01/11-55-Appendix-C-January-29-2024.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: hi-post-construction-rule
+  title: HAR 11-55 Appendix K (July 2026 proposed amendments, current text shown)
+  publisher: State of Hawaii
+  kind: regulation
+  url: https://health.hawaii.gov/cwb/files/2026/07/20260720-Public-Notice-Appendix-K-and-Fact-Sheet.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

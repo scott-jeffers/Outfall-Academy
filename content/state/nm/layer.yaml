@@ -1,0 +1,7 @@
+id: state/nm
+name: New Mexico
+kind: state
+description: New Mexico permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

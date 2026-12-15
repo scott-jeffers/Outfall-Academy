@@ -1,0 +1,7 @@
+id: state/ma
+name: Massachusetts
+kind: state
+description: Massachusetts permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

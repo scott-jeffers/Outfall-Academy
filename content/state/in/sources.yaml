@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: in-construction-permit
+  title: Construction Stormwater General Permit INRA00000 (draft, public notice October 26, 2026)
+  publisher: State of Indiana
+  kind: permit
+  url: https://www.in.gov/idem/stormwater/construction-land-disturbance-permitting
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: in-construction-site-inspectors-rule
+  title: Draft INRA00000, Appendix C
+  publisher: State of Indiana
+  kind: permit
+  url: https://www.in.gov/idem/files/notice_20261125_npdes_inra00000.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: in-post-construction-rule
+  title: IDEM MS4 general permit (effective December 18, 2021)
+  publisher: State of Indiana
+  kind: permit
+  url: https://in.gov/idem/stormwater/files/final_gen_permit_ms4.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

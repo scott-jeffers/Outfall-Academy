@@ -1,0 +1,8 @@
+id: national
+name: National credential prep
+kind: national
+description: Exam preparation for national stormwater credentials (CESSWI, CPESC, CPSWQ, CISEC, NGICP,
+  the EPA CGP inspector course and others). Generated as placeholders from Stormwater Atlas data; each
+  module is filled in as its exam outline is confirmed.
+requires:
+- core

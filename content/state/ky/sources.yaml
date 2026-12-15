@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ky-construction-permit
+  title: KPDES General Permit KYR10
+  publisher: State of Kentucky
+  kind: permit
+  url: https://eec.ky.gov/Environmental-Protection/Water/PermitCert/KPDES/Documents/KYR10Permit.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ky-post-construction-inspectors-rule
+  title: KPDES small MS4 general permit KYG20 (copy hosted by Western Kentucky University)
+  publisher: State of Kentucky
+  kind: permit
+  url: https://www-prod01.wku.edu/ehs/ms4kyg20.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ky-kepsc-program
+  title: 'Kentucky Erosion Prevention and Sediment Control (KEPSC): program page'
+  short: Kentucky Erosion Prevention and Sediment Control (KEPSC)
+  publisher: Kentucky Transportation Center (UK)
+  kind: course
+  url: https://kyt2.uky.edu/training/ky-erosion-prevention-sediment-control-kepsc
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

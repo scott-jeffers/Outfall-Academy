@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: nd-construction-permit
+  title: NDPDES Construction General Permit NDR11 (April 1, 2025)
+  publisher: State of North Dakota
+  kind: permit
+  url: https://deq.nd.gov/WQ/2_NDPDES_Permits/8_Stormwater/StW.aspx
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: nd-construction-site-inspectors-rule
+  title: NDR11 (2025)
+  publisher: State of North Dakota
+  kind: web_page
+  url: https://deq.nd.gov/publications/wq/2_NDPDES/Stormwater/Construction/NDR11per20250401F.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: nd-post-construction-rule
+  title: NDR04 (effective April 1, 2026)
+  publisher: State of North Dakota
+  kind: permit
+  url: https://deq.nd.gov/publications/wq/2_NDPDES/Stormwater/MS4/NDR04per20260401F.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

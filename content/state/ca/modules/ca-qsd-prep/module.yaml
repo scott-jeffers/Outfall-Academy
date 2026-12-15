@@ -1,0 +1,23 @@
+id: ca-qsd-prep
+title: 'Qualified SWPPP Developer (QSD): exam prep'
+summary: 'Preparation for Qualified SWPPP Developer (QSD), issued by CASQA Trainers of Record. Placeholder:
+  the exam outline, study plan and practice questions are still to be written.'
+audiences:
+- inspector
+- contractor
+prepares_for:
+- ca-qsd
+objectives:
+- Explain who issues Qualified SWPPP Developer (QSD), who needs it and how to qualify.
+- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+lessons:
+- about-the-credential
+- exam-content-outline
+- study-plan-and-practice
+version: 0.0.0
+review:
+  status: stub
+  reviewed_by: null
+  last_reviewed: null
+  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
+    is issued by its own program.

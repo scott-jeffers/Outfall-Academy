@@ -1,0 +1,7 @@
+id: state/mo
+name: Missouri
+kind: state
+description: Missouri permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

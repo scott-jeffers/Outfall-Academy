@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: nh-construction-permit
+  title: EPA 2022 Construction General Permit (as modified)
+  publisher: State of New Hampshire
+  kind: permit
+  url: https://www.epa.gov/system/files/documents/2025-04/2022-cgp-permit-as-modified.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: nh-post-construction-rule
+  title: Env-Wq 1500
+  publisher: State of New Hampshire
+  kind: web_page
+  url: https://gencourt.state.nh.us/rules/state_agencies/env-wq1500.html
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

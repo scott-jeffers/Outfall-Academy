@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ar-construction-permit
+  title: ARR150000 Construction Stormwater General Permit (effective November 1, 2026)
+  publisher: State of Arkansas
+  kind: permit
+  url: https://www.adeq.state.ar.us/water/permits/npdes/stormwater/pdfs/construction/arr150000-final-permit_2026-11-01.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ar-post-construction-rule
+  title: ARR040000 (2023)
+  publisher: State of Arkansas
+  kind: permit
+  url: https://www.adeq.state.ar.us/water/permits/npdes/stormwater/pdfs/ms4/arr040000-final-permit-20230915.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

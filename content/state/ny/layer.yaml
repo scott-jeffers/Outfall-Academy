@@ -1,0 +1,7 @@
+id: state/ny
+name: New York
+kind: state
+description: New York permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

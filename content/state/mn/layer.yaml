@@ -1,0 +1,7 @@
+id: state/mn
+name: Minnesota
+kind: state
+description: Minnesota permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

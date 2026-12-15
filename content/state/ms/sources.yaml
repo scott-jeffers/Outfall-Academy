@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ms-construction-permit
+  title: Large Construction General Permit MSR10
+  publisher: State of Mississippi
+  kind: permit
+  url: https://www.mdeq.ms.gov/construction-stormwater/
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ms-construction-site-inspectors-rule
+  title: MSR10, ACT6 (copy hosted by MDOT)
+  publisher: State of Mississippi
+  kind: permit
+  url: https://mdot.ms.gov/documents/Environmental/Permits/Stormwater/Large%20Construction%20General%20Permit%20(MRS10).pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ms-post-construction-rule
+  title: Mississippi MS4 general permit, 2026 draft
+  publisher: State of Mississippi
+  kind: permit
+  url: https://www.mdeq.ms.gov/wp-content/uploads/2026/04/2026-MS4-Draft-General-Permit-for-Public-Notice.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

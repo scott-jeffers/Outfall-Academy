@@ -1,0 +1,7 @@
+id: state/id
+name: Idaho
+kind: state
+description: Idaho permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

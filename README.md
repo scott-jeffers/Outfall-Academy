@@ -4,8 +4,9 @@ Custom stormwater training for municipal stormwater programs: certification prep
 each client's own permit, ordinances and design manual, built from content we own and can trace
 line by line to its source.
 
-**Status:** first build. All content is marked `draft` until a subject-matter reviewer approves
-it. The Shelby County program is an example drafted from public documents, ahead of a client
+**Status:** first build. All written content is marked `draft` until a subject-matter reviewer
+approves it. The certification program (every state, every national credential) is scaffolded as
+placeholders (`stub`) to be written; see [docs/certification-program.md](docs/certification-program.md). The Shelby County program is an example drafted from public documents, ahead of a client
 interview.
 
 ## How it works
@@ -13,9 +14,12 @@ interview.
 ```
 content/                     every lesson is Markdown with front matter; every lesson cites its source
   core/                      federal framework and field practice, plus EPA SWMM5 / OpenSWMM
+  national/                  exam prep for national credentials (CESSWI, CPESC, ...): placeholders
   state/tn/                  Tennessee permits and credentials
+  state/<xx>/                every other state and DC: credential rules and prep, placeholders
   region/memphis-shelby/     the Memphis/Shelby County Stormwater Management Manual ("the Shelby manual")
   municipality/shelby-county-tn/
+catalog/credentials/         one record per credential: issuer, exam, renewal, prep modules
 clients/<id>/
   intake.yaml                what the client told us in the interview
   manifest.yaml              which layers, which modules per role, branding, delivery
@@ -52,6 +56,8 @@ outfall build clients/shelby-county-tn    # writes dist/shelby-county-tn/
 outfall impact shelby-manual-3e --section 4.8   # what to update when a source changes
 outfall credentials TN                    # a state's credential rules (Stormwater Atlas data)
 outfall new-client city-of-example-tn     # start a new client from the intake template
+outfall stubs                             # placeholder modules still to be written
+outfall scaffold-credentials --dry-run    # what a Stormwater Atlas refresh would add
 pytest
 ```
 
@@ -61,6 +67,8 @@ Open `dist/shelby-county-tn/site/index.html` in a browser to see the courses.
 
 - [Architecture](docs/architecture.md): the layer model, tracks, outputs and why the LMS is swappable
 - [Authoring guide](docs/authoring-guide.md): writing modules, lessons, quizzes, sources and overlays
+- [Certification program](docs/certification-program.md): the credential catalog, national and
+  state prep modules, and how to turn a placeholder into a course
 - [Client intake](docs/intake-process.md): from interview to manifest to sign-off
 - [Moodle deployment](docs/deployment/moodle.md): hosting, multi-tenancy, import, certificates, reporting
 - [SCORM and cmi5](docs/deployment/scorm-cmi5.md): delivering into a client's own LMS

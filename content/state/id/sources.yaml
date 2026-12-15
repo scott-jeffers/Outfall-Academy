@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: id-construction-permit
+  title: IPDES Construction General Permit IDR100000 (February 10, 2022 – February 9, 2027)
+  publisher: State of Idaho
+  kind: regulation
+  url: https://www2.deq.idaho.gov/admin/LEIA/index.html?view=folder&id=2997
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: id-construction-site-inspectors-rule
+  title: IDR100000, Section 6.3
+  publisher: State of Idaho
+  kind: regulation
+  url: https://www2.deq.idaho.gov/admin/LEIA/api/document/download/16509
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: id-post-construction-inspectors-rule
+  title: Pocatello Urbanized Area MS4 permit IDS028053 (EPA, effective October 1, 2019; Idaho DEQ records)
+  publisher: State of Idaho
+  kind: regulation
+  url: https://www2.deq.idaho.gov/admin/LEIA/api/document/download/16056
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.

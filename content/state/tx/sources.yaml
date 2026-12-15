@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: tx-construction-permit
+  title: TPDES Construction General Permit TXR150000 (2023)
+  publisher: State of Texas
+  kind: permit
+  url: https://www.tceq.texas.gov/permitting/stormwater/ms4/construction
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: tx-construction-site-inspectors-rule
+  title: TXR150000 (2023), Part III.F.7 (copy hosted by UT Austin)
+  publisher: State of Texas
+  kind: web_page
+  url: https://ehs.utexas.edu/sites/default/files/CGP_2023.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

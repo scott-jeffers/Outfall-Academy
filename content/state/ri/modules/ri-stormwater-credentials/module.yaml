@@ -1,0 +1,23 @@
+id: ri-stormwater-credentials
+title: Rhode Island stormwater credentials
+summary: 'Who must hold a stormwater credential or training in Rhode Island, for which roles, and how
+  to get it. Placeholder: lessons are still to be written.'
+audiences:
+- municipal_staff
+- contractor
+- engineer
+- inspector
+- field_crew
+objectives:
+- Name who must hold a stormwater credential or training in Rhode Island, and for which roles.
+- Identify the credentials Rhode Island accepts and where to get them.
+lessons:
+- who-needs-a-credential
+- swppp-preparers
+- post-construction-inspectors
+version: 0.0.0
+review:
+  status: stub
+  reviewed_by: null
+  last_reviewed: null
+  notes: Placeholder generated from Stormwater Atlas data; not written yet.

@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: nm-construction-permit
+  title: EPA 2022 Construction General Permit (as modified)
+  publisher: State of New Mexico
+  kind: permit
+  url: https://www.epa.gov/system/files/documents/2025-04/2022-cgp-permit-as-modified.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: nm-post-construction-rule
+  title: NMR04B000 statewide MS4 general permit (EPA Region 6, 2026)
+  publisher: State of New Mexico
+  kind: permit
+  url: https://www.epa.gov/system/files/documents/2026-03/new-mexico-statewide-ms4-permit-2-24-26_0.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

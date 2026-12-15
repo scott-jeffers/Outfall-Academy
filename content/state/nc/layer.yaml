@@ -1,0 +1,7 @@
+id: state/nc
+name: North Carolina
+kind: state
+description: North Carolina permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

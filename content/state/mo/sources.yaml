@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: mo-construction-permit
+  title: Construction or Land Disturbance Master General Permit MORA00000
+  publisher: State of Missouri
+  kind: permit
+  url: https://dnr.mo.gov/water/construction-or-land-disturbance-master-general-stormwater-permit-mora00000
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: mo-construction-site-inspectors-rule
+  title: Issued Missouri land disturbance permit RA29579
+  publisher: State of Missouri
+  kind: permit
+  url: https://dnrservices.mo.gov/env/wpp/permits/issued/docs/RA29579.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: mo-post-construction-rule
+  title: Missouri small MS4 general permit MOR04C (copy hosted by Wentzville)
+  publisher: State of Missouri
+  kind: permit
+  url: https://www.wentzvillemo.gov/wp-content/uploads/2024/01/MOR04C_2026-2031.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

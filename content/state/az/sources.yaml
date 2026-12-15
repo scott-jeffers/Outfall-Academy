@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: az-construction-permit
+  title: AZPDES Construction General Permit (2025)
+  publisher: State of Arizona
+  kind: permit
+  url: https://www.azdeq.gov/CGP
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: az-construction-site-inspectors-rule
+  title: 2025 CGP fact sheet (copy hosted by Mohave County)
+  publisher: State of Arizona
+  kind: permit
+  url: https://stormwater.mohave.gov/pdf/2026/2025cgp_fs.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: az-post-construction-rule
+  title: AZPDES small MS4 general permit, 2026 draft
+  publisher: State of Arizona
+  kind: permit
+  url: https://static.azdeq.gov/pn/azpdes_ms4gp_dp.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

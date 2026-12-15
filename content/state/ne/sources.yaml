@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ne-construction-permit
+  title: Construction Stormwater General Permit NER210000
+  publisher: State of Nebraska
+  kind: permit
+  url: https://dee.nebraska.gov/node/1195
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ne-construction-site-inspectors-rule
+  title: NER210000, definitions
+  publisher: State of Nebraska
+  kind: permit
+  url: https://dee.nebraska.gov/sites/default/files/publications/NER210000%20CSW%20General%20Permit%20-%20Revised.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ne-post-construction-rule
+  title: NDEE list of MS4s in Nebraska
+  publisher: State of Nebraska
+  kind: web_page
+  url: https://dee.nebraska.gov/sites/default/files/publications/Appendix%20F%20-%20MS4s%20in%20the%20State%20of%20Nebraska.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

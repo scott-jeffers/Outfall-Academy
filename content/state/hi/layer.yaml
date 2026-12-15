@@ -1,0 +1,7 @@
+id: state/hi
+name: Hawaii
+kind: state
+description: Hawaii permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

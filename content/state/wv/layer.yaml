@@ -1,0 +1,7 @@
+id: state/wv
+name: West Virginia
+kind: state
+description: West Virginia permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

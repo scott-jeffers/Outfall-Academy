@@ -1,0 +1,7 @@
+id: state/co
+name: Colorado
+kind: state
+description: Colorado permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

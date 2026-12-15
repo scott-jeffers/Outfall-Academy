@@ -1,0 +1,7 @@
+id: state/il
+name: Illinois
+kind: state
+description: Illinois permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

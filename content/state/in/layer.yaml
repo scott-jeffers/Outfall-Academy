@@ -1,0 +1,7 @@
+id: state/in
+name: Indiana
+kind: state
+description: Indiana permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

@@ -1,0 +1,42 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: fl-construction-permit
+  title: NPDES Construction Generic Permit, Rule 62-621.300(4)(a)
+  publisher: State of Florida
+  kind: regulation
+  url: https://floridadep.gov/water/stormwater/content/construction-activity
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: fl-construction-site-inspectors-rule
+  title: Construction Generic Permit (2015), definition 8.21
+  publisher: State of Florida
+  kind: permit
+  url: https://FLORIDADEP.GOV/sites/default/files/Construction_Generic_Permit_0.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: fl-post-construction-inspectors-rule
+  title: Florida DEP, Stormwater Rule Update (May 2024), Section 12
+  publisher: State of Florida
+  kind: regulation
+  url: https://floridadep.gov/sites/default/files/Stormwater%20Rule%20Update%20052824%20-%20FINAL_0.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: fl-fsesci-program
+  title: 'Florida Stormwater, Erosion, and Sedimentation Control Inspector (FSESCI): program page'
+  short: Florida Stormwater, Erosion, and Sedimentation Control Inspector (FSESCI)
+  publisher: Florida DEP
+  kind: course
+  url: https://floridadep.gov/DEAR/Florida-Stormwater-Erosion
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: fl-squint-program
+  title: 'Stormwater Qualified Inspector Training (SQuInT): program page'
+  short: Stormwater Qualified Inspector Training (SQuInT)
+  publisher: University of Florida IFAS
+  kind: course
+  url: https://blogs.ifas.ufl.edu/clue/?p=1927
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

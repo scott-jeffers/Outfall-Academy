@@ -321,6 +321,11 @@ def resolve_program(lib: Library, manifest_path: Path) -> Program:
                     raise ContentError(
                         f"{rel(manifest_path)}: track '{track['id']}' lists '{mid}' before its prerequisite '{pre}'"
                     )
+            if available[mid].meta.get("review", {}).get("status") == "stub":
+                raise ContentError(
+                    f"{rel(manifest_path)}: track '{track['id']}' uses module '{mid}', which is a placeholder "
+                    "(review.status: stub); write it before adding it to a client program"
+                )
             if mid not in wanted:
                 wanted.append(mid)
 

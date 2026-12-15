@@ -1,0 +1,23 @@
+id: de-ccr-prep
+title: 'Certified Construction Reviewer (CCR): exam prep'
+summary: 'Preparation for Certified Construction Reviewer (CCR), issued by Delaware DNREC. Placeholder:
+  the exam outline, study plan and practice questions are still to be written.'
+audiences:
+- inspector
+- contractor
+prepares_for:
+- de-ccr
+objectives:
+- Explain who issues Certified Construction Reviewer (CCR), who needs it and how to qualify.
+- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+lessons:
+- about-the-credential
+- exam-content-outline
+- study-plan-and-practice
+version: 0.0.0
+review:
+  status: stub
+  reviewed_by: null
+  last_reviewed: null
+  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
+    is issued by its own program.

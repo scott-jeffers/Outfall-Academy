@@ -1,0 +1,24 @@
+id: cpesc-prep
+title: 'Certified Professional in Erosion and Sediment Control (CPESC): exam prep'
+summary: 'Preparation for Certified Professional in Erosion and Sediment Control (CPESC), issued by EnviroCert
+  International. Placeholder: the exam outline, study plan and practice questions are still to be written.'
+audiences:
+- inspector
+- contractor
+prepares_for:
+- cpesc
+objectives:
+- Explain who issues Certified Professional in Erosion and Sediment Control (CPESC), who needs it and
+  how to qualify.
+- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+lessons:
+- about-the-credential
+- exam-content-outline
+- study-plan-and-practice
+version: 0.0.0
+review:
+  status: stub
+  reviewed_by: null
+  last_reviewed: null
+  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
+    is issued by its own program.

@@ -1,0 +1,7 @@
+id: state/wi
+name: Wisconsin
+kind: state
+description: Wisconsin permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

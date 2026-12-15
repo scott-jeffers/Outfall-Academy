@@ -1,0 +1,7 @@
+id: state/nv
+name: Nevada
+kind: state
+description: Nevada permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

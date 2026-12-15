@@ -1,0 +1,7 @@
+id: state/sc
+name: South Carolina
+kind: state
+description: South Carolina permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

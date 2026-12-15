@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: or-construction-permit
+  title: NPDES 1200-C / 1200-CN Construction Stormwater General Permits
+  publisher: State of Oregon
+  kind: permit
+  url: https://www.oregon.gov/deq/wq/wqpermits/pages/stormwater-construction.aspx
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: or-construction-site-inspectors-rule
+  title: 1200-CN draft (2026), Schedule B.1
+  publisher: State of Oregon
+  kind: permit
+  url: https://www.oregon.gov/deq/wq/Documents/1200CNPermit-PNDraft2026.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: or-post-construction-inspectors-rule
+  title: Oregon Phase II MS4 general permit (effective March 1, 2019, as modified)
+  publisher: State of Oregon
+  kind: permit
+  url: https://www.oregon.gov/deq/wq/Documents/ms4P2PermitMod.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
