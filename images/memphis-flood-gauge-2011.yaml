@@ -11,7 +11,7 @@ caption: >-
   under 47 1/2 feet on May 14, 2011, a few days after the crest. River floods like this back water up
   Shelby County's tributaries.
 topics: [runoff-basics]
-modules: [shelby-manual-orientation, shelby-county-program-orientation]
+modules: [shelby-manual-orientation]
 cites:
   - id: shelby-manual-3e
     section: "1.5.2"

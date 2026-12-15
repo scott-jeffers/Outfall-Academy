@@ -10,7 +10,7 @@ caption: >-
   Under the Shelby manual, owners keep stormwater control measures working through an Inspection and
   Maintenance Agreement, with yearly inspection reports to the City or County.
 topics: [post-construction]
-modules: [shelby-manual-scm-and-environmental, shelby-county-program-orientation]
+modules: [shelby-manual-scm-and-environmental]
 cites:
   - id: shelby-manual-3e
     section: "3.9.1"

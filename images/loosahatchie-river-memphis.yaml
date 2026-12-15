@@ -9,7 +9,7 @@ caption: >-
   The Loosahatchie River in Memphis, looking east from Singleton Parkway (2010). The Shelby manual notes the
   Loosahatchie is channelized and arrives in Shelby County already heavy with suspended soil.
 topics: [runoff-basics]
-modules: [shelby-manual-orientation, shelby-county-program-orientation]
+modules: [shelby-manual-orientation]
 cites:
   - id: shelby-manual-3e
     section: "1.5.5.1, 1.5.5.2"

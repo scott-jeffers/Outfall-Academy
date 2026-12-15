@@ -10,7 +10,7 @@ caption: >-
   Shelby County's three landscapes, the backwater floods the Mississippi pushes up its tributaries, and the
   aquifer beneath it all, as described in the Shelby manual.
 topics: [runoff-basics]
-modules: [shelby-manual-orientation, shelby-county-program-orientation]
+modules: [shelby-manual-orientation]
 cites:
   - id: shelby-manual-3e
     section: "1.5"

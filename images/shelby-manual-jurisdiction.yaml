@@ -10,7 +10,7 @@ caption: >-
   The Memphis/Shelby County Stormwater Management Manual applies in the City of Memphis and unincorporated
   Shelby County only. The county's six other cities and towns follow their own rules.
 topics: [ms4-program]
-modules: [shelby-manual-orientation, shelby-county-program-orientation]
+modules: [shelby-manual-orientation]
 cites:
   - id: shelby-manual-3e
     section: "2.2.8"
