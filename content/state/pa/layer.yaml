@@ -1,7 +1,8 @@
 id: state/pa
 name: Pennsylvania
 kind: state
-description: Pennsylvania permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  Pennsylvania permits and credentials: the PAG-02 construction general permit (2024) under
+  Chapter 102, the PAG-13 small MS4 permit, and the qualified visual site inspector rule that took
+  effect December 8, 2025 (DEP's Clean Water Academy program, CPESC, CESSWI or approved equivalent).
+requires: [core]

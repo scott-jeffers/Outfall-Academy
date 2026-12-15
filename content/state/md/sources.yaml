@@ -1,26 +1,30 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Maryland layer. Page numbers are each document's printed page numbers.
 sources:
 - id: md-construction-permit
-  title: Maryland Environment Article 4-104 and COMAR 26.17.01
-  publisher: State of Maryland
-  kind: regulation
-  url: https://mde.maryland.gov/programs/water/StormwaterManagementProgram/Pages/Responsible-Personnel-FAQ.aspx
+  title: "General Discharge Permit No. 20-CP (NPDES No. MDRC) for Stormwater Associated with Construction Activity, Modification A"
+  short: MD CGP (20-CP)
+  publisher: Maryland Department of the Environment (MDE)
+  effective: 2023-04-01
+  expires: 2028-03-31
+  kind: permit
+  url: https://mde.maryland.gov/programs/water/wwp/Documents/20CP-Final/20CP-Permit-ModA-Final.pdf
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Printed page numbers ("Page X of 43") match PDF pages.
 - id: md-post-construction-rule
-  title: COMAR 26.17.02.11
-  publisher: State of Maryland
-  kind: regulation
-  url: https://dsd.maryland.gov/regulations/Pages/26.17.02.11.aspx
+  title: "General Permit for Discharges from Small Municipal Separate Storm Sewer Systems, No. 13-IM-5500 (NPDES No. MDR055500)"
+  short: MD Phase II MS4 GP (2018)
+  publisher: Maryland Department of the Environment (MDE)
+  effective: 2018-10-31
+  kind: permit
+  url: "https://mde.maryland.gov/programs/water/StormwaterManagementProgram/Documents/NPDES%20PII%20FINAL/Muni%20PII%20permit%20final%20042018.pdf"
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Printed page number = PDF page minus 3. Cover lists expiration October 30, 2023; Part VII.G continues an expired general permit until a new one is issued. Check MDE for reissuance.
 - id: md-rpc-program
-  title: 'Responsible Personnel Certification (green card): program page'
-  short: Responsible Personnel Certification (green card)
-  publisher: Maryland Department of the Environment
-  kind: course
+  title: "Maryland Responsible Person Certification for Construction Site Soil Erosion and Sediment Control: Frequently Asked Questions"
+  short: MDE RPC FAQ
+  publisher: Maryland Department of the Environment (MDE)
+  kind: web_page
   url: https://mde.maryland.gov/programs/water/StormwaterManagementProgram/Pages/Responsible-Personnel-FAQ.aspx
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

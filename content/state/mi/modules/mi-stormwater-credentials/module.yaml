@@ -1,22 +1,17 @@
 id: mi-stormwater-credentials
-title: Michigan stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Michigan, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Michigan stormwater permits, credentials and deadlines
+summary: How Michigan covers construction stormwater by Permit-by-Rule tied to the Part 91 soil erosion permit, why every covered site needs a certified Construction Stormwater Operator, and what Michigan's MS4 rule asks.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Michigan, and for which roles.
-- Identify the credentials Michigan accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Explain how Permit-by-Rule works and how it links to the Part 91 soil erosion and sedimentation control permit.
+  - Name where Michigan's approach differs from EPA's 2022 CGP.
+  - Describe who must be a certified Construction Stormwater Operator and what the certification covers.
+  - Describe the MS4 rule's construction, post-construction and training elements, and Michigan's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-program-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

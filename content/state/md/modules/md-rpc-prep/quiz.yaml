@@ -1,0 +1,41 @@
+passing_score: 80
+questions:
+  - id: rpc-valid
+    type: single
+    prompt: How long is an RPC issued on or after January 1, 2012 valid?
+    choices: ["1 year", "3 years from issue, renewing automatically unless the standards change significantly", "5 years", "For life"]
+    answer: 1
+    explanation: MDE's FAQ says certifications are valid 3 years from issue and renew automatically unless the standards change significantly.
+    source: {id: md-rpc-program}
+  - id: rpc-how
+    type: single
+    prompt: How is the RPC course and exam offered?
+    choices: ["Classroom only", "Online only", "By mail", "At county offices only"]
+    answer: 1
+    explanation: The FAQ says the training and exam are offered exclusively online.
+    source: {id: md-rpc-program}
+  - id: rpc-how-many
+    type: single
+    prompt: How many certified people must be on an active grading permit site?
+    choices: ["Every worker", "At least one", "At least three", "None"]
+    answer: 1
+    explanation: At least one person with the certification must be on site while the job is active.
+    source: {id: md-rpc-program}
+  - id: rpc-yellow
+    type: single
+    prompt: What is Maryland's "yellow card"?
+    choices:
+      - "The new name for the RPC"
+      - "A separate third-party certification required only on SHA and MDOT projects"
+      - "A warning notice from an inspector"
+      - "MDE's inspector license"
+    answer: 1
+    explanation: The FAQ describes the yellow card as a separate certification for State Highway Administration and MDOT projects only.
+    source: {id: md-rpc-program}
+  - id: rpc-report
+    type: single
+    prompt: Under 20-CP, when must the inspection report be completed?
+    choices: ["Within 24 hours of the inspection", "Within 7 days", "At the end of the month", "Only if problems are found"]
+    answer: 0
+    explanation: Part III.C.7 requires the report within 24 hours of completing the inspection.
+    source: {id: md-construction-permit, section: "Part III.C.7", pages: "29"}

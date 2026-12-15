@@ -1,0 +1,45 @@
+passing_score: 80
+questions:
+  - id: qvsi-renew
+    type: single
+    prompt: How often must someone who qualified through DEP's QVSI program repeat it?
+    choices: ["Every year", "Every two years", "Every five years", "Never"]
+    answer: 1
+    explanation: The permit and the Alternative Qualifications List require completing the program initially and every two years thereafter.
+    source: {id: pa-construction-permit, section: "Part A III.C.1.c(i)", pages: "15"}
+  - id: qvsi-lp
+    type: single
+    prompt: What experience does a licensed professional need to inspect without separate DEP or district approval?
+    choices: ["None", "Six months with E&S BMPs or PCSM SCMs", "Two years of design", "Ten years"]
+    answer: 1
+    explanation: Criterion 3.a requires at least six months of installation, oversight or inspection experience.
+    source: {id: pa-construction-site-inspectors-rule}
+  - id: qvsi-photos
+    type: single
+    prompt: How often must BMP photos be taken on a PAG-02 site, absent other written approval?
+    choices: ["Weekly", "At least monthly and when deficiencies are found", "Only at the end of the project", "Never"]
+    answer: 1
+    explanation: Part A III.C.1.a requires date- and time-stamped color photos at least monthly and when deficiencies are identified.
+    source: {id: pa-construction-permit, section: "Part A III.C.1.a", pages: "14"}
+  - id: qvsi-rain
+    type: single
+    prompt: How does a permittee decide whether a 0.25-inch storm occurred?
+    choices:
+      - "Ask the contractor"
+      - "Keep a rain gauge on site or use a representative weather station"
+      - "Use the national average"
+      - "Only inspect when the site floods"
+    answer: 1
+    explanation: Part A III.C.1.d requires an on-site rain gauge or representative weather station data.
+    source: {id: pa-construction-permit, section: "Part A III.C.1.d", pages: "15"}
+  - id: qvsi-form
+    type: single
+    prompt: Which form documents each PAG-02 site inspection?
+    choices:
+      - "EPA's CGP inspection form"
+      - "DEP's Chapter 102 Visual Site Inspection Report, or an equivalent with identical information"
+      - "A daily diary only"
+      - "No form is needed"
+    answer: 1
+    explanation: Part A III.C.1.a requires DEP's Visual Site Inspection Report (3800-FM-BCW0271d) or an equivalent.
+    source: {id: pa-construction-permit, section: "Part A III.C.1.a", pages: "14"}

@@ -1,0 +1,56 @@
+passing_score: 80
+questions:
+  - id: mi-pbr
+    type: single
+    prompt: How are most Michigan construction stormwater discharges authorized?
+    choices:
+      - "An EPA-issued CGP"
+      - "Permit-by-Rule (R 323.2190), tied to the Part 91 SESC permit"
+      - "Individual permits for every site"
+      - "No authorization is needed"
+    answer: 1
+    explanation: R 323.2190 deems construction discharges permitted when the site follows the rule and its SESC permit.
+    source: {id: mi-construction-permit, section: "R 323.2190(1)"}
+  - id: mi-small
+    type: single
+    prompt: What must a 3-acre Michigan site file with EGLE to get Permit-by-Rule coverage?
+    choices: ["A full NOI and SWPPP", "Nothing; sites of 1 to 5 acres are covered automatically", "An individual permit application", "A notice of termination"]
+    answer: 1
+    explanation: Small construction activities of 1 to 5 acres are automatically covered and need not file the notice.
+    source: {id: mi-construction-permit, section: "R 323.2190(1)"}
+  - id: mi-inspect
+    type: single
+    prompt: How often must a certified stormwater operator inspect a Michigan Permit-by-Rule site?
+    choices:
+      - "Every 14 days"
+      - "Once a week and within 24 hours after every rain that results in a discharge"
+      - "Only after 1-inch storms"
+      - "Monthly"
+    answer: 1
+    explanation: R 323.2190(2)(e) sets weekly inspections plus one within 24 hours of each discharge-causing rain.
+    source: {id: mi-construction-permit, section: "R 323.2190(2)(e)"}
+  - id: mi-log
+    type: single
+    prompt: How long must the inspection and corrective action log be kept?
+    choices: ["1 year", "3 years", "5 years", "Until the SESC permit is closed"]
+    answer: 1
+    explanation: R 323.2190(2)(e) requires keeping the log for 3 years from the date of the inspection or corrective action.
+    source: {id: mi-construction-permit, section: "R 323.2190(2)(e)"}
+  - id: mi-cswo-expire
+    type: single
+    prompt: On what date do Michigan CSWO certificates expire?
+    choices: ["January 1", "July 1", "August 31", "December 31"]
+    answer: 1
+    explanation: Certificates are valid five years from the next July 1 after issue and expire July 1.
+    source: {id: mi-cswo-renewal}
+  - id: mi-ms4-construction
+    type: single
+    prompt: Under R 323.2161a, what must an MS4 do when sediment from a construction site enters its system?
+    choices:
+      - "Nothing"
+      - "Notify the Part 91 permitting entity and EGLE"
+      - "Issue a building permit"
+      - "Pay for cleanup"
+    answer: 1
+    explanation: Subrule (3)(d)(i) requires a procedure to notify the Part 91 permitting entity and the department.
+    source: {id: mi-post-construction-rule, section: "R 323.2161a(3)(d)(i)"}

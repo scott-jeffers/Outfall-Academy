@@ -1,0 +1,59 @@
+passing_score: 80
+questions:
+  - id: md-inspector
+    type: single
+    prompt: What credential must a person hold to do 20-CP site inspections in Maryland, unless waived?
+    choices:
+      - "A professional engineering license"
+      - "A certificate from a responsible personnel training program (the RPC)"
+      - "CPESC only"
+      - "No credential is required"
+    answer: 1
+    explanation: Part III.C.1 requires a valid certificate of attendance from a responsible personnel training program under Environment Article § 4-104(b).
+    source: {id: md-construction-permit, section: "Part III.C.1", pages: "27"}
+  - id: md-schedule
+    type: single
+    prompt: Which inspection schedule does 20-CP allow for an ordinary site?
+    choices:
+      - "Every 14 days"
+      - "Weekly plus after a 0.25-inch storm, or every four business days"
+      - "Monthly"
+      - "Only after storms of 1 inch"
+    answer: 1
+    explanation: Part III.C.2 offers those two options.
+    source: {id: md-construction-permit, section: "Part III.C.2", pages: "27"}
+  - id: md-tier2
+    type: single
+    prompt: How often must a site discharging to Tier II waters be inspected?
+    choices: ["Daily", "Twice every week", "Every 14 days", "Monthly"]
+    answer: 1
+    explanation: Part III.C.3.a requires inspections twice every week for discharges to Tier II waters.
+    source: {id: md-construction-permit, section: "Part III.C.3.a", pages: "28"}
+  - id: md-slopes
+    type: single
+    prompt: How soon must perimeter controls and slopes steeper than 3:1 be stabilized after disturbance?
+    choices: ["24 hours", "3 calendar days", "7 calendar days", "14 calendar days"]
+    answer: 1
+    explanation: Part III.A.2.f requires stabilization within three calendar days for those areas.
+    source: {id: md-construction-permit, section: "Part III.A.2.f", pages: "18"}
+  - id: md-rpc-fee
+    type: single
+    prompt: What does MDE charge for the Responsible Personnel Certification course and exam?
+    choices: ["Nothing; it is free", "$50", "$150", "$300"]
+    answer: 0
+    explanation: MDE's FAQ says it offers the training and exam as a free service.
+    source: {id: md-rpc-program}
+  - id: md-screening
+    type: single
+    prompt: What share of outfalls must a Maryland Phase II MS4 screen each year?
+    choices: ["5%", "10%", "20%, up to 100", "100%"]
+    answer: 2
+    explanation: Part IV.C requires screening 20% of total outfalls per year, up to 100.
+    source: {id: md-post-construction-rule, section: "Part IV.C", pages: "6"}
+  - id: md-report
+    type: single
+    prompt: When are Maryland Phase II MS4 progress reports due?
+    choices: ["April 1", "June 30", "October 31", "December 31"]
+    answer: 2
+    explanation: Part VI.C sets October 31 for the July 1 to June 30 reporting period.
+    source: {id: md-post-construction-rule, section: "Part VI.C", pages: "15"}

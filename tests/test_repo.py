@@ -171,8 +171,11 @@ def test_account_pages_and_quiz_keys(tmp_path):
         assert "assets/account.js" in t and "data-api-off" in t
     cert = (out / "certificate" / "index.html").read_text()
     assert "assets/qrcode.js" in cert and "not a license" in cert
-    # accounts are off until site.yaml sets api_url: no API meta tag, header keeps My progress
-    home = (out / "index.html").read_text()
+    # with no api_url, accounts are off: no API meta tag, header keeps My progress
+    from outfall.academy import load_site_config, write_academy
+    off = tmp_path / "off"
+    write_academy(off, cfg=dict(load_site_config(), api_url=None))
+    home = (off / "index.html").read_text()
     assert 'name="oa-api"' not in home and "progress/index.html" in home and "assets/account.js" not in home
     # the API grades against these keys; they must match the quiz pages
     keys = json.loads((out / "data" / "quizzes.json").read_text())

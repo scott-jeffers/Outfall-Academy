@@ -1,7 +1,8 @@
 id: state/wa
 name: Washington
 kind: state
-description: Washington permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  Washington permits and credentials: Ecology's Construction Stormwater General Permit (2026), the
+  Western Washington Phase II Municipal Stormwater Permit (2024), and the Certified Erosion and
+  Sediment Control Lead (CESCL) that every permitted site needs for inspections.
+requires: [core]

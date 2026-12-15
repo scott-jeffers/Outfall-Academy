@@ -1,0 +1,63 @@
+passing_score: 80
+questions:
+  - id: pa-frequency
+    type: single
+    prompt: How often must a PAG-02 permittee do routine visual site inspections?
+    choices: ["Daily", "Weekly, plus within 24 hours after each 0.25-inch storm", "Every 14 days", "Monthly"]
+    answer: 1
+    explanation: Part A III.C.1 requires weekly routine inspections and post-storm inspections within 24 hours of each measurable storm.
+    source: {id: pa-construction-permit, section: "Part A III.C.1", pages: "14"}
+  - id: pa-qualified
+    type: multiple
+    prompt: Which of these qualify a person to do PAG-02 visual site inspections? Select all that apply.
+    choices:
+      - "DEP's Qualified Visual Site Inspector Training Program, kept current every two years"
+      - "An active CESSWI"
+      - "An active CPESC"
+      - "A driver's license"
+    answer: [0, 1, 2]
+    explanation: Part A III.C.1.c lists the DEP program, CPESC or CESSWI, or DEP/CCD-approved equivalent qualifications.
+    source: {id: pa-construction-permit, section: "Part A III.C.1.c", pages: "15"}
+  - id: pa-epa-course
+    type: single
+    prompt: An inspector finished EPA's Construction Inspection Training course. What else does the Alternative Qualifications List require to inspect without separate approval?
+    choices:
+      - "Nothing more"
+      - "Two DEP Clean Water Academy courses on the inspection report and on SCM installation and inspection"
+      - "A professional engineering license"
+      - "Five years of experience"
+    answer: 1
+    explanation: Criterion 3.b pairs the EPA or QCIS course with DEP's report course and SCM installation and inspection course.
+    source: {id: pa-construction-site-inspectors-rule}
+  - id: pa-stabilize
+    type: single
+    prompt: When must a Pennsylvania site be stabilized after work stops in an area?
+    choices:
+      - "Within 14 days, regardless of the pause"
+      - "Immediately, if the pause will exceed 4 days"
+      - "Only at final completion"
+      - "Within 30 days"
+    answer: 1
+    explanation: Section 102.22(b) requires immediate stabilization when cessation will exceed four days.
+    source: {id: pa-stabilization-rule, section: "§ 102.22(b)"}
+  - id: pa-perimeter
+    type: single
+    prompt: How much notice must a PAG-02 permittee give DEP or the district after installing perimeter controls and before bulk earth disturbance?
+    choices: ["None", "At least 3 days", "At least 7 days", "At least 30 days"]
+    answer: 1
+    explanation: Part C IV requires notification at least three days before bulk earth disturbance.
+    source: {id: pa-construction-permit, section: "Part C IV", pages: "24"}
+  - id: pa-ag02-report
+    type: single
+    prompt: When is the PAG-02 annual report due?
+    choices: ["March 31", "June 30", "September 30", "December 7"]
+    answer: 3
+    explanation: Part A III.D.1 sets December 7 for the October 1 to September 30 reporting period.
+    source: {id: pa-construction-permit, section: "Part A III.D.1", pages: "15"}
+  - id: pa-ms4-report
+    type: single
+    prompt: When is a PAG-13 MS4's annual status report due?
+    choices: ["April 1", "September 30", "December 7", "Every two years"]
+    answer: 1
+    explanation: DEP's FAQ says reports cover July 1 to June 30 and are due by September 30.
+    source: {id: pa-ms4-faq, section: "Reporting and Annual Fees (E)", pages: "3"}

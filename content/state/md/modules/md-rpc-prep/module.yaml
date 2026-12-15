@@ -1,24 +1,18 @@
 id: md-rpc-prep
-title: 'Responsible Personnel Certification (green card): exam prep'
-summary: 'Preparation for Responsible Personnel Certification (green card), issued by Maryland Department
-  of the Environment. Placeholder: the exam outline, study plan and practice questions are still to be
-  written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- md-rpc
+title: "Maryland Responsible Personnel Certification (green card): prep"
+summary: Get ready for MDE's free online Responsible Personnel Certification course and exam, and for the on-site role it qualifies you for.
+audiences: [contractor, field_crew, inspector, municipal_staff]
+prepares_for: [md-rpc]
+prerequisites: [md-stormwater-credentials]
 objectives:
-- Explain who issues Responsible Personnel Certification (green card), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Explain who needs the RPC, how to get it, and how long it lasts.
+  - Describe what the responsible person and the 20-CP inspector do on site.
+  - Plan the self-paced course and keep proof of certification handy.
+lessons: [about-the-credential, the-job-on-site, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; MDE issues the RPC through its free online course and exam.

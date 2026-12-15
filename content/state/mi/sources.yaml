@@ -1,26 +1,45 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Michigan layer. Administrative Code rules are cited by subrule.
 sources:
 - id: mi-construction-permit
-  title: Part 31 Permit-by-Rule (with Part 91 SESC permit)
-  publisher: State of Michigan
+  title: "Mich. Admin. Code R 323.2190. National permit for storm water discharge from construction activity (Permit-by-Rule)"
+  short: R 323.2190 (Permit-by-Rule)
+  publisher: State of Michigan (via Cornell LII)
   kind: regulation
-  url: https://www.michigan.gov/egle/about/organization/water-resources/stormwater/construction/operator-certification
+  url: https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-323-2190
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: mi-post-construction-rule
-  title: Mich. Admin. Code R. 323.2161a
-  publisher: State of Michigan
+  title: "Mich. Admin. Code R 323.2161a. Regulated MS4 storm water management program requirements"
+  short: R 323.2161a
+  publisher: State of Michigan (via Cornell LII)
   kind: regulation
   url: https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-323-2161a
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: mi-cswo-program
-  title: 'Construction Storm Water Operator Certification: program page'
-  short: Construction Storm Water Operator Certification
-  publisher: Michigan EGLE
-  kind: course
+  title: "Construction stormwater operator (CSWO) certification"
+  short: EGLE CSWO page
+  publisher: Michigan Department of Environment, Great Lakes, and Energy (EGLE)
+  kind: web_page
   url: https://www.michigan.gov/egle/about/organization/water-resources/stormwater/construction/operator-certification
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: mi-cswo-general
+  title: "CSWO certification: general information and rules"
+  short: EGLE CSWO general information
+  publisher: Michigan Department of Environment, Great Lakes, and Energy (EGLE)
+  kind: web_page
+  url: https://www.michigan.gov/egle/about/organization/water-resources/stormwater/construction/operator-certification/general
+  retrieved: '2026-12-15'
+- id: mi-cswo-exam
+  title: "CSWO certification: certification application and exam"
+  short: EGLE CSWO exam page
+  publisher: Michigan Department of Environment, Great Lakes, and Energy (EGLE)
+  kind: web_page
+  url: https://www.michigan.gov/egle/about/organization/water-resources/stormwater/construction/operator-certification/exam-application
+  retrieved: '2026-12-15'
+  notes: Exams moved to the OpCert system in late 2026.
+- id: mi-cswo-renewal
+  title: "CSWO certification: certification renewal"
+  short: EGLE CSWO renewal page
+  publisher: Michigan Department of Environment, Great Lakes, and Energy (EGLE)
+  kind: web_page
+  url: https://www.michigan.gov/egle/about/organization/water-resources/stormwater/construction/operator-certification/certification-renewal
+  retrieved: '2026-12-15'

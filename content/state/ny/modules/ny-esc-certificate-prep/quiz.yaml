@@ -1,0 +1,49 @@
+passing_score: 80
+questions:
+  - id: nyesc-exam
+    type: single
+    prompt: What is the NYS Erosion and Sediment Control Certificate Program exam format, per the 2023 program summary?
+    choices:
+      - "A 2-hour closed-book exam, 70% to pass"
+      - "A 3.5-hour written open-book exam, 75% to pass"
+      - "An online quiz with no passing score"
+      - "A field practical only"
+    answer: 1
+    explanation: The summary describes a 3.5-hour written, open-book exam with a passing score of 75 percent.
+    source: {id: ny-esc-certificate-program, section: "Program summary item 2", pages: "1"}
+  - id: nyesc-experience
+    type: single
+    prompt: How many years of experience does an applicant need without any substitutions?
+    choices: ["2", "3", "5", "10"]
+    answer: 2
+    explanation: Applicants need a diploma or GED and 5 years of relevant experience.
+    source: {id: ny-esc-certificate-program, section: "Program summary item 3", pages: "1"}
+  - id: nyesc-cpesc
+    type: single
+    prompt: What does a current CPESC need to do to get the NYS certificate?
+    choices:
+      - "Take the full exam"
+      - "Submit the application, a copy of the CPESC certificate and the fee"
+      - "Complete five years of New York experience"
+      - "CPESCs cannot apply"
+    answer: 1
+    explanation: CPESCs are exempt from the exam and experience requirements.
+    source: {id: ny-esc-certificate-program, section: "Program summary item 3C", pages: "1"}
+  - id: nyesc-pdh
+    type: single
+    prompt: How many professional development hours must certificate holders earn each year?
+    choices: ["4", "6", "12", "24"]
+    answer: 2
+    explanation: Twelve professional development hours are required annually; ongoing work experience can cover up to six.
+    source: {id: ny-esc-certificate-program, section: "Program summary item 7", pages: "2"}
+  - id: nyesc-role
+    type: single
+    prompt: What can a NYS ESC certificate holder do under the construction general permit?
+    choices:
+      - "Only prepare SWPPPs"
+      - "Serve as a qualified inspector or a trained contractor"
+      - "Sign the MS4's annual report"
+      - "Approve NOIs for DEC"
+    answer: 1
+    explanation: DEC lists the certificate as an endorsed certification for either role.
+    source: {id: ny-trained-contractor-program}

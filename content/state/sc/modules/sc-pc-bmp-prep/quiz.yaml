@@ -1,0 +1,49 @@
+passing_score: 80
+questions:
+  - id: pcbmp-format
+    type: single
+    prompt: How is Clemson's Post-Construction BMP Inspector program delivered?
+    choices:
+      - "A one-day classroom session"
+      - "A five-week online course, then an in-person field day and an online exam"
+      - "A self-study exam with no course"
+      - "A semester-long degree course"
+    answer: 1
+    explanation: Clemson describes a five-week online course followed by an in-person field day and an online certification exam.
+    source: {id: sc-pc-bmp-program}
+  - id: pcbmp-status
+    type: single
+    prompt: What does Clemson say the Post-Construction BMP Inspector certificate is?
+    choices:
+      - "A regulatory certification required by SCDES"
+      - "Evidence of completing the coursework, not a license, regulatory certification or enforcement authority"
+      - "A professional engineering license"
+      - "A replacement for CEPSCI"
+    answer: 1
+    explanation: Clemson's disclaimer says it is not a professional engineering license, regulatory certification or legal authority.
+    source: {id: sc-pc-bmp-program}
+  - id: pcbmp-30days
+    type: single
+    prompt: Under SCR030000, when must the MS4 first inspect a new development's post-construction BMPs?
+    choices: ["Within 30 days of construction completion", "Within 1 year", "Within 5 years", "Only after a complaint"]
+    answer: 0
+    explanation: Part 4.2.5.6.2 requires a post-construction inspection within 30 days of completion.
+    source: {id: sc-post-construction-rule, section: "Part 4.2.5.6.2", pages: "32"}
+  - id: pcbmp-perpetuity
+    type: single
+    prompt: How long must structural post-construction controls be maintained under South Carolina's MS4 permit?
+    choices: ["Until the warranty ends", "Ten years", "In perpetuity", "Until the permit term ends"]
+    answer: 2
+    explanation: Part 4.2.5.4.1 says structural controls must be maintained in perpetuity.
+    source: {id: sc-post-construction-rule, section: "Part 4.2.5.4.1", pages: "31"}
+  - id: pcbmp-agreement
+    type: single
+    prompt: What does South Carolina's CGP require for permanent stormwater structures on a permitted project?
+    choices:
+      - "Nothing until the NOT is filed"
+      - "A maintenance plan and a signed, notarized maintenance agreement in the C-SWPPP"
+      - "A yearly SCDES inspection"
+      - "A bond paid to Clemson"
+    answer: 1
+    explanation: Parts 4.3.B and 4.3.C require a maintenance plan and a notarized maintenance agreement identified in the C-SWPPP.
+    source: {id: sc-construction-permit, section: "Parts 4.3.B-C", pages: "55"}

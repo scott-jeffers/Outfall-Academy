@@ -1,42 +1,70 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the South Carolina layer. Permit pages are cited by printed page number
+# (2026 CGP: printed = PDF page - 1; SCR030000: printed = PDF page - 3).
 sources:
 - id: sc-construction-permit
-  title: NPDES General Permit SCR100000 (2021)
-  publisher: State of South Carolina
+  title: "NPDES General Permit for Stormwater Discharges from Construction Activities, SCR100000 (2026 CGP)"
+  short: SC 2026 CGP (SCR100000)
+  publisher: South Carolina Department of Environmental Services (SCDES)
   kind: permit
+  url: https://des.sc.gov/sites/des/files/Documents/BOW/Stormwater/SCDESCGP2026.pdf
+  edition: "2026; effective March 30, 2026, expires March 29, 2031"
+  retrieved: '2026-12-15'
+- id: sc-construction-site-inspectors-rule
+  title: "Stormwater construction activities (SCDES program page)"
+  short: SCDES construction stormwater page
+  publisher: South Carolina Department of Environmental Services (SCDES)
+  kind: web_page
   url: https://des.sc.gov/programs/bureau-water/stormwater/stormwater-construction-activities
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: sc-construction-site-inspectors-rule
-  title: SCR100000 (2021), Part 4.2.E
-  publisher: State of South Carolina
-  kind: permit
-  url: https://www.des.sc.gov/sites/des/files/media/document/BOW_NPDESStormwaterDischargesGP_01292021_0.pdf
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Names Clemson's CEPSCI course as the SCDES-approved construction site inspector course.
 - id: sc-post-construction-rule
-  title: SC small MS4 general permit SCR030000
-  publisher: State of South Carolina
+  title: "NPDES General Permit for Storm Water Discharges from Regulated Small MS4s, SCR030000"
+  short: SC small MS4 permit (SCR030000)
+  publisher: South Carolina Department of Health and Environmental Control (now SCDES)
   kind: permit
   url: https://www.des.sc.gov/sites/des/files/Documents/BOW/Stormwater/Small_MS4_Permit.pdf
+  edition: "Effective January 1, 2014; expired December 31, 2018 and continued under Part 2.6"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: sc-cepsci-program
-  title: 'Certified Erosion Prevention and Sediment Control Inspector (CEPSCI): program page'
-  short: Certified Erosion Prevention and Sediment Control Inspector (CEPSCI)
+  title: "Certified Erosion Prevention and Sediment Control Inspector (CEPSCI) program"
+  short: Clemson CEPSCI program page
   publisher: Clemson University Cooperative Extension
   kind: course
   url: https://www.clemson.edu/extension/cepsci/
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
-- id: sc-pc-bmp-program
-  title: 'Post-Construction BMP Inspector: program page'
-  short: Post-Construction BMP Inspector
+- id: sc-cepsci-initial
+  title: "CEPSCI statewide initial certification"
+  short: CEPSCI initial certification page
   publisher: Clemson University Cooperative Extension
+  kind: web_page
+  url: https://www.clemson.edu/extension/cepsci/certification/initial-cert.html
+  retrieved: '2026-12-15'
+- id: sc-cepsci-recert
+  title: "CEPSCI statewide recertification"
+  short: CEPSCI recertification page
+  publisher: Clemson University Cooperative Extension
+  kind: web_page
+  url: https://www.clemson.edu/extension/cepsci/certification/recertification.html
+  retrieved: '2026-12-15'
+- id: sc-cepsci-fees
+  title: "CEPSCI registration, pricing and payment policies"
+  short: CEPSCI payment policies
+  publisher: Clemson University Cooperative Extension
+  kind: web_page
+  url: https://www.clemson.edu/extension/cepsci/about/payment-policies.html
+  retrieved: '2026-12-15'
+- id: sc-cepsci-faq
+  title: "CEPSCI frequently asked questions"
+  short: CEPSCI FAQ
+  publisher: Clemson University Cooperative Extension
+  kind: web_page
+  url: https://www.clemson.edu/extension/cepsci/about/faq.html
+  retrieved: '2026-12-15'
+  notes: Some answers may predate the August 2026 format change (two-day class, open-book exam).
+- id: sc-pc-bmp-program
+  title: "Post-Construction BMP Inspector program"
+  short: Clemson Post-Construction BMP Inspector page
+  publisher: Clemson University Cooperative Extension, Water Resources
   kind: course
   url: https://www.clemson.edu/extension/water/programs/bmp/index.html
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

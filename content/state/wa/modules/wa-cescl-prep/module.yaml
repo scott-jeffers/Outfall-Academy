@@ -1,23 +1,18 @@
 id: wa-cescl-prep
-title: 'Certified Erosion and Sediment Control Lead (CESCL): exam prep'
-summary: 'Preparation for Certified Erosion and Sediment Control Lead (CESCL), issued by Ecology-listed
-  trainers. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- wa-cescl
+title: "Certified Erosion and Sediment Control Lead (CESCL): prep"
+summary: Get ready for Washington's CESCL course and the job that comes with it, from the permit's inspection and sampling rules to the duties Ecology's manual assigns the CESCL.
+audiences: [inspector, contractor, field_crew, engineer, municipal_staff]
+prepares_for: [wa-cescl]
+prerequisites: [wa-stormwater-credentials]
 objectives:
-- Explain who issues Certified Erosion and Sediment Control Lead (CESCL), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Explain how to become a CESCL, how long the certificate lasts, and what else meets the requirement.
+  - Describe the CESCL's duties under the permit and BMP C160.
+  - Plan the course, the first weeks on the job, and renewal.
+lessons: [about-the-credential, what-the-cescl-does, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; CESCL certificates come from Ecology-listed training providers. Ecology's minimum course standards were not readable online on 2026-12-15 and need a manual check.
