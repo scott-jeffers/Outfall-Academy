@@ -774,3 +774,15 @@ li.is-done .s-bar > span { background: var(--ok); }
 .img-cites li + li { margin-top: 6px; }
 @media (max-width: 900px) { .img-detail-grid { grid-template-columns: 1fr; } }
 .img-detail .title { font-size: clamp(26px, 2.6vw, 36px); }
+/* One layout system (site review PR 1). Every page lines up with the header logo:
+   the content box is --wrap minus the .wrap padding (1240px on a laptop).
+   Wide pages use the whole box. Reading pages (.page.reading) keep the same left edge
+   and cap each block at a reading width. Player pages (lesson, quiz) put the outline
+   at that edge and the text beside it, and the lesson bar uses the same box. */
+.page.reading > * { max-width: 760px; }
+.lesson-bar .wrap, .lesson-layout { max-width: var(--wrap); }
+.lesson-layout { grid-template-columns: 260px minmax(0, 720px); justify-content: start; gap: 48px; }
+.lesson-main .quiz-head h1 { margin-top: 0; }
+@media (max-width: 900px) {
+  .lesson-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}

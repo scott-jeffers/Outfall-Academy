@@ -159,7 +159,7 @@ svg { max-width: 100%; }
 .other-tracks a:hover { border-color: var(--ink); }
 
 @media (max-width: 760px) {
-  .wrap { padding-left: 18px; padding-right: 18px; }
+  .wrap { padding-left: 20px; padding-right: 20px; }
   .hero-card { padding: 32px 24px 56px; }
   .panel, .applies, .check { padding: 24px; }
   .head nav { margin-left: 0; }
