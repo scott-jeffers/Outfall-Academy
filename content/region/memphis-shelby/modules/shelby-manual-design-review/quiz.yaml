@@ -1,0 +1,53 @@
+passing_score: 80
+questions:
+  - id: swmm-accepted
+    type: true_false
+    prompt: EPA's Storm Water Management Model is on the Shelby manual's list of acceptable hydrologic software for both active and passive systems.
+    answer: true
+    explanation: Table 4.1 lists US-EPA SWMM as acceptable for both systems; confirm early with the City or County Engineer.
+    source: {id: shelby-manual-3e, section: "4.4, Table 4.1", pages: "40"}
+  - id: rainfall-source
+    type: single
+    prompt: What is the accepted source of frequency rainfall values?
+    choices: [TP-40, NOAA Atlas 14, Local gage records chosen by the Designer, The Second Edition IDF curves]
+    answer: 1
+    explanation: NOAA Atlas 14 is the only accepted source for 1 to 1,000-year return periods and 5-minute to 24-hour durations.
+    source: {id: shelby-manual-3e, section: "4.10.2.1", pages: "47"}
+  - id: rational-limit
+    type: single
+    prompt: Up to what subbasin drainage area may the rational method be used (outside the pipe-sizing exception)?
+    choices: [1 acre, 10 acres, 50 acres, Any size]
+    answer: 1
+    explanation: The rational method may be used for subbasins of 10 acres or less.
+    source: {id: shelby-manual-3e, section: "4.6.5.4", pages: "43"}
+  - id: time-step
+    type: single
+    prompt: A submittal models a 24-hour storm with a 30-minute computational time step. What is the problem?
+    choices:
+      - None
+      - The step exceeds the 15-minute maximum
+      - The step must be exactly 1 minute
+      - Time steps only apply to water quality
+    answer: 1
+    explanation: Section 4.8.2 limits the computational time step to 15 minutes (and not less than 5 minutes).
+    source: {id: shelby-manual-3e, section: "4.8.2", pages: "45"}
+  - id: cn-amc
+    type: single
+    prompt: If the NRCS curve number loss method is used, what antecedent moisture condition applies?
+    choices: [AMC-1, AMC-2, AMC-3, The Designer's choice]
+    answer: 1
+    explanation: Curve numbers are based on antecedent moisture condition 2.
+    source: {id: shelby-manual-3e, section: "4.10.4.6", pages: "50"}
+  - id: outlet-gates
+    type: true_false
+    prompt: A pond outlet control structure may use an adjustable gate to fine-tune releases.
+    answer: false
+    explanation: Section 8.8.2 requires an inlet with no movable or adjustable parts such as gates or valves.
+    source: {id: shelby-manual-3e, section: "8.8.2", pages: "89"}
+  - id: detention-timing
+    type: single
+    prompt: When must a required detention pond be installed?
+    choices: [After final paving, At the beginning of the project, Within one year of occupancy, Only if TDEC asks]
+    answer: 1
+    explanation: Required detention is installed at the beginning of a project, may serve as a sediment trap, and is cleaned out, stabilized and certified as-built before construction ends.
+    source: {id: shelby-manual-3e, section: "2.8.5.2", pages: "25"}

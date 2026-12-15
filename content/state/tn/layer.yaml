@@ -1,0 +1,8 @@
+id: state/tn
+name: Tennessee
+kind: state
+description: >
+  Tennessee permits and credentials: the Small MS4 General Permit (TNS000000), permanent
+  stormwater standards, the Tennessee Construction General Permit (TNR100000), TNEPSC
+  certification and the TN CGP State Supplement Training.
+requires: [core]

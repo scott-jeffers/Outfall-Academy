@@ -1,0 +1,15 @@
+id: municipal-pollution-prevention
+title: Pollution prevention and good housekeeping for municipal operations
+summary: Field-ready practices for public works, parks, fleet and facility staff to keep their own operations from polluting stormwater.
+audiences: [field_crew, municipal_staff, program_manager]
+objectives:
+  - Identify the municipal activities and facilities most likely to pollute stormwater.
+  - Apply good housekeeping practices for materials, vehicles, landscaping and drainage maintenance.
+  - Respond to and report a spill or illicit discharge found during daily work.
+lessons: [municipal-operations-and-pollutants, good-housekeeping-practices, spills-and-reporting]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

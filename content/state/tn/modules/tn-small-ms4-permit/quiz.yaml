@@ -1,0 +1,47 @@
+passing_score: 80
+questions:
+  - id: new-employee-deadline
+    type: single
+    prompt: Under TNS000000, how soon must a new employee in an applicable job category be trained?
+    choices: [Within 30 days, Within six months, Within one year, Before the permit expires]
+    answer: 1
+    explanation: New employees must be trained within six months of employment or of moving into an applicable job category.
+    source: {id: tns000000-2022, section: "4.2.6.1", pages: "46"}
+  - id: existing-employees
+    type: single
+    prompt: How often must all responsible employees receive training or retraining?
+    choices: [Every year, At least once within the permit term, Only when hired, Every two years]
+    answer: 1
+    explanation: All responsible employees must be trained or retrained within the permit term.
+    source: {id: tns000000-2022, section: "4.2.1.3", pages: "17"}
+  - id: inspector-cert
+    type: single
+    prompt: What must a Tennessee small MS4's construction site inspector maintain?
+    choices:
+      - CPSWQ certification
+      - Tennessee Fundamentals of EPSC Level 1 certification, or an accepted equivalent
+      - A Tennessee driver's license only
+      - The EPA CGP inspector certificate only
+    answer: 1
+    explanation: Permittee inspectors must maintain TN EPSC Level 1 certification, or be a Tennessee PE, landscape architect or CPESC.
+    source: {id: tns000000-2022, section: "4.2.4 (i)", pages: "29-30"}
+  - id: plan-reviewer-cert
+    type: true_false
+    prompt: Construction site plan reviewers need the Tennessee EPSC Design Course (Level 2) certificate or an accepted equivalent.
+    answer: true
+    explanation: Plan reviewers need the Level 2 certificate of completion, or to be a Tennessee PE, landscape architect or CPESC.
+    source: {id: tns000000-2022, section: "4.2.4 (i)", pages: "30"}
+  - id: complaint-timeline
+    type: single
+    prompt: What is the longest the ERP may allow between receiving an illicit discharge complaint and starting the investigation?
+    choices: [24 hours, Seven calendar days, 30 days, 90 days]
+    answer: 1
+    explanation: The timeframe for initiating complaint investigations must not exceed seven calendar days from receipt.
+    source: {id: tns000000-2022, section: "4.2.3 (c)", pages: "23"}
+  - id: non-priority-inspections
+    type: single
+    prompt: What minimum share of non-priority construction sites must be inspected at least once each reporting period?
+    choices: [5 percent, 10 percent, 50 percent, All of them]
+    answer: 1
+    explanation: At least 10 percent of non-priority construction activities must be inspected at least once during the reporting period.
+    source: {id: tns000000-2022, section: "4.2.4 (h)", pages: "29"}

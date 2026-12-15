@@ -1,0 +1,65 @@
+sources:
+  - id: tns000000-2022
+    title: "General NPDES Permit for Discharges from Small Municipal Separate Storm Sewer Systems, Permit No. TNS000000"
+    short: "TN Small MS4 GP (TNS000000)"
+    publisher: Tennessee Department of Environment and Conservation, Division of Water Resources
+    edition: "Issued 2022-08-01"
+    effective: 2022-09-01
+    expires: 2027-08-31
+    kind: permit
+    url: https://dataviewers.tdec.tn.gov/pls/enf_reports/f?p=2005:34051:::NO:34051:P34051_PERMIT_NUMBER:TNS000000
+    license: Public record; quote with attribution
+    retrieved: 2026-12-15
+    notes: Page numbers are the permit's own page numbers. TDEC was surveying permittees in December 2026 ahead of reissuance.
+  - id: tdec-ms4-program
+    title: "MS4 Program"
+    short: "TDEC MS4 program page"
+    publisher: Tennessee Department of Environment and Conservation
+    kind: web_page
+    url: https://www.tn.gov/environment/permits/water/npdes-permits1/npdes-stormwater-permitting-program/npdes-municipal-separate-storm-sewer-system--ms4--program.html
+    retrieved: 2026-12-15
+  - id: tn-cgp-supplement-training
+    title: "Tennessee Construction General Permit State Supplement Training (slides)"
+    short: "TN CGP State Supplement Training"
+    publisher: TDEC Fleming Training Center
+    kind: course
+    url: https://www.tn.gov/content/dam/tn/environment/water/ftc/cgp/TNCGP%20State%20Supplement%20Training.pdf
+    license: Public record; quote with attribution
+    retrieved: 2026-12-15
+    notes: Sections cited as slide numbers. Summarizes the current TN CGP (TNR100000).
+  - id: tn-cgp-supplement-page
+    title: "CGP State Supplement Training"
+    short: "TDEC CGP supplement training page"
+    publisher: TDEC Fleming Training Center
+    kind: web_page
+    url: https://www.tn.gov/environment/program-areas/wr-water-resources/fleming-training-center/cgp-supplement-training.html
+    retrieved: 2026-12-15
+  - id: tn-cgp
+    title: "Tennessee General Permit for Discharges of Stormwater Associated with Construction Activities (TNR100000)"
+    short: "TN CGP (TNR100000)"
+    publisher: Tennessee Department of Environment and Conservation
+    kind: permit
+    url: https://www.tn.gov/environment/permits/water/npdes-permits1/npdes-stormwater-permitting-program/npdes-stormwater-construction-permit.html
+    retrieved: 2026-12-15
+  - id: tn-epsc-handbook
+    title: "Tennessee Erosion and Sediment Control Handbook"
+    short: "TN EPSC Handbook"
+    publisher: Tennessee Department of Environment and Conservation
+    edition: "SOP G-16, dated 2026-01-09"
+    kind: manual
+    url: https://www.tn.gov/content/dam/tn/environment/water/stormwater/epsc-handbook/dwr-npdes-sop-g-16-erosion-prevention-and-sediment-control-handbook-01092026.pdf
+    retrieved: 2026-12-15
+  - id: tnepsc-program
+    title: "Tennessee Erosion Prevention and Sediment Control Training Program"
+    short: "TNEPSC program"
+    publisher: TNEPSC
+    kind: web_page
+    url: https://tnepsc.org/
+    retrieved: 2026-12-15
+  - id: tn-rule-0400-40-10
+    title: "Rules of the TDEC Division of Water Resources, Chapter 0400-40-10 (permanent stormwater standards for MS4s cited by TNS000000 subpart 4.2.5.2)"
+    short: "Tenn. Comp. R. & Regs. 0400-40-10"
+    publisher: Tennessee Secretary of State
+    kind: regulation
+    url: https://publications.tnsosfiles.com/rules/0400/0400-40/0400-40.htm
+    retrieved: 2026-12-15

@@ -1,0 +1,58 @@
+passing_score: 80
+questions:
+  - id: supplement-date
+    type: single
+    prompt: After what date must a TNEPSC Level I holder also have the Tennessee CGP State Supplement Training to perform twice-weekly inspections?
+    choices: ["January 1, 2026", "October 1, 2027", "August 31, 2027", There is no such requirement]
+    answer: 1
+    explanation: After October 1, 2027, Level I, EPA-course and Level II holders must also have the State Supplement Training.
+    source: {id: tn-cgp-supplement-training, section: "Slide 29"}
+  - id: pe-exempt
+    type: true_false
+    prompt: A Tennessee registered professional engineer may perform twice-weekly inspections without TNEPSC Level I.
+    answer: true
+    explanation: Tennessee registered PEs and landscape architects are listed as qualified twice-weekly inspectors.
+    source: {id: tn-cgp-supplement-training, section: "Slide 29"}
+  - id: interval
+    type: single
+    prompt: Twice-weekly inspections must be at least how far apart?
+    choices: [24 hours, 48 hours, 72 hours, 7 days]
+    answer: 1
+    explanation: Inspections are performed twice per week, at least 48 hours apart.
+    source: {id: tn-cgp-supplement-training, section: "Slide 31"}
+  - id: repair-deadline
+    type: single
+    prompt: A silt fence is found undermined. What is the outer deadline for repair?
+    choices: [24 hours, "Before the next rain, and no more than 7 days", 14 days, 30 days]
+    answer: 1
+    explanation: Inadequate or damaged controls must be fixed before the next rain event, but in no case more than 7 days after the need is identified.
+    source: {id: tn-cgp-supplement-training, section: "Slide 38"}
+  - id: steep-slope
+    type: single
+    prompt: Grading on a 40 percent slope stopped five days ago and the slope is still bare. What is the situation?
+    choices:
+      - Fine; the site has 14 days.
+      - Stabilization is due within 7 days for slopes of 35 percent or more, so it is due within two days.
+      - Steep slopes are exempt from stabilization.
+      - Fine; stabilization is only needed at final completion.
+    answer: 1
+    explanation: Steep slopes (35 percent or greater) must be stabilized within one week after activity ceases.
+    source: {id: tn-cgp-supplement-training, section: "Slide 15"}
+  - id: basin-threshold
+    type: single
+    prompt: An outfall on a site discharging to an Exceptional Tennessee Water drains 6 disturbed acres. What control is required?
+    choices: [Nothing beyond silt fence, A sediment trap, A sediment basin, A riparian buffer only]
+    answer: 2
+    explanation: For unavailable-parameter waters and ETWs, a sediment basin is required for an outfall draining 5 or more disturbed acres.
+    source: {id: tn-cgp-supplement-training, section: "Slide 24"}
+  - id: buffer-width
+    type: multiple
+    prompt: Which statements about TN CGP riparian buffers are correct?
+    choices:
+      - The standard buffer is 30 feet average, at least 15 feet at any point.
+      - Buffers for ETWs and waters unavailable for siltation are 60 feet average, at least 30 feet.
+      - Runoff should enter the buffer as concentrated flow.
+      - Buffers never need to be shown in the SWPPP.
+    answer: [0, 1]
+    explanation: Buffers are 30 or 60 feet on an average-width basis with minimums, should receive sheet flow, and must be identified in the SWPPP.
+    source: {id: tn-cgp-supplement-training, section: "Slides 25-26"}

@@ -1,0 +1,12 @@
+id: municipality/shelby-county-tn
+name: Shelby County Government, Tennessee
+kind: municipality
+description: >
+  Content specific to Shelby County Government's stormwater program (unincorporated Shelby
+  County): its program areas, contacts and internal procedures. Values marked "confirm at
+  intake" are placeholders until the client interview supplies them.
+requires: [core, state/tn, region/memphis-shelby]
+vars:
+  county_program_office: "Shelby County Public Works Division, Stormwater (confirm at intake)"
+  county_complaint_channel: "the County's stormwater complaint process (phone and online form; confirm at intake)"
+  county_permit_coverage: "the County's MS4 permit coverage (permit number and notice of coverage; confirm at intake)"

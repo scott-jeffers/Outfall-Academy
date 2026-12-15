@@ -1,0 +1,18 @@
+id: swmm5-modeling
+title: Stormwater modeling with EPA SWMM5 and OpenSWMM
+summary: How EPA's Storm Water Management Model represents a drainage system, the hydrology and routing choices that matter, how to check a model before trusting it, and where OpenSWMM fits.
+audiences: [engineer, plan_reviewer]
+objectives:
+  - Describe what SWMM simulates and when it is the right tool.
+  - Build a model from rain gages, subcatchments, nodes and links, and set its key parameters.
+  - Choose infiltration and flow routing methods and time steps that suit the question being asked.
+  - Read a SWMM status report and catch the common signs of an untrustworthy model.
+  - Explain what OpenSWMM is and how it relates to SWMM 5.
+lessons: [what-swmm-is, building-a-model, hydrology-and-routing-choices, checking-results, openswmm]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: Technical review by the SWMM5/OpenSWMM team before release.

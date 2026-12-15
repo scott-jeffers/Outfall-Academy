@@ -1,0 +1,10 @@
+id: region/memphis-shelby
+name: Memphis and Shelby County region
+kind: region
+description: >
+  Content shared by every jurisdiction that designs to the Memphis/Shelby County Stormwater
+  Management Manual, Third Edition ("the Shelby manual"): the City of Memphis and unincorporated
+  Shelby County, and other Shelby County municipalities that adopt it.
+requires: [core, state/tn]
+vars:
+  engineer_title: "the City or County Engineer"

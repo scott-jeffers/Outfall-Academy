@@ -1,0 +1,41 @@
+passing_score: 80
+questions:
+  - id: wash-bay
+    type: single
+    prompt: Where should municipal vehicles be washed?
+    choices:
+      - In any parking lot with a storm inlet
+      - At a designated wash bay that drains to the sanitary sewer or a recycling system
+      - On the grass next to the yard
+      - In the street in front of the shop
+    answer: 1
+    explanation: Washwater carries oil, metals and detergents and must not go to the storm drain.
+    source: {id: cfr-40-122-34, section: "122.34(b)(6)"}
+  - id: salt-storage
+    type: true_false
+    prompt: Road salt stored outdoors on bare ground is acceptable if it is far from a creek.
+    answer: false
+    explanation: Salt dissolves and runs off; it should be covered and on an impervious pad, wherever it is.
+    source: {id: epa-bmp-municipal-employee-training}
+  - id: spill-order
+    type: single
+    prompt: After making sure it is safe, what should you do first at a small fuel spill near an inlet?
+    choices:
+      - Hose it into the inlet to dilute it
+      - Stop the source and block the inlet to contain it
+      - Leave and report it tomorrow
+      - Cover it with soil and move on
+    answer: 1
+    explanation: Stop and contain first so it does not reach the storm drain, then report and clean up.
+    source: {id: epa-bmp-municipal-employee-training}
+  - id: report-what
+    type: multiple
+    prompt: Which observations should a field crew report?
+    choices:
+      - Flow from a storm pipe on a dry day
+      - Suds or sheen in a ditch
+      - Grass growing in a vegetated swale
+      - Sediment leaving a construction site
+    answer: [0, 1, 3]
+    explanation: Dry-weather flow, suds or sheen, and sediment leaving a site are possible illicit discharges or violations. Grass in a swale is how it is meant to work.
+    source: {id: cfr-40-122-34, section: "122.34(b)(3) and (b)(6)"}

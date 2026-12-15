@@ -1,0 +1,9 @@
+passing_score: 80
+questions:
+  - id: tn-frequency
+    type: single
+    prompt: In Tennessee, how often must a construction site operator have the site inspected under the TN CGP?
+    choices: [Every 7 days, Every 14 days and after 0.25-inch storms, Twice per week at least 48 hours apart, Monthly]
+    answer: 2
+    explanation: The Tennessee CGP requires twice-weekly inspections at least 48 hours apart.
+    source: {id: tn-cgp-supplement-training, section: "Slide 31"}

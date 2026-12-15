@@ -1,0 +1,55 @@
+passing_score: 80
+questions:
+  - id: swmm-meaning
+    type: single
+    prompt: In this course, what does "SWMM" refer to?
+    choices:
+      - A county stormwater management manual
+      - EPA's Storm Water Management Model
+      - A state stormwater permit
+      - A sediment control product
+    answer: 1
+    explanation: SWMM is EPA's Storm Water Management Model. Local design manuals are named by their jurisdiction, such as the Shelby manual.
+    source: {id: epa-swmm}
+  - id: width
+    type: single
+    prompt: Which subcatchment parameter is often estimated as area divided by the longest overland flow path, then adjusted in calibration?
+    choices: [Percent impervious, Width, Slope, Curve number]
+    answer: 1
+    explanation: Width controls how fast the nonlinear reservoir drains and is the hardest parameter to measure directly.
+    source: {id: swmm-users-manual-5-1, section: "Ch. 3"}
+  - id: backwater
+    type: single
+    prompt: A pipe network has a pond whose water level backs up into the pipes upstream. Which routing method can represent that?
+    choices: [Steady flow, Kinematic wave, Dynamic wave, Any of them]
+    answer: 2
+    explanation: Only dynamic wave routing handles backwater, surcharge and flow reversal.
+    source: {id: swmm-reference-hydraulics}
+  - id: continuity
+    type: true_false
+    prompt: A flow routing continuity error of 15 percent is acceptable as long as the model ran to completion.
+    answer: false
+    explanation: Continuity errors above about 10 percent mean the results are questionable; investigate the nodes and links with the highest errors.
+    source: {id: swmm-users-manual-5-1, section: "8.4", pages: "133"}
+  - id: reporting-step
+    type: single
+    prompt: Why can a long reporting time step be a problem?
+    choices:
+      - It makes the model unstable.
+      - It can hide the true peak between saved results.
+      - It changes the infiltration method.
+      - It increases continuity error.
+    answer: 1
+    explanation: Results are only saved at the reporting step, so a long step can miss the peak.
+    source: {id: swmm-users-manual-5-1, section: "Ch. 3 and Ch. 8"}
+  - id: openswmm-status
+    type: single
+    prompt: What is the right way to treat OpenSWMM version 6 for agency submittals today?
+    choices:
+      - Use it in place of SWMM 5 for every submittal.
+      - It is pre-release; use EPA SWMM 5 unless the agency says otherwise.
+      - It cannot read SWMM concepts at all.
+      - It is a commercial product requiring a license.
+    answer: 1
+    explanation: OpenSWMM v6 is pre-release; it is open source (Apache 2.0) and builds on SWMM's concepts.
+    source: {id: openswmm-engine}

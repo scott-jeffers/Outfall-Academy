@@ -1,0 +1,11 @@
+passing_score: 80
+questions:
+  - id: first-question
+    type: single          # single | multiple | true_false
+    prompt: ""
+    choices:              # block style; quote any choice containing a comma in [flow, lists]
+      - ""
+      - ""
+    answer: 0             # index (single), list of indexes (multiple), true/false (true_false)
+    explanation: ""
+    source: {id: source-id-from-a-sources-yaml, section: "", pages: ""}

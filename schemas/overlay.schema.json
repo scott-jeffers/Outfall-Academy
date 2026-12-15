@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/overlay.schema.json",
+  "title": "Overlay on a module from a lower layer (overlays/<module-id>/overlay.yaml)",
+  "type": "object",
+  "required": ["target"],
+  "additionalProperties": false,
+  "properties": {
+    "target": {"$ref": "common.schema.json#/$defs/id"},
+    "reason": {"type": "string"},
+    "set": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string"},
+        "summary": {"type": "string"},
+        "objectives": {"type": "array", "items": {"type": "string"}},
+        "prepares_for": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "add_objectives": {"type": "array", "items": {"type": "string"}},
+    "insert_lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lesson"],
+        "additionalProperties": false,
+        "properties": {
+          "lesson": {"$ref": "common.schema.json#/$defs/id"},
+          "after": {"$ref": "common.schema.json#/$defs/id"},
+          "before": {"$ref": "common.schema.json#/$defs/id"}
+        }
+      }
+    },
+    "replace_lessons": {"type": "object", "additionalProperties": {"$ref": "common.schema.json#/$defs/id"}},
+    "remove_lessons": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/id"}},
+    "quiz": {"type": "string", "description": "Extra questions appended to the module quiz"},
+    "review": {"$ref": "common.schema.json#/$defs/review"}
+  }
+}

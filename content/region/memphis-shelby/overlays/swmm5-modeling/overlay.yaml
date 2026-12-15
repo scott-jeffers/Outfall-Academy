@@ -1,0 +1,12 @@
+target: swmm5-modeling
+reason: Engineers and reviewers in Memphis and Shelby County need to know how the Shelby manual's hydrology rules map onto SWMM settings.
+add_objectives:
+  - Set up a SWMM model that meets the Shelby manual's rainfall, loss method, time step and documentation rules.
+insert_lessons:
+  - lesson: swmm-for-shelby-submittals
+    after: checking-results
+quiz: quiz.yaml
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

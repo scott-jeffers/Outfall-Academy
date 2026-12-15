@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/layer.schema.json",
+  "title": "Content layer (layer.yaml)",
+  "type": "object",
+  "required": ["id", "name", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9/-]+$", "description": "Path of the layer under content/, e.g. state/tn"},
+    "name": {"type": "string"},
+    "kind": {"enum": ["core", "state", "region", "municipality"]},
+    "description": {"type": "string"},
+    "requires": {"type": "array", "items": {"type": "string"}, "description": "Layers that must be included whenever this one is"},
+    "vars": {"type": "object", "description": "Default values for {{ vars.* }} placeholders; client manifests override them", "additionalProperties": {"type": ["string", "number", "boolean"]}}
+  }
+}

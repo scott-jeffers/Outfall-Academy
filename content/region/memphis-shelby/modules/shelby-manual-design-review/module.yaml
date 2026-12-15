@@ -1,0 +1,16 @@
+id: shelby-manual-design-review
+title: "Reviewing hydrology and storage designs under the Shelby manual"
+summary: The hydrology methods, data, time steps, documentation and storage criteria a plan reviewer checks under Chapters 2, 4 and 8 of the Shelby manual.
+audiences: [plan_reviewer, engineer]
+prerequisites: [shelby-manual-orientation]
+objectives:
+  - Check that a submittal uses accepted rainfall data, hydrology methods, loss methods and software.
+  - Check time steps, land data and documentation against Chapter 4.
+  - Check detention and retention designs against the peak control, downstream capacity and construction requirements.
+lessons: [methods-and-software, data-time-step-and-documentation, storage-and-downstream-effects]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

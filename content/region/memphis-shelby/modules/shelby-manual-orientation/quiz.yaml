@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: effective-date
+    type: single
+    prompt: When did the Third Edition of the Shelby manual take effect?
+    choices: ["November 7, 2024", "February 1, 2025", "January 1, 2026", "October 1, 2027"]
+    answer: 1
+    explanation: The Third Edition is dated November 7, 2024 and took effect February 1, 2025.
+    source: {id: memphis-manual-page}
+  - id: jurisdiction
+    type: single
+    prompt: Where does the Shelby manual apply?
+    choices:
+      - All of Tennessee
+      - Within the City of Memphis and the unincorporated areas of Shelby County
+      - Only on state highways in Shelby County
+      - Only in Fletcher Creek
+    answer: 1
+    explanation: Section 2.2.8 applies it within the City's corporate limits and the County's unincorporated areas.
+    source: {id: shelby-manual-3e, section: "2.2.8", pages: "13"}
+  - id: modified-rational
+    type: true_false
+    prompt: The modified rational method may still be used to develop a hydrograph under the Third Edition.
+    answer: false
+    explanation: The Third Edition prohibits the modified rational method.
+    source: {id: shelby-manual-3e, section: "Summary of Significant Technical Changes", pages: "iv"}
+  - id: active-minimum
+    type: single
+    prompt: What is the lowest return period for the active system under the Third Edition?
+    choices: [2-year, 10-year, 25-year, 100-year]
+    answer: 2
+    explanation: The 25-year event is the lowest return period for the active system.
+    source: {id: shelby-manual-3e, section: "Summary of Significant Technical Changes", pages: "iv"}
+  - id: passive-components
+    type: multiple
+    prompt: Which are dedicated components of the passive system?
+    choices: [The earth spillway of a pond, The saddle of a street, A storm inlet, A constructed overbank or bypass channel]
+    answer: [0, 1, 3]
+    explanation: Inlets are active system components; spillways, street saddles and overbanks or bypass channels carry the passive event.
+    source: {id: shelby-manual-3e, section: "4.5", pages: "41-42"}
+  - id: storm-shape
+    type: single
+    prompt: How must the active and passive events be modeled?
+    choices:
+      - With a 6-hour storm, peak at the start
+      - With a 24-hour storm, most intense rainfall centered in the period
+      - With a 1-hour storm of uniform intensity
+      - Any duration the Designer chooses
+    answer: 1
+    explanation: Section 2.7.1 requires the 24-hour storm with the most intense period centered.
+    source: {id: shelby-manual-3e, section: "2.7.1", pages: "20"}

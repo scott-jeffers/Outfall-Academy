@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/lesson.schema.json",
+  "title": "Lesson front matter",
+  "type": "object",
+  "required": ["id", "title", "minutes", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"$ref": "common.schema.json#/$defs/id"},
+    "title": {"type": "string"},
+    "minutes": {"type": "integer", "minimum": 1},
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/citation"}},
+    "audiences": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/audience"}, "description": "Limit this lesson to some audiences; default is the module's"}
+  }
+}

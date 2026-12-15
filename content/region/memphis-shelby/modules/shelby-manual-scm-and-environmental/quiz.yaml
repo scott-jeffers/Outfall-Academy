@@ -1,0 +1,44 @@
+passing_score: 80
+questions:
+  - id: agreement-parts
+    type: multiple
+    prompt: What makes up an Inspection and Maintenance Agreement under the Shelby manual?
+    choices:
+      - A Maintenance Agreement Plan signed by the Developer or SCM owner
+      - A TDEC Post-Construction Runoff Control Plan
+      - A TNEPSC Level I certificate
+      - A FEMA elevation certificate
+    answer: [0, 1]
+    explanation: Section 3.9.1 lists the Maintenance Agreement Plan and the TDEC Post-Construction Runoff Control Plan.
+    source: {id: shelby-manual-3e, section: "3.9.1", pages: "37"}
+  - id: annual-reports
+    type: true_false
+    prompt: The agreement requires annual submission of inspection reports to the City or County.
+    answer: true
+    explanation: Section 3.9.1 requires annual inspection reports and surveyor-certified as-built plans.
+    source: {id: shelby-manual-3e, section: "3.9.1", pages: "38"}
+  - id: scm-threshold
+    type: single
+    prompt: When does the Shelby manual call for TDEC stormwater control measures on a development?
+    choices:
+      - Only over 5 acres
+      - One acre or more, or less than one acre within a designated MS4
+      - Only for commercial sites
+      - Never; water quality is not addressed
+    answer: 1
+    explanation: Section 11.4.1 requires SCMs for projects of one acre or more, or under one acre within a designated MS4.
+    source: {id: shelby-manual-3e, section: "11.4.1", pages: "109"}
+  - id: buffer-width-rule
+    type: single
+    prompt: TDEC rules require a 30-foot buffer at a site and the Unified Development Code requires 50 feet. What width applies?
+    choices: [30 feet, 40 feet, 50 feet, Whichever the developer prefers]
+    answer: 2
+    explanation: The buffer must be at least as wide as the greater of the TDEC and UDC widths.
+    source: {id: shelby-manual-3e, section: "11.4.4", pages: "111"}
+  - id: rain-garden-event
+    type: single
+    prompt: What active system design event must a rain garden convey?
+    choices: [2-year, 10-year, 25-year, 100-year]
+    answer: 2
+    explanation: Table 11.1 marks the 25-year event for rain gardens.
+    source: {id: shelby-manual-3e, section: "11.5.2.3, Table 11.1", pages: "112"}

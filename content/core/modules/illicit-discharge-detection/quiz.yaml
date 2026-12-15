@@ -1,0 +1,40 @@
+passing_score: 80
+questions:
+  - id: illicit-definition
+    type: true_false
+    prompt: Water from firefighting entering a storm drain is treated as an illicit discharge under the federal definition.
+    answer: false
+    explanation: The federal definition excludes discharges from firefighting activities, as well as discharges covered by their own NPDES permit.
+    source: {id: cfr-40-122-26, section: "122.26(b)(2)"}
+  - id: transitory
+    type: single
+    prompt: A one-time dump of used motor oil into an inlet is what kind of discharge?
+    choices: [Continuous, Intermittent, Transitory, Permitted]
+    answer: 2
+    explanation: Transitory discharges happen once or very rarely, like spills and dumping, and are usually found through reports from the public.
+    source: {id: cwp-idde-2004, section: "1.1"}
+  - id: screening-timing
+    type: single
+    prompt: How long after the last runoff-producing rain should dry-weather outfall screening wait, at minimum?
+    choices: [6 hours, 24 hours, 48 hours, Two weeks]
+    answer: 2
+    explanation: ORI field work should be done at least 48 hours after the last runoff-producing rain so that any flow is unlikely to be stormwater.
+    source: {id: cwp-idde-2004, section: "11.1", pages: "91"}
+  - id: suspect-designation
+    type: single
+    prompt: An outfall is flowing on a dry day with a strong sewage odor and gray, cloudy water. What designation fits?
+    choices: [Unlikely discharge, Potential discharge, Suspect discharge, No designation needed]
+    answer: 2
+    explanation: A flowing outfall with high severity on one or more physical indicators is a suspect discharge (or obvious, if no sample is needed to confirm).
+    source: {id: cwp-idde-2004, section: "Table 34", pages: "112"}
+  - id: tracing-methods
+    type: multiple
+    prompt: Which are methods for tracing an illicit discharge to its source?
+    choices:
+      - Checking manholes in sequence upstream from the outfall
+      - Dye or smoke testing at suspect properties
+      - Waiting for the next storm to dilute the flow
+      - Placing optical brightener pads or caulk dams to catch intermittent flow
+    answer: [0, 1, 3]
+    explanation: Network investigation, on-site dye or smoke testing, and passive devices for intermittent flows are all tracing methods. Waiting for rain hides the discharge.
+    source: {id: cwp-idde-2004, section: "Ch. 13", pages: "147-172"}

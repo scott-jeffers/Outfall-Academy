@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/common.schema.json",
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "audience": {
+      "enum": ["municipal_staff", "program_manager", "inspector", "plan_reviewer", "engineer",
+               "field_crew", "contractor", "public", "elected_official"]
+    },
+    "citation": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "section": {"type": "string"},
+        "pages": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["draft", "in_review", "approved", "retired"]},
+        "reviewed_by": {"type": ["string", "null"]},
+        "last_reviewed": {"type": ["string", "null"], "format": "date"},
+        "notes": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

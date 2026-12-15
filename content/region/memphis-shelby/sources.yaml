@@ -1,0 +1,19 @@
+sources:
+  - id: shelby-manual-3e
+    title: "Memphis/Shelby County Stormwater Management Manual, Third Edition"
+    short: "Shelby manual (3rd ed.)"
+    publisher: City of Memphis and Shelby County (developed with Christian Brothers University Surface Water Institute)
+    edition: "Third Edition, November 7, 2024"
+    effective: 2025-02-01
+    kind: manual
+    url: https://engineering.memphistn.gov/wp-content/uploads/2024/11/SWMM-Final.pdf
+    license: Public government document; quote short passages with attribution
+    retrieved: 2026-12-15
+    notes: Page numbers are the manual's printed page numbers (roman numerals for front matter). Call it "the Shelby manual"; SWMM means EPA's model in this project.
+  - id: memphis-manual-page
+    title: "Memphis/Shelby County Stormwater Management Manual (City of Memphis Engineering web page)"
+    short: "Memphis Engineering, manual page"
+    publisher: City of Memphis Division of Engineering
+    kind: web_page
+    url: https://engineering.memphistn.gov/roadway-drainage-design/memphis-shelby-county-stormwater-management-manual-swmm/
+    retrieved: 2026-12-15

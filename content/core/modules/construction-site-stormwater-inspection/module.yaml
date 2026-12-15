@@ -1,0 +1,16 @@
+id: construction-site-stormwater-inspection
+title: Construction site stormwater inspection
+summary: Erosion prevention and sediment control principles and how to inspect, document and follow up on an active construction site.
+audiences: [inspector, contractor, plan_reviewer, municipal_staff]
+prepares_for: [epa-cgp-inspector, tn-tnepsc, cesswi]
+objectives:
+  - Explain the difference between erosion prevention and sediment control and why erosion prevention comes first.
+  - Inspect the standard set of locations and controls on an active site.
+  - Write an inspection record that supports corrective action and enforcement.
+lessons: [erosion-versus-sediment-control, inspecting-an-active-site, documentation-and-follow-up]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

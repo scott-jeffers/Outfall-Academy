@@ -1,0 +1,18 @@
+id: tn-construction-inspector-prep
+title: "Tennessee construction inspector prep: TNEPSC Level I and the CGP State Supplement"
+summary: Who may inspect construction sites in Tennessee, what the Tennessee CGP requires of twice-weekly inspections and site assessments, and how to get ready for TNEPSC Level I and the State Supplement Training required after October 1, 2027.
+audiences: [inspector, contractor, municipal_staff]
+prerequisites: [construction-site-stormwater-inspection]
+prepares_for: [tn-tnepsc, tn-cgp-supplement]
+objectives:
+  - Name the credentials that qualify a person to perform TN CGP twice-weekly inspections and site assessments, before and after October 1, 2027.
+  - Perform and document a twice-weekly inspection that meets the TN CGP.
+  - Apply TN CGP stabilization, corrective action and EPSC design thresholds in the field.
+lessons: [who-can-inspect-in-tennessee, twice-weekly-inspections, tn-epsc-thresholds]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: This module prepares learners; TNEPSC certification and the State Supplement Training are issued by the TNEPSC program and TDEC, not by Outfall Academy.

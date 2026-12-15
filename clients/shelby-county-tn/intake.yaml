@@ -1,0 +1,121 @@
+# EXAMPLE intake for Shelby County Government, Tennessee.
+# Drafted from public sources before any interview. Every value marked "assumed" must be
+# confirmed with the County; nothing here was supplied by the client.
+
+client:
+  id: shelby-county-tn
+  name: Shelby County Government, Tennessee
+  state: TN
+  jurisdiction_type: county
+  population: null
+  primary_contact: {name: "", title: "County stormwater engineer (assumed)", email: "", phone: ""}
+  region_layer: region/memphis-shelby
+
+interview:
+  status: example
+  date: null
+  interviewers: []
+  attendees: []
+
+permit:
+  phase: null                         # confirm: unincorporated county coverage under TNS000000 is assumed
+  number: ""
+  coverage_effective: null
+  permit_expires: "2027-08-31"        # TNS000000 expiry, if covered by it
+  last_audit_or_inspection: null
+  audit_findings_on_training: ""
+  annual_report_due: "September 30 (TN small MS4s, via MyTDEC Forms)"
+
+documents:
+  - title: Memphis/Shelby County Stormwater Management Manual, Third Edition ("the Shelby manual")
+    kind: manual
+    url_or_file: https://engineering.memphistn.gov/wp-content/uploads/2024/11/SWMM-Final.pdf
+    edition_or_date: "2024-11-07, effective 2025-02-01"
+    sections_to_teach: "Ch. 2 policy, Ch. 3.9 inspection and maintenance, Ch. 4 hydrology, Ch. 8 storage, Ch. 11 environmental"
+    owner_contact: City of Memphis Division of Engineering; Shelby County Public Works
+  - title: Shelby County stormwater web pages (program areas, complaint process, homeowner guides)
+    kind: other
+    url_or_file: https://www.shelbycountytn.gov/3478/Stormwater
+    edition_or_date: ""
+    sections_to_teach: program overview, complaint intake
+    owner_contact: ""
+  - title: Memphis-Shelby County Unified Development Code (stormwater, grading and buffer provisions)
+    kind: ordinance
+    url_or_file: ""
+    edition_or_date: ""
+    sections_to_teach: "to identify at interview"
+    owner_contact: ""
+  - title: County enforcement response plan and IDDE procedures
+    kind: sop
+    url_or_file: ""
+    edition_or_date: ""
+    sections_to_teach: "to request at interview"
+    owner_contact: ""
+
+roles:
+  - id: program-staff
+    title: Stormwater program staff and managers
+    audience: program_manager
+    headcount: null
+    current_credentials: []
+    required_credentials: []
+    notes: Run the permit, annual report and training records.
+  - id: construction-inspectors
+    title: Construction site inspectors
+    audience: inspector
+    headcount: null
+    current_credentials: []
+    required_credentials: [tn-tnepsc]
+    notes: "TNS000000 4.2.4(i): maintain TN EPSC Level 1 (or PE, LA, CPESC). TN CGP State Supplement needed after 2027-10-01 for TN CGP twice-weekly inspections."
+  - id: plan-reviewers
+    title: Plan reviewers and engineers
+    audience: plan_reviewer
+    headcount: null
+    current_credentials: []
+    required_credentials: []
+    notes: "TNS000000 4.2.4(i): TN EPSC Level 2 course certificate (or PE, LA, CPESC). Review SWMM5 and other models against the Shelby manual."
+  - id: scm-inspectors
+    title: Post-construction SCM inspectors
+    audience: inspector
+    headcount: null
+    current_credentials: []
+    required_credentials: []
+    notes: "TNS000000 4.2.5.7: every SCM inspected at least once every five years."
+  - id: field-crews
+    title: Public Works field crews (roads, drainage, fleet, facilities)
+    audience: field_crew
+    headcount: null
+    current_credentials: []
+    required_credentials: []
+    notes: "TNS000000 4.2.6.1: new staff trained within six months; all within the permit term."
+
+priorities:
+  - "Assumed: meet TNS000000 training requirements with per-employee records for the annual report."
+  - "Assumed: get inspectors ready for the TN CGP State Supplement before 2027-10-01."
+  - "Assumed: consistent Shelby manual plan review, including SWMM5 submittals."
+
+delivery:
+  lms: moodle
+  client_lms_name: ""
+  formats: [html, scorm12]
+  sso: ""
+  branding: {title: "Shelby County Stormwater Training", primary_color: "#2b4c7e", logo: ""}
+  certificates: ""
+  reporting: "Per-employee completion roster by job category, for the annual report."
+
+constraints:
+  seat_time_limit: ""
+  devices: "Field crews likely on phones or tablets (assumed)."
+  languages: [en]
+  accessibility: ""
+  budget_or_timeline: ""
+  go_live: null
+
+open_questions:
+  - Confirm the County's MS4 permit coverage (TNS000000 notice of coverage number) and any co-permittee arrangements.
+  - Confirm the stormwater office, complaint phone line and online form to use in lessons.
+  - Get the County's enforcement response plan and IDDE procedures for municipal-layer lessons.
+  - Which Unified Development Code sections should staff be trained on?
+  - Headcount and current credentials for each role.
+  - Who reviews draft content for accuracy?
+  - Does the County want contractor and developer training as well?

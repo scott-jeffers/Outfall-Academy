@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/quiz.schema.json",
+  "title": "Module quiz (quiz.yaml)",
+  "type": "object",
+  "required": ["passing_score", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "passing_score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "prompt", "answer", "explanation", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/id"},
+          "type": {"enum": ["single", "multiple", "true_false"]},
+          "prompt": {"type": "string"},
+          "choices": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+          "answer": {"description": "Index (single), list of indexes (multiple) or boolean (true_false)"},
+          "explanation": {"type": "string"},
+          "source": {"$ref": "common.schema.json#/$defs/citation"}
+        }
+      }
+    }
+  }
+}

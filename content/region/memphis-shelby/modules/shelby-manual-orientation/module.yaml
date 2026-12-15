@@ -1,0 +1,15 @@
+id: shelby-manual-orientation
+title: Orientation to the Shelby manual
+summary: What the Memphis/Shelby County Stormwater Management Manual (Third Edition) covers, where it applies, what changed from earlier editions, and the active and passive system concept that runs through it.
+audiences: [plan_reviewer, engineer, inspector, program_manager, municipal_staff]
+objectives:
+  - State when the Third Edition took effect, where it applies and who it is written for.
+  - Name the main technical changes from the earlier editions.
+  - Explain the active and passive systems and the design event for each.
+lessons: [about-the-shelby-manual, active-and-passive-systems]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null

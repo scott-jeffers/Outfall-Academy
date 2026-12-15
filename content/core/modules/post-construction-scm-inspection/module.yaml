@@ -1,0 +1,16 @@
+id: post-construction-scm-inspection
+title: Inspecting and maintaining permanent stormwater control measures
+summary: What permanent stormwater control measures (SCMs) do, how to inspect the common types, and how programs make sure owners keep them working.
+audiences: [inspector, municipal_staff, program_manager, field_crew, engineer]
+prepares_for: [ngicp]
+objectives:
+  - Describe how the main SCM types reduce runoff volume and pollutants.
+  - Inspect an SCM for the common failure signs and rate its condition.
+  - Explain the role of maintenance agreements, access rights and an SCM inventory.
+lessons: [what-scms-do, inspecting-common-scms, keeping-scms-working]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
