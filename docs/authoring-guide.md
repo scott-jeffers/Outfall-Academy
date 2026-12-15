@@ -102,7 +102,8 @@ Overlay lessons go in `overlays/<target>/lessons/`.
 
 ## Review workflow
 
-1. Author on a branch; set `review.status: draft`.
+1. Author on a branch; set `review.status: draft`. (A generated placeholder starts as `stub`; see
+   [the certification program](certification-program.md) for turning one into a course.)
 2. `outfall validate` and `pytest` must pass (CI runs both).
 3. Open a pull request. The reviewer checks every claim against the cited section.
 4. Set `review.status: approved`, `reviewed_by`, `last_reviewed`, and bump `version`.

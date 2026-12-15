@@ -17,6 +17,7 @@
 | Kind | Example | Holds |
 |---|---|---|
 | core | `core` | Clean Water Act and NPDES, MS4 basics, IDDE, construction and post-construction inspection, municipal pollution prevention, EPA SWMM5 / OpenSWMM |
+| national | `national` | Exam prep for national credentials (CESSWI, CPESC, CPSWQ, CISEC, NGICP, EPA CGP inspector) |
 | state | `state/tn` | State permits (TNS000000, TN CGP), permanent standards, credential prep |
 | region | `region/memphis-shelby` | A shared design manual (the Shelby manual) used by several jurisdictions |
 | municipality | `municipality/shelby-county-tn` | One client's program, contacts, procedures, ordinances |
@@ -50,8 +51,8 @@ same package. When tracks set different passing scores for the same module, the 
 
 ## Versioning
 
-- Modules carry a semantic `version` and a `review.status` (`draft`, `in_review`, `approved`,
-  `retired`). The player shows a banner on anything not approved.
+- Modules carry a semantic `version` and a `review.status` (`stub`, `draft`, `in_review`, `approved`,
+  `retired`). A `stub` is a generated placeholder and cannot be used in a client program. The player shows a banner on anything not approved.
 - `program.json` and every page record the content commit they were built from.
 - Pin a client with `content_ref` (a git tag) once they sign off, and rebuild from that tag.
 - Sources record `effective` and `expires` dates. `outfall validate` warns six months before a

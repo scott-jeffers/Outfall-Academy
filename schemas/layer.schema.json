@@ -8,7 +8,7 @@
   "properties": {
     "id": {"type": "string", "pattern": "^[a-z0-9/-]+$", "description": "Path of the layer under content/, e.g. state/tn"},
     "name": {"type": "string"},
-    "kind": {"enum": ["core", "state", "region", "municipality"]},
+    "kind": {"enum": ["core", "national", "state", "region", "municipality"]},
     "description": {"type": "string"},
     "requires": {"type": "array", "items": {"type": "string"}, "description": "Layers that must be included whenever this one is"},
     "vars": {"type": "object", "description": "Default values for {{ vars.* }} placeholders; client manifests override them", "additionalProperties": {"type": ["string", "number", "boolean"]}}

@@ -1,0 +1,72 @@
+"""Placeholder (stub) content generated from Stormwater Atlas data."""
+import shutil
+
+import pytest
+
+from outfall.model import ContentError, Library, resolve_program
+from outfall.scaffold import PLACEHOLDER_MARK, plan_scaffold, write_plan
+from outfall.validate import validate_repo
+
+from conftest import REPO
+
+
+def test_scaffold_is_up_to_date_and_idempotent():
+    """Everything the generator would write is already committed, so re-running it changes nothing."""
+    plan = plan_scaffold(REPO)
+    assert not plan.files, sorted(str(p) for p in plan.files)[:5]
+    assert not plan.append_sources
+
+
+def test_every_atlas_credential_is_catalogued():
+    import json
+
+    data = json.loads((REPO / "data/stormwater-atlas/requirements.json").read_text())
+    for p in data["programs"]:
+        assert (REPO / "catalog/credentials" / f"{p['id']}.yaml").exists(), p["id"]
+
+
+def test_every_state_has_a_layer():
+    lib = Library(REPO)
+    states = [lid for lid, layer in lib.layers.items() if layer.meta["kind"] == "state"]
+    assert len(states) == 51
+
+
+def _copy_repo(tmp_path):
+    root = tmp_path / "repo"
+    for name in ("content", "catalog", "clients", "data", "schemas"):
+        shutil.copytree(REPO / name, root / name)
+    return root
+
+
+def test_stub_module_cannot_go_into_a_client_program(tmp_path):
+    root = _copy_repo(tmp_path)
+    mf = root / "clients/shelby-county-tn/manifest.yaml"
+    text = mf.read_text()
+    text = text.replace("layers: [core, ", "layers: [core, national, ", 1)
+    assert "national" in text, "manifest layer list format changed; update this test"
+    text = text.replace("    modules:\n", "    modules:\n      - cesswi-prep\n", 1)
+    mf.write_text(text)
+    with pytest.raises(ContentError, match="placeholder"):
+        resolve_program(Library(root), mf)
+
+
+def test_placeholder_text_blocks_a_draft_module(tmp_path):
+    root = _copy_repo(tmp_path)
+    mod = root / "content/national/modules/cpesc-prep/module.yaml"
+    mod.write_text(mod.read_text().replace("status: stub", "status: draft"))
+    report = validate_repo(root)
+    assert any("placeholder text" in e for e in report.errors)
+
+
+def test_scaffold_into_empty_layers_then_validates(tmp_path):
+    root = _copy_repo(tmp_path)
+    shutil.rmtree(root / "content/national")
+    shutil.rmtree(root / "content/state/ga")
+    shutil.rmtree(root / "catalog")
+    plan = plan_scaffold(root)
+    written = write_plan(plan)
+    assert any("state/ga/modules/ga-stormwater-credentials" in str(p) for p in written)
+    assert (root / "content/national/modules/cesswi-prep/lessons/01-about-the-credential.md").read_text().count(
+        PLACEHOLDER_MARK) == 1
+    report = validate_repo(root)
+    assert report.ok, report.errors

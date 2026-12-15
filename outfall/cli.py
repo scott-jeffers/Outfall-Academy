@@ -7,6 +7,10 @@
                                       list every lesson/question citing a source (for revisions)
   outfall credentials <STATE>         show a state's credential requirements (Stormwater Atlas data)
   outfall new-client <id>             start clients/<id>/ from the intake template
+  outfall scaffold-credentials [--dry-run]
+                                      add placeholder credential records and modules from
+                                      Stormwater Atlas data (never overwrites a file)
+  outfall stubs [--layer state/ga]    list placeholder modules still to be written
 """
 from __future__ import annotations
 
@@ -16,7 +20,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from .model import REPO_ROOT, ContentError, Library, resolve_program
+from .model import REPO_ROOT, ContentError, Library, rel, resolve_program
 from .validate import validate_repo
 
 
@@ -29,7 +33,8 @@ def cmd_validate(args) -> int:
     if report.stats:
         s = report.stats
         print(f"{s['layers']} layers, {s['modules']} modules, {s['lessons']} lessons, "
-              f"{s['questions']} quiz questions, {s['sources']} sources; review status {s['review_status']}")
+              f"{s['questions']} quiz questions, {s['sources']} sources, {s['credentials']} credentials; "
+              f"review status {s['review_status']}")
     print("OK" if report.ok else f"{len(report.errors)} error(s)")
     return 0 if report.ok else 1
 
@@ -117,6 +122,40 @@ def cmd_new_client(args) -> int:
     return 0
 
 
+def cmd_scaffold(args) -> int:
+    from .scaffold import plan_scaffold, write_plan
+
+    plan = plan_scaffold()
+    new = sorted(plan.files)
+    appended = sorted(plan.append_sources)
+    if args.dry_run:
+        for p in new:
+            print(f"would write  {rel(p)}")
+        for p in appended:
+            print(f"would append {len(plan.append_sources[p])} source(s) to {rel(p)}")
+        print(f"{len(new)} new file(s), {len(appended)} sources.yaml file(s) to extend; nothing written (--dry-run)")
+        return 0
+    write_plan(plan)
+    print(f"Wrote {len(new)} file(s) and extended {len(appended)} sources.yaml file(s); "
+          f"{len(plan.skipped)} existing path(s) left alone. Run `outfall validate` next.")
+    return 0
+
+
+def cmd_stubs(args) -> int:
+    lib = Library()
+    rows = []
+    for lid, layer in lib.layers.items():
+        if args.layer and lid != args.layer:
+            continue
+        for mid, m in layer.modules.items():
+            if m.meta["review"]["status"] == "stub":
+                rows.append((lid, mid, len(m.lessons), ", ".join(m.meta.get("prepares_for", []))))
+    for lid, mid, n, prep in rows:
+        print(f"{lid:16} {mid:40} {n} lessons  {prep}")
+    print(f"{len(rows)} placeholder module(s)")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="outfall", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -137,6 +176,12 @@ def main(argv=None) -> int:
     n = sub.add_parser("new-client")
     n.add_argument("id")
     n.set_defaults(fn=cmd_new_client)
+    sc = sub.add_parser("scaffold-credentials")
+    sc.add_argument("--dry-run", action="store_true", help="list what would be written")
+    sc.set_defaults(fn=cmd_scaffold)
+    stb = sub.add_parser("stubs")
+    stb.add_argument("--layer", help="only this layer, e.g. national or state/ga")
+    stb.set_defaults(fn=cmd_stubs)
     args = ap.parse_args(argv)
     try:
         return args.fn(args)
