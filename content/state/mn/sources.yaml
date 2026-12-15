@@ -1,26 +1,39 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Minnesota layer. Both MPCA permits are cited by printed page (printed = PDF page).
 sources:
 - id: mn-construction-permit
-  title: Minnesota Construction Stormwater Permit, Section 21
-  publisher: State of Minnesota
+  title: "NPDES/SDS General Permit for Construction Stormwater, MNR100001"
+  short: Minnesota construction stormwater permit (MNR100001)
+  publisher: Minnesota Pollution Control Agency (MPCA)
   kind: permit
-  url: https://stormwater.pca.state.mn.us/MN_CSW_Permit_Section_21_Training_Requirements
+  url: https://www.pca.state.mn.us/sites/default/files/wq-strm2-81a.pdf
+  edition: "Issued August 1, 2023; expires July 31, 2028"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: mn-post-construction-inspectors-rule
-  title: Minnesota MS4 general permit (2020)
-  publisher: State of Minnesota
+  title: "NPDES/SDS General Permit for Small Municipal Separate Storm Sewer Systems, MNR040000"
+  short: Minnesota small MS4 permit (MNR040000)
+  publisher: Minnesota Pollution Control Agency (MPCA)
   kind: permit
   url: https://www.pca.state.mn.us/sites/default/files/wq-strm4-94.pdf
+  edition: "Issued November 16, 2020; expired November 15, 2025 (check MPCA for reissuance or continuation)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: mn-ms4701-program
-  title: 'MS4701 Inspection and Maintenance of Permanent Stormwater Treatment Practices: program page'
-  short: MS4701 Inspection and Maintenance of Permanent Stormwater Treatment Practices
+  title: "MS4701 Inspection and Maintenance of Permanent Stormwater Treatment Practices Online"
+  short: UMN MS4701 course page
   publisher: University of Minnesota Erosion and Stormwater Management Certification Program
   kind: course
   url: https://erosion.umn.edu/node/756
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: mn-umn-about
+  title: "About the Erosion and Stormwater Management Certification Program"
+  short: UMN certification program, About page
+  publisher: University of Minnesota Erosion and Stormwater Management Certification Program
+  kind: web_page
+  url: https://erosion.umn.edu/about
+  retrieved: '2026-12-15'
+- id: mn-umn-courses
+  title: "Courses and registration: course list"
+  short: UMN course list
+  publisher: University of Minnesota Erosion and Stormwater Management Certification Program
+  kind: web_page
+  url: https://erosion.umn.edu/courses-registration/courses
+  retrieved: '2026-12-15'

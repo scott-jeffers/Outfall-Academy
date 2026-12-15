@@ -1,7 +1,8 @@
 id: state/mn
 name: Minnesota
 kind: state
-description: Minnesota permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Minnesota permits and credentials: MPCA's construction stormwater permit MNR100001 (2023) and its
+  Section 21 training rule, the 2020 small MS4 permit MNR040000, and the University of Minnesota's
+  certification courses, including MS4701 for permanent stormwater practice inspection and maintenance.
+requires: [core]

@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: mn-storm
+    type: single
+    prompt: Under MNR100001, when must a trained person inspect after rain?
+    choices: ["Within 24 hours after more than 1/2 inch in 24 hours", "Within 24 hours after any rain", "Within 7 days after 1 inch", "Only on the weekly schedule"]
+    answer: 0
+    explanation: Section 11.2 requires a weekly inspection plus one within 24 hours after a rainfall greater than 1/2 inch in 24 hours.
+    source: {id: mn-construction-permit, section: "Section 11.2", pages: "9"}
+  - id: mn-repair
+    type: single
+    prompt: A silt fence is down. By when must it be repaired or replaced under MNR100001?
+    choices: ["Before the next storm", "By the end of the next business day after discovery", "Within 7 days", "At the next weekly inspection"]
+    answer: 1
+    explanation: Section 11.4 sets the end of the next business day for nonfunctional BMPs, unless 11.5 or 11.6 sets another time.
+    source: {id: mn-construction-permit, section: "Section 11.4", pages: "9"}
+  - id: mn-trained
+    type: multiple
+    prompt: Which people must be trained under MNR100001 Section 21.2? Select all that apply.
+    choices: ["People who prepare the SWPPP", "People who inspect the site", "People who install or maintain BMPs", "Delivery drivers dropping off materials"]
+    answer: [0, 1, 2]
+    explanation: Section 21.2 covers SWPPP preparers, those overseeing the SWPPP and inspecting, and those installing, maintaining or repairing BMPs and their supervisors.
+    source: {id: mn-construction-permit, section: "Section 21.2", pages: "15"}
+  - id: mn-refresher
+    type: single
+    prompt: How often must trained individuals take a refresher course under MNR100001?
+    choices: ["Every year", "Every 3 years", "Every 5 years", "Never"]
+    answer: 1
+    explanation: Section 21.3 requires a refresher-training course every three years.
+    source: {id: mn-construction-permit, section: "Section 21.3", pages: "15"}
+  - id: mn-stabilize
+    type: single
+    prompt: Work on part of a Minnesota site that drains to an impaired water will stop for 10 days. What does Section 8.4 require?
+    choices: ["Nothing, because the pause is under 14 days", "Start stabilization immediately, since the limit for special or impaired waters is 7 days", "Stabilize within 30 days", "File a Notice of Termination"]
+    answer: 1
+    explanation: Section 8.4 requires stabilization to start immediately when work stops for more than 14 days, or 7 days for sites discharging to special or impaired waters.
+    source: {id: mn-construction-permit, section: "Section 8.4", pages: "7"}
+  - id: mn-ms4-bmp
+    type: single
+    prompt: How often does MNR040000 require an MS4 to inspect structural stormwater BMPs other than ponds, by default?
+    choices: ["Every calendar year", "Once per permit term", "Every 5 years", "Only after complaints"]
+    answer: 0
+    explanation: Section 21.9 requires yearly inspections, which may drop to every two years if the first two inspections find no maintenance needed.
+    source: {id: mn-post-construction-inspectors-rule, section: "Section 21.9", pages: "16"}
+  - id: mn-ms4-report
+    type: single
+    prompt: When is the Minnesota small MS4 annual report due under MNR040000?
+    choices: ["March 31", "June 30", "September 15", "December 31"]
+    answer: 1
+    explanation: Section 25.3 makes the annual report due by June 30 each year.
+    source: {id: mn-post-construction-inspectors-rule, section: "Section 25.3", pages: "20"}

@@ -1,0 +1,37 @@
+passing_score: 80
+questions:
+  - id: mn701-score
+    type: single
+    prompt: What exam score earns MS4701 certification?
+    choices: ["60% or above", "70% or above", "80% or above", "No exam is given"]
+    answer: 1
+    explanation: The course page says learners must finish the course and score 70% or above on the online exam.
+    source: {id: mn-ms4701-program}
+  - id: mn701-audience
+    type: single
+    prompt: Who is MS4701 designed for?
+    choices: ["People who inspect, maintain or direct maintenance on permanent stormwater practices", "Only SWPPP designers", "Only industrial facility operators", "Only wetland delineators"]
+    answer: 0
+    explanation: The course page describes MS4701 as for those who inspect, maintain or direct maintenance on practices such as ponds and infiltration systems.
+    source: {id: mn-ms4701-program}
+  - id: mn701-renew
+    type: single
+    prompt: How long does a University of Minnesota stormwater certification stay valid?
+    choices: ["1 year", "3 years", "5 years", "For life"]
+    answer: 1
+    explanation: The program's About page says certification remains valid for 3 years and is renewed with a refresher class.
+    source: {id: mn-umn-about}
+  - id: mn701-reduce
+    type: single
+    prompt: Under MNR040000, when may an MS4 inspect a structural BMP every two years instead of yearly?
+    choices: ["Never", "After the first two yearly inspections show no maintenance or sediment removal is needed", "When the BMP is under 5 years old", "When the city has fewer than 10 BMPs"]
+    answer: 1
+    explanation: Section 21.9 allows every-two-years inspections once the first two calendar-year inspections show no maintenance or sediment removal is needed.
+    source: {id: mn-post-construction-inspectors-rule, section: "Section 21.9", pages: "16"}
+  - id: mn701-ponds
+    type: single
+    prompt: How often must every MS4-owned pond and outfall be inspected under MNR040000?
+    choices: ["Monthly", "Every year", "At least once before the permit expires", "Only when a resident complains"]
+    answer: 2
+    explanation: Section 21.10 requires at least one inspection of all ponds and outfalls (excluding underground outfalls) before the permit's expiration date.
+    source: {id: mn-post-construction-inspectors-rule, section: "Section 21.10", pages: "16"}
