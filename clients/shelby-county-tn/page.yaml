@@ -96,6 +96,13 @@ ground:
         "Safeguard the Memphis Aquifer" is one of the manual's policy objectives. Infiltration near
         wellheads is strictly controlled, and gaps in the protective clay are a known risk.
       cites: [{id: shelby-manual-3e, section: "2.4.1", pages: "16"}, {id: shelby-manual-3e, section: "2.5.7", pages: "19"}, {id: caeser-memphis-aquifer}]
+  photos:
+    - image: loosahatchie-river-memphis
+      caption: The Loosahatchie River in Memphis, from Singleton Parkway
+    - image: wolf-river-germantown
+      caption: The Wolf River at Germantown
+    - image: wolf-river-harbor-memphis
+      caption: Wolf River Harbor and downtown Memphis
 
 history:
   heading: Why it matters here
@@ -135,6 +142,13 @@ history:
         5.47 in. fell at the airport on April 5, the wettest April day on record. The Wolf at Germantown
         crested at 25.29 ft, its fourth highest.
       cites: [{id: actionnews5-april-2025}, {id: daily-memphian-april-2025}]
+  photos:
+    - image: memphis-flood-gauge-2011
+      caption: The river gauge at Beale Street, May 14, 2011
+    - image: beale-street-flood-2011
+      caption: Beale Street, still partly flooded, May 14, 2011
+    - image: mississippi-flood-crump-park-2011
+      caption: The Mississippi over its banks near the Harahan Bridge, May 14, 2011
   tip:
     text: >-
       A cloudburst over a patch as small as one square mile can overwhelm a well-designed system and flood

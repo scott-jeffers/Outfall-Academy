@@ -68,7 +68,9 @@ def test_client_page_problems(tmp_path):
     good = {"map": {"title": "t", "svg": "ok.svg"},
             "facts": [{"value": "1", "label": "x", "cites": [{"id": "shelby-manual-3e"}]}]}
     assert page_problems(good, program, page_path) == []
-    bad = {"map": {"title": "t", "svg": "bad.svg"}, "ground": {"heading": "g", "svg": "../ok.svg"},
+    bad = {"map": {"title": "t", "svg": "bad.svg"},
+           "ground": {"heading": "g", "svg": "../ok.svg", "photos": [{"image": "no-such-photo"}]},
+           "history": {"heading": "h", "events": [], "photos": [{"image": "wet-pond"}]},
            "facts": [{"value": "1", "label": "x", "cites": [{"id": "no-such-source"}]}],
            "sources": [{"id": "shelby-manual-3e", "title": "t", "publisher": "p", "url": "https://x.org", "kind": "web_page"}]}
     problems = " | ".join(page_problems(bad, program, page_path))
@@ -76,3 +78,5 @@ def test_client_page_problems(tmp_path):
     assert "plain shapes" in problems
     assert "not found" in problems
     assert "already registered" in problems
+    assert "unknown image 'no-such-photo'" in problems
+    assert "'wet-pond' must be a finished photo" in problems

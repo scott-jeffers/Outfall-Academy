@@ -19,6 +19,10 @@ Shelby manual**, sets the requirements for modeling and designing the stormwater
 of a development project. It was adopted by the City of Memphis and Shelby County and **took
 effect February 1, 2025**. New development applications follow it.
 
+Fig. 1 shows the county the manual was written for, as the manual describes it: three landscapes, backwater floods from the Mississippi, and the aquifer beneath.
+
+!!! figure "shelby-bluff-to-river"
+
 ### A short history
 
 | Edition | Title | Released |
@@ -36,6 +40,10 @@ effect February 1, 2025**. New development applications follow it.
 - Unless stated otherwise, **"the Designer" means a professional engineer registered in
   Tennessee**, and documents and models that need certification must be certified by an
   appropriately registered or certified person.
+
+Fig. 2 shows where that is on the map, and the six cities and towns that follow their own rules.
+
+!!! figure "shelby-manual-jurisdiction"
 
 ### How it is organized
 
