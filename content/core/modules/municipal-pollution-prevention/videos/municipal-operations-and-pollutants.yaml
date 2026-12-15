@@ -1,0 +1,29 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: municipal-operations-and-pollutants
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The same standard
+    points:
+      - "Fuel, oil, salt, fertilizer, pesticides"
+      - "Paint, sediment and trash"
+      - "Often right next to a storm drain"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(6)"}
+    say:
+      - In this lesson, we look at where municipal operations pollute. A city or county is held to the same standard it asks of everyone else. Its yards, trucks, and crews handle fuel, oil, salt, fertilizer, pesticides, paint, sediment, and trash every day, often right next to a storm drain.
+      - The sixth minimum control measure asks programs to run those operations so they don't pollute, and to train the people who do the work.
+  - heading: Where it goes wrong
+    points:
+      - "Fleet: washing and fluid changes outdoors"
+      - "Yards: uncovered piles near inlets"
+      - "Parks: overapplication, clippings in streets"
+      - "Buildings: washwater into storm drains"
+    cite: {id: epa-bmp-municipal-employee-training}
+    say:
+      - Fleet maintenance goes wrong with washing or fluid changes outdoors. Storage yards go wrong with uncovered piles near inlets. Parks crews overapply fertilizer, or blow clippings into streets. And building crews pressure wash into storm drains.
+  - heading: The common thread
+    image: vehicle-wash-water
+    cite: {id: epa-bmp-municipal-employee-training}
+    say:
+      - The common thread. Anything that reaches a street, gutter, or inlet will reach the creek.

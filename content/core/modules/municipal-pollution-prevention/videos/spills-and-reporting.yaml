@@ -1,0 +1,31 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: spills-and-reporting
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: If you cause or find a spill
+    points:
+      - "1. Stay safe"
+      - "2. Stop the source, if safe"
+      - "3. Contain it; block the inlet"
+      - "4. Report it; 5. Clean up"
+    cite: {id: epa-bmp-municipal-employee-training}
+    say:
+      - In this lesson, we look at spills, and what to report. Field crews see more of the drainage system than anyone else in the program.
+      - If you cause or find a spill, stay safe first. If you don't know what it is, keep back and call for help. Stop the source if it's safe to do so. Contain it, by blocking the inlet and putting absorbent around it. Report it to your supervisor. Then clean up, and dispose of used absorbent properly.
+  - heading: A municipal spill plan
+    image: spill-response-plan
+    cite: {id: epa-bmp-municipal-employee-training}
+    say:
+      - This picture shows what a municipal spill plan covers, before, during, and after a spill.
+  - heading: Report these too
+    points:
+      - "Flow from a pipe on a dry day"
+      - "Odd color, odor, suds or sheen"
+      - "Dumping, or evidence of it"
+      - "Failing SCMs, muddy construction runoff"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(3) and (b)(6)"}
+    say:
+      - Report these too. Flow from a pipe or ditch during dry weather. Unusual color, odor, suds, or sheen. Dumping, or evidence of it. And damaged SCMs, or sediment leaving a construction site.
+      - A quick report with a location, a photo, and the time is enough for the program to follow up.
