@@ -41,6 +41,10 @@ DOEE's self-inspection manual shows a cistern with storage stacked in layers:
 Each layer is a job for the inspector. Is the drawdown working? Is the orifice clear? Where does
 the overflow go, and is it eroding?
 
+Fig. 1 shows a larger installation: the rainwater capture canopy at a Texas A&M University building.
+
+!!! figure "rainwater-capture-canopy-texas-am"
+
 ### What DC's inspection report asks
 
 DOEE's rainwater harvesting maintenance inspection report has three parts:

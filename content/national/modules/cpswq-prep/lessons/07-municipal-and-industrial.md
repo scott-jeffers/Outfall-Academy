@@ -49,6 +49,10 @@ weather they can overflow at permitted outfalls, discharging untreated or partly
 Water Act, permits for CSOs must conform to EPA's **1994 CSO Control Policy** (33 U.S.C. 1342(q)).
 Green infrastructure that keeps stormwater out of the pipes is one way cities reduce them.
 
+Fig. 1 shows the separate system for contrast: there, the street inlet leads to local waters, not to the treatment plant.
+
+!!! figure "runoff-to-creek"
+
 ### Industrial facilities
 
 - **Who:** the 11 categories in 122.26(b)(14) (lesson 3). Several are defined by **Standard

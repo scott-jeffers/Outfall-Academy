@@ -29,6 +29,10 @@ For MS4 permits, the statute sets three ideas you will see in every MS4 permit:
 2. they must **effectively prohibit non-stormwater discharges** into the storm sewers; and
 3. they must require controls to reduce pollutants to the **maximum extent practicable (MEP)**.
 
+Fig. 1 traces the path from section 402(p) to the three kinds of permits.
+
+!!! figure "clean-water-act-to-permits"
+
 ### The three programs
 
 | Program | Who's covered (40 CFR 122.26 and EPA) | Example permit |
@@ -56,6 +60,10 @@ Phase II small MS4 permits require a program built on six **minimum control meas
 4. Construction site stormwater runoff control
 5. Post-construction stormwater management
 6. Pollution prevention and good housekeeping for municipal operations
+
+Fig. 2 shows the six measures together.
+
+!!! figure "six-minimum-control-measures"
 
 ### Water quality: TMDLs
 

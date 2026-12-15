@@ -22,6 +22,10 @@ The Texas Water Development Board (TWDB) describes six parts:
 5. **Delivery**, by gravity or a pump.
 6. **Treatment**, for potable systems: filters and disinfection to make the water safe to drink.
 
+Fig. 1 follows the parts an inspector checks, from the gutter screen to backflow protection on the backup supply.
+
+!!! figure "rainwater-cistern-system"
+
 ### Passive and active systems
 
 EPA's 2013 review sorts systems into two kinds:
@@ -32,6 +36,12 @@ EPA's 2013 review sorts systems into two kinds:
 - **Active** systems, or cisterns, add **pumps, water level sensors, controllers and treatment**.
   Many have a **backup supply** from a municipal system or well, connected through **backflow
   prevention or an air gap**, so the system switches over when the tank runs dry.
+
+Fig. 2 shows a rain barrel under a downspout in Arlington, Virginia, and Fig. 3 a larger cistern beside a house in Berkeley, California.
+
+!!! figure "rain-barrel-arlington"
+
+!!! figure "rainwater-cistern-berkeley"
 
 ### First flush
 

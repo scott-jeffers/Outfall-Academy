@@ -11,7 +11,7 @@ caption: >-
   Typical layers and thicknesses from EPA's permeable pavement fact sheet. Actual designs vary with
   storage needs, traffic and soils. Clogging is the main maintenance concern.
 topics: [post-construction]
-modules: [post-construction-scm-inspection]
+modules: [post-construction-scm-inspection, ngicp-prep]
 cites:
   - id: epa-bmp-menu-post-construction
     section: Permeable Pavements

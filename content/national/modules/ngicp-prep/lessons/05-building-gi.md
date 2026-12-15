@@ -75,6 +75,10 @@ EPA's permeable pavement fact sheet gives installation rules the exam likes:
   floating or troweling, which seals the surface; consolidate within about 15 minutes, usually
   with a non-vibratory roller.
 
+Fig. 1 shows a finished permeable paver driveway in Arlington, Virginia.
+
+!!! figure "pervious-driveway-arlington"
+
 ### Reading plans and nearby infrastructure
 
 The model manual's draft lists what a GI plan set should show, including practice plans, sections

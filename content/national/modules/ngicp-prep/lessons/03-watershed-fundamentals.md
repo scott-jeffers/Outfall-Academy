@@ -32,6 +32,10 @@ Those three verbs are worth memorizing:
 - **Infiltrate**: let it soak into the ground.
 - **Evapotranspire**: return it to the air through evaporation and plants.
 
+Fig. 1 shows a plant and soil system at work: a bioswale in Washington, D.C., taking street runoff through a curb opening on a rainy day.
+
+!!! figure "bioswale-washington-dc"
+
 ### What pavement does to runoff
 
 The water-quality volume formula in the Stormwater Atlas model manual (a draft, used here to

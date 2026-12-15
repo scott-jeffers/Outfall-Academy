@@ -12,7 +12,7 @@ caption: >-
   sewer, which is not a combined sewer and not part of a sewage treatment plant, so polluted runoff
   is often discharged untreated to local waters.
 topics: [runoff-basics, ms4-program, outreach]
-modules: [stormwater-regulatory-foundations, illicit-discharge-detection, ms4-public-outreach]
+modules: [stormwater-regulatory-foundations, illicit-discharge-detection, ms4-public-outreach, cpswq-prep]
 cites:
   - id: cfr-40-122-26
     section: "122.26(b)(8)"

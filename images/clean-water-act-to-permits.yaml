@@ -11,7 +11,7 @@ caption: >-
   122.26 then define who needs a permit: cities and counties (MS4s), construction sites of an acre or
   more, and listed industrial activities.
 topics: [ms4-program]
-modules: [stormwater-regulatory-foundations]
+modules: [stormwater-regulatory-foundations, cpswq-prep]
 cites:
   - id: cwa-402p
     section: "402(p)(3)(B)(ii)-(iii)"

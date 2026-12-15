@@ -11,7 +11,7 @@ caption: >-
   stresses a forebay, a long flow path, planted edges, a non-clogging outlet and room for big storms
   and maintenance.
 topics: [post-construction]
-modules: [post-construction-scm-inspection]
+modules: [post-construction-scm-inspection, cpswq-prep]
 cites:
   - id: epa-bmp-menu-post-construction
     section: Wet Ponds

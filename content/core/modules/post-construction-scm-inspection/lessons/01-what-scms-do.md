@@ -22,6 +22,12 @@ MS4 permits require programs to make sure they are designed right, built right, 
 | Flow-through devices | Hydrodynamic separators, baffle boxes, other manufactured treatment devices | Vortex or baffles remove sediment and floatables in a vault |
 | Detention for flood control | Dry ponds, underground storage | Hold back peak flows; little water quality benefit unless designed for it |
 
+Fig. 1 shows a planted treatment basin between parking rows in Sumner, Washington, and Fig. 2 a stormwater pond in Hales Corners, Wisconsin.
+
+!!! figure "treatment-basin-sumner"
+
+!!! figure "wet-pond-hales-corners"
+
 ### Why maintenance is the whole game
 
 Every SCM collects what it removes. Sediment fills forebays, fines clog filter media, outlets plug
