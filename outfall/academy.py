@@ -900,15 +900,75 @@ def credential_html(cfg, c: dict, roles: dict, by_id: dict[str, Course]) -> str:
     return page(cfg, c["name"], body, up, "certify")
 
 
-def states_index_html(cfg, atlas, lib) -> str:
+# Tile-grid map of the states: (column, row). One square per state, DC included, roughly where each sits.
+STATE_TILES = {
+    "AK": (0, 0), "ME": (11, 0), "VT": (10, 1), "NH": (11, 1),
+    "WA": (1, 2), "ID": (2, 2), "MT": (3, 2), "ND": (4, 2), "MN": (5, 2), "IL": (6, 2), "WI": (7, 2), "MI": (8, 2),
+    "NY": (9, 2), "RI": (10, 2), "MA": (11, 2),
+    "OR": (1, 3), "NV": (2, 3), "WY": (3, 3), "SD": (4, 3), "IA": (5, 3), "IN": (6, 3), "OH": (7, 3), "PA": (8, 3),
+    "NJ": (9, 3), "CT": (10, 3),
+    "CA": (1, 4), "UT": (2, 4), "CO": (3, 4), "NE": (4, 4), "MO": (5, 4), "KY": (6, 4), "WV": (7, 4), "VA": (8, 4),
+    "MD": (9, 4), "DE": (10, 4),
+    "AZ": (2, 5), "NM": (3, 5), "KS": (4, 5), "AR": (5, 5), "TN": (6, 5), "NC": (7, 5), "SC": (8, 5), "DC": (9, 5),
+    "OK": (4, 6), "LA": (5, 6), "MS": (6, 6), "AL": (7, 6), "GA": (8, 6),
+    "HI": (0, 7), "TX": (4, 7), "FL": (9, 7),
+}
+# Legend order, strongest requirement first. Each status has its own fill on the map and stripe in the list.
+STATUS_ORDER = ["state_credential", "credential_options", "training_required", "voluntary", "no_credential", "not_checked"]
+
+
+def _state_map(statuses: dict, have_courses: set) -> str:
+    step, size = 60, 54
+    tiles = []
+    for code, (col, row) in STATE_TILES.items():
+        status = statuses.get(code, "not_checked")
+        x, y = col * step, row * step
+        dot = (f'<circle cx="{x + size - 9}" cy="{y + 9}" r="4.5" class="m-dot"/>' if code in have_courses else "")
+        tiles.append(f'<a href="{code.lower()}/index.html" tabindex="-1" class="m-tile s-{status}" data-status="{status}">'
+                     f'<title>{e(STATE_NAMES[code])}: {e(STATUS_LABELS[status])}</title>'
+                     f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="10"/>'
+                     f'<text x="{x + size / 2}" y="{y + size / 2 + 6}">{code}</text>{dot}</a>')
+    return (f'<svg class="state-map" viewBox="-3 -3 {12 * step + 0} {8 * step}" aria-hidden="true" focusable="false">'
+            f'<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<rect width="8" height="8" fill="#EEF3F6"/><rect width="3" height="8" fill="#D9E4EC"/></pattern></defs>'
+            + "".join(tiles) + "</svg>")
+
+
+def states_index_html(cfg, atlas, lib, courses=()) -> str:
     up = "../"
+    statuses = {code: (atlas.get(code) or {}).get("status", "not_checked") for code in STATE_NAMES}
+    counts: dict[str, int] = {}
+    for st in statuses.values():
+        counts[st] = counts.get(st, 0) + 1
+    n_courses: dict[str, int] = {}
+    for c in courses:
+        if not c.versions:
+            continue
+        for layer in {c.mod.layer, *(v.layer for v in c.versions[1:])}:
+            if layer.startswith("state/"):
+                code = layer.split("/")[1].upper()
+                n_courses[code] = n_courses.get(code, 0) + 1
     items = []
     for code, name in sorted(STATE_NAMES.items(), key=lambda kv: kv[1]):
-        st = atlas.get(code) or {}
-        items.append(f'<li><a href="{code.lower()}/index.html">{e(name)}<span>{e(STATUS_LABELS.get(st.get("status", "not_checked"), ""))}</span></a></li>')
+        status = statuses[code]
+        nc = n_courses.get(code, 0)
+        extra = f'<span class="st-courses">{nc} state course{"s" if nc != 1 else ""}</span>' if nc else ""
+        items.append(f'<li data-status="{status}"><a class="s-{status}" href="{code.lower()}/index.html">{e(name)}'
+                     f'<span>{e(STATUS_LABELS[status])}</span>{extra}</a></li>')
+    legend = "".join(
+        f'<button type="button" class="lg s-{k}" data-status-filter="{k}" aria-pressed="false">'
+        f'<span class="sw" aria-hidden="true"></span>{e(STATUS_LABELS[k])}<span class="n">{counts[k]}</span></button>'
+        for k in STATUS_ORDER if counts.get(k))
     body = f"""<div class="wrap page">{certify_tabs(up, "states")}<h1 class="title squiggle">Requirements by state</h1>
 <p class="lede" style="margin-top:14px">What each state's permits require of inspectors, SWPPP preparers and program staff,
-with the courses for that state.</p><ul class="state-grid">{''.join(items)}</ul></div>"""
+with the courses for that state. Pick a color to see only those states.</p>
+<div class="map-wrap" data-state-map>
+<div class="map-side"><div class="state-legend" role="group" aria-label="Show states by requirement" data-status-legend>
+<button type="button" class="lg all" data-status-filter="all" aria-pressed="true">All states<span class="n">{len(STATE_NAMES)}</span></button>{legend}</div>
+<p class="small muted map-key"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" class="m-dot"/></svg> State courses written</p></div>
+{_state_map(statuses, set(n_courses))}</div>
+<h2 class="h3" style="margin-top:28px" id="list-h">Every state and DC <span class="muted small" data-status-count></span></h2>
+<ul class="state-grid" aria-labelledby="list-h">{''.join(items)}</ul></div>"""
     return page(cfg, "Requirements by state", body, up, "certify")
 
 
@@ -1112,7 +1172,7 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
     _write(out / "credentials" / "all" / "index.html", credentials_all_html(cfg, creds, by_id))
     for cid, c in creds.items():
         _write(out / "credentials" / cid / "index.html", credential_html(cfg, c, roles, by_id))
-    _write(out / "states" / "index.html", states_index_html(cfg, atlas, lib))
+    _write(out / "states" / "index.html", states_index_html(cfg, atlas, lib, courses))
     for code in STATE_NAMES:
         _write(out / "states" / code.lower() / "index.html", state_html(cfg, code, lib, atlas, roles, creds, courses))
     counts = {

@@ -667,3 +667,46 @@ li.is-done .s-bar > span { background: var(--ok); }
   .lesson-nav { order: 2; }
 }
 @media print { .lesson-sources { border-top: 1px solid #999; } }
+
+/* Requirements by state: one color per requirement type, on the tile map, the legend and the list */
+.s-state_credential { --s-fill: #13294B; --s-ink: #FFFFFF; }
+.s-credential_options { --s-fill: #0E7A75; --s-ink: #FFFFFF; }
+.s-training_required { --s-fill: #FFC845; --s-ink: #13294B; }
+.s-voluntary { --s-fill: #8FD3FF; --s-ink: #13294B; }
+.s-no_credential { --s-fill: #FFFFFF; --s-ink: #13294B; }
+.s-not_checked { --s-fill: url(#hatch); --s-ink: #4A6283; }
+.state-legend { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.state-legend .lg { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 8px; min-height: 40px; cursor: pointer; }
+.state-legend .lg.all { padding-left: 14px; }
+.map-side .state-legend .lg { text-align: left; border-radius: 14px; }
+.state-legend .lg .n { margin-left: auto; }
+.state-legend .lg:hover { border-color: var(--ink); }
+.state-legend .lg[aria-pressed="true"] { border-color: var(--ink); background: var(--sky-wash); box-shadow: 0 3px 0 var(--ink); }
+.state-legend .sw { width: 18px; height: 18px; border-radius: 5px; background: var(--s-fill); border: 2px solid var(--ink); }
+.state-legend .s-not_checked .sw { background: repeating-linear-gradient(45deg, #EEF3F6 0 3px, #D9E4EC 3px 6px); }
+.state-legend .n { font-size: 12px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--ground); color: var(--muted); }
+.map-wrap { margin-top: 22px; padding: 24px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius); display: grid; grid-template-columns: minmax(250px, 320px) minmax(0, 1fr); gap: 24px 32px; align-items: center; }
+.state-map { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; overflow: visible; }
+.m-tile rect { fill: var(--s-fill); stroke: #13294B; stroke-width: 2; transition: opacity .15s ease; }
+.m-tile.s-no_credential rect { stroke: #9FB8CC; }
+.m-tile text { fill: var(--s-ink); font-family: var(--display); font-weight: 800; font-size: 16px; text-anchor: middle; pointer-events: none; }
+.m-tile:hover rect { stroke-width: 4; }
+.m-dot { fill: #3FD0C9; stroke: #13294B; stroke-width: 1.5; }
+.state-map.filtered .m-tile:not(.on) { opacity: .18; }
+.map-key { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+.state-grid li[hidden] { display: none; }
+.state-grid a { border-left: 10px solid var(--s-fill); }
+.state-grid a.s-no_credential { border-left-color: #C9DCE8; }
+.state-grid a.s-not_checked { border-left: 10px solid #D9E4EC; }
+.state-grid .st-courses { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 800; color: var(--water-ink); }
+@media (prefers-reduced-motion: reduce) { .m-tile rect { transition: none; } }
+@media (max-width: 900px) {
+  .map-wrap { grid-template-columns: minmax(0, 1fr); }
+  .state-legend { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  .map-wrap { padding: 14px 10px; }
+  .state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .state-grid a { padding: 10px 10px; font-size: 15px; }
+  .m-tile text { font-size: 18px; }
+}
