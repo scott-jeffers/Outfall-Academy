@@ -1,0 +1,36 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: what-scms-do
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Built for the life of the project
+    points:
+      - "More runoff, faster and dirtier"
+      - "Permanent SCMs treat and control it"
+      - "Permits: designed, built and maintained right"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(5)"}
+    say:
+      - In this lesson, we look at what permanent stormwater control measures do. Once a site is built, its roofs and pavement keep producing more runoff, faster and dirtier than the land did before.
+      - Permanent SCMs are built to treat and control that runoff for the life of the project. MS4 permits require programs to make sure they're designed right, built right, and maintained.
+  - heading: The main families
+    points:
+      - "Infiltration: bioretention, permeable pavement"
+      - "Filtration: sand filters, underdrained cells"
+      - "Settling: wet ponds, forebays"
+      - "Flow-through devices; detention for floods"
+    cite: {id: epa-bioretention-handbook-2023}
+    say:
+      - Infiltration practices, like bioretention and permeable pavement, soak runoff into soil and plants. Filters pass it through media that strain and bind pollutants. Settling practices, like wet ponds, hold water long enough for particles to settle.
+      - Manufactured devices remove sediment and floatables in a vault. And dry ponds hold back peak flows, with little water quality benefit unless designed for it.
+  - heading: Two examples
+    image: treatment-basin-sumner
+    cite: {id: epa-bioretention-handbook-2023}
+    say:
+      - Here's a planted treatment basin between parking rows in Sumner, Washington.
+  - heading: Maintenance is the whole game
+    image: wet-pond-hales-corners
+    cite: {id: cfr-40-122-34, section: "122.34(b)(5)"}
+    say:
+      - And here's a stormwater pond in Hales Corners, Wisconsin. Every SCM collects what it removes. Sediment fills forebays, fines clog media, and outlets plug with trash.
+      - An unmaintained SCM can stop treating water within a few years. That's why permits require long-term operation and maintenance, which the rest of this module covers.
