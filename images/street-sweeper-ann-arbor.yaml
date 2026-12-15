@@ -1,0 +1,24 @@
+id: street-sweeper-ann-arbor
+title: Street sweeper at an intersection in Ann Arbor, Michigan
+kind: photo
+file: street-sweeper-ann-arbor.jpg
+alt: >-
+  A white mechanical street sweeper with a large side hopper and a front broom crosses a striped
+  crosswalk at a suburban intersection, with a gas station and parked cars behind it.
+caption: >-
+  An Elgin Pelican street sweeper on Packard Road in Ann Arbor, Michigan (2012).
+topics: [good-housekeeping]
+modules: [ms4-good-housekeeping, municipal-pollution-prevention]
+license: CC-BY-3.0
+credit: "Photo: Dwight Burdette, CC BY 3.0"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Elgin_Pelican_Street_Sweeper_Ann_Arbor_Michigan.JPG
+  author: Dwight Burdette
+  publisher: Wikimedia Commons
+  date: "2012-03-22"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/3.0/
+  license_check: >-
+    Commons file page marks it as the uploader's own work ({{own}}) and licenses it {{self|cc-by-3.0}}.
+changes: Resized to 1280 px wide.
+review: {status: draft}
