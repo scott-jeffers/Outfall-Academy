@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: in-noi
+    type: single
+    prompt: How far ahead of land disturbance must an Indiana CSGP NOI be submitted for a new project?
+    choices: ["At least 48 hours", "At least 14 days", "30 days", "After work starts"]
+    answer: 0
+    explanation: Section 5.3(a) requires the NOI at least 48 hours before any land disturbance.
+    source: {id: in-construction-permit, section: "Section 5.3", pages: "32"}
+  - id: in-plan
+    type: single
+    prompt: Under Indiana's CSGP, where does the construction plan and SWP3 go before land disturbance?
+    choices: ["Nowhere; it stays on site", "To the soil and water conservation district or MS4 (or IDEM when directed) for review", "To EPA Region 5", "To the U.S. Army Corps of Engineers"]
+    answer: 1
+    explanation: Section 4.2 requires submittal to the appropriate SWCD, MS4 or, when directed, IDEM to verify it meets the permit or MS4 ordinance.
+    source: {id: in-construction-permit, section: "Section 4.2", pages: "27"}
+  - id: in-storm
+    type: single
+    prompt: What storm triggers an Indiana self-monitoring evaluation by the end of the next business day?
+    choices: ["0.25 inch in 24 hours", "0.5 inch or more in 24 hours", "1 inch in 24 hours", "Any snowfall"]
+    answer: 1
+    explanation: Section 3.6 defines a measurable storm as 0.5 inch or more of rain in 24 hours, excluding accumulated snow.
+    source: {id: in-construction-permit, section: "Section 3.6", pages: "16"}
+  - id: in-stabilize
+    type: single
+    prompt: When must stabilization begin on an Indiana area left idle?
+    choices: ["By the end of the 7th day it is idle", "After 14 days", "After 30 days", "Only at project completion"]
+    answer: 0
+    explanation: Section 3.4 requires stabilization to start by the end of the seventh day and be completed within 14 days after starting.
+    source: {id: in-construction-permit, section: "Section 3.4", pages: "14"}
+  - id: in-trained
+    type: multiple
+    prompt: How can someone show they are a "trained individual" under the CSGP? Select all that apply.
+    choices: ["Completed coursework", "State registration", "Professional certification", "Owning a pickup truck"]
+    answer: [0, 1, 2]
+    explanation: Appendix B lists coursework, state registration, professional certification or annual training.
+    source: {id: in-construction-permit, section: "Appendix B", pages: "50"}
+  - id: in-ms4-training
+    type: single
+    prompt: How much yearly training does INR040000 require for each MS4 employee who carries out the program?
+    choices: ["4 hours", "8 hours", "12 hours, with at least 8 on their own control measures", "None"]
+    answer: 2
+    explanation: Section 4.1 requires 12 hours of annual training, at least 8 of them on the employee's minimum control measures.
+    source: {id: in-post-construction-rule, section: "Section 4.1", pages: "9"}
+  - id: in-ms4-report
+    type: single
+    prompt: When is an Indiana MS4 annual report due?
+    choices: ["Before April 1, covering the previous calendar year", "June 30", "October 1", "December 31"]
+    answer: 0
+    explanation: Section 8.2 requires annual reports in the first quarter, before April 1, covering the previous calendar year.
+    source: {id: in-post-construction-rule, section: "Section 8.2", pages: "34"}

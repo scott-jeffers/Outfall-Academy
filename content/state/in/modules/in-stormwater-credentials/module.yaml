@@ -1,22 +1,18 @@
 id: in-stormwater-credentials
-title: Indiana stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Indiana, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Indiana stormwater permits, credentials and deadlines
+summary: How Indiana's Construction Stormwater General Permit works, what a "trained individual" is, and what the INR040000 MS4 permit asks of cities, towns and counties, including 12 hours of yearly staff training.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Indiana, and for which roles.
-- Identify the credentials Indiana accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe plan review, NOI, self-monitoring, corrective action and stabilization rules under the CSGP.
+  - Name where Indiana's construction permit differs from EPA's 2022 CGP.
+  - Explain who must be a "trained individual" and how training is shown.
+  - Describe INR040000's construction, post-construction and training duties, and Indiana's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: Both IDEM general permits expire December 17, 2026, and a new CSGP was proposed October 26, 2026. Update once IDEM issues the new permits.
