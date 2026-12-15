@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: oh-noi
+    type: single
+    prompt: How far ahead of construction must most Ohio projects submit their NOI under OHC000006?
+    choices: ["48 hours", "At least 21 days", "90 days", "After construction starts"]
+    answer: 1
+    explanation: Part I.F.1.a requires the NOI at least 21 days before construction, or 45 days in the Big Darby Creek and parts of the Olentangy watersheds.
+    source: {id: oh-construction-permit, section: "Part I.F.1.a", pages: "7"}
+  - id: oh-storm
+    type: single
+    prompt: After a storm of more than 0.5 inch in 24 hours, by when must an Ohio site be inspected?
+    choices: ["Within 1 hour", "By the end of the next calendar day, excluding weekends and holidays unless work is scheduled", "Within 7 days", "At the next weekly inspection"]
+    answer: 1
+    explanation: Part III.G.2.i requires inspection by the end of the next calendar day after such a storm, plus weekly inspections.
+    source: {id: oh-construction-permit, section: "Part III.G.2.i", pages: "30"}
+  - id: oh-repair
+    type: single
+    prompt: An Ohio inspection finds a silt fence that needs repair. How long is allowed?
+    choices: ["3 days from the inspection", "10 days", "14 days", "30 days"]
+    answer: 0
+    explanation: Controls needing repair or maintenance must be fixed within 3 days of the inspection; sediment ponds get 10 days.
+    source: {id: oh-construction-permit, section: "Part III.G.2.i", pages: "31"}
+  - id: oh-stream
+    type: single
+    prompt: A disturbed area 30 feet from a stream will be idle for three weeks. When must it be temporarily stabilized?
+    choices: ["Within 2 days of the most recent disturbance", "Within 7 days", "Within 14 days", "No requirement"]
+    answer: 0
+    explanation: Table 2 in Part II.B requires temporary stabilization within two days for areas within 50 feet of a surface water that will be idle more than 14 days.
+    source: {id: oh-construction-permit, section: "Part II.B, Table 2", pages: "9"}
+  - id: oh-qualified
+    type: single
+    prompt: What makes someone "qualified inspection personnel" under Ohio's construction permit?
+    choices: ["Holding a specific Ohio EPA card", "Knowledge of erosion and sediment control and the skills to assess site conditions and control effectiveness", "Being the site owner", "Ten years of any construction experience"]
+    answer: 1
+    explanation: Part VII.BB defines the term by knowledge and skills, not by a named credential.
+    source: {id: oh-construction-permit, section: "Part VII.BB", pages: "41-42"}
+  - id: oh-report
+    type: multiple
+    prompt: What must an Ohio inspection report include? Select all that apply.
+    choices: ["The inspection date", "Names, titles and qualifications of the inspectors", "Rainfall since the last inspection", "The inspector's home address"]
+    answer: [0, 1, 2]
+    explanation: Part III.G.2.i lists the date, inspector names, titles and qualifications, and weather information, among other items.
+    source: {id: oh-construction-permit, section: "Part III.G.2.i", pages: "31"}
+  - id: oh-ms4
+    type: multiple
+    prompt: Which construction program elements does OAC 3745-39-03 require of small MS4s? Select all that apply.
+    choices: ["Site plan review procedures", "Site inspection and enforcement procedures", "A way to receive information from the public", "A state-issued inspector license for every builder"]
+    answer: [0, 1, 2]
+    explanation: The rule lists an ordinance, operator BMP and waste requirements, site plan review, public information procedures, and inspection and enforcement procedures.
+    source: {id: oh-post-construction-rule, section: "Paragraph (C), construction site runoff control", pages: "8-9"}

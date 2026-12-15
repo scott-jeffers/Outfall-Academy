@@ -1,26 +1,33 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Ohio layer. OHC000006 is cited by its printed "Page N of 61"; the OAC rule by its PDF footer page.
 sources:
 - id: oh-construction-permit
-  title: Ohio EPA Construction General Permit OHC000006 (effective April 23, 2023)
-  publisher: State of Ohio
+  title: "General Permit Authorization for Stormwater Discharges Associated with Construction Activity, OHC000006"
+  short: Ohio construction general permit (OHC000006)
+  publisher: Ohio Environmental Protection Agency (Ohio EPA)
   kind: permit
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/Construction_Stormwater/OHC000006.pdf
+  edition: "Effective April 23, 2023; expires April 22, 2028"
+  retrieved: '2026-12-15'
+- id: oh-construction-program-page
+  title: "Stormwater Discharges from Small and Large Construction Activities - General Permit"
+  short: Ohio EPA construction general permit page
+  publisher: Ohio Environmental Protection Agency (Ohio EPA)
+  kind: web_page
   url: https://epa.ohio.gov/divisions-and-offices/surface-water/permitting/storm-water-discharges-from-small-and-large-construction-activities--general-permit
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
-- id: oh-construction-site-inspectors-rule
-  title: OHC000006, definitions
-  publisher: State of Ohio
-  kind: web_page
-  url: https://edocpub.epa.ohio.gov/publicportal/ViewDocument.aspx?docid=2282635
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
 - id: oh-post-construction-rule
-  title: Ohio Admin. Code 3745-39-04 (January 23, 2025)
-  publisher: State of Ohio
+  title: "Ohio Administrative Code Rule 3745-39-03, Ohio EPA NPDES requirements for small MS4s"
+  short: OAC 3745-39-03 (small MS4s)
+  publisher: State of Ohio (Ohio EPA rule)
   kind: regulation
-  url: https://codes.ohio.gov/assets/laws/administrative-code/authenticated/3745/0/39/3745-39-04_20250123.pdf
+  url: https://codes.ohio.gov/assets/laws/administrative-code/authenticated/3745/0/39/3745-39-03_20250123.pdf
+  edition: "Effective January 23, 2025"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
+- id: oh-ms4-coverage-letter
+  title: "Approval Under Ohio EPA NPDES Small MS4 General Permit OHQ000004 (City of Newark coverage letter)"
+  short: Ohio small MS4 general permit coverage letter (example)
+  publisher: Ohio Environmental Protection Agency (Ohio EPA), posted by the City of Newark
+  kind: permit
+  url: https://www.newarkohio.gov/wp-content/uploads/2022/11/72362571-1575786-permit.pdf
+  edition: "Coverage effective May 25, 2021; OHQ000004 expiration date March 31, 2026"
+  retrieved: '2026-12-15'

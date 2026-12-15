@@ -1,7 +1,8 @@
 id: state/oh
 name: Ohio
 kind: state
-description: Ohio permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Ohio permits and credentials: Ohio EPA's construction general permit OHC000006 (2023) with its
+  "qualified inspection personnel" rule, and the small MS4 program under OAC 3745-39-03 and general
+  permit OHQ000004.
+requires: [core]
