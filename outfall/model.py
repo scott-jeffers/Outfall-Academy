@@ -282,9 +282,12 @@ def load_manifest(path: Path) -> dict:
     return read_yaml(path)
 
 
-def resolve_program(lib: Library, manifest_path: Path) -> Program:
-    manifest_path = manifest_path / "manifest.yaml" if manifest_path.is_dir() else manifest_path
-    manifest = load_manifest(manifest_path)
+def resolve_program(lib: Library, manifest_path: Path, manifest: dict | None = None) -> Program:
+    """Resolve a client manifest. Pass `manifest` to resolve an in-memory manifest (manifest_path is
+    then only used in error messages)."""
+    if manifest is None:
+        manifest_path = manifest_path / "manifest.yaml" if manifest_path.is_dir() else manifest_path
+        manifest = load_manifest(manifest_path)
     layers = lib.expand_layers(manifest["layers"])
     variables: dict = {}
     for lid in layers:
