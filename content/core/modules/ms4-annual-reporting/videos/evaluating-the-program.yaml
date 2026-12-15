@@ -1,0 +1,36 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: evaluating-the-program
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Two kinds of evidence
+    points:
+      - "Programmatic: what you did"
+      - "Environmental: what changed in the water"
+    cite: {id: epa-measurable-goals, section: "Part 2; Part 5, Table 1"}
+    say:
+      - In this lesson, we look at evaluating the program, and changing it. The rule asks you to evaluate both compliance and effectiveness. EPA sorts the evidence into two kinds.
+      - Programmatic indicators are things you did, like inspections done or people trained. They're easy to measure, but say less about the water. Environmental indicators are changes in loads, water quality, habitat, and aquatic life. They're harder to measure, but closer to the real goal.
+  - heading: Six categories of indicators
+    points:
+      - "Water quality; physical and hydrological"
+      - "Biological; social"
+      - "Programmatic; site"
+    cite: {id: epa-measurable-goals, section: "Part 2; Part 5, Table 1"}
+    say:
+      - EPA's table of 26 indicators groups them into six categories. Water quality, physical and hydrological, biological, social, programmatic, and site. Indicators are often surrogates, cheaper than measuring the thing itself.
+  - heading: Adjusting the program
+    image: ms4-permit-cycle
+    cite: {id: cfr-40-122-34, section: "122.34(d)(1), (d)(3)(iv)"}
+    say:
+      - If water quality problems remain, the program should expand or better target its BMPs. Whatever you change, the report must list the changes made during the period. This picture shows where evaluation and changes fit in a permit term.
+      - Rainy's field tip. Pair every count with one so what. Forty outfalls screened is a count. Three illicit connections found and fixed because of it is the result the count bought.
+  - heading: Where states differ
+    points:
+      - "Tennessee: an annual evaluation"
+      - "Minor changes: any time, in the next report"
+      - "Major changes: formal public notice"
+    cite: {id: tns000000-2022, section: "Parts 4.4, 4.6.2"}
+    say:
+      - Tennessee requires an annual evaluation, with a compliance status for each of the six measures. Minor changes, like replacing an ineffective BMP, can be made any time and described in the next report. Major changes, like removing BMPs, need a formal public notice.

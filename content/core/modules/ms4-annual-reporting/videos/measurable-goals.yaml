@@ -1,0 +1,44 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: measurable-goals
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Three parts of a goal
+    points:
+      - "1. The activity, or BMP"
+      - "2. A schedule or completion date"
+      - "3. A quantifiable target"
+    cite: {id: epa-measurable-goals, section: "Part 2; Part 3"}
+    say:
+      - In this lesson, we look at writing measurable goals you can report on. EPA calls them markers or milestones for tracking the progress and effectiveness of your BMPs. It strongly recommends that each one include three parts. The activity, a schedule or completion date, and a quantifiable target.
+  - heading: Many goals arrive in the permit
+    points:
+      - "Permits state requirements in measurable terms"
+      - "The three-part test still checks your own goals"
+    cite: {id: cfr-40-122-34, section: "122.34(a)"}
+    say:
+      - Today the permit must state its requirements in clear, specific, and measurable terms, so many of your goals arrive already written. The three-part test still tells you whether a goal you write yourself will be reportable.
+  - heading: Five kinds of goals
+    points:
+      - "Implementation over time; progress on a BMP"
+      - "Total numbers; effectiveness"
+      - "Environmental improvement"
+    cite: {id: epa-measurable-goals, section: "Part 2; Part 3"}
+    say:
+      - EPA lists five kinds of goals. Implementation over time. Progress on a BMP built up over time. Total numbers. Effectiveness. And environmental improvement. It recommends a mix of short and long-term goals, and using them to set a baseline.
+  - heading: Weak goal, strong goal
+    points:
+      - "Weak: do public education"
+      - "Strong: radio spot weekly for 2 years, then survey"
+    cite: {id: epa-measurable-goals, section: "Part 2; Part 3"}
+    say:
+      - Compare a vague goal like do public education, with the guidance's example. Air a 30-second radio spot at least once a week for the first two years of the term, then survey for behavior change at the end. It has an activity, a date, and a number.
+      - Rainy's field tip. Read each goal and ask, could someone who wasn't here this year check whether we did it? If the answer needs your memory, add the date or the number.
+  - heading: Where states differ
+    points:
+      - "Tennessee: goals in permit tables"
+      - "The report column is your tracking list"
+    cite: {id: tns000000-2022, section: "Part 4.2.6, table"}
+    say:
+      - Tennessee's permit puts the goals in tables, with a column for the annual report requirement. When your permit gives you the table, that column is your tracking list.
