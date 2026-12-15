@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
-from .client_page import client_home_html
+from .client_page import client_home_html, track_page_html
 from .gift import module_gift
 from .render import ASSETS, player_html
 from .reports import citations_markdown, matrix_markdown
@@ -21,10 +21,13 @@ def _write(path: Path, text: str):
     path.write_text(text, encoding="utf-8")
 
 
-def _copy_assets(dest: Path):
+def _copy_assets(dest: Path, themed: bool = False):
     dest.mkdir(parents=True, exist_ok=True)
     for name in ("player.js", "player.css"):
         shutil.copy(ASSETS / name, dest / name)
+    if themed:  # the client's theme page: Rainy-look player with self-hosted fonts
+        shutil.copy(ASSETS / "client-player.css", dest / "client-player.css")
+        shutil.copytree(ASSETS / "fonts", dest / "fonts", dirs_exist_ok=True)
 
 
 def _zip_dir(src: Path, zpath: Path):
@@ -128,6 +131,7 @@ def build(data: dict, program, out: Path, formats: list[str]) -> list[Path]:
     out.mkdir(parents=True)
     written: list[Path] = []
     client_id = data["client"]["id"]
+    themed = bool(data.get("page"))
 
     _write(out / "program.json", json.dumps(data, indent=2, ensure_ascii=False))
     _write(out / "citations.md", citations_markdown(program))
@@ -140,8 +144,10 @@ def build(data: dict, program, out: Path, formats: list[str]) -> list[Path]:
         shutil.copy(ASSETS / "client.css", site / "client.css")
         shutil.copytree(ASSETS / "fonts", site / "fonts", dirs_exist_ok=True)
         _write(site / "index.html", client_home_html(data))
+        for i, t in enumerate(data["tracks"]):
+            _write(site / "tracks" / t["id"] / "index.html", track_page_html(data, i))
         for mid, mod in data["modules"].items():
-            _copy_assets(site / mid)
+            _copy_assets(site / mid, themed)
             _write(site / mid / "index.html", player_html(mod, data, "standalone"))
         written.append(site / "index.html")
 
@@ -151,7 +157,7 @@ def build(data: dict, program, out: Path, formats: list[str]) -> list[Path]:
         stage = out / f".stage-{fmt}"
         for mid, mod in data["modules"].items():
             d = stage / mid
-            _copy_assets(d)
+            _copy_assets(d, themed)
             _write(d / "index.html", player_html(mod, data, fmt))
             if fmt == "scorm12":
                 _write(d / "imsmanifest.xml", scorm12_manifest(mod, client_id))

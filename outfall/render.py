@@ -9,7 +9,7 @@ from pathlib import Path
 
 import markdown
 
-from .client_page import load_page
+from .client_page import load_page, player_theme
 from .model import REPO_ROOT, Module, Program
 
 ASSETS = Path(__file__).resolve().parent / "assets"
@@ -131,6 +131,7 @@ def _brand(data: dict) -> tuple[str, str]:
 def player_html(mod: dict, data: dict, runtime: str) -> str:
     """One self-contained page per module. runtime is 'standalone', 'scorm12' or 'cmi5'."""
     title, color = _brand(data)
+    theme_head, theme_bar = player_theme(data, mod["id"], runtime)
     payload = json.dumps({"module": mod, "runtime": runtime, "program": title,
                           "built_from": data["built_from"]}, ensure_ascii=False)
     payload = payload.replace("</", "<\\/")
@@ -142,8 +143,10 @@ def player_html(mod: dict, data: dict, runtime: str) -> str:
 <title>{html.escape(mod['title'])} | {html.escape(title)}</title>
 <link rel="stylesheet" href="player.css">
 <style>:root {{ --brand: {color}; }}</style>
+{theme_head}
 </head>
 <body>
+{theme_bar}
 <div id="app" aria-live="polite"><noscript>This course needs JavaScript.</noscript></div>
 <script id="course-data" type="application/json">{payload}</script>
 <script src="player.js"></script>
