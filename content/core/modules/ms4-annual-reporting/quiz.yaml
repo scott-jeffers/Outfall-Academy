@@ -1,0 +1,137 @@
+passing_score: 80
+questions:
+  - id: report-frequency
+    type: single
+    prompt: Under 40 CFR 122.34(d)(3), how often must a small MS4 submit reports after its first permit term, unless the permitting authority requires more?
+    choices: [Every year, In years two and four of the term, Once per term, Only when asked]
+    answer: 1
+    explanation: Reports are annual during the first permit term, then due in years two and four of later terms unless the permitting authority requires more often.
+    source: {id: cfr-40-122-34, section: "122.34(d)(3)"}
+  - id: report-contents
+    type: multiple
+    prompt: Which must every small MS4 report include under 122.34(d)(3)?
+    choices:
+      - The status of compliance with permit terms and conditions
+      - A summary of stormwater activities planned for the next reporting cycle
+      - Any changes made to the stormwater management program during the period
+      - A complete list of every employee's training hours
+    answer: [0, 1, 2]
+    explanation: The five required items are compliance status, results of information collected, next cycle's planned activities, program changes, and notice of reliance on another entity if applicable. Training hours aren't on the federal list.
+    source: {id: cfr-40-122-34, section: "122.34(d)(3)(i)-(v)"}
+  - id: records-retention
+    type: single
+    prompt: How long must permit-required records be kept under 122.34(d)(2)?
+    choices: [1 year, At least 3 years, At least 5 years, Until the permit expires]
+    answer: 1
+    explanation: Records must be kept at least 3 years and given to the permitting authority when asked.
+    source: {id: cfr-40-122-34, section: "122.34(d)(2)"}
+  - id: public-records
+    type: true_false
+    prompt: The federal rule requires the MS4 to make its records, including the written program description, available to the public at reasonable times during business hours.
+    answer: true
+    explanation: 122.34(d)(2) requires public availability during regular business hours, and allows a reasonable copying charge.
+    source: {id: cfr-40-122-34, section: "122.34(d)(2)"}
+  - id: e-reporting
+    type: single
+    prompt: Under 122.34(d)(3), as of what date must small MS4 reports be submitted electronically (unless EPA has approved an alternative date)?
+    choices: [December 21 2020, December 21 2025, January 1 2027, There is no federal date]
+    answer: 1
+    explanation: The rule sets December 21, 2025, or an EPA-approved alternative date, for electronic submission under 40 CFR part 127.
+    source: {id: cfr-40-122-34, section: "122.34(d)(3)"}
+  - id: evaluate-what
+    type: multiple
+    prompt: Under 122.34(d)(1), what must the permittee evaluate?
+    choices:
+      - Compliance with the permit's terms and conditions
+      - The effectiveness of the components of its stormwater management program
+      - The status of achieving the permit's measurable requirements
+      - Neighboring cities' programs
+    answer: [0, 1, 2]
+    explanation: The rule names compliance, effectiveness and progress on measurable requirements.
+    source: {id: cfr-40-122-34, section: "122.34(d)(1)"}
+  - id: three-parts
+    type: multiple
+    prompt: Which three components does EPA strongly recommend every measurable goal include?
+    choices:
+      - The activity or BMP to be completed
+      - A schedule or completion date
+      - A quantifiable target to measure progress
+      - A cost estimate
+    answer: [0, 1, 2]
+    explanation: EPA's measurable goals guidance recommends the activity, a schedule and a quantifiable target.
+    source: {id: epa-measurable-goals, section: "Part 2, What are measurable goals?", pages: "9"}
+  - id: best-goal
+    type: single
+    prompt: Which goal best meets EPA's three-part test?
+    choices:
+      - Improve public awareness of stormwater
+      - Air a 30-second radio announcement at least once a week for the first two years of the permit term
+      - Do more outreach than last year
+      - Coordinate with the school district as needed
+    answer: 1
+    explanation: The radio goal names the activity, a schedule and a number. It's the guidance's own Smalltown example.
+    source: {id: epa-measurable-goals, section: "Part 3, public education example", pages: "12"}
+  - id: indicator-hierarchy
+    type: single
+    prompt: According to EPA's guidance, how do administrative or programmatic indicators compare with environmental indicators?
+    choices:
+      - They are easier to determine but generally not as useful
+      - They are harder to determine and more useful
+      - They are the same thing
+      - Only environmental indicators may be reported
+    answer: 0
+    explanation: The guidance says administrative indicators are relatively easy to determine but generally not as useful as environmental indicators.
+    source: {id: epa-measurable-goals, section: "Part 5", pages: "33"}
+  - id: indicator-category
+    type: single
+    prompt: In EPA's table of stormwater indicators, which category includes "number of illicit connections identified/corrected"?
+    choices: [Water quality, Biological, Social, Programmatic]
+    answer: 3
+    explanation: Illicit connections found and fixed, and BMPs installed, inspected and maintained, are programmatic indicators.
+    source: {id: epa-measurable-goals, section: "Part 5, Table 1", pages: "35"}
+  - id: municipal-signer
+    type: single
+    prompt: Under 40 CFR 122.22(a)(3), who signs a municipality's NPDES permit application?
+    choices:
+      - Any employee of the stormwater program
+      - A principal executive officer or ranking elected official
+      - The consulting engineer who prepared it
+      - The state permit writer
+    answer: 1
+    explanation: For a municipality or other public agency, the rule names a principal executive officer or ranking elected official.
+    source: {id: cfr-40-122-22, section: "122.22(a)(3)"}
+  - id: authorized-rep
+    type: multiple
+    prompt: Which are required for someone to sign the annual report as a duly authorized representative?
+    choices:
+      - The authorization is made in writing by the principal executive officer or ranking elected official
+      - It names an individual or a position with overall responsibility for the activity or for environmental matters
+      - The written authorization is submitted to the permitting authority
+      - The representative holds a professional engineering license
+    answer: [0, 1, 2]
+    explanation: 122.22(b) lists the three conditions. A license isn't one of them.
+    source: {id: cfr-40-122-22, section: "122.22(b)"}
+  - id: new-manager
+    type: single
+    prompt: The authorization names the stormwater manager by name, and that person retires. When must a new authorization be submitted?
+    choices:
+      - Within 1 year
+      - Before or together with the next report signed by an authorized representative
+      - At permit renewal
+      - Never, the old one still works
+    answer: 1
+    explanation: When an authorization is no longer accurate, a new one must be submitted before or together with any report signed by an authorized representative.
+    source: {id: cfr-40-122-22, section: "122.22(c)"}
+  - id: tn-period
+    type: single
+    prompt: Under Tennessee's 2022 small MS4 permit, when is the annual report due?
+    choices: [June 30, July 1, September 30, December 31]
+    answer: 2
+    explanation: The report covers July 1 to June 30 and is due September 30 after the end of the period.
+    source: {id: tns000000-2022, section: "Part 5.1", pages: "66"}
+  - id: tn-minor-mod
+    type: true_false
+    prompt: Under Tennessee's permit, removing a BMP from the stormwater management program is a minor modification that can be made at any time without public notice.
+    answer: false
+    explanation: Subtracting BMPs or components is a major modification that needs formal public notice and a showing that the program will still reduce pollutants to the MEP.
+    source: {id: tns000000-2022, section: "Part 4.4.1.2", pages: "52"}
