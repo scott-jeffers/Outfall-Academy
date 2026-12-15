@@ -1,0 +1,59 @@
+passing_score: 80
+questions:
+  - id: ny-daily
+    type: single
+    prompt: Under New York's construction permit, who checks erosion and sediment controls in the active work area every day?
+    choices: ["The MS4 inspector", "A trained contractor", "DEC staff", "The design engineer"]
+    answer: 1
+    explanation: Part IV.B.1 requires a trained contractor to inspect controls in the active work area daily.
+    source: {id: ny-construction-permit, section: "Part IV.B.1", pages: "37-38"}
+  - id: ny-qi-frequency
+    type: single
+    prompt: How often must a qualified inspector inspect a typical active New York site?
+    choices: ["Every day", "At least once every 7 calendar days", "Every 14 days plus after storms", "Monthly"]
+    answer: 1
+    explanation: Part IV.C.2.a requires at least one inspection every seven calendar days while soil disturbance is ongoing.
+    source: {id: ny-construction-permit, section: "Part IV.C.2.a", pages: "39"}
+  - id: ny-twice
+    type: single
+    prompt: A site is approved to disturb more than 5 acres at one time. How often must the qualified inspector inspect?
+    choices:
+      - "Once every 7 days"
+      - "At least twice every 7 calendar days, at least two full days apart"
+      - "Daily"
+      - "Once every 30 days"
+    answer: 1
+    explanation: Part IV.C.2.b requires two inspections every seven days separated by at least two full calendar days.
+    source: {id: ny-construction-permit, section: "Part IV.C.2.b", pages: "39"}
+  - id: ny-fix
+    type: single
+    prompt: A fix needs no engineering design. When must the contractor complete it?
+    choices: ["Within 24 hours", "Within 5 business days", "Within 14 days", "Within 60 days"]
+    answer: 1
+    explanation: Part IV.C.5.a requires starting within one business day and finishing within five business days.
+    source: {id: ny-construction-permit, section: "Part IV.C.5.a", pages: "42-43"}
+  - id: ny-four-hour
+    type: single
+    prompt: How often must a trained contractor repeat the four-hour DEC-endorsed training?
+    choices: ["Every year", "Every two years", "Every three years", "Never; once is enough"]
+    answer: 2
+    explanation: Appendix A requires four hours of training every three years after the initial training.
+    source: {id: ny-construction-permit, section: "Appendix A, \"Trained Contractor\"", pages: "62-63"}
+  - id: ny-qi-examples
+    type: multiple
+    prompt: Which of these can serve as a New York qualified inspector? Select all that apply.
+    choices:
+      - "A licensed Professional Engineer"
+      - "A CPESC"
+      - "A NYS Erosion and Sediment Control Certificate Program holder"
+      - "Any laborer with no training"
+    answer: [0, 1, 2]
+    explanation: Appendix A lists PEs, CPESCs, Registered Landscape Architects, NYS ESC Certificate Program holders and other DEC-endorsed individuals.
+    source: {id: ny-construction-permit, section: "Appendix A, \"Qualified Inspector\"", pages: "60"}
+  - id: ny-ms4-report
+    type: single
+    prompt: When is a New York MS4's annual report due?
+    choices: ["January 2", "March 31", "April 1", "October 1"]
+    answer: 2
+    explanation: Part V.B.2.c sets an April 1 deadline for the January 3 to January 2 reporting year.
+    source: {id: ny-post-construction-inspectors-rule, section: "Part V.B.2", pages: "16"}
