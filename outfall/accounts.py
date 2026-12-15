@@ -17,7 +17,7 @@ NOT_CERT = ("This is a certificate of completion for a free Outfall Academy cour
 
 def _off(up: str) -> str:
     return (f'<p class="banner" data-api-off hidden>Accounts are not switched on yet. You can still take every course: '
-            f'your progress is kept in this browser on <a href="{up}progress/index.html">My progress</a>.</p>')
+            f'your progress is kept in this browser. <a href="{up}progress/index.html">See your progress</a>.</p>')
 
 
 def _signin_form(intro: str) -> str:

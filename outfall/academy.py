@@ -226,7 +226,7 @@ NAV = [("courses/index.html", "Courses", "courses"), ("credentials/index.html", 
 
 # Sub-navigation shown on every page of the Get certified section.
 CERTIFY_TABS = [("credentials/index.html", "Credential finder", "finder"), ("states/index.html", "Requirements by state", "states"),
-                ("credentials/index.html#all", "All credentials", "all")]
+                ("credentials/all/index.html", "All credentials", "all")]
 
 
 def crumbs(up: str, trail: list[tuple[str, str]], current: str) -> str:
@@ -283,9 +283,9 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <div><b>Learn</b><a href="{up}courses/index.html">All courses</a><a href="{up}courses/index.html#exam-prep">Exam prep</a>
 <a href="{up}{'account' if cfg.get('api_url') else 'progress'}/index.html">My learning</a></div>
 <div><b>Get certified</b><a href="{up}credentials/index.html">Credential finder</a><a href="{up}states/index.html">Requirements by state</a>
-<a href="{up}credentials/index.html#all">All credentials</a></div>
+<a href="{up}credentials/all/index.html">All credentials</a></div>
 <div><b>About</b><a href="{up}municipalities/index.html">For programs</a><a href="{up}about/index.html">About and accessibility</a>
-<a href="{up}license/index.html">Licensing</a><a href="{up}clients/index.html">Client review sites</a></div></nav>
+<a href="{up}license/index.html">Licensing</a></div></nav>
 </div></div></footer>"""
     desc = f'<meta name="description" content="{e(description)}">\n' if description else ""
     api_meta = f'<meta name="oa-api" content="{e(cfg["api_url"].rstrip("/"))}">\n' if cfg.get("api_url") else ""
@@ -477,29 +477,37 @@ def catalog_html(cfg, courses, lib, creds) -> str:
                          f'<li {attrs}><a href="{href}"><b>{e(mod.title)}</b>'
                          f'<span>{e(where)}, {len(mod.lessons)} lessons planned</span></a></li>'))
             continue
-        prepares = [creds[p]["name"] if p in creds else p for p in mod.meta.get("prepares_for", [])]
         local_versions = ", ".join(v.label for v in c.versions[1:])
-        meta = [f'<span><b>{_minutes(c)}</b> min, {len(c.base.data["lessons"])} lessons</span>']
-        if prepares:
-            meta.append(f"<span>Prepares for {e(', '.join(prepares[:3]))}</span>")
+        meta = (f"{scope}, " if place != "national" else "") + f'{_minutes(c)} min, {len(c.base.data["lessons"])} lessons'
         if local_versions:
-            meta.append(f"<span>Also a {e(local_versions)} version</span>")
+            meta += f", also a {local_versions} version"
         topic = topic_of(mod)
-        tags = f'<span class="tag">{e(TOPICS[topic])}</span>' + (
-            f'<span class="tag local">{e(scope)}</span>' if place != "national" else "")
+        section = _catalog_section(lib, c)
+        # The band says what is most useful in each section: the topic for core skills, the place for local courses.
+        if place != "national":
+            tags = f'<span class="tag local">{e(scope)}</span>'
+        elif section == "core-skills":
+            tags = f'<span class="tag">{e(TOPICS[topic])}</span>'
+        else:
+            tags = ""
         start = ('<span class="start-here">Start here</span>' if c.id == "stormwater-regulatory-foundations" else "")
-        groups[_catalog_section(lib, c)].append(
+        groups[section].append(
             f'<li {attrs}>'
             f'<a class="card t-{topic}" href="{href}">'
-            f'<span class="card-band"><span class="tags">{tags}</span>{art.icon(topic, 64)}</span>'
-            f'<span class="card-body">{start}<span class="c-title">{e(mod.title)}</span>'
+            f'<span class="card-band"><span class="tags">{start}{tags}</span>{art.icon(topic, 48)}</span>'
+            f'<span class="card-body"><span class="c-title">{_split_title(mod.title)}</span>'
             f'<span class="c-sum">{e(mod.meta.get("summary", ""))}</span>'
-            f'<span class="c-meta">{"".join(meta)}</span>'
-            f'<span class="c-foot">{_review_badge(status)}</span></span></a></li>')
+            f'<span class="c-meta"><b>{e(meta)}</b></span></span></a></li>')
+    state_prompt = f"""<div class="state-prompt" data-state-prompt hidden>{art.rainy(40, "curious")}
+<p><b>Which state do you work in?</b> Pick it to see its courses. The site remembers it.</p>
+<select data-state-field aria-label="Your state"><option value="">Choose a state</option>{_state_options()}</select>
+<button type="button" class="btn small" data-all-states>Show all states</button></div>
+<p class="state-note" data-state-note hidden><span></span> <button type="button" class="linkish" data-all-states>Show all states</button></p>"""
     sections = "".join(
         f'<section class="cat-section" id="{key}" aria-labelledby="{key}-h" data-cat-section>'
         f'<div class="cat-head"><h2 id="{key}-h" class="h3">{e(title)} <span class="count" data-section-count>{len(groups[key])}</span></h2>'
         f'<p class="muted">{e(desc)}</p></div>'
+        f'{state_prompt if key == "state-local" else ""}'
         f'<ul class="card-grid" data-course-list>{"".join(groups[key])}</ul>'
         f'<p class="small muted empty" data-empty hidden>No {e(title.lower())} match these filters.</p></section>'
         for key, title, desc in CATALOG_SECTIONS if groups[key])
@@ -515,7 +523,6 @@ def catalog_html(cfg, courses, lib, creds) -> str:
     chips = '<button type="button" class="chip" data-role-filter="all" aria-pressed="true">All roles</button>' + "".join(
         f'<button type="button" class="chip" data-role-filter="{rid}" aria-pressed="false">{e(label)}</button>'
         for rid, label, _a in ROLES)
-    place_opts = "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in sorted(places.items(), key=lambda kv: kv[1]))
     ready = sum(1 for c in courses if c.versions)
     body = f"""<div class="wrap page">
 <div class="cat-top">
@@ -524,11 +531,9 @@ def catalog_html(cfg, courses, lib, creds) -> str:
 credential you need, then the course for your state.</p></div>
 <label class="search-box">Search courses
 <input type="search" id="search" data-search placeholder="Try silt fence or outfall screening"></label></div>
-<nav class="jump" aria-label="Course sections">{jump}</nav>
 <div class="toolbar">
-<div class="filters" role="group" aria-label="Filter by role">{chips}</div>
-<label class="place-pick">Where you work
-<select data-place-filter><option value="all">Anywhere</option>{place_opts}</select></label></div>
+<div class="filters" role="group" aria-label="Filter by role">{chips}</div></div>
+<nav class="jump" aria-label="Course sections">{jump}</nav>
 <p class="small muted" style="margin-top:14px" aria-live="polite"><span data-course-count>{ready} courses ready to take</span></p>
 {sections}
 <noscript><p class="small" style="margin-top:12px">Filters need JavaScript. Every course is listed above.</p></noscript>
@@ -770,7 +775,7 @@ def quiz_html(cfg, course: Course, version: Version) -> str:
             f'<label class="choice"><input type="{kind}" name="q{i}" value="{j}"><span>{e(str(c))}</span></label>'
             for j, c in enumerate(x["choices"]))
         cite = x["citation"]
-        qs.append(f"""<fieldset class="question" data-answer="{','.join(str(a) for a in x['answer'])}">
+        qs.append(f"""<fieldset class="question" id="q-{i}" data-answer="{','.join(str(a) for a in x['answer'])}">
 <legend>{i}. {e(x['prompt'])}</legend>{'<p class="hint">Choose all that apply.</p>' if multi else ''}
 {choices}
 <div class="feedback" hidden><p><b data-verdict></b> {e(x['explanation'])}</p>
@@ -778,17 +783,20 @@ def quiz_html(cfg, course: Course, version: Version) -> str:
 </fieldset>""")
     course_label = course.mod.title + (f" ({version.label})" if version.slug else "")
     body = f"""<div class="lesson-bar"><div class="wrap">
-{crumbs(up, [("courses/index.html", "Courses"), (_course_href(course, version, ""), course_label)], "Module quiz")}</div></div>
+{crumbs(up, [("courses/index.html", "Courses"), (_course_href(course, version, ""), course_label)], "Module quiz")}
+<div class="meter" role="progressbar" aria-label="Questions answered" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" data-quiz-meter hidden><div style="width:0%"></div></div></div></div>
 <div class="wrap page" style="max-width:900px">
 <div class="quiz-head">{art.rainy(64, "curious")}<h1 class="title" style="font-size:44px">Module quiz</h1></div>
 <p class="lede" style="margin-top:14px">{len(q['questions'])} questions. Pass at {q['passing_score']} percent. Each answer shows
 the source it comes from.</p>
+<p class="quiz-count" data-quiz-count hidden aria-live="polite"></p>
 <form data-quiz="{e(key)}" data-pass="{q['passing_score']}" data-title="{e(course.mod.title)}{' (' + e(version.label) + ')' if version.slug else ''}">
 {''.join(qs)}
-<p style="margin-top:28px"><button class="btn primary" type="submit">Check my answers</button></p>
+<p style="margin-top:28px" data-quiz-submit><button class="btn primary" type="submit">Check my answers</button></p>
 <noscript><p class="banner">Checking answers needs JavaScript.</p></noscript>
 </form>
 <div data-quiz-result hidden tabindex="-1" role="status"><p class="h3" data-score></p><p style="margin-top:8px" data-outcome></p>
+<div data-missed hidden style="margin-top:14px"><p style="font-weight:700">Questions to review</p><ul class="missed-list"></ul></div>
 <div data-record hidden style="margin-top:14px"><p class="small" data-record-note>Sign in on <a href="{up}account/index.html">My learning</a>
 and pass the quiz there to earn a certificate you can verify. Or print this page as your record.</p>
 <p style="margin-top:10px"><button class="btn small" type="button" onclick="window.print()">Print my result</button>
@@ -853,12 +861,6 @@ def credentials_index_html(cfg, creds, atlas, roles, by_id) -> str:
             "prep": {"title": prep.mod.title, "href": f"../courses/{prep.id}/index.html"} if prep and prep.versions else None}
     state_opts = '<option value="">Choose a state</option>' + _state_options()
     role_opts = "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in roles.items())
-    rows = []
-    for c in sorted(creds.values(), key=lambda c: ((c.get("atlas") or {}).get("scope") != "national", c["name"])):
-        a = c.get("atlas") or {}
-        states = sorted({w["state"] for w in a.get("required_or_accepted_in") or []})
-        rows.append(f'<tr><td><a href="{e(c["id"])}/index.html">{e(c["name"])}</a></td><td>{e(a.get("provider") or "")}</td>'
-                    f'<td>{e(", ".join(states)) or "National"}</td></tr>')
     payload = json.dumps(data).replace("</", "<\\/")
     body = f"""<div class="wrap page">{certify_tabs(up, "finder")}
 <h1 class="title squiggle">Credential finder</h1>
@@ -871,14 +873,47 @@ practices, state by state, quoted from the permit or rule.</p>
 <div class="cred-results" data-finder-results aria-live="polite"><noscript><p>The finder needs JavaScript. Use
 <a href="../states/index.html">the list of states</a> instead.</p></noscript></div>
 <script type="application/json" id="finder-data">{payload}</script>
-<h2 class="h2" id="all" style="margin-top:56px">All credentials</h2>
-<div class="scroll-x" style="margin-top:16px"><table class="data"><thead><tr><th scope="col">Credential</th>
-<th scope="col">Issued by</th><th scope="col">Required or accepted in</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-<p class="small muted" style="margin-top:16px">Requirement data from <a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>,
-CC BY 4.0. Exam, cost and renewal details are checked against each issuer's own pages before we show them.</p>
+<p class="small muted" style="margin-top:32px">Looking for a specific credential? See <a href="all/index.html">all {len(creds)} credentials</a>.
+Requirement data from <a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>, CC BY 4.0.</p>
 </div>"""
     return page(cfg, "Credential finder", body, up, "certify",
                 "Stormwater credential requirements for every state, with the permit's own words.")
+
+
+def _cred_where(c: dict) -> str:
+    """Where a credential is required or accepted. Programs no state rule names are local or voluntary, not national."""
+    a = c.get("atlas") or {}
+    states = sorted({w["state"] for w in a.get("required_or_accepted_in") or []})
+    if states:
+        return ", ".join(states)
+    scope = a.get("scope") or ""
+    if scope == "national":
+        return "National, voluntary"
+    return f"{STATE_NAMES.get(scope, scope)}, voluntary or local" if scope else "Voluntary"
+
+
+def credentials_all_html(cfg, creds, by_id) -> str:
+    up = "../../"
+    rows = []
+    for c in sorted(creds.values(), key=lambda c: c["name"].lower()):
+        a = c.get("atlas") or {}
+        prep = _prep_for(c, by_id)
+        prep_cell = (f'<a href="{up}courses/{e(prep.id)}/index.html">Free prep course</a>' if prep and prep.versions
+                     else '<span class="muted">In development</span>' if prep else "")
+        rows.append(f'<tr data-row><td><a href="../{e(c["id"])}/index.html">{e(c["name"])}</a></td><td>{e(a.get("provider") or "")}</td>'
+                    f'<td>{e(_cred_where(c))}</td><td>{prep_cell}</td></tr>')
+    body = f"""<div class="wrap page">{certify_tabs(up, "all")}
+<div class="cat-top"><div><h1 class="title squiggle">All credentials</h1>
+<p class="lede" style="margin-top:14px">{len(creds)} stormwater credentials, who issues them and where a state rule requires
+or accepts them.</p></div>
+<label class="search-box">Filter credentials<input type="search" data-row-filter placeholder="Try CESSWI, Florida or EnviroCert"></label></div>
+<div class="scroll-x" style="margin-top:24px"><table class="data cred-table"><thead><tr><th scope="col">Credential</th>
+<th scope="col">Issued by</th><th scope="col">Required or accepted in</th><th scope="col">Prep</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<p class="small muted" style="margin-top:16px" data-row-count></p>
+<p class="small muted" style="margin-top:16px">Requirement data from <a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>,
+CC BY 4.0. Exam, cost and renewal details are checked against each issuer's own pages before we show them.</p>
+</div>"""
+    return page(cfg, "All credentials", body, up, "certify", "Every stormwater credential, its issuer and where it is required.")
 
 
 def _fact(label: str, value) -> str:
@@ -907,7 +942,7 @@ def credential_html(cfg, c: dict, roles: dict, by_id: dict[str, Course]) -> str:
                      f'{"Start prep course" if prep.versions else "See the outline"}</a></p></div>')
     verified = c.get("status") == "verified"
     body = f"""<div class="wrap page">
-{crumbs(up, [("credentials/index.html", "Get certified"), ("credentials/index.html#all", "All credentials")], c['name'])}
+{crumbs(up, [("credentials/index.html", "Get certified"), ("credentials/all/index.html", "All credentials")], c['name'])}
 <div class="row"><div class="main-col">
 <h1 class="title" style="max-width:20ch">{e(c['name'])}</h1>
 {'' if verified else '<p class="banner">We have not yet checked this credential against the issuer&#39;s current pages. Facts still being confirmed are marked.</p>'}
@@ -1129,6 +1164,7 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
             if v.data["quiz"]:
                 _write(vdir / "quiz" / "index.html", quiz_html(cfg, c, v))
     _write(out / "credentials" / "index.html", credentials_index_html(cfg, creds, atlas, roles, by_id))
+    _write(out / "credentials" / "all" / "index.html", credentials_all_html(cfg, creds, by_id))
     for cid, c in creds.items():
         _write(out / "credentials" / cid / "index.html", credential_html(cfg, c, roles, by_id))
     _write(out / "states" / "index.html", states_index_html(cfg, atlas, lib))

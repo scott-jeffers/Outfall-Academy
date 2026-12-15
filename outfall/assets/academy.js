@@ -125,19 +125,24 @@
     else if (btn) { btn.textContent = "Review the course"; }
   });
 
-  // Catalog filters
+  // Catalog filters. State and local courses follow "Your state"; everything else is national.
   var lists = $all("[data-course-list]");
   if (lists.length) {
-    var filt = { role: "all", place: "all", q: "" };
+    var filt = { role: "all", q: "", all: false };
     var items = [];
     lists.forEach(function (l) { items = items.concat($all("li[data-roles]", l)); });
     var count = document.querySelector("[data-course-count]");
-    var placeSel = document.querySelector("[data-place-filter]");
+    var local = document.getElementById("state-local");
+    var stateName = function (code) {
+      var o = document.querySelector('[data-state-pick] option[value="' + code + '"]');
+      return o ? o.textContent : code;
+    };
     var placeOk = function (li) {
-      if (filt.place === "all") return true;
       var pl = li.getAttribute("data-place");
-      return pl === "national" || pl === filt.place || li.getAttribute("data-state") === filt.place
-        || (li.getAttribute("data-extra") || "").split(" ").indexOf(filt.place) >= 0;
+      if (pl === "national" || filt.all || filt.q || li.getAttribute("data-status") === "stub") return true;
+      var st = getState().toLowerCase();
+      if (!st) return !(local && local.contains(li));
+      return pl === st || li.getAttribute("data-state") === st;
     };
     var apply = function () {
       var ready = 0;
@@ -152,12 +157,23 @@
         var c = sec.querySelector("[data-section-count]");
         if (c) c.textContent = shown;
         var empty = sec.querySelector("[data-empty]");
-        if (empty) empty.hidden = shown > 0;
+        if (empty) empty.hidden = shown > 0 || sec === local;
         var jump = document.querySelector('.jump a[href="#' + sec.id + '"] span');
         if (jump) jump.textContent = shown;
       });
+      if (local) {
+        var code = getState(), shownHere = $all("li[data-roles]", local).filter(function (li) { return !li.hidden; }).length;
+        var prompt = local.querySelector("[data-state-prompt]"), note = local.querySelector("[data-state-note]");
+        var text = note.querySelector("span"), toggle = note.querySelector("[data-all-states]");
+        prompt.hidden = !!(code || filt.all || filt.q);
+        note.hidden = !prompt.hidden;
+        if (filt.q) { text.textContent = "Showing every state that matches your search."; toggle.hidden = true; }
+        else if (filt.all) { text.textContent = "Showing courses for every state."; toggle.textContent = code ? "Only " + stateName(code) : "Pick a state"; toggle.hidden = !code; }
+        else if (code && !shownHere) { text.textContent = "No courses written for " + stateName(code) + " yet. Its outlines are under In development."; toggle.textContent = "Show all states"; toggle.hidden = false; }
+        else if (code) { text.textContent = "Showing courses for " + stateName(code) + "."; toggle.textContent = "Show all states"; toggle.hidden = false; }
+      }
       if (count) count.textContent = ready + (ready === 1 ? " course" : " courses") + " ready to take"
-        + (filt.role !== "all" || filt.place !== "all" || filt.q ? " with these filters" : "");
+        + (filt.role !== "all" || filt.q ? " with these filters" : "");
     };
     $all("[data-role-filter]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -166,20 +182,10 @@
         apply();
       });
     });
-    var placeFromState = onState(function (code) {
-      if (!placeSel) return;
-      var v = (code || "").toLowerCase();
-      placeSel.value = v && placeSel.querySelector('option[value="' + v + '"]') ? v : "all";
-      filt.place = placeSel.value;
-      apply();
+    $all("[data-all-states]").forEach(function (b) {
+      b.addEventListener("click", function () { filt.all = !filt.all; apply(); });
     });
-    if (placeSel) {
-      placeSel.addEventListener("change", function () {
-        filt.place = placeSel.value;
-        if (/^[a-z]{2}$/.test(placeSel.value)) setState(placeSel.value.toUpperCase(), placeFromState);
-        apply();
-      });
-    }
+    onState(function () { filt.all = false; apply(); });
     var search = document.querySelector("[data-search]");
     if (search) search.addEventListener("input", function () {
       filt.q = search.value.trim().toLowerCase();
@@ -193,32 +199,85 @@
       if (rb) rb.click();
     }
     if (location.hash === "#in-development") $all(".soon-box").forEach(function (d) { d.open = true; });
-    placeFromState(getState());
+    apply();
+
+    // Highlight the section in view in the pinned section bar
+    var jumpLinks = $all(".jump a"), secs = $all("[data-cat-section]");
+    var markJump = function () {
+      var line = (pinned ? pinned.offsetHeight : 0) + 140, cur = null;
+      secs.forEach(function (sct) { if (sct.getBoundingClientRect().top <= line) cur = sct; });
+      jumpLinks.forEach(function (a) { if (cur && a.getAttribute("href") === "#" + cur.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    };
+    window.addEventListener("scroll", function () { window.requestAnimationFrame(markJump); }, { passive: true });
+    markJump();
   }
 
-  // Quiz grading
+  // Quiz: one question at a time, with the answer and its source shown right after each check.
   var quiz = document.querySelector("form[data-quiz]");
   if (quiz) {
+    var qs = $all("fieldset[data-answer]", quiz);
+    var grade = function (fs) {
+      var answer = fs.getAttribute("data-answer").split(",").sort().join(",");
+      var picked = $all("input:checked", fs).map(function (i) { return i.value; }).sort().join(",");
+      var ok = picked === answer;
+      $all(".choice", fs).forEach(function (c) {
+        var input = c.querySelector("input");
+        c.classList.remove("right", "wrong");
+        if (answer.split(",").indexOf(input.value) >= 0) c.classList.add("right");
+        else if (input.checked) c.classList.add("wrong");
+      });
+      var fb = fs.querySelector(".feedback");
+      fb.hidden = false;
+      fb.className = "feedback " + (ok ? "right" : "wrong");
+      fb.querySelector("[data-verdict]").textContent = ok ? "Correct." : (picked ? "Not quite." : "Not answered.");
+      fs.setAttribute("data-graded", ok ? "right" : "wrong");
+      return ok;
+    };
+    var counter = document.querySelector("[data-quiz-count]"), meter = document.querySelector("[data-quiz-meter]");
+    var submitRow = quiz.querySelector("[data-quiz-submit]");
+    var cur = 0, stepped = qs.length > 1;
+    var show = function (i) {
+      cur = i;
+      qs.forEach(function (fs, j) { fs.hidden = j !== i; });
+      counter.textContent = "Question " + (i + 1) + " of " + qs.length;
+      var answered = qs.filter(function (fs) { return fs.hasAttribute("data-graded"); }).length;
+      meter.firstChild.style.width = Math.round(100 * answered / qs.length) + "%";
+      meter.setAttribute("aria-valuenow", Math.round(100 * answered / qs.length));
+    };
+    if (stepped) {
+      quiz.classList.add("stepped");
+      counter.hidden = false; meter.hidden = false; submitRow.hidden = true;
+      qs.forEach(function (fs, i) {
+        var row = el("p", { "class": "q-actions" });
+        var check = el("button", { type: "button", "class": "btn primary" }, "Check answer");
+        var last = i === qs.length - 1;
+        var next = el("button", { type: "button", "class": "btn sun", hidden: "" }, last ? "See my score" : "Next question");
+        var back = el("button", { type: "button", "class": "linkish" }, "Previous question");
+        if (i === 0) back.hidden = true;
+        check.addEventListener("click", function () {
+          grade(fs); check.hidden = true; next.hidden = false; show(i); next.focus();
+        });
+        next.addEventListener("click", function () {
+          if (last) { if (quiz.requestSubmit) quiz.requestSubmit(); else quiz.dispatchEvent(new Event("submit", { cancelable: true })); }
+          else { show(i + 1); qs[i + 1].querySelector("legend").scrollIntoView({ block: "center" }); var f = qs[i + 1].querySelector("input"); if (f) f.focus({ preventScroll: true }); }
+        });
+        back.addEventListener("click", function () { show(i - 1); });
+        row.appendChild(back); row.appendChild(check); row.appendChild(next);
+        fs.appendChild(row);
+      });
+      show(0);
+    }
     quiz.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var qs = $all("fieldset[data-answer]", quiz), right = 0;
+      var right = 0, missed = [];
       var answers = qs.map(function (fs) { return $all("input:checked", fs).map(function (i) { return parseInt(i.value, 10); }); });
-      qs.forEach(function (fs) {
-        var answer = fs.getAttribute("data-answer").split(",").sort().join(",");
-        var picked = $all("input:checked", fs).map(function (i) { return i.value; }).sort().join(",");
-        var ok = picked === answer;
-        if (ok) right++;
-        $all(".choice", fs).forEach(function (c) {
-          var input = c.querySelector("input");
-          c.classList.remove("right", "wrong");
-          if (answer.split(",").indexOf(input.value) >= 0) c.classList.add("right");
-          else if (input.checked) c.classList.add("wrong");
-        });
-        var fb = fs.querySelector(".feedback");
-        fb.hidden = false;
-        fb.className = "feedback " + (ok ? "right" : "wrong");
-        fb.querySelector("[data-verdict]").textContent = ok ? "Correct." : (picked ? "Not quite." : "Not answered.");
-      });
+      qs.forEach(function (fs, i) { if (grade(fs)) right++; else missed.push(i); });
+      // After the last question, show every question again so it can be reviewed
+      quiz.classList.remove("stepped");
+      qs.forEach(function (fs) { fs.hidden = false; });
+      $all(".q-actions", quiz).forEach(function (r) { r.hidden = true; });
+      if (counter) counter.hidden = true;
+      if (meter) { meter.firstChild.style.width = "100%"; }
       var score = Math.round(100 * right / qs.length);
       var pass = parseInt(quiz.getAttribute("data-pass"), 10);
       var passed = score >= pass;
@@ -228,7 +287,16 @@
       out.querySelector("[data-score]").textContent = score + " percent (" + right + " of " + qs.length + ")";
       out.querySelector("[data-outcome]").textContent = passed
         ? "You passed. Your result is saved in this browser."
-        : "You need " + pass + " percent to pass. Review the lessons behind the questions you missed, then try again.";
+        : "You need " + pass + " percent to pass. Review the questions below and the lessons behind them, then try again.";
+      var missBox = out.querySelector("[data-missed]");
+      if (missBox) {
+        var ul = missBox.querySelector("ul"); ul.innerHTML = "";
+        missed.forEach(function (i) {
+          var li = el("li"); li.appendChild(el("a", { href: "#" + qs[i].id }, qs[i].querySelector("legend").textContent));
+          ul.appendChild(li);
+        });
+        missBox.hidden = !missed.length;
+      }
       var cert = out.querySelector("[data-record]");
       if (cert) cert.hidden = !passed;
       var p = load();
@@ -236,9 +304,24 @@
       var prev = p.quizzes[key];
       p.quizzes[key] = { score: score, passed: passed || !!(prev && prev.passed), at: new Date().toISOString(), title: quiz.getAttribute("data-title") };
       save(p);
+      // The result sits above the questions so the score is the first thing you see
+      quiz.parentNode.insertBefore(out, quiz);
       out.focus();
+      out.scrollIntoView({ block: "start" });
       document.dispatchEvent(new CustomEvent("oa:quiz", { detail: { key: key, answers: answers, passed: passed } }));
     });
+  }
+
+  // Table filter (All credentials)
+  var rowFilter = document.querySelector("[data-row-filter]");
+  if (rowFilter) {
+    var rows = $all("tr[data-row]"), rc = document.querySelector("[data-row-count]");
+    var filterRows = function () {
+      var q = rowFilter.value.trim().toLowerCase(), shown = 0;
+      rows.forEach(function (r) { var ok = !q || r.textContent.toLowerCase().indexOf(q) >= 0; r.hidden = !ok; if (ok) shown++; });
+      if (rc) rc.textContent = q ? shown + " of " + rows.length + " credentials match." : "";
+    };
+    rowFilter.addEventListener("input", filterRows);
   }
 
   // Credential finder
