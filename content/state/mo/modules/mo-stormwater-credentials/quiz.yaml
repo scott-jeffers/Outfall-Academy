@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: mo-before
+    type: single
+    prompt: When must a Missouri land disturbance permit be issued?
+    choices: ["Before any disturbance of the root zone or other land disturbance begins", "Within 14 days after work starts", "Only before final grading", "After the first inspection"]
+    answer: 0
+    explanation: Part I.A.1 requires the permit to be issued before any disturbance of the root zone of existing vegetation or other land disturbance.
+    source: {id: mo-construction-site-inspectors-rule, section: "Part I.A.1", pages: "1"}
+  - id: mo-lead
+    type: single
+    prompt: What must a Missouri MORA permittee designate?
+    choices: ["An environmental lead who knows erosion and stormwater control, the permit, and the SWPPP", "A state-licensed inspector", "A professional engineer for every inspection", "A local MS4 liaison"]
+    answer: 0
+    explanation: Part IV.8 requires an environmental lead with knowledge of control principles, the permit and the site's SWPPP.
+    source: {id: mo-construction-site-inspectors-rule, section: "Part IV.8", pages: "7"}
+  - id: mo-7day
+    type: single
+    prompt: A Missouri site uses the 7-day inspection option. What storm triggers an extra inspection?
+    choices: ["A 2-year, 24-hour storm, inspected within 48 hours (72 if it ends on a non-work day)", "Any 0.25-inch rain", "Any rain at all", "No storm ever does"]
+    answer: 0
+    explanation: Part IV.11(a) pairs the 7-day schedule with an inspection after any storm equal to or greater than the 2-year, 24-hour storm.
+    source: {id: mo-construction-site-inspectors-rule, section: "Part IV.11(a)", pages: "8"}
+  - id: mo-orw
+    type: single
+    prompt: Part of a Missouri site drains to a water impaired for sediment. What inspection schedule applies there?
+    choices: ["Every 7 calendar days and within 24 hours after 0.25 inch", "Every 14 days only", "Monthly", "Only after a 2-year storm"]
+    answer: 0
+    explanation: Part IV.11(c) requires 7-day inspections plus inspections within 24 hours of 0.25 inch for areas draining to outstanding resource waters or sediment-impaired waters.
+    source: {id: mo-construction-site-inspectors-rule, section: "Part IV.11(c)", pages: "8"}
+  - id: mo-fix
+    type: single
+    prompt: How long does a Missouri permittee have to correct a BMP deficiency?
+    choices: ["As soon as possible, but no more than 7 calendar days after the inspection", "24 hours", "14 days", "30 days"]
+    answer: 0
+    explanation: Part IV.13 requires corrections as soon as possible and within seven calendar days, with documentation if weather prevents it.
+    source: {id: mo-construction-site-inspectors-rule, section: "Part IV.13", pages: "9"}
+  - id: mo-ms4-op
+    type: multiple
+    prompt: Under MO-R04C000, what must an MS4 require of construction site operators? Select all that apply.
+    choices: ["Inspections at least every 14 days while active", "Inspections within 72 hours of any storm", "Inspections within 48 hours after a 2-year, 24-hour storm", "A professional engineer on site daily"]
+    answer: [0, 1, 2]
+    explanation: Part 4.4.E sets these minimum operator inspection requirements.
+    source: {id: mo-post-construction-rule, section: "Part 4.4.E", pages: "17"}
+  - id: mo-report
+    type: single
+    prompt: When is a Missouri MS4's Stormwater Management Program Report due?
+    choices: ["On or before February 28 each year", "March 31", "Every five years", "October 1"]
+    answer: 0
+    explanation: Part 5.3.A makes the report due annually on or before February 28.
+    source: {id: mo-post-construction-rule, section: "Part 5.3.A", pages: "23"}
