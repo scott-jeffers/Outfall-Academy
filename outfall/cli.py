@@ -158,6 +158,7 @@ def cmd_stubs(args) -> int:
 
 
 def cmd_pages(args) -> int:
+    from .catalog_site import write_catalog
     from .export import _copy_assets, build
     from .render import pages_index_html, program_data
 
@@ -180,9 +181,10 @@ def cmd_pages(args) -> int:
         programs.append(data)
     shutil.rmtree(out / ".build")
     _copy_assets(out)
-    (out / "index.html").write_text(pages_index_html(programs, args.repo_url), encoding="utf-8")
+    counts = write_catalog(out, lib)
+    (out / "index.html").write_text(pages_index_html(programs, args.repo_url, counts), encoding="utf-8")
     (out / ".nojekyll").write_text("")
-    print(f"Built preview site for {len(programs)} client(s) -> {out}")
+    print(f"Built preview site for {len(programs)} client(s) and the catalog ({counts['stubs']} placeholders) -> {out}")
     return 0
 
 

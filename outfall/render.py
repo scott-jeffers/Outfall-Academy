@@ -186,7 +186,7 @@ def site_index_html(data: dict) -> str:
 """
 
 
-def pages_index_html(programs: list[dict], repo_url: str | None) -> str:
+def pages_index_html(programs: list[dict], repo_url: str | None, catalog: dict | None = None) -> str:
     """Landing page for the public preview site: one card per client program."""
     items = []
     for d in programs:
@@ -199,6 +199,21 @@ def pages_index_html(programs: list[dict], repo_url: str | None) -> str:
             f"<span class=\"meta\">{len(d['tracks'])} tracks · {len(mods)} modules · about {round(minutes / 60, 1)} h"
             f"{' · ' + str(drafts) + ' draft' if drafts else ''}</span></li>")
     built = programs[0]["built_from"] if programs else "unknown"
+    cat = ""
+    if catalog:
+        soon = '<span class="badge soon">Coming soon</span>'
+        cat = (
+            '<h2>Catalog</h2><p>What is written and what is planned. Placeholders are marked coming soon.</p>'
+            '<ul class="cards">'
+            f'<li><a href="catalog/index.html#core">Core curriculum</a><br><span class="meta">{catalog["core"]} modules · '
+            'draft, awaiting review</span></li>'
+            f'<li><a href="catalog/index.html#national">National exam prep</a><br><span class="meta">'
+            f'{catalog["national"]} modules</span> {soon}</li>'
+            f'<li><a href="catalog/index.html#credentials">Certifications</a><br><span class="meta">'
+            f'{catalog["credentials"]} credentials, {catalog["credentials_verified"]} verified</span> {soon}</li>'
+            f'<li><a href="catalog/index.html#states">State requirements</a><br><span class="meta">'
+            f'{catalog["states"] - 1} states and DC, {catalog["states_written"]} written</span> {soon}</li>'
+            '</ul>')
     repo = f' Source: <a href="{html.escape(repo_url)}">{html.escape(repo_url)}</a>.' if repo_url else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -212,6 +227,7 @@ have not been confirmed by those jurisdictions. Do not rely on it for compliance
 permit, rule or manual it teaches.</p>
 <h2>Client programs</h2>
 <ul>{''.join(items)}</ul>
+{cat}
 <p class="meta">Built from content {html.escape(built)}.{repo}</p>
 </main></body></html>
 """

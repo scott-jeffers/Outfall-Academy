@@ -70,3 +70,28 @@ def test_pages_site(tmp_path):
     client_index = (out / "clients" / "shelby-county-tn" / "index.html").read_text()
     assert "Draft preview" in client_index
     assert (out / "player.css").exists() and (out / ".nojekyll").exists()
+
+
+def test_pages_catalog(tmp_path):
+    import re
+
+    from outfall.cli import main
+
+    out = tmp_path / "site"
+    assert main(["pages", "--out", str(out)]) == 0
+    index = (out / "index.html").read_text()
+    assert "catalog/index.html" in index
+    catalog = (out / "catalog" / "index.html").read_text()
+    assert "Coming soon" in catalog
+    assert (out / "library" / "core" / "index.html").exists()
+    assert (out / "catalog" / "states" / "tn.html").exists()
+    assert (out / "catalog" / "credentials" / "cesswi.html").exists()
+    stub = (out / "catalog" / "modules" / "cesswi-prep.html").read_text()
+    assert "Coming soon" in stub and "Placeholder" in stub
+    # placeholders never get a player page
+    assert not list(out.glob("library/*/cesswi-prep"))
+    # every relative link resolves
+    for page in out.rglob("*.html"):
+        for href in re.findall(r'(?:href|src)="([^"#]+)', page.read_text()):
+            if not href.startswith(("http", "mailto")):
+                assert (page.parent / href).exists(), f"{page}: broken link {href}"

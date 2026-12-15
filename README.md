@@ -70,6 +70,11 @@ On every push to `main`, `.github/workflows/pages.yml` validates the content, ru
 (<https://scott-jeffers.github.io/Outfall-Academy/>). Every page carries a draft banner until its
 modules are approved. Build it locally with `outfall pages --out _site`.
 
+The site also has a catalog (`/catalog/`): the core curriculum and each state layer with written
+modules are readable under `/library/`; placeholder modules (review.status `stub`), unverified
+credential records and every state's requirements page are shown as outlines marked
+"Coming soon". Placeholders never get a player page.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md): the layer model, tracks, outputs and why the LMS is swappable
