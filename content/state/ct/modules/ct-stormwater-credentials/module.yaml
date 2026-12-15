@@ -1,22 +1,18 @@
 id: ct-stormwater-credentials
-title: Connecticut stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Connecticut, for which roles, and how to
-  get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Connecticut stormwater permits, credentials and deadlines
+summary: How Connecticut's 2026 construction stormwater general permit works, who counts as a Qualified Inspector or Qualified Professional, and what the continued small MS4 permit asks of towns and institutions.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Connecticut, and for which roles.
-- Identify the credentials Connecticut accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe the three Connecticut project paths and their application lead times.
+  - Describe inspection, corrective action and stabilization rules, and where they differ from EPA's 2022 CGP.
+  - Explain the Qualified Inspector and Qualified Professional roles.
+  - Describe the small MS4 permit's construction, post-construction and training duties, and Connecticut's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: DEEP intends a new small MS4 permit effective July 1, 2027; update the MS4 lesson when it issues.
