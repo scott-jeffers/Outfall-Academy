@@ -1,0 +1,43 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: rainwater-as-stormwater-control
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The tank only works if it's emptied
+    points:
+      - "Consistent, reliable demand draws the tank down"
+      - "A full tank catches nothing"
+    cite: {id: epa-rainwater-harvesting-2013, section: "Stormwater runoff volume reduction"}
+    say:
+      - In this lesson, we look at rainwater harvesting as a stormwater control. EPA explains that a cistern manages stormwater only if a consistent, reliable demand draws the tank down between storms, leaving room for the next one. A full tank catches nothing. It just overflows.
+  - heading: Credit only the water used
+    points:
+      - "Count only volume with a year-round use"
+      - "Drain the tank between storms by that use"
+    cite: {id: stormwater-atlas-model-manual, section: "3.9 and 6.10.1"}
+    say:
+      - That's why stormwater programs credit only the water that actually gets used. The draft model manual counts only the volume with a year-round use.
+  - heading: Storage in layers
+    points:
+      - "Retention, emptied by use or slow drawdown"
+      - "Detention, released through an orifice"
+      - "Emergency overflow at the top"
+    cite: {id: doee-sisr-manual, section: "Rainwater Harvesting (cistern), Figure 3"}
+    say:
+      - DC's self-inspection manual shows a cistern with storage in layers. A lower retention volume, emptied by use or a small constant drawdown outlet. Detention storage above it, released through an orifice. And an emergency overflow at the top.
+      - Each layer is a job for the inspector. Is the drawdown working? Is the orifice clear? Where does the overflow go, and is it eroding?
+  - heading: A larger installation
+    image: rainwater-capture-canopy-texas-am
+    cite: {id: epa-rainwater-harvesting-2013, section: "2.1.3 Programmatic"}
+    say:
+      - Here's a larger installation, the rainwater capture canopy at a Texas A and M University building.
+  - heading: What DC's report asks
+    points:
+      - "Tank, gutters, pipes, pump and electrical"
+      - "Debris, sediment, drawdown and reuse"
+      - "Overflow device and outlet erosion"
+    cite: {id: doee-swmg-appendix-l, section: "Figure L.2, Rainwater Harvesting Maintenance Inspection Report"}
+    say:
+      - DC's inspection report has three parts. Tank and system condition. Inflow and storage, including sediment in the tank, inadequate drawdown, and inconsistent reuse. And the overflow, including erosion at the outlet.
+      - Rainy's field tip. If the tank is brimming the day after a dry week, something's wrong. Either nobody's using me, or the pump or drawdown has failed. Write it up.

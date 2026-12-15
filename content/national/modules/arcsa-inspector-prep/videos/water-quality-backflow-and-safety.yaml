@@ -1,0 +1,38 @@
+# Narrated overview of lesson 6. Every line restates the lesson; each scene cites where it comes from.
+lesson: water-quality-backflow-and-safety
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: What's in the water
+    points:
+      - "Test potable rainwater for pathogens"
+      - "Potable tanks never held toxic materials"
+      - "Chlorine: 2 to 5 minutes at 2 ppm"
+    cite: {id: twdb-rwh-manual, section: "Storage tanks; Chlorination; Water quality standards"}
+    say:
+      - In this lesson, we look at water quality, backflow, and safety. For drinking water, the main worries are microbes, like E. coli, Giardia, and Legionella. Potable rainwater should be tested, at a minimum, for pathogens.
+      - Tanks for potable systems must never have held toxic materials. A typical chlorine contact time is 2 to 5 minutes, at a free chlorine residual of 2 parts per million.
+  - heading: Sunlight grows algae
+    points:
+      - "Use opaque tanks"
+      - "Avoid translucent plastic"
+    cite: {id: epa-rainwater-harvesting-2013, section: "2.1.1 Technical"}
+    say:
+      - Sunlight grows algae, so EPA recommends opaque tanks, and avoiding translucent plastic.
+  - heading: Backflow and cross-connections
+    points:
+      - "Backup supply through backflow prevention or an air gap"
+      - "Protects the public water supply"
+    cite: {id: epa-rainwater-harvesting-2013, section: "2.3.1 Technical (codes)"}
+    say:
+      - Many active systems have a backup supply from the public water system or a well. They're connected through backflow prevention or an air gap, which keeps harvested water from flowing back into the public supply. Check which plumbing code your jurisdiction has adopted.
+  - heading: Staying safe
+    points:
+      - "Confined spaces: not for owners"
+      - "Fall protection on roofs"
+      - "Look for leaning tanks and undermined pads"
+    cite: {id: doee-sisr-manual, section: "Stormwater facilities that may be reported using SISR; Green roof warning"}
+    say:
+      - DC's manual says facilities that require entering confined spaces aren't suitable for owners to inspect. Never enter one without the training, equipment, and permits your employer's safety program requires. And use fall protection when working on roofs.
+      - Rainy's field tip. I pick up dust and soot on the way down, then whatever's on the roof and in the tank. Treat every tank as untested until someone shows you the lab results.

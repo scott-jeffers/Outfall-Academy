@@ -1,0 +1,47 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: inspecting-a-system
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Owner tasks
+    points:
+      - "First-flush diverters: 4 times a year"
+      - "Gutters and downspouts: twice a year"
+      - "Lids, vents, screens, overflow: once a year"
+    cite: {id: epa-rainwater-harvesting-2013, section: "Operation and maintenance; Table 1"}
+    say:
+      - In this lesson, we look at inspecting a system, and who does what. Owners inspect and clean prescreening and first-flush diverters 4 times a year, keep gutters clear twice a year, and check lids, screens, and overflow pipes once a year.
+  - heading: Inspector tasks, every third year
+    points:
+      - "Sediment in the tank"
+      - "The backflow preventer"
+      - "Tank, pump, pipes and electrical"
+    cite: {id: epa-rainwater-harvesting-2013, section: "Operation and maintenance; Table 1"}
+    say:
+      - Every third year, a qualified inspector checks the tank for sediment, clears overhanging trees, checks the backflow preventer, and inspects the structure of the tank, pump, pipes, and electrical system. Local rules can require backflow testing more often.
+  - heading: Active systems need more
+    points:
+      - "Pre-tank filters clog"
+      - "Test pump triggers and float switches"
+      - "Clean or disinfect tanks when needed"
+    cite: {id: epa-rainwater-harvesting-2013, section: "Operation and maintenance; Table 1"}
+    say:
+      - Active systems have more parts. Pre-tank filters clog unless they clean themselves. Test pump triggers and float switches. And inspect tanks, cleaning or disinfecting them when needed.
+  - heading: Who may inspect in DC
+    points:
+      - "Rain barrels: owners may self-inspect"
+      - "Cisterns: a professional"
+      - "Confined spaces are a reason why"
+    cite: {id: doee-sisr-manual, section: "Table 1; Who may perform the inspections"}
+    say:
+      - In DC, owners may self-inspect rain barrels, but cisterns need a professional for both inspection and maintenance. Some facilities are too complex or unsafe for owners, especially those that require entering confined spaces.
+  - heading: Documenting the inspection
+    points:
+      - "At least two date-stamped photos"
+      - "Receipts or invoices for maintenance"
+      - "Compliance letter or maintenance notice"
+    cite: {id: doee-sisr-manual, section: "Complete inspection report"}
+    say:
+      - DC's report asks for at least two date-stamped photos, one wide view and one or more close-ups, plus receipts or invoices when maintenance was done. The department then sends a compliance letter, or a notice requiring more work.
+      - Rainy's field tip. Start at the roof and follow me down. Gutters, screens, first flush, tank, pump, overflow. Inspect in the same order every time, and you won't skip a part.
