@@ -1,0 +1,36 @@
+passing_score: 80
+questions:
+  - id: gswcc-pass
+    type: single
+    prompt: What score do you need on a GSWCC certification exam?
+    choices: ["60 percent", "70 percent", "80 percent", "90 percent"]
+    answer: 1
+    explanation: Each level requires a passing score of 70 percent on the certification exam.
+    source: {id: ga-gswcc-level-ia}
+  - id: gswcc-ib-eligibility
+    type: single
+    prompt: What do you need before taking Level IB if you don't hold Level IA?
+    choices: ["A PE license", "60 days of erosion and sediment control work experience", "Six months of experience", "Nothing"]
+    answer: 1
+    explanation: Level IB requires 60 days of work experience in erosion and sediment control, or a Level IA certification instead.
+    source: {id: ga-gswcc-level-ib}
+  - id: gswcc-ii-designer
+    type: single
+    prompt: Which of these makes someone eligible for Level II as a design professional?
+    choices: ["Level IA certification", "CPESC", "Six months on a grading crew", "A commercial driver's license"]
+    answer: 1
+    explanation: Design professionals show a license in a listed field or the CPESC.
+    source: {id: ga-gswcc-level-ii}
+  - id: gswcc-expired
+    type: true_false
+    prompt: GSWCC will renew an expired certification after four hours of continuing education, and working with an expired certification in the meantime is allowed.
+    answer: false
+    explanation: GSWCC will renew after four hours of continuing education, but working on a land-disturbing activity with an expired certification is noncompliance subject to enforcement.
+    source: {id: ga-gswcc-recertification}
+  - id: gswcc-ce-window
+    type: single
+    prompt: How early can you start the continuing education that renews your GSWCC certification?
+    choices: ["Any time", "One year before it expires", "Ninety days before it expires", "Only after it expires"]
+    answer: 1
+    explanation: Courses count only if taken within one year before the certification expires.
+    source: {id: ga-gswcc-recertification}

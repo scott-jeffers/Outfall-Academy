@@ -1,26 +1,69 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Georgia layer. Page numbers are each document's printed page numbers.
 sources:
 - id: ga-construction-permit
-  title: GAR100003 (2023) and O.C.G.A. 12-7-19
-  publisher: State of Georgia
+  title: "General NPDES Permit No. GAR100003: Stormwater Discharges Associated with Construction Activity for Common Development Construction Projects"
+  short: GA CGP (GAR100003)
+  publisher: Georgia Environmental Protection Division (EPD)
+  edition: "Signed 2023-06-20"
+  effective: 2023-08-01
+  expires: 2028-07-31
   kind: permit
   url: https://epd.georgia.gov/document/document/final-2023-gar100003-permit/download
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Printed page numbers match PDF pages. Georgia issues sister permits for stand-alone (GAR100001) and infrastructure (GAR100002) projects; this layer cites the common development permit.
 - id: ga-post-construction-rule
-  title: GAG610000 Phase II MS4 permit (2022 draft; the final is not posted)
-  publisher: State of Georgia
+  title: "General NPDES Stormwater Permit No. GAG610000 for Phase II Stormwater Discharges from Small MS4s"
+  short: GA Phase II MS4 GP (GAG610000)
+  publisher: Georgia Environmental Protection Division (EPD)
+  effective: 2022-12-06
+  expires: 2027-12-05
   kind: permit
-  url: https://epd.georgia.gov/document/document/phase-ii-draft-permit-82522pdf/download
+  url: https://epd.georgia.gov/document/document/phase-ii-permit-2022/download
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Printed page numbers match PDF pages. Replaces the 2022 draft the Atlas cited.
+- id: ga-municipal-stormwater-page
+  title: "Municipal Stormwater"
+  short: EPD municipal stormwater page
+  publisher: Georgia Environmental Protection Division (EPD)
+  kind: web_page
+  url: https://epd.georgia.gov/watershed-protection-branch/stormwater/municipal-stormwater
+  retrieved: '2026-12-15'
+  notes: GAG610000 reissued November 21, 2022, effective December 6, 2022.
 - id: ga-gswcc-program
-  title: 'GSWCC Erosion and Sediment Control Certification (Levels IA, IB, II): program page'
-  short: GSWCC Erosion and Sediment Control Certification (Levels IA, IB, II)
-  publisher: Georgia Soil and Water Conservation Commission
-  kind: course
-  url: https://gaswcc.georgia.gov/
+  title: "Education and Certification"
+  short: GSWCC education and certification
+  publisher: Georgia Soil and Water Conservation Commission (GSWCC)
+  kind: web_page
+  url: https://gaswcc.georgia.gov/urban-erosion-sediment-control/education-and-certification
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: ga-gswcc-level-ia
+  title: "Fundamentals (Level IA)"
+  short: GSWCC Level IA
+  publisher: Georgia Soil and Water Conservation Commission (GSWCC)
+  kind: web_page
+  url: https://gaswcc.georgia.gov/urban-erosion-sediment-control/education-and-certification/seminars/fundamentals-level-ia
+  retrieved: '2026-12-15'
+- id: ga-gswcc-level-ib
+  title: "Advanced Fundamentals (Level IB)"
+  short: GSWCC Level IB
+  publisher: Georgia Soil and Water Conservation Commission (GSWCC)
+  kind: web_page
+  url: https://gaswcc.georgia.gov/urban-erosion-sediment-control/education-and-certification/seminars/advanced-fundamentals-level-ib
+  retrieved: '2026-12-15'
+- id: ga-gswcc-level-ii
+  title: "Introduction to Design (Level II)"
+  short: GSWCC Level II
+  publisher: Georgia Soil and Water Conservation Commission (GSWCC)
+  kind: web_page
+  url: https://gaswcc.georgia.gov/urban-erosion-sediment-control/education-and-certification/seminars/introduction-design-level-ii
+  retrieved: '2026-12-15'
+- id: ga-gswcc-recertification
+  title: "Re-certification Requirements"
+  short: GSWCC recertification
+  publisher: Georgia Soil and Water Conservation Commission (GSWCC)
+  kind: web_page
+  url: https://gaswcc.georgia.gov/urban-erosion-sediment-control/education-and-certification/re-certification-requirements
+  retrieved: '2026-12-15'
+  notes: Summarizes O.C.G.A. 12-7-19 (four hours of continuing education every three years).

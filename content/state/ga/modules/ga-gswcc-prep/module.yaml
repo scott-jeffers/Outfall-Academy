@@ -1,25 +1,18 @@
 id: ga-gswcc-prep
-title: 'GSWCC Erosion and Sediment Control Certification (Levels IA, IB, II): exam prep'
-summary: 'Preparation for GSWCC Erosion and Sediment Control Certification (Levels IA, IB, II), issued
-  by Georgia Soil and Water Conservation Commission. Placeholder: the exam outline, study plan and practice
-  questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- ga-gswcc
+title: "GSWCC erosion and sediment control certification (Levels IA, IB, II): prep"
+summary: Prepare for Georgia Soil and Water Conservation Commission certification at Level IA, IB or II, with the permit and practice topics each seminar covers.
+audiences: [inspector, contractor, field_crew, plan_reviewer, engineer, municipal_staff]
+prepares_for: [ga-gswcc]
+prerequisites: [ga-stormwater-credentials]
 objectives:
-- Explain who issues GSWCC Erosion and Sediment Control Certification (Levels IA, IB, II), who needs it
-  and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Pick the right GSWCC level for a role and meet its eligibility rules.
+  - Review the topics the Level IA seminar lists and the Georgia permit rules every level relies on.
+  - Plan recertification so a certification never lapses on an active job.
+lessons: [about-the-credential, what-the-exam-covers, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; GSWCC issues certification through its approved trainers.
