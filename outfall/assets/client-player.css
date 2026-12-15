@@ -60,6 +60,11 @@ main { background: #FFFFFF; border: 2px solid var(--line); border-radius: 24px; 
 button { font-weight: 800; border-radius: 999px; padding: .65rem 1.3rem; border: 2px solid var(--ink); background: var(--ink); color: #FFFFFF; min-height: 44px; }
 button:hover { background: #24406B; }
 .pager button { background: #FFFFFF; color: var(--ink); }
+.pager button.next { background: var(--ink); color: #FFFFFF; }
+.pager button.next:hover { background: #24406B; }
+.pager { border-top: 2px dashed var(--line); margin-inline: calc(-1 * clamp(1.2rem, 3vw, 2.2rem)); padding-inline: clamp(1.2rem, 3vw, 2.2rem); border-radius: 0 0 22px 22px; }
+.lesson .objectives { background: var(--earth-wash); color: var(--ink); margin: 1rem 0 0; }
+.lesson .objectives summary { color: var(--earth-ink); }
 .pager button:hover { background: var(--sky-wash); }
 fieldset { border: 2px solid var(--line); border-radius: 16px; }
 .right { background: #DDF3E8; border-left: 0; border-radius: 12px; }
