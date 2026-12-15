@@ -97,7 +97,23 @@ sources:
   kind: web_page
   url: https://www.deq.virginia.gov/our-programs/training-certification/responsible-land-disturber
   retrieved: '2026-12-15'
-  notes: DEQ's site refuses automated requests; fees and course details were not readable on 2026-12-15. Confirm by hand during review.
+  notes: DEQ's site refuses automated requests; read in a browser on 2026-12-15 (RLD online course in CATS, about 90 minutes, $120). The URL redirects to /news-info/shortcuts/training-certification/responsible-land-disturber.
+- id: va-deq-exam-info
+  title: "Exam Information"
+  short: DEQ exam information page
+  publisher: Virginia Department of Environmental Quality (DEQ)
+  kind: web_page
+  url: https://www.deq.virginia.gov/news-info/shortcuts/training-certification/exam-information
+  retrieved: '2026-12-15'
+  notes: Read in a browser (DEQ refuses automated requests). Pearson exams, open book, exam lengths and fees.
+- id: va-deq-recertification
+  title: "Recertification"
+  short: DEQ recertification page
+  publisher: Virginia Department of Environmental Quality (DEQ)
+  kind: web_page
+  url: https://www.deq.virginia.gov/news-info/shortcuts/training-certification/recertification
+  retrieved: '2026-12-15'
+  notes: Read in a browser. Three recertification options, contact hours and renewal fees.
 - id: va-certification-modernization
   title: "Modernization of Virginia's Erosion and Stormwater Certification Program"
   short: ECOS member news (2015)

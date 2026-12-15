@@ -3,9 +3,9 @@ questions:
   - id: bmpim-score
     type: single
     prompt: What score is needed on Maine DEP's BMP inspection exam?
-    choices: ["50 of 75", "60 of 75 (more than 80%)", "70 of 75", "No exam is required"]
+    choices: ["50 of 75", "60 of 75 (80%)", "70 of 75", "No exam is required"]
     answer: 1
-    explanation: DEP requires more than 80%, which is 60 of 75 questions correct.
+    explanation: DEP requires a score of 80%, which is 60 of 75 questions correct.
     source: {id: me-bmp-im-program}
   - id: bmpim-retake
     type: single

@@ -21,9 +21,10 @@ the local VESMP authority the name of the RLD who will help carry it out.
 - **Who is deemed to qualify:** Virginia-registered professional engineers, architects, landscape
   architects and land surveyors, and professional soil scientists, without separate training.
 
-A 2015 report on DEQ's program changes described the RLD path as a **45-minute online course**,
-replacing an earlier 25-question open-book quiz. Check DEQ's RLD page for the current course, fee and
-enrollment steps before you sign up.
+DEQ's RLD page says the course is taken online in DEQ's **Certification Accreditation Tracking System
+(CATS)**, takes **about 90 minutes**, and costs **$120**. (A 2015 report described an earlier 45-minute
+version that had replaced a 25-question open-book quiz.) Check the page for enrollment steps before you
+sign up.
 
 > **Rainy's field tip:** the certificate belongs to the person, not the company. If your named RLD
 > leaves mid-project, give the authority a new name right away, because failing to name one can cost

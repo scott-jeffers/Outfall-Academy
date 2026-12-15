@@ -9,13 +9,13 @@ sources:
   - id: tn-cgp-supplement-page
   - id: tnepsc-program
   - id: stormwater-atlas-training
-    note: Tennessee entry, state credential status
+    note: Tennessee entry (credential options)
   - id: tns000000-2022
     section: "4.2.4 (i)"
     pages: "29-30"
 ---
-Tennessee is one of the states that requires a named credential for construction site
-inspectors. There are two sets of rules to keep straight: the **Tennessee CGP**, which governs the
+Tennessee gives construction site inspectors a short list of **credential options**: you need one
+of them, but you can choose which. There are two sets of rules to keep straight: the **Tennessee CGP**, which governs the
 operator's own inspections, and the **small MS4 permit**, which governs municipal inspectors.
 
 ### TN CGP twice-weekly inspections

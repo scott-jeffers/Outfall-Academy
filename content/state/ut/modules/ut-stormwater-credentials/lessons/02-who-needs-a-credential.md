@@ -34,7 +34,7 @@ A qualified writer must write or certify the SWPPP when a project:
 - disturbs 1 to 5 acres and has a **perennial stream within 50 feet**, or a **steep slope** (70 percent
   or 35 degrees, with 10 feet or more of elevation change).
 
-Accepted: **Utah Registered SWPPP Writer (RSW)**, a related **PE** or a **PG**, **CPESC**, **CPSWQ**,
+Accepted: **Utah Registered SWPPP Writer (RSW)**, part of LTAP's RSW/RSR program, a related **PE** or a **PG**, **CPESC**, **CPSWQ**,
 or **NICET** Level 3.
 
 ### Who runs RSI and RSW

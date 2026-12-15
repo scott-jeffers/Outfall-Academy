@@ -31,9 +31,9 @@ questions:
   - id: dc-arcsa
     type: single
     prompt: According to DOEE's self-inspection manual, who must perform maintenance on a rainwater harvesting (cistern) system?
-    choices: ["An Inspector Specialist certified by the American Rainwater Catchment Systems Association", "Any building tenant", "A licensed electrician", "DC Water staff only"]
+    choices: ["An Inspector Specialist certified by the American Rainwater Catchment Systems Association (today, ASSE 21130 certification with ARCSA training)", "Any building tenant", "A licensed electrician", "DC Water staff only"]
     answer: 0
-    explanation: The manual says rainwater harvesting maintenance tasks must be performed by an ARCSA-certified Inspector Specialist.
+    explanation: The 2018 manual says rainwater harvesting maintenance tasks must be performed by an ARCSA-certified Inspector Specialist. ARCSA no longer issues that credential; its training is now the prerequisite for ASSE Series 21000 certification (21130 for inspectors).
     source: {id: dc-post-construction-inspectors-rule, section: "Rainwater Harvesting", pages: "16"}
   - id: dc-catch-basin
     type: single

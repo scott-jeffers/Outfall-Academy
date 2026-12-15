@@ -21,7 +21,7 @@ be qualified, and some set stricter rules.
 ### The exam
 
 Every route ends with DEP's **online exam** on inspecting and maintaining stormwater BMPs: **75
-questions**, and you need **more than 80% (60 correct)**. Study materials may be used during the test.
+questions**, and you need **80% (60 of 75 correct)**. Study materials may be used during the test.
 If you do not pass, you may request a new exam after **15 days**.
 
 !!! state "Know the three documents"

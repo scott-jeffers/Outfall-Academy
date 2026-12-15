@@ -21,28 +21,32 @@
   {
    "state": "AK",
    "status": "state_credential",
-   "headline": "Alaska's permit lists AK-CESCL certification for stormwater leads and inspectors on projects of 5 acres or more.",
+   "headline": "Alaska's permit requires AK-CESCL certification (or a listed substitute such as CPESC, CESSWI, CPSWQ or CISEC) for the storm water lead and inspector on projects of 5 acres or more.",
    "permit": {
-    "name": "APDES Construction General Permit AKR100000 (2026)",
+    "name": "APDES Construction General Permit AKR100000 (2026; effective February 1, 2026)",
     "url": "https://dec.alaska.gov/water/wastewater/stormwater/permits-approvals/construction"
    },
    "roles": [
     {
      "role": "construction_inspector",
-     "rule": "Table 4 lists AK-CESCL certification for the storm water inspector and the storm water lead/SWPPP manager on projects of 5 acres or more (recommended, not required, below 5 acres).",
+     "rule": "Table 4 requires AK-CESCL certification for the storm water inspector and the storm water lead/SWPPP manager on projects of 5 acres or more; below 5 acres AK-CESCL is recommended, not required, for the lead, and the inspector need only be familiar with the permit and SWPPP. CPESC, CESSWI, CPISM, CPSWQ or CISEC may substitute for AK-CESCL.",
      "programs": [
-      "ak-cescl"
+      "ak-cescl",
+      "cpesc",
+      "cesswi",
+      "cpswq",
+      "cisec"
      ],
-     "quote": "Table 4: Recommended Experience or Required Training for Specific Roles",
+     "quote": "Note: The following training and certifications may substitute for AK-CESCL training and certification: CPESC, CESSWI, CPISM or CPSWQ by EnviroCert International, Inc",
      "source": {
       "url": "https://dec.alaska.gov/media/gp2p4jaa/2026-cgp-akr10-prelim.pdf",
-      "label": "2026 CGP (preliminary final), Appendix C, Table 4"
+      "label": "2026 CGP (preliminary final; signed permit not located), Appendix C, Table 4 note"
      },
      "quote_check": "exact"
     }
    ],
-   "notes": "Quoted from the preliminary final 2026 permit; replace with the signed permit when DEC posts it.",
-   "checked": "2026-12-03"
+   "notes": "DEC finalized the 2026 CGP (effective February 1, 2026; expires January 31, 2031). The signed PDF was not located, so the quote comes from the preliminary final permit; DEC's December 22, 2025 response to comments shows no comments on training or Table 4.",
+   "checked": "2026-12-15"
   },
   {
    "state": "AL",
@@ -65,10 +69,23 @@
       "label": "ADEM, What's New in the CGP (2026), Part III.H"
      },
      "quote_check": "exact"
+    },
+    {
+     "role": "swppp_preparer",
+     "rule": "The CBMPP must be prepared and certified by a Qualified Credentialed Professional (QCP), such as an Alabama-licensed PE with erosion and sediment control training or a CPESC.",
+     "programs": [
+      "cpesc"
+     ],
+     "quote": "a comprehensive Construction Best Management Practices Plan (CBMPP) for the prevention and minimization of all sources of pollution in stormwater runoff that has been prepared and certified by a Qualified Credentialed Professional (QCP).",
+     "source": {
+      "url": "https://adem.alabama.gov/sites/default/files/2026-08/CSWGP2026CGPPermitChanges.pdf",
+      "label": "ADEM, What's New in the CGP (2026), Part II.C"
+     },
+     "quote_check": "exact"
     }
    ],
    "notes": null,
-   "checked": "2026-12-03"
+   "checked": "2026-12-15"
   },
   {
    "state": "AR",
@@ -128,22 +145,34 @@
    },
    "roles": [
     {
+     "role": "construction_inspector",
+     "rule": "A QSP performs the required on-site visual inspections and reviews work by trained delegates; a QSD may do the work of a QSP.",
+     "programs": [
+      "ca-qsp"
+     ],
+     "quote": "The discharger shall ensure that a QSP performs the following on-site visual inspections",
+     "source": {
+      "url": "https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/docs/2022-0057-dwq-with-attachments/cgp2022_order.pdf",
+      "label": "Order 2022-0057-DWQ, Section V.D.2"
+     },
+     "quote_check": "exact"
+    },
+    {
      "role": "swppp_preparer",
      "rule": "QSD.",
      "programs": [
-      "ca-qsd",
-      "ca-qsp"
+      "ca-qsd"
      ],
-     "quote": "CASQA will continue to lead the QSD/QSP training program, with guidance from the CGPTT.",
+     "quote": "The discharger shall ensure that the SWPPP and any required amendments are developed by a QSD.",
      "source": {
       "url": "https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/docs/2022-0057-dwq-with-attachments/cgp2022_order.pdf",
-      "label": "Order 2022-0057-DWQ, Finding 22"
+      "label": "Order 2022-0057-DWQ, Section V.A.2"
      },
      "quote_check": "exact"
     }
    ],
    "notes": null,
-   "checked": "2026-12-03"
+   "checked": "2026-12-15"
   },
   {
    "state": "CO",
@@ -183,28 +212,29 @@
   {
    "state": "CT",
    "status": "credential_options",
-   "headline": "Inspections need a Qualified Inspector: a recognized license or certification plus two years' experience, five years' experience, or DOT certification.",
+   "headline": "Inspections need a Qualified Inspector: a license or certification from EPA or a recognized professional organization plus two years' experience, or CTDOT certification.",
    "permit": {
-    "name": "General Permit for the Discharge of Stormwater and Dewatering Wastewaters from Construction Activities",
-    "url": "https://portal.ct.gov/DEEP/Water-Regulating-and-Discharges/Stormwater/Construction-Stormwater-GP"
+    "name": "Construction Stormwater General Permit (effective January 1, 2026)",
+    "url": "https://portal.ct.gov/-/media/deep/water_regulating_and_discharges/stormwater/construction/december-2025-reissuance-docs/2026-01-01-construction-stormwater-general-permit-final.pdf"
    },
    "roles": [
     {
      "role": "construction_inspector",
-     "rule": "License or certification plus experience, or experience alone, or DOT certification.",
+     "rule": "A license or certification issued by EPA (its CGP inspector training) or by a professional organization the Commissioner recognizes (civil engineering, landscape architecture, soil science), plus two years' focused experience; or CTDOT certification.",
      "programs": [
-      "cpesc"
+      "cpesc",
+      "epa-cgp-inspector"
      ],
-     "quote": "“Qualified Inspector” means an individual possessing either (1) a professional license or certification by a professional organization recognized by the commissioner related to agronomy, civil engineering, landscape architecture, soil science, and two years of demonstrable and focused experience in erosion and sediment control plan reading, installation, inspection and/or report writing",
+     "quote": "“Qualified Inspector” means an individual possessing either (1) a professional license or certification issued by EPA (https://www.epa.gov/npdes/construction-general-permit-inspector-training) or a professional organization recognized or approved by the Commissioner related to civil engineering, landscape architecture, soil science, and two years of demonstrable and focused experience in erosion and sediment control plan review, installation, inspection and/or report writing for residential and commercial construction projects in accordance with the Guidelines; or (2) certification by the CTDOT.",
      "source": {
-      "url": "https://portal.ct.gov/-/media/deep/permits_and_licenses/water_discharge_general_permits/stormconstgppdf.pdf",
-      "label": "Construction GP, Section 2 definitions"
+      "url": "https://portal.ct.gov/-/media/deep/water_regulating_and_discharges/stormwater/construction/december-2025-reissuance-docs/2026-01-01-construction-stormwater-general-permit-final.pdf",
+      "label": "2026 Construction Stormwater GP, Section 10 definitions"
      },
      "quote_check": "exact"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "The 2026 permit (effective January 1, 2026; expires December 31, 2030) dropped the 2020 permit's five-years-of-experience option and agronomy.",
+   "checked": "2026-12-15"
   },
   {
    "state": "DC",
@@ -230,7 +260,7 @@
     },
     {
      "role": "post_construction_inspector",
-     "rule": "Rainwater harvesting systems must be maintained by an ARCSA-certified Inspector Specialist (DOEE guidance); other practices are inspected by the owner and DOEE.",
+     "rule": "DOEE's 2018 guidance says rainwater harvesting systems must be maintained by an ARCSA-certified Inspector Specialist; ARCSA no longer issues that credential and now routes certification to ASSE Series 21000 Rainwater Catchment Systems Personnel certification, with its workshops as the prerequisite. Other practices are inspected by the owner and DOEE.",
      "programs": [
       "arcsa-inspector"
      ],
@@ -242,8 +272,8 @@
      "quote_check": "exact"
     }
    ],
-   "notes": "DOEE's own erosion and sediment control rules may add local requirements; not yet checked.",
-   "checked": "2026-12-03"
+   "notes": "DOEE's own erosion and sediment control rules may add local requirements; not yet checked. EPA proposed the 2027 CGP on August 3, 2026; the 2022 CGP stays in force until February 16, 2027, and the proposed Part 6.3 keeps the same two inspector options.",
+   "checked": "2026-12-15"
   },
   {
    "state": "DE",
@@ -378,24 +408,24 @@
    "status": "no_credential",
    "headline": "Iowa requires qualified personnel for inspections, with no named credential.",
    "permit": {
-    "name": "NPDES General Permit No. 2",
-    "url": "https://www.iowadnr.gov/Environmental-Protection/Water-Quality/NPDES-Storm-Water/Permits-Guidance-Forms"
+    "name": "NPDES General Permit No. 2 (March 1, 2023 – February 29, 2028)",
+    "url": "https://www.iowadnr.gov/media/7475/download?inline"
    },
    "roles": [
     {
      "role": "construction_inspector",
      "rule": "Qualified personnel (not defined by credential).",
      "programs": [],
-     "quote": "qualified personnel (provided by the permittee) shall inspect disturbed areas of the construction site",
+     "quote": "Qualified personnel (provided by the discharger) shall inspect disturbed areas of the construction site that have not been stabilized with a perennial, vegetative cover",
      "source": {
-      "url": "https://www.iowadnr.gov/media/9518/download",
-      "label": "General Permit No. 2"
+      "url": "https://www.iowadnr.gov/media/7475/download?inline",
+      "label": "General Permit No. 2 (2023), Part IV inspections"
      },
      "quote_check": "exact"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "DNR has circulated a draft renewal (effective dates March 1, 2028 through February 28, 2033); it keeps the qualified personnel rule.",
+   "checked": "2026-12-15"
   },
   {
    "state": "ID",
@@ -440,7 +470,7 @@
    "status": "no_credential",
    "headline": "Illinois gives examples of qualified personnel (PE, CPESC, CESSWI, CSI, EPA's course) but any other knowledgeable person also qualifies.",
    "permit": {
-    "name": "ILR10 General NPDES Permit for Construction Site Activities (September 13, 2023 – August 31, 2028)",
+    "name": "ILR10 General NPDES Permit for Construction Site Activities (effective September 22, 2023 – August 31, 2028)",
     "url": "https://epa.illinois.gov/topics/forms/water-permits/storm-water/general-permits.html"
    },
    "roles": [
@@ -461,7 +491,7 @@
     }
    ],
    "notes": "The permit PDF is a scan with no text layer; the quote was read by OCR, so the monthly check cannot confirm it.",
-   "checked": "2026-12-03"
+   "checked": "2026-12-15"
   },
   {
    "state": "IN",
@@ -518,7 +548,7 @@
    "status": "credential_options",
    "headline": "Kentucky requires inspectors to have stormwater construction training such as KEPSC, CPESC, CPSWQ, TNEPSC or CESSWI.",
    "permit": {
-    "name": "KPDES General Permit KYR10",
+    "name": "KPDES General Permit KYR10 (effective January 3, 2025)",
     "url": "https://eec.ky.gov/Environmental-Protection/Water/PermitCert/KPDES/Documents/KYR10Permit.pdf"
    },
    "roles": [
@@ -541,18 +571,18 @@
     },
     {
      "role": "post_construction_inspector",
-     "rule": "MS4 staff must be trained to inspect long-term stormwater practices; no credential is named.",
+     "rule": "The small MS4 permit's annual report must summarize any training MS4 staff received in long-term stormwater practices and how to review them; at least one person responsible for permit implementation must get 12 hours of documented training per permit year. No credential is named.",
      "programs": [],
-     "quote": "MS4 staff must be trained in the fundamentals of long-term stormwater-quality treatment management practices and in how to review such practices on construction plans and how to inspect practices for long-term protection, operation and maintenance.",
+     "quote": "A written summary of any training that MS4 staff has received in the fundamentals of long-term stormwater-quality treatment management practices and in how to review such practices for long-term protection, operation and maintenance.",
      "source": {
-      "url": "https://www-prod01.wku.edu/ehs/ms4kyg20.pdf",
-      "label": "KPDES small MS4 general permit KYG20 (copy hosted by Western Kentucky University)"
+      "url": "https://eec.ky.gov/Environmental-Protection/Water/PermitCert/KPDES/Documents/KYG20_GeneralPermitandResponsetoComments.pdf",
+      "label": "KPDES small MS4 general permit KYG20 (effective May 1, 2018; administratively continued), Part 2.4"
      },
      "quote_check": "exact"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "KYR10 runs January 3, 2025 through December 31, 2029. The 2018 KYG20 expired April 30, 2023 and is administratively continued.",
+   "checked": "2026-12-15"
   },
   {
    "state": "LA",
@@ -601,8 +631,8 @@
      "quote_check": "exact"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "EPA proposed the 2027 CGP on August 3, 2026; the 2022 CGP stays in force until February 16, 2027, and the proposed Part 6.3 keeps the same two inspector options.",
+   "checked": "2026-12-15"
   },
   {
    "state": "MD",
@@ -654,11 +684,11 @@
     },
     {
      "role": "swppp_preparer",
-     "rule": "DEP Certification in Erosion Control Practices.",
+     "rule": "DEP Certification in Erosion Control Practices or an accepted equivalent.",
      "programs": [
       "me-ecp"
      ],
-     "quote": "The Stormwater Pollution Prevention Plan must be prepared by a professional who has a valid Department certification in erosion control practices",
+     "quote": "The Stormwater Pollution Prevention Plan must be prepared by a professional who has a valid Department certification in erosion control practices, or an equivalent certification accepted by the Department.",
      "source": {
       "url": "https://www.maine.gov/dep/land/stormwater/2024MCGP.pdf",
       "label": "2024 MCGP, Part III(B)"
@@ -680,7 +710,7 @@
     }
    ],
    "notes": null,
-   "checked": "2026-12-03"
+   "checked": "2026-12-15"
   },
   {
    "state": "MI",
@@ -713,8 +743,8 @@
    "status": "training_required",
    "headline": "Minnesota requires training, with a refresher every three years, for SWPPP preparers, inspectors and BMP installers, from any provider with relevant expertise; no single credential is named.",
    "permit": {
-    "name": "Minnesota Construction Stormwater Permit, Section 21",
-    "url": "https://stormwater.pca.state.mn.us/MN_CSW_Permit_Section_21_Training_Requirements"
+    "name": "Minnesota Construction Stormwater Permit MNR100001 (August 1, 2023 – July 31, 2028), Section 21",
+    "url": "https://www.pca.state.mn.us/sites/default/files/wq-strm2-81a.pdf"
    },
    "roles": [
     {
@@ -723,14 +753,14 @@
      "programs": [],
      "quote": "Permittees must ensure these individuals attend a refresher-training course every three (3) years.",
      "source": {
-      "url": "https://stormwater.pca.state.mn.us/MN_CSW_Permit_Section_21_Training_Requirements",
-      "label": "MN CSW Permit, Section 21.3"
+      "url": "https://www.pca.state.mn.us/sites/default/files/wq-strm2-81a.pdf",
+      "label": "MNR100001, Section 21.3"
      },
      "quote_check": "exact"
     },
     {
      "role": "post_construction_inspector",
-     "rule": "MS4 permittees must train the people in their post-construction program in line with their duties; no credential is named.",
+     "rule": "MS4 permittees must train the people in their post-construction program in line with their duties, with a refresher every three calendar years; no credential is named.",
      "programs": [],
      "quote": "The permittee must ensure that individuals receive training commensurate with their responsibilities as they relate to the permittee's Post-Construction Stormwater Management program.",
      "source": {
@@ -741,7 +771,7 @@
     }
    ],
    "notes": "The 2020 MS4 general permit expired November 15, 2025; recheck the post-construction training language when the reissued permit is posted.",
-   "checked": "2026-12-03"
+   "checked": "2026-12-15"
   },
   {
    "state": "MO",
@@ -749,7 +779,7 @@
    "headline": "Missouri requires inspection by a qualified person responsible for environmental matters at the site, or someone trained and supervised by that person.",
    "permit": {
     "name": "Construction or Land Disturbance Master General Permit MORA00000",
-    "url": "https://dnr.mo.gov/water/construction-or-land-disturbance-master-general-stormwater-permit-mora00000"
+    "url": "https://dnr.mo.gov/water/business-industry-other-entities/permits-certification-engineering-fees/wastewater/construction-or-land-disturbance-mo-ra00000"
    },
    "roles": [
     {
@@ -764,15 +794,15 @@
      "quote_check": "exact"
     }
    ],
-   "notes": "Quoted from an issued site permit; check against the current MORA00000 master permit.",
-   "checked": "2026-12-03"
+   "notes": "Quoted from issued site permit RA29579 (February 20, 2026), which carries the current MO-RA00000 master permit text (effective February 8, 2022; expires February 7, 2027). DNR is renewing the master permit; recheck in 2027.",
+   "checked": "2026-12-15"
   },
   {
    "state": "MS",
    "status": "no_credential",
    "headline": "Mississippi requires qualified personnel for inspections, with no named credential.",
    "permit": {
-    "name": "Large Construction General Permit MSR10",
+    "name": "Large Construction General Permit MSR10 (issued February 4, 2022; expires January 31, 2027)",
     "url": "https://www.mdeq.ms.gov/construction-stormwater/"
    },
    "roles": [
@@ -782,14 +812,14 @@
      "programs": [],
      "quote": "inspections shall be performed by qualified personnel (see Definitions)",
      "source": {
-      "url": "https://mdot.ms.gov/documents/Environmental/Permits/Stormwater/Large%20Construction%20General%20Permit%20(MRS10).pdf",
-      "label": "MSR10, ACT6 (copy hosted by MDOT)"
+      "url": "https://www.mdeq.ms.gov/wp-content/uploads/2017/06/Large-Construction-General-Permit-final.pdf",
+      "label": "MSR10, ACT6"
      },
      "quote_check": "exact"
     }
    ],
    "notes": null,
-   "checked": "2026-12-03"
+   "checked": "2026-12-15"
   },
   {
    "state": "MT",
@@ -797,7 +827,7 @@
    "headline": "Montana requires SWPPP preparers and administrators to hold certification from a DEQ-approved course, valid up to 3 years; only a SWPPP Administrator may inspect.",
    "permit": {
     "name": "MTR100000 General Permit for Storm Water Discharges Associated with Construction Activity (effective January 1, 2023)",
-    "url": "https://deq.mt.gov/water/assistance"
+    "url": "https://deq.mt.gov/water/Programs/mpdes"
    },
    "roles": [
     {
@@ -838,8 +868,8 @@
      "quote_check": "exact"
     }
    ],
-   "notes": "Read in a browser; Montana DEQ's server fails automated certificate checks, so the monthly check may list it as broken. A 2026 draft of the small MS4 permit is on public notice.",
-   "checked": "2026-12-04"
+   "notes": "DEQ's MPDES page links the permit and lists the SWPPP Admin/Preparer training courses. The small MS4 permit MTR040000 expires March 31, 2027; a 2026 draft renewal was public-noticed, but no final reissued permit has been posted.",
+   "checked": "2026-12-15"
   },
   {
    "state": "NC",
@@ -895,7 +925,7 @@
    "headline": "Nebraska requires qualified personnel by knowledge and skills, not a credential.",
    "permit": {
     "name": "Construction Stormwater General Permit NER210000",
-    "url": "https://dee.nebraska.gov/node/1195"
+    "url": "https://dwee.nebraska.gov/forms/publications-grants-forms/wat012"
    },
    "roles": [
     {
@@ -904,14 +934,14 @@
      "programs": [],
      "quote": "Qualified Personnel: A person knowledgeable in the principles and practice of erosion and sediment controls that possesses the skills to implement and assess the effectiveness of any erosion and sediment control measures.",
      "source": {
-      "url": "https://dee.nebraska.gov/sites/default/files/publications/NER210000%20CSW%20General%20Permit%20-%20Revised.pdf",
+      "url": "https://dwee.nebraska.gov/sites/default/files/publications/NER210000%20CSW%20General%20Permit%20-%20Revised.pdf",
       "label": "NER210000, definitions"
      },
      "quote_check": "exact"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "NER210000 (effective December 1, 2021) expired November 30, 2026 and is administratively continued under Part V.G; no reissued permit found. NDEE is now the Nebraska Department of Water, Energy, and Environment (DWEE).",
+   "checked": "2026-12-15"
   },
   {
    "state": "NH",
@@ -960,8 +990,8 @@
      "quote_check": "exact"
     }
    ],
-   "notes": "The draft 2027 permit (NJ0088323) would require stormwater coordinators and site inspectors to receive training on listed topics (Part R); recheck when it is final.",
-   "checked": "2026-12-04"
+   "notes": "The draft 2027 renewal of 5G3 (master permit NJ0088323) would require stormwater coordinators and site inspectors to receive training on listed topics (Part R); recheck when it is final.",
+   "checked": "2026-12-15"
   },
   {
    "state": "NM",
@@ -986,8 +1016,8 @@
      "quote_check": "exact"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "EPA proposed the 2027 CGP on August 3, 2026; the 2022 CGP stays in force until February 16, 2027, and the proposed Part 6.3 keeps the same two inspector options.",
+   "checked": "2026-12-15"
   },
   {
    "state": "NV",
@@ -1015,14 +1045,14 @@
      "programs": [],
      "quote": "Protocols to ensure staff involved in post-construction stormwater management, including those that conduct plan review, annual maintenance inspections, and enforcement, receive adequate training.",
      "source": {
-      "url": "https://ndep.nv.gov/uploads/documents/NVS040000_Draft_Permit.pdf",
-      "label": "NVS040000 small MS4 general permit (posted as a draft; effective date October 1, 2026)"
+      "url": "https://ndep.nv.gov/uploads/documents/Final_NDEP_Small_MS4_GP_NVS040000.pdf",
+      "label": "NVS040000 small MS4 general permit (renewed 2026, effective August 3, 2026), Part 3.5.1.6"
      },
      "quote_check": "exact"
     }
    ],
-   "notes": "The small MS4 quote comes from the permit NDEP posts as a draft with an October 1, 2026 effective date; confirm against the final.",
-   "checked": "2026-12-03"
+   "notes": "The 2015 construction permit has been administratively continued while NDEP drafts a renewal.",
+   "checked": "2026-12-15"
   },
   {
    "state": "NY",
@@ -1090,46 +1120,46 @@
      "programs": [],
      "quote": "“Qualified inspection personnel” means a person knowledgeable in the principles and practice of erosion and sediment controls",
      "source": {
-      "url": "https://edocpub.epa.ohio.gov/publicportal/ViewDocument.aspx?docid=2282635",
-      "label": "OHC000006, definitions"
+      "url": "https://h14221.hylandcloudgov.com/PublicPortal/ViewDocument.aspx?docid=2282635",
+      "label": "OHC000006, Part VII.BB definitions"
      },
      "quote_check": "exact"
     }
    ],
-   "notes": "Read in a browser from Ohio EPA's document portal.",
-   "checked": "2026-12-04"
+   "notes": "Ohio EPA's permit page links the permit through its document portal; OHC000006 expires April 22, 2028.",
+   "checked": "2026-12-15"
   },
   {
    "state": "OK",
    "status": "no_credential",
    "headline": "Oklahoma defines a qualified person by knowledge, skills and training, with no named credential.",
    "permit": {
-    "name": "OKR10 Construction Stormwater General Permit",
-    "url": "https://oklahoma.gov/deq/divisions/water-quality/wastewater-stormwater/stormwater/construction-stormwater.html"
+    "name": "OKR10 Construction Stormwater General Permit (2022; second modification effective November 1, 2023)",
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/OKR10-permit-mod2-final-1.pdf"
    },
    "roles": [
     {
      "role": "construction_inspector",
      "rule": "Qualified person (knowledge, skills and training).",
      "programs": [],
-     "quote": "who possess the skills and training to assess conditions at the construction site that could impact stormwater quality",
+     "quote": "Qualified Person or Qualified Personnel means those persons (either the operator’s employees or outside personnel) who are knowledgeable in the principles and practice of erosion and sediment controls and pollution prevention, who possess the skills and training to assess conditions at the construction site that could impact stormwater quality",
      "source": {
-      "url": "https://applications.deq.ok.gov/permitspublic/storedpermits/8539.pdf",
-      "label": "OKR10, qualified person definition"
+      "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/OKR10-permit-mod2-final-1.pdf",
+      "label": "OKR10 (second modification, final), definitions"
      },
      "quote_check": "exact"
     }
    ],
    "notes": "The University of Oklahoma runs a voluntary Erosion and Sediment Control Inspector Certification.",
-   "checked": "2026-12-03"
+   "checked": "2026-12-15"
   },
   {
    "state": "OR",
    "status": "state_credential",
    "headline": "Oregon requires inspections by someone holding a listed credential: CESSWI, CPESC, CPSWQ, CISEC, Washington CESCL, RVSS ESCI, or an Oregon PE, RLA or CEG.",
    "permit": {
-    "name": "NPDES 1200-C / 1200-CN Construction Stormwater General Permits",
-    "url": "https://www.oregon.gov/deq/wq/wqpermits/pages/stormwater-construction.aspx"
+    "name": "NPDES 1200-C Construction Stormwater General Permit (effective December 15, 2025)",
+    "url": "https://www.oregon.gov/deq/wq/Documents/1200CPermit.pdf"
    },
    "roles": [
     {
@@ -1142,12 +1172,27 @@
       "cisec",
       "wa-cescl"
      ],
-     "quote": "Inspections must be conducted by an individual with one of the credentials listed below.",
+     "quote": "Inspections must be conducted by an individual with one of the following credentials.",
      "source": {
-      "url": "https://www.oregon.gov/deq/wq/Documents/1200CNPermit-PNDraft2026.pdf",
-      "label": "1200-CN draft (2026), Schedule B.1"
+      "url": "https://www.oregon.gov/deq/wq/Documents/1200CPermit.pdf",
+      "label": "1200-C (2025), Schedule B.1"
      },
      "quote_check": "exact"
+    },
+    {
+     "role": "swppp_preparer",
+     "rule": "For sites disturbing 20 acres or more (or using NBZ compliance option 2 or 3), the ESCP must be developed and stamped by a CPESC, CPSWQ, Oregon PE, Oregon RLA or Oregon CEG.",
+     "programs": [
+      "cpesc",
+      "cpswq"
+     ],
+     "quote": "For construction activities disturbing twenty or more acres or if selecting compliance option 2 or 3 of the NBZ condition, the ESCP must be developed and stamped by a professional with one of the following credentials, and their name and credentials must be included in the ESCP",
+     "source": {
+      "url": "https://www.oregon.gov/deq/wq/Documents/1200CPermit.pdf",
+      "label": "1200-C (2025), Schedule A.21.e"
+     },
+     "quote_check": "exact",
+     "applies_to": "Sites disturbing 20 acres or more, or using NBZ compliance option 2 or 3"
     },
     {
      "role": "post_construction_inspector",
@@ -1161,8 +1206,8 @@
      "quote_check": "exact"
     }
    ],
-   "notes": "Quoted from the 2026 draft 1200-CN (public agencies); confirm the same list in the current 1200-C.",
-   "checked": "2026-12-03"
+   "notes": "The 1200-C runs December 15, 2025 through December 14, 2030. The 1200-CN (construction inside Qualified Local Program areas) renewal is still a draft; it lists the same inspector credentials.",
+   "checked": "2026-12-15"
   },
   {
    "state": "PA",
@@ -1195,12 +1240,26 @@
   {
    "state": "RI",
    "status": "credential_options",
-   "headline": "Rhode Island requires the erosion and sediment control plan to be stamped by a PE, CPESC, CPSWQ or Registered Landscape Architect.",
+   "headline": "Rhode Island requires the erosion and sediment control plan to be stamped by a PE, CPESC, CPSWQ or Registered Landscape Architect, and inspections by a qualified person (RIDEM recognizes CISEC and CPESC).",
    "permit": {
-    "name": "RIPDES Construction General Permit",
-    "url": "https://dem.ri.gov/programs/water/permits/ripdes/stormwater/construction.php"
+    "name": "RIPDES Construction General Permit (effective September 27, 2026)",
+    "url": "https://dem.ri.gov/sites/g/files/xkgbur861/files/2026-09/cgp-092726_0.pdf"
    },
    "roles": [
+    {
+     "role": "construction_inspector",
+     "rule": "A qualified person (knowledge and skills); RIDEM recognizes CISEC and CPESC as meeting the standard, but neither is strictly required.",
+     "programs": [
+      "cisec",
+      "cpesc"
+     ],
+     "quote": "Certifications RIDEM recognizes meet these qualifications include Certified Inspector of Sediment and Erosion Control (CISEC) or Certified Professional in Erosion and Sediment Control (CPESC).",
+     "source": {
+      "url": "https://dem.ri.gov/sites/g/files/xkgbur861/files/2026-09/cgp-092726_0.pdf",
+      "label": "RIPDES CGP (2026), Qualified Stormwater Team Personnel"
+     },
+     "quote_check": "reader"
+    },
     {
      "role": "swppp_preparer",
      "rule": "PE, CPESC, CPSWQ or RLA stamps the SESC plan.",
@@ -1210,10 +1269,10 @@
      ],
      "quote": "The SESC plan shall be stamped and signed by a Registered Professional Engineer, a Certified Professional in Erosion and Sediment Control (CPESC), a Certified Professional in Stormwater Quality (CPSWQ), or a Registered Landscape Architect certifying that the SESC plan meets all requirements of this permit.",
      "source": {
-      "url": "https://dem.ri.gov/media/85076/download",
-      "label": "RIPDES CGP (effective September 26, 2025)"
+      "url": "https://dem.ri.gov/sites/g/files/xkgbur861/files/2026-09/cgp-092726_0.pdf",
+      "label": "RIPDES CGP (2026), Part III.C"
      },
-     "quote_check": "exact"
+     "quote_check": "reader"
     },
     {
      "role": "post_construction_inspector",
@@ -1227,35 +1286,35 @@
      "quote_check": "exact"
     }
    ],
-   "notes": "Quoted from the 2025 one-year permit; the 2026 CGP took effect September 27, 2026 and has not been read yet. Inspector qualifications not found in the 2025 text.",
-   "checked": "2026-12-03"
+   "notes": "The 2026 CGP took effect September 27, 2026 (expires September 27, 2031). Its PDF text layer is letter-spaced, so the construction quotes were read with the spacing removed and cannot be matched exactly by the monthly check.",
+   "checked": "2026-12-15"
   },
   {
    "state": "SC",
    "status": "credential_options",
-   "headline": "South Carolina requires inspections on sites over 2 acres by the SWPPP preparer, an equally registered professional, a supervised individual, or someone certified through a DHEC-approved inspector course such as Clemson's CEPSCI.",
+   "headline": "South Carolina requires inspections on sites over 2 acres by the SWPPP preparer, an equally registered professional, a supervised individual, or someone certified through an SCDES-approved inspector course such as Clemson's CEPSCI.",
    "permit": {
-    "name": "NPDES General Permit SCR100000 (2021)",
-    "url": "https://des.sc.gov/programs/bureau-water/stormwater/stormwater-construction-activities"
+    "name": "NPDES General Permit SCR100000 (effective March 30, 2026)",
+    "url": "https://des.sc.gov/sites/des/files/Documents/BOW/Stormwater/SCDESCGP2026.pdf"
    },
    "roles": [
     {
      "role": "construction_inspector",
-     "rule": "Registered professional, supervised individual, or DHEC-approved inspector course.",
+     "rule": "Registered professional, supervised individual, or SCDES-approved inspector course.",
      "programs": [
       "sc-cepsci"
      ],
-     "quote": "An individual who has been certified through a Construction Site Inspector Certification Course that has been approved by DHEC.",
+     "quote": "An individual who has been certified through a Construction Site Inspector Certification Course that has been approved by SCDES.",
      "source": {
-      "url": "https://www.des.sc.gov/sites/des/files/media/document/BOW_NPDESStormwaterDischargesGP_01292021_0.pdf",
-      "label": "SCR100000 (2021), Part 4.2.E"
+      "url": "https://des.sc.gov/sites/des/files/Documents/BOW/Stormwater/SCDESCGP2026.pdf",
+      "label": "SCR100000 (2026), Part 4.2.E"
      },
      "quote_check": "exact",
      "applies_to": "Projects disturbing more than 2 acres"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "SCR100000 was reissued February 27, 2026 (effective March 30, 2026; expires March 29, 2031). DHEC's environmental programs are now the SC Department of Environmental Services (SCDES).",
+   "checked": "2026-12-15"
   },
   {
    "state": "SD",
@@ -1283,31 +1342,31 @@
   },
   {
    "state": "TN",
-   "status": "state_credential",
-   "headline": "Tennessee requires twice-weekly inspectors to hold TNEPSC Level I or an EPA-listed inspection course, and after October 1, 2027 the Tennessee CGP State Supplement Training too.",
+   "status": "credential_options",
+   "headline": "Tennessee accepts four routes for twice-weekly inspectors: TNEPSC Level I, an EPA or EPA-listed inspection course, the TNEPSC Level II design course, or a Tennessee PE or landscape architect license; the first three also need the Tennessee CGP State Supplement Training after October 1, 2027.",
    "permit": {
-    "name": "Tennessee Construction General Permit (2026)",
-    "url": "https://www.tn.gov/environment/program-areas/wr-water-resources/fleming-training-center/cgp-supplement-training.html"
+    "name": "Tennessee Construction General Permit TNR100000 (October 1, 2026 – September 30, 2031)",
+    "url": "https://www.tn.gov/environment/permits/water/npdes-permits1/npdes-stormwater-permitting-program/npdes-stormwater-construction-permit.html"
    },
    "roles": [
     {
      "role": "construction_inspector",
-     "rule": "TNEPSC Level I or EPA course; plus state supplement after October 1, 2027.",
+     "rule": "TNEPSC Level I, an EPA or EPA-listed construction inspection course, the TNEPSC Level II design principles course, or a Tennessee PE or landscape architect license; the course routes also need the state supplement after October 1, 2027.",
      "programs": [
       "tn-tnepsc",
       "epa-cgp-inspector",
       "tn-cgp-supplement"
      ],
-     "quote": "A person with a valid certification from the “Construction Stormwater Inspection Training: TNEPSC Level I” course (and after October 1, 2027, must have the Tennessee CGP State Supplement Training),",
+     "quote": "Twice weekly inspections can be performed by: A person with a valid certification from the “Construction Stormwater Inspection Training: TNEPSC Level I” course (and after October 1, 2027, must have the Tennessee CGP State Supplement Training), A person with current certification from an EPA Construction Inspection Training Course or EPA listed Construction Inspection Course (and after October 1, 2027, must have the Tennessee CGP State Supplement Training), A person who has successfully completed the “Level II - Design Principles for Erosion Prevention and Sediment Control for Construction Sites” course (and after October 1, 2027, must have the Tennessee CGP State Supplement Training), or A Tennessee Registered licensed professional engineer or landscape architect.",
      "source": {
       "url": "https://www.tn.gov/content/dam/tn/environment/water/ftc/cgp/TNCGP%20State%20Supplement%20Training.pdf",
-      "label": "TDEC, TNCGP State Supplement Training"
+      "label": "TDEC, TNCGP State Supplement Training (inspector qualifications)"
      },
      "quote_check": "exact"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "Site assessments may be done by a Tennessee PE or landscape architect, a CPESC, or a Level II course graduate (CPESC and Level II also need the supplement after October 1, 2027).",
+   "checked": "2026-12-15"
   },
   {
    "state": "TX",
@@ -1418,8 +1477,8 @@
    "status": "no_credential",
    "headline": "Vermont requires an On-Site Plan Coordinator knowledgeable in erosion prevention and sediment control, with no named credential.",
    "permit": {
-    "name": "Construction General Permit 3-9020 (2020)",
-    "url": "https://anr.vermont.gov/dec/sites/anr/files/documents/3-9020_Stormwater_ConstructionGeneralPermit_2020-02-19.pdf"
+    "name": "Construction General Permit 3-9020 (effective June 20, 2025)",
+    "url": "https://dec.vermont.gov/sites/dec/files/documents/3-9020_Stormwater_Construction%20General%20Permit_06.25.pdf"
    },
    "roles": [
     {
@@ -1428,22 +1487,34 @@
      "programs": [],
      "quote": "Such person shall be knowledgeable in the principles and practice of erosion prevention and sediment control",
      "source": {
-      "url": "https://anr.vermont.gov/dec/sites/anr/files/documents/3-9020_Stormwater_ConstructionGeneralPermit_2020-02-19.pdf",
-      "label": "3-9020, Subpart 4.2.A"
+      "url": "https://dec.vermont.gov/sites/dec/files/documents/3-9020_Stormwater_Construction%20General%20Permit_06.25.pdf",
+      "label": "3-9020 (2025), Subpart 3.3.1.A"
      },
      "quote_check": "exact"
+    },
+    {
+     "role": "swppp_preparer",
+     "rule": "The EPSC Plan for a moderate-risk construction activity is to be prepared by a certified engineer.",
+     "programs": [],
+     "quote": "describes the required EPSC Plan that is to be prepared by a certified engineer",
+     "source": {
+      "url": "https://dec.vermont.gov/sites/dec/files/documents/3-9020_Stormwater_Construction%20General%20Permit_06.25.pdf",
+      "label": "3-9020 (2025), Subpart 3.2"
+     },
+     "quote_check": "exact",
+     "applies_to": "Moderate-risk construction activities"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "Updated Dec 2026 from the 2020 permit; the On-Site Plan Coordinator rule is unchanged apart from adding \"and training\" to the skills it lists.",
+   "checked": "2026-12-15"
   },
   {
    "state": "WA",
    "status": "state_credential",
    "headline": "Washington requires site inspections by a Certified Erosion and Sediment Control Lead (CESCL); certificates last three years.",
    "permit": {
-    "name": "Construction Stormwater General Permit",
-    "url": "https://ecology.wa.gov/regulations-permits/permits-certifications/certified-erosion-sediment-control"
+    "name": "Construction Stormwater General Permit (effective January 1, 2026)",
+    "url": "https://fortress.wa.gov/ecy/ezshare/wq/permits/CSWGP_2026_FinalPermitwithErrata.pdf"
    },
    "roles": [
     {
@@ -1472,7 +1543,7 @@
     }
    ],
    "notes": null,
-   "checked": "2026-12-03"
+   "checked": "2026-12-15"
   },
   {
    "state": "WI",
@@ -1495,8 +1566,8 @@
      "quote_check": "exact"
     }
    ],
-   "notes": null,
-   "checked": "2026-12-03"
+   "notes": "WI-S067831-6 expired September 30, 2026 and DNR still links it as the permit; DNR drafted a reissued WI-S067831-7 (October 2026), but no final permit is posted. Recheck in early 2027.",
+   "checked": "2026-12-15"
   },
   {
    "state": "WV",
@@ -1543,18 +1614,18 @@
      "quote_check": "exact"
     }
    ],
-   "notes": "The permit's stated expiration (August 1, 2025) has passed; it appears to be administratively continued. DEQ posts it through Google Drive.",
-   "checked": "2026-12-04"
+   "notes": "WDEQ's May 2026 status update says the Large and Small CGPs were administratively continued and did not expire on August 1, 2025, and that a single new CGP replacing both was public-noticed on May 15, 2026; no issued replacement found as of December 15, 2026. DEQ posts the permit through Google Drive.",
+   "checked": "2026-12-15"
   }
  ],
  "programs": [
   {
    "id": "arcsa-inspector",
-   "name": "ARCSA Inspector Specialist (rainwater harvesting systems)",
-   "provider": "American Rainwater Catchment Systems Association",
+   "name": "ASSE Series 21000 Rainwater Catchment Systems Personnel certification (formerly ARCSA Inspector Specialist)",
+   "provider": "ASSE International, with ARCSA training as the prerequisite",
    "scope": "national",
    "kind": "certifying_body",
-   "url": "https://www.arcsa.org/",
+   "url": "https://www.arcsa.org/arcsa-education/professional-certifications/",
    "phase": "post_construction"
   },
   {
@@ -1563,7 +1634,7 @@
    "provider": "EnviroCert International",
    "scope": "national",
    "kind": "certifying_body",
-   "url": "https://www.envirocertintl.org/"
+   "url": "https://envirocert.org/"
   },
   {
    "id": "cisec",
@@ -1579,7 +1650,7 @@
    "provider": "EnviroCert International",
    "scope": "national",
    "kind": "certifying_body",
-   "url": "https://www.envirocertintl.org/"
+   "url": "https://envirocert.org/cpesc/"
   },
   {
    "id": "cpswq",
@@ -1587,7 +1658,7 @@
    "provider": "EnviroCert International",
    "scope": "national",
    "kind": "certifying_body",
-   "url": "https://www.envirocertintl.org/"
+   "url": "https://envirocert.org/"
   },
   {
    "id": "epa-cgp-inspector",
@@ -1743,7 +1814,7 @@
    "provider": "DEQ-approved training providers",
    "scope": "MT",
    "kind": "state",
-   "url": "https://deq.mt.gov/water/assistance",
+   "url": "https://deq.mt.gov/water/Programs/mpdes",
    "notes": "Valid no more than 3 years (MTR100000, Part 3.2)."
   },
   {
@@ -1762,7 +1833,7 @@
    "provider": "NYSDEC-endorsed providers",
    "scope": "NY",
    "kind": "state",
-   "url": "https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-activity-permit"
+   "url": "https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-stormwater-toolbox"
   },
   {
    "id": "ny-trained-contractor",
@@ -1770,7 +1841,7 @@
    "provider": "Soil and Water Conservation Districts and other NYSDEC-endorsed entities",
    "scope": "NY",
    "kind": "state",
-   "url": "https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-activity-permit",
+   "url": "https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-stormwater-toolbox",
    "notes": "4 hours initially, then 4 hours every 3 years (GP-0-25-001)."
   },
   {
@@ -1806,7 +1877,7 @@
    "provider": "Tennessee Erosion Prevention and Sediment Control program",
    "scope": "TN",
    "kind": "state",
-   "url": "https://www.tn.gov/environment/program-areas/wr-water-resources/fleming-training-center/cgp-supplement-training.html"
+   "url": "https://tnstormwatertraining.org/"
   },
   {
    "id": "tn-cgp-supplement",
@@ -1819,19 +1890,19 @@
   },
   {
    "id": "ut-rsw",
-   "name": "Utah Registered SWPPP Writer (RSW)",
-   "provider": "Utah State University Extension",
+   "name": "Utah Registered SWPPP Writer & Reviewer (RSW/RSR)",
+   "provider": "Utah State University Local Technical Assistance Program (LTAP)",
    "scope": "UT",
    "kind": "university",
-   "url": "https://extension.usu.edu/stormwater/construction"
+   "url": "https://engineering.usu.edu/cee/transportation/ltap/swppp/information-registered-swppp-writer-reviewer.php"
   },
   {
    "id": "ut-rsi",
    "name": "Utah Registered Storm Water Inspector (RSI)",
-   "provider": "Utah State University Extension",
+   "provider": "Utah State University Local Technical Assistance Program (LTAP)",
    "scope": "UT",
    "kind": "university",
-   "url": "https://extension.usu.edu/stormwater/construction"
+   "url": "https://engineering.usu.edu/cee/transportation/ltap/swppp/registered-storm-water-inspectors"
   },
   {
    "id": "va-deq-esc-swm",
@@ -1875,7 +1946,7 @@
    "provider": "City of Charlotte Storm Water Services",
    "scope": "NC",
    "kind": "local",
-   "url": "https://www.charlottenc.gov/Services/Stormwater/Stormwater-Regulations/SCMmaintenance",
+   "url": "https://www.charlottenc.gov/files/sharedassets/city/services/stormwater/documents/regulations/post-construction-administrative-manual-city-of-charlotte-udo.pdf",
    "phase": "post_construction",
    "notes": "Everyone who submits annual SCM inspection reports attends the city's certification training."
   }
@@ -2055,8 +2126,8 @@
    "state": "NE",
    "note": "Nebraska's MS4s hold individual permits, so any post-construction inspection requirement is set city by city.",
    "source": {
-    "url": "https://dee.nebraska.gov/sites/default/files/publications/Appendix%20F%20-%20MS4s%20in%20the%20State%20of%20Nebraska.pdf",
-    "label": "NDEE list of MS4s in Nebraska"
+    "url": "https://dwee.nebraska.gov/sites/default/files/publications/Appendix%20F%20-%20MS4s%20in%20the%20State%20of%20Nebraska.pdf",
+    "label": "DWEE list of MS4s in Nebraska"
    },
    "basis": "individual_permits"
   },
@@ -2196,22 +2267,22 @@
    "state": "NC",
    "kind": "county",
    "role": "post_construction_inspector",
-   "rule": "Subdivisions and non-residential sites must use a certified BMP inspector for SCM inspections; homeowners may self-inspect.",
+   "rule": "Subdivisions and non-residential sites must use a certified BMP inspector for annual SCM inspections; homeowners may self-inspect.",
    "programs": [],
-   "quote": "Subdivisions and non-residential sites must use an appropriate professional (certified BMP inspector)",
+   "quote": "Subdivisions and Non-residential sites shall use an appropriate professional (certified BMP inspector)",
    "source": {
     "url": "https://www.wake.gov/departments-government/watershed-management/about-watershed-management/stormwater-management/post-construction-stormwater",
     "label": "Wake County post-construction stormwater page"
    },
    "quote_check": "exact",
-   "checked": "2026-12-04"
+   "checked": "2026-12-15"
   },
   {
    "jurisdiction": "Chapel Hill",
    "state": "NC",
    "kind": "city",
    "role": "post_construction_inspector",
-   "rule": "SCM inspections must be done by a licensed NC professional engineer or landscape architect with inspection and maintenance training.",
+   "rule": "Annual SCM inspections must be done by a licensed NC professional engineer or landscape architect with inspection and maintenance training.",
    "programs": [],
    "quote": "Inspections must be performed by a licensed North Carolina Professional Engineer or Landscape Architect with qualified professional stormwater management inspection and maintenance training.",
    "source": {
@@ -2219,7 +2290,7 @@
     "label": "Town of Chapel Hill SCM page"
    },
    "quote_check": "exact",
-   "checked": "2026-12-04"
+   "checked": "2026-12-15"
   },
   {
    "jurisdiction": "Louisville (MSD)",
@@ -2258,7 +2329,7 @@
    "state": "TX",
    "kind": "city",
    "role": "post_construction_inspector",
-   "rule": "Inspection reports for structural stormwater practices must come from a registered design professional licensed in Texas.",
+   "rule": "Annual inspection reports for structural stormwater practices installed under the ordinance must come from a registered design professional licensed in Texas.",
    "programs": [],
    "quote": "The person responsible for maintenance of any structural storm water management practice installed pursuant to the Ordinance shall submit to the Director of Public Works Department or designee an inspection report from a registered design professional licensed by the State of Texas for performing inspection services in their area of competence.",
    "source": {
@@ -2266,7 +2337,7 @@
     "label": "San Antonio post-construction certification form (2021)"
    },
    "quote_check": "exact",
-   "checked": "2026-12-04"
+   "checked": "2026-12-15"
   },
   {
    "jurisdiction": "Arlington",
@@ -2284,6 +2355,21 @@
    },
    "quote_check": "exact",
    "checked": "2026-12-04"
+  },
+  {
+   "jurisdiction": "Houston",
+   "state": "TX",
+   "kind": "city",
+   "role": "post_construction_inspector",
+   "rule": "The Storm Water Quality permit for structural controls is renewed every year, and each renewal needs a Texas-licensed Professional Engineer's certification (form OCE-1020) that the controls are still in place and performing as designed.",
+   "programs": [],
+   "quote": "Have a Registered Professional Engineer complete the Certification form and attach the inspection document (e.g. photolog, inspection log, waste manifest)",
+   "source": {
+    "url": "https://www.houstonpermittingcenter.org/media/6366/download?inline",
+    "label": "Houston Permitting Center, How to renew your annual Stormwater Quality Permit"
+   },
+   "quote_check": "exact",
+   "checked": "2026-12-15"
   },
   {
    "jurisdiction": "Spokane",
@@ -2323,10 +2409,6 @@
   {
    "jurisdiction": "Denver",
    "state": "CO"
-  },
-  {
-   "jurisdiction": "Houston",
-   "state": "TX"
   },
   {
    "jurisdiction": "Lincoln",
