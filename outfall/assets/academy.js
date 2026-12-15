@@ -1,5 +1,6 @@
 /* Outfall Academy public site: guest progress, catalog filters, quizzes, credential finder.
-   Progress is kept in this browser only (localStorage); nothing is sent anywhere. */
+   Progress is kept in this browser (localStorage). Nothing is sent anywhere unless the visitor signs in;
+   account.js does that part when accounts are switched on. */
 (function () {
   "use strict";
   var KEY = "outfall-academy-progress-v1";
@@ -39,14 +40,18 @@
 
   // Show ticks next to lessons already read, and quiz results
   var prog = load();
-  $all("[data-progress-key]").forEach(function (n) {
-    var k = n.getAttribute("data-progress-key");
-    if (prog.lessons[k]) { n.hidden = false; }
-  });
-  $all("[data-quiz-key]").forEach(function (n) {
-    var q = prog.quizzes[n.getAttribute("data-quiz-key")];
-    if (q) { n.hidden = false; n.textContent = q.passed ? "Passed, " + q.score + " percent" : "Last score " + q.score + " percent"; }
-  });
+  function showTicks() {
+    prog = load();
+    $all("[data-progress-key]").forEach(function (n) {
+      var k = n.getAttribute("data-progress-key");
+      if (prog.lessons[k]) { n.hidden = false; }
+    });
+    $all("[data-quiz-key]").forEach(function (n) {
+      var q = prog.quizzes[n.getAttribute("data-quiz-key")];
+      if (q) { n.hidden = false; n.textContent = q.passed ? "Passed, " + q.score + " percent" : "Last score " + q.score + " percent"; }
+    });
+  }
+  showTicks();
 
   // Catalog filters
   var list = document.querySelector("[data-course-list]");
@@ -97,6 +102,7 @@
     quiz.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var qs = $all("fieldset[data-answer]", quiz), right = 0;
+      var answers = qs.map(function (fs) { return $all("input:checked", fs).map(function (i) { return parseInt(i.value, 10); }); });
       qs.forEach(function (fs) {
         var answer = fs.getAttribute("data-answer").split(",").sort().join(",");
         var picked = $all("input:checked", fs).map(function (i) { return i.value; }).sort().join(",");
@@ -131,6 +137,7 @@
       p.quizzes[key] = { score: score, passed: passed || !!(prev && prev.passed), at: new Date().toISOString(), title: quiz.getAttribute("data-title") };
       save(p);
       out.focus();
+      document.dispatchEvent(new CustomEvent("oa:quiz", { detail: { key: key, answers: answers, passed: passed } }));
     });
   }
 
@@ -193,7 +200,7 @@
 
   // My progress page
   var mine = document.querySelector("[data-my-progress]");
-  if (mine) {
+  function renderMine() {
     var pr = load();
     var qk = Object.keys(pr.quizzes);
     var ln = Object.keys(pr.lessons).length;
@@ -201,7 +208,7 @@
     if (!qk.length && !ln) {
       mine.appendChild(el("p", { "class": "lede" }, "Nothing yet. Open any lesson and your progress appears here."));
     } else {
-      mine.appendChild(el("p", { "class": "lede" }, ln + (ln === 1 ? " lesson" : " lessons") + " read in this browser."));
+      mine.appendChild(el("p", { "class": "lede" }, ln + (ln === 1 ? " lesson" : " lessons") + " read."));
       if (pr.last) {
         var c = el("p", { style: "margin-top:16px" });
         c.appendChild(el("a", { href: pr.last.href, "class": "btn primary" }, "Continue: " + pr.last.title.replace(/ \| Outfall Academy$/, "")));
@@ -221,9 +228,15 @@
         mine.appendChild(t);
       }
     }
+  }
+  if (mine) {
+    renderMine();
     var clear = document.querySelector("[data-clear-progress]");
     if (clear) clear.addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } location.reload(); });
   }
+
+  // For account.js: redraw after progress from the account has been merged into this browser.
+  window.OutfallAcademy = { load: load, save: save, refresh: function () { showTicks(); if (mine) renderMine(); } };
 
   // Continue banner on the home page and catalog
   var cont = document.querySelector("[data-continue]");

@@ -19,11 +19,12 @@ sources:
 - id: cisec-program
   title: 'Certified Inspector of Sediment and Erosion Control (CISEC): program page'
   short: Certified Inspector of Sediment and Erosion Control (CISEC)
-  publisher: International Erosion Control Association (IECA)
+  publisher: International Erosion Control Association (IECA), for Ecopliant Environmental, Inc.
   kind: web_page
   url: https://ehub.ieca.org/CISEC
+  license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: IECA eHub landing page for CISEC (US and Canada). Confirmed 2026-12-15. The credential is administered by Ecopliant Environmental, Inc.; IECA hosts the training and exam registration.
 - id: cpesc-program
   title: 'Certified Professional in Erosion and Sediment Control (CPESC): program page'
   short: Certified Professional in Erosion and Sediment Control (CPESC)
@@ -37,9 +38,10 @@ sources:
   short: Certified Professional in Stormwater Quality (CPSWQ)
   publisher: EnviroCert International
   kind: web_page
-  url: https://www.envirocertintl.org/
+  url: https://envirocert.org/cpswq/
+  license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: ECI's CPSWQ overview page (the Atlas listed ECI's home page). Confirmed 2026-12-15.
 - id: epa-cgp-inspector-program
   title: 'EPA Construction General Permit Inspector Training: program page'
   short: EPA Construction General Permit Inspector Training
@@ -54,8 +56,9 @@ sources:
   publisher: EnviroCert International (founded by WEF and DC Water)
   kind: web_page
   url: https://envirocert.org/ngicp-requirements-fees-processes-duplicate/
+  license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: Confirmed 2026-12-15 as ECI's current NGICP requirements, fees and process page.
 - id: epa-cgp-2022-text
   title: "2022 Construction General Permit, Parts 1-9 (as modified)"
   short: "EPA 2022 CGP (permit text)"
@@ -224,3 +227,205 @@ sources:
   url: https://extension.psu.edu/calculating-the-price-of-pure-live-seed
   license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
+- id: envirocert-ngicp-overview
+  title: "NGICP Overview & Benefits"
+  short: "EnviroCert, NGICP overview"
+  publisher: EnviroCert International, Inc.
+  kind: web_page
+  url: https://envirocert.org/ngicp/
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: envirocert-ngicp-checklist
+  title: "NGICP Certification Process Checklist"
+  short: "NGICP process checklist (2026)"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "2026"
+  url: https://envirocert.org/wp-content/uploads/NGICP-Certification-Process-Checklist_2026.pdf
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: envirocert-ngicp-jta
+  title: "NGICP Domain Analysis Report (Job Task Analysis)"
+  short: "NGICP Job Task Analysis (2016)"
+  publisher: Alpine Testing Solutions, Inc. and the Water Environment Federation, posted by EnviroCert International
+  kind: guidance
+  edition: "2016-03-28, with blueprint survey results"
+  url: https://envirocert.org/wp-content/uploads/NGICP-Job-Task-Analysis.pdf
+  license: "Marked proprietary; ECI posts it publicly. Cite and paraphrase only."
+  retrieved: '2026-12-15'
+  notes: Blueprint weights are in Appendix G ("All complete" column, n=120). The PDF has no page numbers past the report body; cite the appendix.
+- id: usc-33-1362
+  title: "33 U.S.C. 1362, Definitions (Clean Water Act section 502)"
+  short: "33 U.S.C. 1362"
+  publisher: U.S. Congress (via Cornell LII)
+  kind: statute
+  url: https://www.law.cornell.edu/uscode/text/33/1362
+  license: Public domain
+  retrieved: '2026-12-15'
+- id: osha-1926-subpart-p
+  title: "29 CFR 1926 Subpart P, Excavations (1926.650-1926.652)"
+  short: "OSHA 1926 Subpart P"
+  publisher: U.S. Occupational Safety and Health Administration (via eCFR)
+  kind: regulation
+  url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-P
+  license: Public domain (federal regulation)
+  retrieved: '2026-12-15'
+- id: epa-bmp-menu-post-construction
+  title: "National Menu of Best Management Practices for Stormwater: Post-Construction"
+  short: "EPA BMP menu, post-construction"
+  publisher: U.S. EPA
+  kind: guidance
+  edition: "Fact sheets dated December 2021"
+  url: https://www.epa.gov/npdes/national-menu-best-management-practices-bmps-stormwater-post-construction
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: Cite the fact sheet by name in the section field, e.g. "Bioretention (Rain Gardens)".
+- id: envirocert-cpswq-requirements
+  title: "CPSWQ: Requirements, Fees & Processes"
+  short: "EnviroCert, CPSWQ requirements"
+  publisher: EnviroCert International, Inc.
+  kind: web_page
+  url: https://envirocert.org/cpswq/cpswq-requirements-fees-processes/
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Eligibility table is an image on the page (CPSWQ-2-1.png).
+- id: envirocert-cpswq-scope
+  title: "CPSWQ Scope of Practice, Version 1.01"
+  short: "CPSWQ Scope of Practice"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "Version 1.01, 2019-11-05"
+  url: https://envirocert.org/wp-content/uploads/CPSWQ_Scope-of-Practice_V1.01_11-5-19.pdf
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: envirocert-cpswq-manual-toc
+  title: "CPSWQ General Principles Review Manual: front matter and table of contents"
+  short: "CPSWQ review manual contents"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "2016 manual (2015 update)"
+  url: https://envirocert.org/wp-content/uploads/CPSWQ-TOC.pdf
+  license: All rights reserved; cite and paraphrase only
+  retrieved: '2026-12-15'
+  notes: Lists the manual's 11 sections and ECI's notes on how the exam is written.
+- id: envirocert-cpswq-sample-questions
+  title: "CPSWQ Example Exam Questions, Version 1.2"
+  short: "CPSWQ example questions v1.2"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "Version 1.2, May 2026"
+  url: https://envirocert.org/wp-content/uploads/CPSWQ-Exam-Sample-Questions_V.1.2_May-2026.pdf
+  license: All rights reserved; point learners to it, never copy its questions
+  retrieved: '2026-12-15'
+- id: epa-nps-basics
+  title: "Basic Information about Nonpoint Source (NPS) Pollution"
+  short: "EPA, nonpoint source basics"
+  publisher: U.S. EPA
+  kind: web_page
+  url: https://www.epa.gov/nps/basic-information-about-nonpoint-source-nps-pollution
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+- id: epa-caddis-urbanization
+  title: "CADDIS Volume 2: Urbanization (Hydrology; Physical Habitat)"
+  short: "EPA CADDIS, urbanization"
+  publisher: U.S. EPA
+  kind: web_page
+  url: https://www.epa.gov/caddis/urbanization-hydrology
+  license: Public domain (17 U.S.C. 105); reprinted figures belong to their publishers
+  retrieved: '2026-12-15'
+  notes: Physical habitat page is https://www.epa.gov/caddis/urbanization-physical-habitat
+- id: epa-cso-basics
+  title: "Combined Sewer Overflow Basics"
+  short: "EPA, CSO basics"
+  publisher: U.S. EPA
+  kind: web_page
+  url: https://www.epa.gov/npdes/combined-sewer-overflow-basics
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+- id: epa-industrial-stormwater
+  title: "Stormwater Discharges from Industrial Activities"
+  short: "EPA, industrial stormwater"
+  publisher: U.S. EPA
+  kind: web_page
+  url: https://www.epa.gov/npdes/stormwater-discharges-industrial-activities
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: States the 2021 MSGP expired 2026-02-28 and is administratively continued.
+- id: cfr-40-19-4
+  title: "40 CFR 19.4, Statutory civil monetary penalties, as adjusted for inflation"
+  short: "40 CFR 19.4"
+  publisher: U.S. EPA (eCFR)
+  kind: regulation
+  url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-19/section-19.4
+  license: Public domain (federal regulation)
+  retrieved: '2026-12-15'
+- id: cfr-40-130-2
+  title: "40 CFR 130.2, Definitions (water quality planning and management)"
+  short: "40 CFR 130.2"
+  publisher: U.S. EPA (eCFR)
+  kind: regulation
+  url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-130/section-130.2
+  license: Public domain (federal regulation)
+  retrieved: '2026-12-15'
+- id: nydec-simple-method
+  title: "Pollutant Load Reduction Calculator: background on the Simple Method"
+  short: "NYSDEC, Simple Method"
+  publisher: New York State Department of Environmental Conservation, Division of Water
+  kind: guidance
+  edition: "Prepared April 2017"
+  url: https://extapps.dec.ny.gov/docs/water_pdf/bmpcalcguide.pdf
+  license: State agency publication; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: "The guide's Rv line has a typo (1.05); use Rv = 0.05 + 0.009 I. Its Table 1 load columns appear swapped; don't reuse them."
+- id: ieca-cisec-usa-portal
+  title: "CISEC USA Training and Exam Portal"
+  short: "IECA eHub, CISEC USA portal"
+  publisher: International Erosion Control Association (IECA), for Ecopliant Environmental, Inc.
+  kind: web_page
+  url: https://ehub.ieca.org/CISECUSA
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Lists the four US training modules, the training package price and the exam options with their section names.
+- id: ieca-cisec-training-package
+  title: "CISEC USA Online Training: All Four Modules Package"
+  short: "CISEC USA training package"
+  publisher: International Erosion Control Association (IECA), for Ecopliant Environmental, Inc.
+  kind: course
+  url: https://ehub.ieca.org/products/cisec-usa-online-training-all-four-modules-package
+  license: All rights reserved; topic lists restated in our own words
+  retrieved: '2026-12-15'
+  notes: Module descriptions and topic lists for Modules 1 to 4. Calls the exam "3 1/2-hour"; the full exam page says up to 4.0 hours.
+- id: ecopliant-cisec-full-exam
+  title: "United States: CISEC Full Exam"
+  short: "CISEC full exam page"
+  publisher: Ecopliant Environmental, Inc. (via IECA eHub)
+  kind: web_page
+  url: https://ehub.ieca.org/products/united-states-certified-inspector-of-sediment-and-erosion-control-cisec-full-exam
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Background, qualifications, application review time, exam format, passing score, results timing and ProctorU fee.
+- id: ecopliant-cisec-it1
+  title: "United States: CISEC In-Training (IT), Part 1"
+  short: "CISEC-IT Part 1 page"
+  publisher: Ecopliant Environmental, Inc. (via IECA eHub)
+  kind: web_page
+  url: https://ehub.ieca.org/products/united-states-certified-inspector-of-sediment-and-erosion-control-cisec-in-training-it-part-1
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: ecopliant-cisec-it2
+  title: "United States: CISEC In-Training (IT), Part 2"
+  short: "CISEC-IT Part 2 page"
+  publisher: Ecopliant Environmental, Inc. (via IECA eHub)
+  kind: web_page
+  url: https://ehub.ieca.org/products/united-states-certified-inspector-of-sediment-and-erosion-control-cisec-in-training-it-part-2
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: ecopliant-cisec-reactivation
+  title: "United States: CISEC Re-Activation"
+  short: "CISEC re-activation page"
+  publisher: Ecopliant Environmental, Inc. (via IECA eHub)
+  kind: web_page
+  url: https://ehub.ieca.org/products/united-states-certified-inspector-of-sediment-and-erosion-control-cisec-re-activation
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Re-activation needs approval from Ecopliant's renewals department first. No public renewal or continuing-education schedule was found on 2026-12-15.

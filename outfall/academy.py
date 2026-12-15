@@ -3,7 +3,8 @@ quizzes, the credential finder, state and credential pages, and the municipal pr
 
 Everything is static HTML generated from the content in this repo, so it can be hosted anywhere
 (GitHub Pages today). Visitors need no account: lesson and quiz progress is kept in their own browser.
-Accounts, city workspaces and manager dashboards come later as a separate web app.
+Optional accounts, certificates and city programs come from the small API in api/ when site.yaml sets
+`api_url`; their pages are in accounts.py and assets/account.js.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import art
+from . import accounts, art
 from .model import REPO_ROOT, Library, Module, read_yaml, resolve_program
 from .render import ASSETS, module_data
 from .scaffold import STATE_NAMES
@@ -86,7 +87,7 @@ def topic_of(mod: Module) -> str:
 # ---------------------------------------------------------------- data
 
 def load_site_config(path: Path = SITE_CONFIG) -> dict:
-    cfg = {"name": "Outfall Academy", "domain": None, "partner": None, "contact_email": None, "repo_url": None,
+    cfg = {"name": "Outfall Academy", "domain": None, "partner": None, "contact_email": None, "licensing_email": None, "repo_url": None,
            "indexing": False, "preview": True}
     if path.exists():
         cfg.update({k: v for k, v in (read_yaml(path) or {}).items() if v is not None})
@@ -217,10 +218,12 @@ NAV = [("courses/index.html", "Courses", "courses"), ("credentials/index.html", 
 
 
 def page(cfg: dict, title: str, body: str, up: str, active: str = "", description: str = "",
-         body_attrs: str = "", head_extra: str = "", chrome: bool = True) -> str:
+         body_attrs: str = "", head_extra: str = "", chrome: bool = True, account_page: bool = False) -> str:
     robots = "" if cfg.get("indexing") else '<meta name="robots" content="noindex">\n'
     nav = "".join(
         f'<a href="{up}{href}"{CURRENT if key == active else ""}>{label}</a>' for href, label, key in NAV)
+    my_link = (f'<a class="btn dark small" href="{up}account/index.html">My learning</a>' if cfg.get("api_url")
+               else f'<a class="btn dark small" href="{up}progress/index.html">My progress</a>')
     preview = ""
     if cfg.get("preview"):
         preview = ('<div class="preview-note">Preview. Courses are written from the cited sources and are being reviewed '
@@ -231,24 +234,29 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <a class="brand" href="{up}index.html">{LOGO}<span>{e(cfg['name'])}</span></a>
 <div class="nav-links">{nav}</div>
 <div class="nav-end"><a class="btn search small" href="{up}courses/index.html#search">Search courses</a>
-<a class="btn dark small" href="{up}progress/index.html">My progress</a></div>
+{my_link}</div>
 </nav>{art.wave()}</header>""" if chrome else '<a class="skip" href="#main">Skip to content</a>'
     partner = f"A free program of {e(cfg['partner'])} for the stormwater community." if cfg.get("partner") else \
         "Free training for the stormwater community."
     footer = f"""<footer class="site-foot">{art.landscape()}<div class="foot-band"><div class="wrap">
 <div style="flex:1 1 360px;max-width:34em"><strong>{e(cfg['name'])}</strong>
 <p style="margin-top:8px">{partner} Credential and state requirement data from
-<a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>, CC BY 4.0.</p></div>
+<a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>, CC BY 4.0.</p>
+<p class="small" style="margin-top:8px">Course content © Outfall Academy contributors,
+<a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>. Code under the MIT License.
+<a href="{up}license/index.html">Licensing and reuse</a>.</p></div>
 <div class="cols"><div><a href="{up}courses/index.html">Courses</a><a href="{up}credentials/index.html">Credentials</a>
 <a href="{up}states/index.html">States</a></div>
 <div><a href="{up}municipalities/index.html">For municipalities</a><a href="{up}about/index.html">About and accessibility</a>
-<a href="{up}clients/index.html">Client review sites</a></div></div>
+<a href="{up}clients/index.html">Client review sites</a><a href="{up}license/index.html">Licensing</a></div></div>
 </div></div></footer>"""
     desc = f'<meta name="description" content="{e(description)}">\n' if description else ""
+    api_meta = f'<meta name="oa-api" content="{e(cfg["api_url"].rstrip("/"))}">\n' if cfg.get("api_url") else ""
+    account_js = f'\n<script src="{up}assets/account.js" defer></script>' if cfg.get("api_url") or account_page else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | {e(cfg['name'])}</title>
-{desc}{robots}<link rel="stylesheet" href="{up}assets/academy.css">
+{desc}{robots}{api_meta}<link rel="stylesheet" href="{up}assets/academy.css">
 <link rel="icon" href="data:image/svg+xml,{urllib.parse.quote(FAVICON)}">
 {head_extra}</head>
 <body{body_attrs}>
@@ -257,7 +265,7 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 {body}
 </main>
 {footer}
-<script src="{up}assets/academy.js" defer></script>
+<script src="{up}assets/academy.js" defer></script>{account_js}
 </body></html>
 """
 
@@ -655,12 +663,30 @@ the source it comes from.</p>
 <noscript><p class="banner">Checking answers needs JavaScript.</p></noscript>
 </form>
 <div data-quiz-result hidden tabindex="-1" role="status"><p class="h3" data-score></p><p style="margin-top:8px" data-outcome></p>
-<div data-record hidden style="margin-top:14px"><p class="small">Certificates you can verify will come with accounts.
-For now, print this page as your record.</p>
+<div data-record hidden style="margin-top:14px"><p class="small" data-record-note>Sign in on <a href="{up}account/index.html">My learning</a>
+and pass the quiz there to earn a certificate you can verify. Or print this page as your record.</p>
 <p style="margin-top:10px"><button class="btn small" type="button" onclick="window.print()">Print my result</button>
 <a class="btn small" href="{up}progress/index.html">My progress</a></p></div></div>
 </div>"""
     return page(cfg, f"Quiz: {course.mod.title}", body, up, "courses")
+
+
+def quiz_keys(courses: list[Course]) -> dict:
+    """Answer keys the API grades against: /data/quizzes.json. The same answers are already in each quiz page."""
+    out = {}
+    for c in courses:
+        for v in c.versions:
+            q = v.data["quiz"]
+            if not q:
+                continue
+            out[f"{c.id}/{v.slug or 'base'}"] = {
+                "title": c.mod.title + (f" ({v.label})" if v.slug else ""),
+                "minutes": v.data["minutes"],
+                "pass": q["passing_score"],
+                "status": _status(c.mod),
+                "answers": [list(x["answer"]) for x in q["questions"]],
+            }
+    return out
 
 
 def stub_html(cfg, course: Course, lib, creds) -> str:
@@ -852,6 +878,9 @@ def about_html(cfg, counts) -> str:
     up = "../"
     partner = f"Outfall Academy is a free program of {e(cfg['partner'])}." if cfg.get("partner") else \
         "Outfall Academy is a free program run with a stormwater nonprofit."
+    privacy_accounts = (" An account is optional. If you make one, we keep your email address, the name you choose for "
+                        "certificates, the lessons you read, your quiz results and any city program you join, and nothing "
+                        "else. You can delete your account and all of it from My learning.") if cfg.get("api_url") else ""
     body = f"""<div class="wrap page" style="max-width:860px">
 <h1 class="title squiggle">About Outfall Academy</h1>
 <div class="prose" style="font-size:19px">
@@ -868,14 +897,18 @@ reviewed. Until then it carries an "In expert review" label.</p>
 <p>Each source has an effective date and, where it has one, an expiry. When a permit is reissued or a manual is revised,
 every lesson that cites it is re-checked. You can report a problem from any lesson.</p>
 <h2>Your privacy</h2>
-<p>There are no ads and no tracking. Your lesson and quiz progress is stored only in your own browser; clearing your
-browser data, or the button on the My progress page, removes it.</p>
+<p>There are no ads and no tracking. Without an account, your lesson and quiz progress is stored only in your own
+browser; clearing your browser data, or the button on the My progress page, removes it.{privacy_accounts}</p>
 <h2>Accessibility</h2>
 <p>We aim to meet WCAG 2.2 AA. Pages work with a keyboard and screen readers, text can be enlarged, motion is reduced
 when your device asks for it, and every lesson prints cleanly. If something does not work for you, please report it.</p>
 <h2>Credits</h2>
 <p>Credential and state requirement data come from <a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>
 under CC BY 4.0. Typefaces are Unbounded and Bricolage Grotesque, under the SIL Open Font License.</p>
+<h2>License</h2>
+<p>Course content is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, and the
+code under the MIT License. Cities, agencies and nonprofits training their own staff are always welcome.
+See <a href="{up}license/index.html">licensing and reuse</a>.</p>
 </div></div>"""
     return page(cfg, "About", body, up, "about")
 
@@ -885,8 +918,8 @@ def progress_html(cfg) -> str:
     body = """<div class="wrap page" style="max-width:900px">
 <h1 class="title squiggle">My progress</h1>
 <div data-my-progress style="margin-top:20px"><noscript><p>Progress tracking needs JavaScript.</p></noscript></div>
-<p class="small muted" style="margin-top:40px">Progress is kept in this browser only. Accounts, which keep progress across
-devices and issue certificates you can verify, are coming.</p>
+<p class="small muted" style="margin-top:40px">Progress on this page is kept in this browser only.
+<span data-api-on hidden><a href="../account/index.html">Sign in</a> to keep it on every device and earn certificates you can verify.</span></p>
 <p style="margin-top:12px"><button type="button" class="btn small" data-clear-progress>Clear my progress</button></p>
 </div>"""
     return page(cfg, "My progress", body, up)
@@ -912,6 +945,31 @@ def _write(path: Path, text: str):
     path.write_text(text, encoding="utf-8")
 
 
+LICENSING_FAQ = REPO_ROOT / "docs" / "licensing.md"
+
+
+def license_html(cfg) -> str:
+    """The licensing FAQ from docs/licensing.md, with repo-relative links pointed at the repository."""
+    from .render import md
+
+    up = "../"
+    text = LICENSING_FAQ.read_text(encoding="utf-8")
+    text = re.sub(r"^# .*\n", "", text, count=1)
+    repo = (cfg.get("repo_url") or "https://github.com/scott-jeffers/Outfall-Academy").rstrip("/")
+    text = text.replace("](../CONTRIBUTING.md)", f"]({repo}/blob/main/CONTRIBUTING.md)")
+    if cfg.get("licensing_email"):
+        mail = e(cfg["licensing_email"])
+        text = re.sub(r"Partner licensing contact details are coming soon\.[^\n]*\n[^\n]*\n",
+                      f"Email [{mail}](mailto:{mail}?subject=Partner%20license).\n", text)
+    links = (f'<p class="small muted" style="margin-top:32px">License texts: '
+             f'<a href="{repo}/blob/main/LICENSE-CONTENT.md">content (CC BY-NC 4.0)</a> · '
+             f'<a href="{repo}/blob/main/LICENSE">code (MIT)</a>.</p>')
+    body = f"""<div class="wrap page" style="max-width:860px">
+<h1 class="title squiggle">Licensing and reuse</h1>
+<div class="prose" style="font-size:19px">{md(text)}</div>{links}</div>"""
+    return page(cfg, "Licensing and reuse", body, up, "", "How Outfall Academy content and code may be reused.")
+
+
 def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None, repo_url: str | None = None) -> dict:
     """Write the public site into `out`. Returns counts."""
     lib = lib or Library()
@@ -926,7 +984,7 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
 
     assets = out / "assets"
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
-    for name in ("academy.css", "academy.js"):
+    for name in ("academy.css", "academy.js", "account.js", "qrcode.js"):
         shutil.copy(ASSETS / name, assets / name)
     for f in (ASSETS / "fonts").iterdir():
         shutil.copy(f, assets / "fonts" / f.name)
@@ -960,7 +1018,14 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
     }
     _write(out / "municipalities" / "index.html", municipalities_html(cfg))
     _write(out / "about" / "index.html", about_html(cfg, counts))
+    _write(out / "license" / "index.html", license_html(cfg))
     _write(out / "progress" / "index.html", progress_html(cfg))
+    for slug, title, fn in (("account", "My learning", accounts.account_html), ("certificate", "Certificate", accounts.certificate_html),
+                            ("verify", "Verify a certificate", accounts.verify_html), ("join", "Join a program", accounts.join_html),
+                            ("manage", "Program dashboard", accounts.manage_html)):
+        extra = '<script src="../assets/qrcode.js" defer></script>' if slug == "certificate" else ""
+        _write(out / slug / "index.html", page(cfg, title, fn("../"), "../", account_page=True, head_extra=extra))
+    _write(out / "data" / "quizzes.json", json.dumps(quiz_keys(courses), separators=(",", ":"), sort_keys=True))
     not_found = page(cfg, "Page not found", '<div class="wrap page"><h1 class="title">Page not found</h1>'
                      '<p class="lede" style="margin-top:14px">That page has moved or does not exist. '
                      'Try <a href="index.html">the home page</a> or <a href="courses/index.html">the course catalog</a>.</p></div>', "")

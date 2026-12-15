@@ -76,7 +76,11 @@ Open `dist/shelby-county-tn/site/index.html` in a browser to see the courses.
 - **Credentials** (`/credentials/`) and **states** (`/states/`): what each state requires by role,
   from the Stormwater Atlas data, with a finder.
 - **My progress** (`/progress/`): lessons read and quiz results, kept in the visitor's browser
-  (localStorage). No account is needed; accounts come with the web app.
+  (localStorage). No account is needed.
+- **Optional accounts** (`/account/`, `/certificate/`, `/verify/`, `/join/`, `/manage/`): email-link
+  sign-in, progress on every device, certificates of completion with a QR verify page, and city
+  programs with a manager dashboard and training-log export. They talk to the API in [`api/`](api/README.md)
+  and stay switched off until `site.yaml` sets `api_url`.
 - **Client review sites** (`/clients/<id>/`): each client program as its reviewer sees it.
 
 Placeholder modules (review.status `stub`) are listed as "in development" with their planned
@@ -87,10 +91,12 @@ indexing, preview banner) are in `site.yaml`. Fonts (Unbounded, Bricolage Grotes
 ## Documentation
 
 - [Architecture](docs/architecture.md): the layer model, tracks, outputs and why the LMS is swappable
+- [Licensing FAQ](docs/licensing.md): what the MIT and CC BY-NC 4.0 licenses cover, partner licenses, third-party sources
 - [Authoring guide](docs/authoring-guide.md): writing modules, lessons, quizzes, sources and overlays
 - [Certification program](docs/certification-program.md): the credential catalog, national and
   state prep modules, and how to turn a placeholder into a course
 - [Client intake](docs/intake-process.md): from interview to manifest to sign-off
+- [Accounts API](api/README.md): sign-in, certificates and city programs on Cloudflare Workers and D1, and how to deploy it
 - [Moodle deployment](docs/deployment/moodle.md): hosting, multi-tenancy, import, certificates, reporting
 - [SCORM and cmi5](docs/deployment/scorm-cmi5.md): delivering into a client's own LMS
 
@@ -109,3 +115,11 @@ TDEC training material, and the Shelby manual. Credential requirement data comes
 
 Outfall Academy prepares people for credentials such as TNEPSC Level I, CESSWI and CPESC; those
 credentials are issued by their own programs (TDEC, the TNEPSC program, EnviroCert), not by us.
+
+## License
+
+The code is under the [MIT License](LICENSE). The training content (`content/`, `catalog/`,
+`clients/`, `templates/`, `docs/`) is under [CC BY-NC 4.0](LICENSE-CONTENT.md). Cities, agencies and
+nonprofits training their own staff are always welcome. Commercial use needs a partner license. Permits
+and manuals that lessons quote belong to their owners, and Stormwater Atlas data stays CC BY 4.0. See the
+[licensing FAQ](docs/licensing.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

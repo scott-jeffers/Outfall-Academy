@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 .pytest_cache/
 _site/
+api/node_modules/
+api/.wrangler/

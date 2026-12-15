@@ -1,0 +1,172 @@
+passing_score: 80
+questions:
+  - id: it-path
+    type: single
+    prompt: A new crew member has 8 months of field experience and wants to start toward CISEC. What can they take now?
+    choices:
+      - The full CISEC exam
+      - CISEC In-Training (IT) Part 1
+      - CISEC IT Part 2
+      - The re-activation exam
+    answer: 1
+    explanation: The full exam and IT Part 2 need 2 years of field experience and 3 references. IT Part 1 needs only a registration form and leads to CISEC-IT status.
+    source: {id: ecopliant-cisec-it1}
+  - id: it-window
+    type: single
+    prompt: After passing IT Part 1, how long does a CISEC-IT have to gain the experience and apply for Part 2?
+    choices: [1 year, 2 years, 4 years, 7 years]
+    answer: 2
+    explanation: Ecopliant gives CISEC-ITs 4 years to gain the experience and education and submit the Part 2 application.
+    source: {id: ecopliant-cisec-it2}
+  - id: passing-score
+    type: single
+    prompt: What score must you reach on each section of the CISEC exam?
+    choices: [60%, 70%, 75%, 80%]
+    answer: 2
+    explanation: Ecopliant requires 75% or better on each section.
+    source: {id: ecopliant-cisec-full-exam}
+  - id: full-requirements
+    type: multiple
+    prompt: Which are required to sit for the full CISEC exam?
+    choices:
+      - Two or more years of erosion and sediment control or stormwater field experience
+      - Prior classes or training in erosion and sediment control or a related topic
+      - Three references
+      - A professional engineering license
+    answer: [0, 1, 2]
+    explanation: Ecopliant lists experience, prior training and three references. No license is required.
+    source: {id: ecopliant-cisec-full-exam}
+  - id: thresholds
+    type: single
+    prompt: Under 40 CFR 122.26, which construction site is "small construction activity"?
+    choices:
+      - A site that disturbs 0.5 acre on its own, not part of a larger plan
+      - A site that disturbs 3 acres
+      - A site that disturbs 8 acres
+      - Any site with a building permit
+    answer: 1
+    explanation: Small construction is 1 acre to less than 5 acres, including smaller parts of a larger common plan that will disturb that much. 5 acres or more falls under 122.26(b)(14)(x).
+    source: {id: cfr-40-122-26, section: "122.26(b)(14)(x) and (b)(15)"}
+  - id: qualified-person
+    type: multiple
+    prompt: For a project covered under EPA's 2022 CGP after February 17, 2023, which make someone a qualified person to inspect?
+    choices:
+      - Passing the exam of EPA's construction inspection course
+      - Holding a current inspection certification from a program that covers erosion control principles, installing and maintaining controls, and doing inspections
+      - Being the site superintendent
+      - Having a commercial driver's license
+    answer: [0, 1]
+    explanation: Part 6.3 accepts EPA's course and exam, or a current certification or license from a program covering the listed topics.
+    source: {id: epa-cgp-2022-text, section: "Part 6.3", pages: "39-40"}
+  - id: storm-schedule
+    type: single
+    prompt: A CGP site chose the 14-day schedule. On Monday, 0.4 inches of rain falls in 24 hours. What does the permit require?
+    choices:
+      - Nothing until the next 14-day inspection
+      - An inspection within 24 hours of the storm
+      - An inspection within 7 days of the storm
+      - Daily inspections until the site dries out
+    answer: 1
+    explanation: The 14-day schedule also requires an inspection within 24 hours of a storm of 0.25 inches or more in 24 hours.
+    source: {id: epa-cgp-2022-text, section: "Part 4.2", pages: "30"}
+  - id: sedimentation
+    type: single
+    prompt: Which term means soil particles moving and then settling out of the water?
+    choices: [Erosion, Sedimentation, Stabilization, Infiltration]
+    answer: 1
+    explanation: EPA defines erosion as wearing away of the land surface, and sedimentation as particles moving and settling out of suspension.
+    source: {id: epa-swppp-guide, section: "Chapter 1, Erosion versus sedimentation", pages: "3"}
+  - id: rill
+    type: single
+    prompt: Runoff on a bare slope has cut many small channels a few inches deep. What kind of erosion is this?
+    choices: [Splash, Sheet, Rill, Streambank]
+    answer: 2
+    explanation: Rill erosion is concentrated runoff forming many small channels. Gullies are deeper cuts from highly concentrated flow.
+    source: {id: epa-swppp-guide, section: "Figure 3, Types of erosion", pages: "3"}
+  - id: erosion-control
+    type: multiple
+    prompt: Which are erosion controls rather than sediment controls?
+    choices: [Mulch, Erosion control blanket, Silt fence, Sediment trap]
+    answer: [0, 1]
+    explanation: Erosion controls protect the soil surface so particles aren't loosened. Silt fence and traps catch sediment that has already moved.
+    source: {id: epa-swppp-guide, section: "Chapter 1; Chapter 4", pages: "7, 17-19"}
+  - id: site-map
+    type: multiple
+    prompt: Under CGP Part 7.2.4, which must appear on the SWPPP site map?
+    choices:
+      - Designated vehicle exits onto paved roads
+      - Stockpile locations
+      - Receiving waters within one mile downstream
+      - The names of every subcontractor's employees
+    answer: [0, 1, 2]
+    explanation: The site map shows exits, stockpiles, receiving waters within a mile downstream and more. Personnel are listed in the stormwater team section, not on the map.
+    source: {id: epa-cgp-2022-text, section: "Part 7.2.4", pages: "42-43"}
+  - id: silt-fence-trigger
+    type: single
+    prompt: Silt fence stands 24 inches above ground. Under the CGP, sediment must be removed before it reaches what depth?
+    choices: [6 inches, 8 inches, 12 inches, 18 inches]
+    answer: 2
+    explanation: Remove sediment before it reaches half the above-ground height. Half of 24 inches is 12 inches.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.3", pages: "13"}
+  - id: check-dam
+    type: single
+    prompt: A rock check dam was built 18 inches high at the center. EPA's fact sheet says to remove sediment at about what depth?
+    choices: [3 inches, 6 inches, 9 inches, 12 inches]
+    answer: 1
+    explanation: EPA suggests removing sediment at about one-third of the original height. One-third of 18 inches is 6 inches.
+    source: {id: epa-bmp-menu-construction, section: "Check Dams"}
+  - id: track-out
+    type: single
+    prompt: Mud is tracked onto the street on a Wednesday. What does the CGP require?
+    choices:
+      - Hose it into the nearest inlet right away
+      - Remove it by sweeping, shoveling or vacuuming by the end of that business day
+      - Remove it within 7 calendar days
+      - Leave it until the next scheduled inspection
+    answer: 1
+    explanation: Track-out must be removed by the end of the same business day. Hosing or sweeping it into an inlet is prohibited.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.4", pages: "13-14"}
+  - id: stabilization
+    type: single
+    prompt: Grading stops on a 3-acre CGP site that drains to an unimpaired stream, and won't resume for a month. When must stabilization be finished?
+    choices:
+      - Within 7 calendar days of starting it
+      - Within 14 calendar days of starting it
+      - Within 30 days
+      - Only when the project is complete
+    answer: 1
+    explanation: Start immediately because work stopped for 14 or more days. With 5 acres or less disturbed and no impaired or high-quality water, finish within 14 calendar days.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.14", pages: "16-19"}
+  - id: washout
+    type: single
+    prompt: A concrete washout is about 80 percent full and rain is forecast. What does EPA's concrete washout fact sheet suggest?
+    choices:
+      - Nothing until it overflows
+      - Vacuum off or evaporate the wash water and lower the level or cover it before the rain
+      - Drain it to the nearest inlet
+      - Bury it in place
+    answer: 1
+    explanation: EPA says to remove wash water once a washout passes 75 percent full, and to lower the level or cover it before heavy rain.
+    source: {id: epa-bmp-menu-construction, section: "Concrete Washout"}
+  - id: corrective-vs-routine
+    type: single
+    prompt: Silt fence was installed straight across a slope and runoff is going around one end. Under the CGP, what is this?
+    choices:
+      - Routine maintenance, due by the close of the next business day
+      - A corrective action, because the control was installed incorrectly
+      - Not a problem if the fence is less than half full
+      - A matter for the next SWPPP revision only
+    answer: 1
+    explanation: A control installed incorrectly triggers corrective action under Part 5, with its own log and deadlines.
+    source: {id: epa-cgp-2022-text, section: "Part 5", pages: "36-38"}
+  - id: report-timing
+    type: single
+    prompt: When must a CGP inspection report be completed?
+    choices:
+      - Within 24 hours of finishing the inspection
+      - By the end of the week
+      - Within 7 calendar days
+      - Only when a problem is found
+    answer: 0
+    explanation: Part 4.7 requires a report within 24 hours of every inspection, and reports are kept at least 3 years after coverage ends.
+    source: {id: epa-cgp-2022-text, section: "Part 4.7", pages: "35-36"}
