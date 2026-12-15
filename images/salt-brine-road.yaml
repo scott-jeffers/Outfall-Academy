@@ -1,0 +1,26 @@
+id: salt-brine-road
+title: Road pre-treated with salt brine before a storm
+kind: photo
+file: salt-brine-road.jpg
+alt: >-
+  A two-lane road between snowbanks with pale streaks of dried brine across the asphalt.
+caption: >-
+  A road in New Jersey sprayed with salt brine ahead of a snowstorm; the white streaks are dried
+  brine. Deicing application and storage is one of the good housekeeping practices in EPA's MS4
+  fact sheets.
+topics: [good-housekeeping]
+modules: [ms4-good-housekeeping, municipal-pollution-prevention]
+cites:
+  - id: epa-bmp-deicing
+    note: deicing material application and storage fact sheet
+license: CC-BY-SA-3.0
+credit: "Photo: Z22, CC BY-SA 3.0, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Winter_road_treatment_using_salt_brine.jpg
+  author: Z22
+  publisher: Wikimedia Commons
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+  license_check: File page wikitext carries {{self|cc-by-sa-3.0}} with source {{own}}, so the uploader is the photographer.
+changes: Resized to 1280 px wide.
+review: {status: draft}

@@ -1,0 +1,24 @@
+id: curb-inlet-no-dumping-stamp
+title: Curb inlet with a no-dumping marker
+kind: photo
+file: curb-inlet-no-dumping-stamp.jpg
+alt: >-
+  A curb inlet opening and catch basin lid along a parking lot curb behind a commercial building,
+  with a small blue-and-white marker on the curb top.
+caption: >-
+  A curb inlet and catch basin in San Diego, California. The marker on the curb tells people not
+  to dump anything, because this storm drain discharges to the ocean.
+topics: [runoff-basics, outreach, idde]
+modules: [ms4-public-outreach, illicit-discharge-detection]
+license: CC-BY-4.0
+credit: "Photo: Mds08011, CC BY 4.0, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Curb_inlet_and_catch_basin.jpg
+  author: Mds08011
+  publisher: Wikimedia Commons
+  date: "2020-08-11"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  license_check: File page wikitext carries {{self|cc-by-4.0}} with source {{own}}, so the uploader is the photographer.
+changes: Resized to 1280 px wide.
+review: {status: draft}

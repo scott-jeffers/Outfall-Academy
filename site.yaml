@@ -8,5 +8,5 @@ licensing_email: contact@outfallacademy.org  # partner-license enquiries (commer
 api_url: https://api.outfallacademy.org         # accounts API, e.g. https://api.outfallacademy.org; blank keeps accounts off
 repo_url: null         # set by the Pages workflow with --repo-url
 indexing: false        # true lets search engines index the site (turn on at launch)
-image_library: unlisted  # public = linked from the footer; unlisted = built at /images/ but not linked
+image_library: public    # public = linked from the footer; unlisted = built at /images/ but not linked
 preview: true          # shows the "preview, content in review" banner
