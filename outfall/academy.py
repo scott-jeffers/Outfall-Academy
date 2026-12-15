@@ -341,27 +341,10 @@ def _roles_of(mod: Module) -> list[str]:
 
 def home_html(cfg, courses, creds, lib, atlas) -> str:
     up = ""
-    written = [c for c in courses if c.versions]
-    tn = next((c for c in written if any(v.slug == "tn" for v in c.versions)), None)
-    sample = ""
-    if tn:
-        v = next(v for v in tn.versions if v.slug == "tn")
-        local = next((l for l in v.data["lessons"] if l["layer"] == v.layer), None)
-        if local:
-            cites = "".join(f'<p style="margin-top:14px"><b>{e(c["title"])}</b><br>{e(c["text"])}</p>'
-                            for c in local["citations"])
-            sample = f"""<div class="sample">
-<div class="prose" style="margin-top:0"><p><span class="tag local">{e(v.label)} version</span> <span class="muted small">{e(tn.mod.title)}</span></p>
-<h3 style="margin-top:10px;font-size:24px">{e(local['title'])}</h3>
-{_first_paragraphs(local['html'], 2)}</div>
-<aside aria-label="Sources"><p style="font-weight:700">Sources</p>{cites}</aside></div>"""
     roles = "".join(
         f'<li><a class="role-row" href="paths/{ROLE_SLUG[rid]}/index.html">{art.icon(ROLE_ICONS[rid], 44)}'
         f'<span><b>{e(label)}</b><span>{e(ROLE_BLURBS[rid])}</span></span></a></li>'
         for rid, label, _a in ROLES)
-    state_opts = '<option value="">Choose a state</option>' + _state_options()
-    role_opts = "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in _atlas_roles().items())
-    tn_href = _course_href(tn, next(v for v in tn.versions if v.slug == "tn"), up) if tn else ""
     body = f"""<div class="wrap home-top">
 <section class="hero-card" aria-labelledby="hero-h">
 <div class="hero-text"><h1 id="hero-h" class="display">Free training for the people who keep stormwater clean.</h1>
@@ -369,8 +352,7 @@ def home_html(cfg, courses, creds, lib, atlas) -> str:
 Every lesson cites the permit, manual or rule it teaches, down to the section and page.</p>
 <div class="actions"><a class="btn sun" href="courses/index.html">Browse courses</a>
 <a class="btn ghost" href="credentials/index.html">Find what your state requires</a></div>
-<p class="note">No account needed. Your progress is saved in this browser.</p>
-<p data-continue hidden style="margin-top:14px"><a class="btn sun small" href="progress/index.html">Continue</a></p></div>
+</div>
 <div class="hero-art">{art.rainy_hero()}</div>
 {art.ground_strip()}
 </section>
@@ -380,52 +362,9 @@ Every lesson cites the permit, manual or rule it teaches, down to the section an
 <p class="small muted start-foot">New to stormwater? Everyone begins with
 <a href="courses/stormwater-regulatory-foundations/index.html">Regulatory foundations</a>.</p></section></div>
 
-<section class="band-ink" aria-labelledby="finder"><div class="wrap section row" style="align-items:flex-end">
-<div style="flex:1 1 420px"><h2 id="finder" class="h2">What do you need to be certified in your state?</h2>
-<p class="lede" style="margin-top:14px">Required and accepted credentials for all 50 states and DC, with the rule's own
-words, the issuer and a free prep course where we have one.</p></div>
-<form class="finder-form" action="credentials/index.html" method="get" style="flex:1 1 520px">
-<label>State<select name="state" data-state-field required>{state_opts}</select></label>
-<label>Role<select name="role"><option value="all">Any role</option>{role_opts}</select></label>
-<button class="btn sun" type="submit">Show requirements</button></form></div></section>
-
-<div class="wrap section-tight"><section class="why why-wide" aria-labelledby="why-h">
-<div class="why-head">{art.rainy(64, "curious")}<h2 id="why-h" class="h2">Meet Rainy, your guide.</h2>
-<p>Rainy falls on every lesson. Do the job right and Rainy soaks into a rain garden. Get it wrong and Rainy carries mud to the creek.</p></div>
-<div class="why-beats">
-<div><h3>Fix it upstream.</h3><p>Stormwater problems are cheapest to stop where they start. A trained inspector, reviewer or crew is the most upstream fix a city has.</p></div>
-<div><h3>Let it soak in.</h3><p>A soft rain soaks in; a cloudburst runs off. Lessons are short, so what you learn stays put.</p></div>
-<div><h3>Get to the river clean.</h3><p>Every path ends where the water does, with the credential your state asks for and a record you can show.</p></div>
-</div></section></div>
-
-<section aria-labelledby="cites"><div class="wrap section row">
-<div style="flex:1 1 360px"><h2 id="cites" class="h2 squiggle">Every lesson shows its work.</h2>
-<p class="lede" style="margin-top:20px">Rules change by state, by permit and by city. Each lesson names the document behind
-it so you can check it yourself, and tells you when your state's rule differs from the national one.</p>
-<p class="lede" style="margin-top:16px">Lessons are written by practitioners and approved by an engineer or regulator.</p>
-{f'<p style="margin-top:24px"><a class="btn" href="{tn_href}">See a sample course</a></p>' if tn else ''}</div>
-<div style="flex:1 1 560px;min-width:0">{sample}</div></div></section>
-
-<section class="band-white" aria-labelledby="muni"><div class="wrap section">
-<div class="row" style="align-items:flex-end;justify-content:space-between">
-<div style="flex:1 1 520px"><h2 id="muni" class="h2">Run a stormwater program? We'll build training around your permit and your manual.</h2>
-<p class="lede" style="margin-top:18px">At no cost to your municipality. Your staff get a track for their role, and you
-can export everything to your own LMS at any time.</p></div>
-<a class="btn dark" href="municipalities/index.html">How it works</a></div>
-{_steps_html()}</div></section>
 """
     return page(cfg, "Free stormwater training", body, up,
                 description="Free stormwater training, exam prep and credential requirements for every state.")
-
-
-def _first_paragraphs(h: str, n: int) -> str:
-    parts = h.split("</p>")
-    return "</p>".join(parts[:n]) + "</p>" if len(parts) > n else h
-
-
-def _atlas_roles() -> dict:
-    _s, roles = load_atlas()
-    return roles
 
 
 def _steps_html() -> str:
@@ -1049,8 +988,16 @@ def about_html(cfg, counts) -> str:
 <h1 class="title squiggle">About Outfall Academy</h1>
 <div class="prose" style="font-size:19px">
 <p>{partner} It exists because the people who inspect sites, review plans and keep municipal stormwater systems working
-deserve good training that costs them nothing.</p>
-<h2>How courses are made</h2>
+deserve good training that costs them nothing.</p></div></div>
+<section class="band-white" aria-labelledby="muni"><div class="wrap section">
+<div class="row" style="align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 520px"><h2 id="muni" class="h2">Run a stormwater program? We'll build training around your permit and your manual.</h2>
+<p class="lede" style="margin-top:18px">At no cost to your municipality. Your staff get a track for their role, and you
+can export everything to your own LMS at any time.</p></div>
+<a class="btn dark" href="{up}municipalities/index.html">How it works</a></div>
+{_steps_html()}</div></section>
+<div class="wrap page" style="max-width:860px;padding-top:0"><div class="prose" style="font-size:19px">
+<h2 style="margin-top:0">How courses are made</h2>
 <p>Every lesson is written from public documents: federal and state permits, regulations, design manuals and issuer
 materials. Each lesson names its sources with section and page, and every quiz answer cites where it comes from.
 A subject-matter reviewer, an engineer or regulator, checks each lesson against its sources before it is marked
