@@ -1,7 +1,8 @@
 id: state/ut
 name: Utah
 kind: state
-description: Utah permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Utah permits and credentials: DWQ's construction general permit UTRC00000 (2024) with its qualified
+  inspector and qualified SWPPP writer rules, the small MS4 permit UTR090000 (2026), and Utah LTAP's
+  Registered Storm Water Inspector (RSI) and Registered SWPPP Writer (RSW) programs.
+requires: [core]

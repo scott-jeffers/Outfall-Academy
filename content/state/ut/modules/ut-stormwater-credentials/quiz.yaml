@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ut-storm
+    type: single
+    prompt: On UTRC00000's 14-day inspection schedule, what rain triggers an inspection within 24 hours?
+    choices: ["0.25 inch or more", "0.5 inch or more within 24 hours", "1 inch or more", "Any measurable rain"]
+    answer: 1
+    explanation: Part 4.2.2 pairs the 14-day schedule with inspections within 24 hours of 0.5 inch or more of rain in 24 hours, or snowmelt runoff that causes a discharge.
+    source: {id: ut-construction-permit, section: "Part 4.2.2", pages: "25"}
+  - id: ut-coverage
+    type: single
+    prompt: How long does one Utah construction permit authorization last before it must be renewed?
+    choices: ["30 days", "One year", "Five years", "Until the permit expires"]
+    answer: 1
+    explanation: Part 1.4.4 says coverage remains in effect for one year and must be renewed annually until construction is complete and the site is finally stabilized.
+    source: {id: ut-construction-permit, section: "Part 1.4.4", pages: "9"}
+  - id: ut-inspector
+    type: multiple
+    prompt: Which credentials does UTRC00000 Part 6.3 list as examples for a qualified inspector? Select all that apply.
+    choices: ["Utah Registered Storm Water Inspector (RSI)", "CESSWI", "EPA NPDES CGP Inspector Training", "A Utah driver's license"]
+    answer: [0, 1, 2]
+    explanation: Part 6.3.1 lists RSI, CPESC, CPSWQ, CESSWI, CISEC, NICET Level 3, UDOT ECS (UDOT projects), CSI-Construction, QCIS and EPA's CGP inspector training.
+    source: {id: ut-construction-permit, section: "Part 6.3.1", pages: "32-33"}
+  - id: ut-writer
+    type: single
+    prompt: A Utah project will disturb 8 acres. Who must write or certify the SWPPP?
+    choices: ["Anyone on the storm water team", "A qualified SWPPP writer, such as an RSW, a related PE or a CPESC", "Only a DWQ employee", "No one; a SWPPP is optional"]
+    answer: 1
+    explanation: Part 7.2 requires a qualified SWPPP writer for all projects disturbing more than 5 acres.
+    source: {id: ut-construction-permit, section: "Part 7.2", pages: "34"}
+  - id: ut-stabilize
+    type: single
+    prompt: Under UTRC00000, by when must stabilization start on an area that will be inactive?
+    choices: ["Within 24 hours", "Before the end of the 14th day of inactivity", "Before the end of the 30th day of inactivity", "Only at the end of the project"]
+    answer: 2
+    explanation: Part 2.2.14.a requires starting stabilization before the end of the 30th day of inactivity, and finishing within 30 days after starting.
+    source: {id: ut-construction-permit, section: "Part 2.2.14", pages: "16"}
+  - id: ut-ms4-oversight
+    type: single
+    prompt: How often must a Utah small MS4 inspect a new qualifying construction site, before any reduction applies?
+    choices: ["Weekly", "Monthly", "Once a year", "Only on complaint"]
+    answer: 1
+    explanation: UTR090000 Part 4.2.4.4.2 requires monthly inspections of all new qualifying construction sites by a qualified person.
+    source: {id: ut-post-construction-rule, section: "Part 4.2.4.4.2", pages: "21"}
+  - id: ut-ms4-report
+    type: single
+    prompt: When is the Utah small MS4 annual report due?
+    choices: ["March 1", "June 30", "October 1", "December 31"]
+    answer: 2
+    explanation: UTR090000 Part 5.5.1 makes the report due October 1 for the July 1 to June 30 reporting period.
+    source: {id: ut-post-construction-rule, section: "Part 5.5.1", pages: "35"}

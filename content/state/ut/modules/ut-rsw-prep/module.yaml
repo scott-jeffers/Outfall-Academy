@@ -1,23 +1,18 @@
 id: ut-rsw-prep
-title: 'Utah Registered SWPPP Writer (RSW): exam prep'
-summary: 'Preparation for Utah Registered SWPPP Writer (RSW), issued by Utah State University Extension.
-  Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- ut-rsw
+title: "Utah Registered SWPPP Writer (RSW): prep"
+summary: Get ready for Utah's Registered SWPPP Writer credential, its eligibility, exam and renewal rules, and the UTRC00000 SWPPP a qualified writer must produce.
+audiences: [engineer, contractor, plan_reviewer, municipal_staff]
+prepares_for: [ut-rsw]
+prerequisites: [ut-stormwater-credentials]
 objectives:
-- Explain who issues Utah Registered SWPPP Writer (RSW), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know RSW eligibility, exam score and two-year renewal requirements, and how RSR differs.
+  - Identify when UTRC00000 requires a qualified SWPPP writer and what the SWPPP must hold.
+  - Plan certification and renewal.
+lessons: [about-the-credential, the-swppp-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; Utah LTAP administers RSW. No upcoming RSW classes were listed on 2026-12-15, and the initial course fee was not published.
