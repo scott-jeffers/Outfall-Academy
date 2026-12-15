@@ -121,3 +121,11 @@ sources:
     kind: guidance
     url: https://www.epa.gov/system/files/documents/2023-11/bioretentiondesignhandbook_plainnov2023.pdf
     license: Public domain (17 U.S.C. 105)
+  - id: osha-1910-146
+    title: "29 CFR 1910.146, Permit-required confined spaces"
+    short: "OSHA 29 CFR 1910.146"
+    publisher: U.S. Occupational Safety and Health Administration
+    kind: regulation
+    url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-J/section-1910.146
+    license: Public domain (federal regulation)
+    retrieved: '2026-12-15'
