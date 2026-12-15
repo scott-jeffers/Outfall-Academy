@@ -618,6 +618,24 @@ def _issue_link(cfg: dict, title: str, where: str) -> str:
     return f'<a class="linkish" href="{e(repo.rstrip("/"))}/issues/new?{e(q)}">Report a problem with this lesson</a>'
 
 
+def _course_nav(course: Course, version: Version, up: str, current: str, on_page: str = "") -> str:
+    """The "In this course" outline shared by every lesson and the quiz."""
+    vkey = version.slug or "base"
+    nav = []
+    for i, x in enumerate(version.data["lessons"]):
+        key = f"{course.id}/{vkey}/{x['id']}"
+        here = x["id"] == current
+        cur = ' aria-current="page"' if here else ""
+        nav.append(f'<li><a href="{_course_href(course, version, up, x["id"])}"{cur}>'
+                   f'<span class="tick" aria-hidden="true"><span data-progress-key="{e(key)}" hidden>&#10003;</span><span class="num">{i + 1}</span></span>'
+                   f'{e(x["title"])}</a>{on_page if here else ""}</li>')
+    if version.data["quiz"]:
+        cur = ' aria-current="page"' if current == "quiz" else ""
+        nav.append(f'<li><a href="{_course_href(course, version, up, "quiz")}"{cur}><span class="tick"></span>Module quiz</a></li>')
+    return ('<nav class="lesson-nav" aria-labelledby="ln-h"><h2 id="ln-h">In this course</h2><ol>'
+            + "".join(nav) + "</ol></nav>")
+
+
 def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) -> str:
     up = "../../../" if not version.slug else "../../../../"
     d = version.data
@@ -630,15 +648,7 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
     if len(parts) >= 2:
         on_page = ('<ol class="on-page" aria-label="On this page" data-on-page>' + "".join(
             f'<li><a href="#{e(hid)}">{text}</a></li>' for hid, text in parts) + "</ol>")
-    nav = []
-    for i, x in enumerate(lessons):
-        key = f"{course.id}/{vkey}/{x['id']}"
-        cur = ' aria-current="page"' if i == idx else ""
-        nav.append(f'<li><a href="{_course_href(course, version, up, x["id"])}"{cur}>'
-                   f'<span class="tick" aria-hidden="true"><span data-progress-key="{e(key)}" hidden>&#10003;</span><span class="num">{i + 1}</span></span>'
-                   f'{e(x["title"])}</a>{on_page if i == idx else ""}</li>')
-    if d["quiz"]:
-        nav.append(f'<li><a href="{_course_href(course, version, up, "quiz")}"><span class="tick"></span>Module quiz</a></li>')
+    nav = _course_nav(course, version, up, l["id"], on_page)
     cites = []
     for n, c in enumerate(l["citations"], 1):
         src = sources.get(c["id"], {})
@@ -673,7 +683,7 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
 <button type="button" class="tool" onclick="window.print()">Print</button>{bar_next}</div>
 </div></div>
 <div class="wrap lesson-layout">
-<nav class="lesson-nav" aria-labelledby="ln-h"><h2 id="ln-h">In this course</h2><ol>{''.join(nav)}</ol></nav>
+{nav}
 <article class="lesson-main">
 {kicker}
 <h1 class="squiggle">{e(l['title'])}</h1>
@@ -725,8 +735,10 @@ def quiz_html(cfg, course: Course, version: Version) -> str:
     body = f"""<div class="lesson-bar"><div class="wrap">
 {crumbs(up, [("courses/index.html", "Courses"), (_course_href(course, version, ""), course_label)], "Module quiz")}
 <div class="meter" role="progressbar" aria-label="Questions answered" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" data-quiz-meter hidden><div style="width:0%"></div></div></div></div>
-<div class="wrap page" style="max-width:900px">
-<div class="quiz-head">{art.rainy(64, "curious")}<h1 class="title" style="font-size:44px">Module quiz</h1></div>
+<div class="wrap lesson-layout">
+{_course_nav(course, version, up, "quiz")}
+<article class="lesson-main">
+<div class="quiz-head">{art.rainy(64, "curious")}<h1>Module quiz</h1></div>
 <p class="lede" style="margin-top:14px">{len(q['questions'])} questions. Pass at {q['passing_score']} percent. Each answer shows
 the source it comes from.</p>
 <p class="quiz-count" data-quiz-count hidden aria-live="polite"></p>
@@ -741,6 +753,7 @@ the source it comes from.</p>
 and pass the quiz there to earn a certificate you can verify. Or print this page as your record.</p>
 <p style="margin-top:10px"><button class="btn small" type="button" onclick="window.print()">Print my result</button>
 <a class="btn small" href="{up}progress/index.html">My learning</a></p></div></div>
+</article>
 </div>"""
     return page(cfg, f"Quiz: {course.mod.title}", body, up, "courses", body_attrs=' class="player"')
 
@@ -767,7 +780,7 @@ def stub_html(cfg, course: Course, lib, creds) -> str:
     up = "../../"
     m = course.mod.meta
     prep = [p for p in m.get("prepares_for", []) if p in creds]
-    body = f"""<div class="wrap page" style="max-width:960px">
+    body = f"""<div class="wrap page reading">
 {crumbs(up, [("courses/index.html", "Courses"), ("courses/index.html#in-development", "In development")], course.mod.title)}
 <p class="kicker local">{e(_place_label(lib, course.mod.layer))} course, in development</p>
 <h1 class="title" style="margin-top:8px">{e(course.mod.title)}</h1>
@@ -1048,7 +1061,7 @@ def about_html(cfg, counts) -> str:
                         "else. You can delete your account and all of it from My learning.") if cfg.get("api_url") else ""
     contact = (f'<h2>Contact</h2>\n<p>Email <a href="mailto:{e(cfg["contact_email"])}">{e(cfg["contact_email"])}</a> '
                "for program requests, partner licenses or anything else.</p>\n") if cfg.get("contact_email") else ""
-    body = f"""<div class="wrap page" style="max-width:860px">
+    body = f"""<div class="wrap page reading">
 <h1 class="title squiggle">About Outfall Academy</h1>
 <div class="prose" style="font-size:19px">
 <p>{partner} It exists because the people who inspect sites, review plans and keep municipal stormwater systems working
@@ -1082,7 +1095,7 @@ See <a href="{up}license/index.html">licensing and reuse</a>.</p>
 
 def progress_html(cfg) -> str:
     up = "../"
-    body = """<div class="wrap page" style="max-width:900px">
+    body = """<div class="wrap page reading">
 <h1 class="title squiggle">My learning</h1>
 <div data-my-learning style="margin-top:20px"></div>
 <h2 class="h3" style="margin-top:36px">Quiz scores</h2>
@@ -1133,7 +1146,7 @@ def license_html(cfg) -> str:
     links = (f'<p class="small muted" style="margin-top:32px">License texts: '
              f'<a href="{repo}/blob/main/LICENSE-CONTENT.md">content (CC BY-NC 4.0)</a> · '
              f'<a href="{repo}/blob/main/LICENSE">code (MIT)</a>.</p>')
-    body = f"""<div class="wrap page" style="max-width:860px">
+    body = f"""<div class="wrap page reading">
 <h1 class="title squiggle">Licensing and reuse</h1>
 <div class="prose" style="font-size:19px">{md(text)}</div>{links}</div>"""
     return page(cfg, "Licensing and reuse", body, up, "", "How Outfall Academy content and code may be reused.")
