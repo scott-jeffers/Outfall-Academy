@@ -1,0 +1,25 @@
+id: fiber-rolls-light-rail-site
+title: Fiber rolls around a light rail construction site
+kind: photo
+file: fiber-rolls-light-rail-site.jpg
+alt: >-
+  Bright green fiber rolls snake along the edge of wet pavement and bare ground at a construction
+  site under a cloudy sky, with a work trailer, traffic cones and buckets nearby.
+caption: >-
+  Fiber rolls (wattles) used for erosion and sediment control at a light rail construction site.
+  Notice where the rolls run along the edge of the disturbed ground and the paved area.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, cesswi-prep, cpesc-prep]
+license: CC-BY-4.0
+credit: "Photo: Mds08011, CC BY 4.0, via Wikimedia Commons"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Fiber_rolls_at_construction_site.jpg
+  author: Mds08011
+  publisher: Wikimedia Commons
+  date: "2020-03-13"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  license_check: File page wikitext carries {{self|cc-by-4.0}} with source {{own}}, so the uploader is the photographer.
+changes: Resized to 1280 px wide.
+review:
+  status: draft

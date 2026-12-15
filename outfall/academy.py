@@ -273,6 +273,7 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 </nav></div>{art.wave()}</header>""" if chrome else '<a class="skip" href="#main">Skip to content</a>'
     partner = f"A free program of {e(cfg['partner'])} for the stormwater community." if cfg.get("partner") else \
         "Free training for the stormwater community."
+    images_link = f'<a href="{up}images/index.html">Image library</a>' if cfg.get("image_library") == "public" else ""
     footer = f"""<footer class="site-foot">{art.landscape()}<div class="foot-band"><div class="wrap">
 <div style="flex:1 1 360px;max-width:34em"><strong>{e(cfg['name'])}</strong>
 <p style="margin-top:8px">{partner} Credential and state requirement data from
@@ -282,7 +283,7 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <a href="{up}license/index.html">Licensing and reuse</a>.</p></div>
 <nav class="cols" aria-label="Site map">
 <div><b>Learn</b><a href="{up}paths/index.html">Paths</a><a href="{up}courses/index.html">All courses</a><a href="{up}courses/index.html#exam-prep">Exam prep</a>
-<a href="{up}{'account' if cfg.get('api_url') else 'progress'}/index.html">My learning</a></div>
+<a href="{up}{'account' if cfg.get('api_url') else 'progress'}/index.html">My learning</a>{images_link}</div>
 <div><b>Get certified</b><a href="{up}credentials/index.html">Credential finder</a><a href="{up}states/index.html">Requirements by state</a>
 <a href="{up}credentials/all/index.html">All credentials</a></div>
 <div><b>About</b><a href="{up}municipalities/index.html">For programs</a><a href="{up}about/index.html">About and accessibility</a>
@@ -1201,6 +1202,8 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
     for rid, label, _a in ROLES:
         _write(out / "paths" / learn.ROLE_SLUG[rid] / "index.html", learn.path_page(cfg, rid, label, courses, lib))
     _write(out / "search" / "index.html", learn.search_page(cfg))
+    from .images import write_images
+    counts["images"] = write_images(out, cfg, sources, lib.modules(), page, crumbs, lib.root)
     _write(out / "data" / "courses.json", learn.course_index(courses))
     _write(out / "data" / "search.json", learn.search_index(courses, creds, atlas))
     _write(out / "data" / "quizzes.json", json.dumps(quiz_keys(courses), separators=(",", ":"), sort_keys=True))

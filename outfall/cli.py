@@ -217,6 +217,15 @@ def cmd_pages(args) -> int:
     return 0
 
 
+def cmd_diagrams(args) -> int:
+    from .diagrams import write_diagrams
+
+    for p in write_diagrams(REPO_ROOT / "images"):
+        print(f"wrote {p.relative_to(REPO_ROOT)}")
+    print("Check each drawing against the cites in its images/<id>.yaml, then run `outfall validate`.")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="outfall", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -243,6 +252,7 @@ def main(argv=None) -> int:
     stb = sub.add_parser("stubs")
     stb.add_argument("--layer", help="only this layer, e.g. national or state/ga")
     stb.set_defaults(fn=cmd_stubs)
+    sub.add_parser("diagrams", help="redraw the library's SVG diagrams from outfall/diagrams.py").set_defaults(fn=cmd_diagrams)
     pg = sub.add_parser("pages")
     pg.add_argument("--out", default=str(REPO_ROOT / "_site"), help="output folder (default _site)")
     pg.add_argument("--repo-url", help="link to the source repository on the landing page")

@@ -1,0 +1,29 @@
+id: outfall-screening-indicators
+title: "Dry-weather outfall screening: what to look for"
+kind: diagram
+file: outfall-screening-indicators.svg
+alt: >-
+  An outfall pipe in a concrete headwall on a creek bank on a sunny day, with discolored flow,
+  a stain below the pipe, green growth on the pipe lip, a crack in the headwall and plants at the
+  pool edge. The left panel lists odor, color, turbidity and floatables. The right panel lists
+  outfall damage, deposits and stains, abnormal vegetation, poor pool quality and pipe benthic growth.
+caption: >-
+  Screen outfalls at least 48 hours after the last runoff-producing rain. For flowing outfalls,
+  rate odor, color, turbidity and floatables from 1 to 3 (trash doesn't count as floatables). At
+  every outfall, flowing or not, note damage, deposits and stains, abnormal vegetation, poor pool
+  quality and pipe benthic growth. These are not rated, but they can reveal past discharges.
+topics: [idde]
+modules: [illicit-discharge-detection, ms4-idde-field-screening]
+cites:
+  - id: cwp-idde-2004
+    section: "11.1"
+    pages: "91"
+    note: screen at least 48 hours after runoff-producing rain
+  - id: cwp-idde-2004
+    section: "11.7-11.8, Figure 37"
+    pages: "103-109"
+    note: physical indicators for flowing and non-flowing outfalls; trash is not an indicator
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

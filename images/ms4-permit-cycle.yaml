@@ -1,0 +1,26 @@
+id: ms4-permit-cycle
+title: The MS4 permit cycle
+kind: diagram
+file: ms4-permit-cycle.svg
+alt: >-
+  A loop of six boxes around Rainy the raindrop: permit, written program, do the work, evaluate,
+  keep records, report. Arrows run clockwise from one step to the next.
+caption: >-
+  An NPDES permit lasts a fixed term of up to five years. Within it, a small MS4 keeps a written
+  program for the six measures, does the work in measurable terms, evaluates compliance and
+  effectiveness, keeps records for at least three years, and reports every year of the first term,
+  then in years two and four, unless the permitting authority asks for more. Each report also lists
+  any changes made to the program.
+topics: [ms4-program]
+modules: [ms4-annual-reporting, stormwater-regulatory-foundations]
+cites:
+  - id: cfr-40-122-46
+    section: "122.46(a)"
+    note: permit term of up to 5 years
+  - id: cfr-40-122-34
+    section: "122.34(a), (b), (d)(1)-(3)"
+    note: measurable terms, written program, evaluation, records, reporting
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

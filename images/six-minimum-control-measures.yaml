@@ -1,0 +1,21 @@
+id: six-minimum-control-measures
+title: The six minimum control measures
+kind: diagram
+file: six-minimum-control-measures.svg
+alt: >-
+  Six numbered tiles with icons: 1 public education and outreach, 2 public involvement and
+  participation, 3 illicit discharge detection and elimination, 4 construction site runoff
+  control, 5 post-construction stormwater management, 6 pollution prevention and good housekeeping.
+caption: >-
+  Federal rules organize a small MS4's stormwater management program into six minimum control
+  measures. The construction measure covers sites that disturb one acre or more, and the good
+  housekeeping measure includes training for municipal staff.
+topics: [ms4-program]
+modules: [stormwater-regulatory-foundations, ms4-annual-reporting, ms4-public-outreach, ms4-good-housekeeping]
+cites:
+  - id: cfr-40-122-34
+    section: "122.34(b)(1)-(6)"
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

@@ -1,0 +1,34 @@
+id: outfall-designations
+title: "After the outfall visit: designate, then decide"
+kind: diagram
+file: outfall-designations.svg
+alt: >-
+  Four color-coded rows: obvious, suspect, potential and unlikely discharge. Each row shows what
+  the crew saw and what the designation means for next steps.
+caption: >-
+  Every screened outfall gets one of four designations. An obvious discharge means stop the survey,
+  track down the source and call the enforcement agency. Suspect and potential discharges count as
+  problem outfalls, and suspect outfalls get indicator monitoring to find the flow type. Unlikely
+  discharges are not counted as problems.
+topics: [idde]
+modules: [illicit-discharge-detection, ms4-idde-field-screening]
+cites:
+  - id: cwp-idde-2004
+    section: "11.11, Table 34"
+    pages: "113"
+    note: the four outfall designations
+  - id: cwp-idde-2004
+    section: "11.3, Obvious Discharges"
+    pages: "98"
+  - id: cwp-idde-2004
+    section: "Chapter 7, Component 5"
+    pages: "63"
+    note: indicator monitoring at suspect outfalls
+  - id: cwp-idde-2004
+    section: "11.11, Simple Suspect Outfall Counts"
+    pages: "114"
+    note: problem outfalls are those designated potential, suspect or obvious
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

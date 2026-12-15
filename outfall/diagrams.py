@@ -1,0 +1,468 @@
+"""Teaching diagrams for the image library, drawn as SVG in the site's Learn with Rainy style.
+
+Each diagram is a function returning a complete SVG document. `outfall diagrams` writes them to
+images/<id>.svg. Every fact a diagram states must match the citations in images/<id>.yaml, so
+edit the drawing and its metadata together.
+
+The SVGs are plain shapes and text (no scripts, links or embedded images) so they are safe to
+serve as files and to drop into slides or handouts.
+"""
+from __future__ import annotations
+
+from html import escape
+from pathlib import Path
+
+from .art import AQUA, CORAL, GREEN, INK, LEAF, SUN, rainy_g
+
+W, H = 1200, 750
+SKY = "#E3F4FC"
+PAPER = "#FFFFFF"
+SOIL = "#C9A27A"
+SOIL_DARK = "#9C7650"
+CONCRETE = "#C9D3DD"
+MUTED = "#4A6283"
+WATER = "#1FA9A2"
+BROWN_WATER = "#B5976A"
+FONT = "'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif"
+DISPLAY = "'Unbounded', 'Arial Black', Arial, sans-serif"
+
+
+def _doc(id_: str, title: str, desc: str, body: str, credit: str) -> str:
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+            f'role="img" aria-labelledby="{id_}-t {id_}-d" font-family="{FONT}">\n'
+            f'<title id="{id_}-t">{escape(title)}</title>\n<desc id="{id_}-d">{escape(desc)}</desc>\n'
+            f'<rect width="{W}" height="{H}" fill="{PAPER}"/>\n{body}\n'
+            f'<text x="{W - 24}" y="{H - 16}" text-anchor="end" font-size="15" fill="{MUTED}">{escape(credit)}</text>\n'
+            f'</svg>\n')
+
+
+def _t(x, y, s, size=20, weight=600, fill=INK, anchor="start", family=None, italic=False) -> str:
+    fam = f' font-family="{family}"' if family else ""
+    it = ' font-style="italic"' if italic else ""
+    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
+            f'text-anchor="{anchor}"{fam}{it}>{escape(s)}</text>')
+
+
+def _lines(x, y, lines, size=19, weight=500, fill=INK, anchor="start", gap=1.3) -> str:
+    return "".join(_t(x, y + i * size * gap, s, size, weight, fill, anchor) for i, s in enumerate(lines))
+
+
+def _title(s: str, sub: str = "") -> str:
+    out = _t(40, 62, s, 34, 800, INK, family=DISPLAY)
+    if sub:
+        out += _t(40, 96, sub, 20, 500, MUTED)
+    return out
+
+
+def _num(x, y, n, fill=SUN) -> str:
+    return (f'<circle cx="{x}" cy="{y}" r="19" fill="{fill}" stroke="{INK}" stroke-width="3"/>'
+            + _t(x, y + 7, str(n), 20, 800, INK, "middle"))
+
+
+def _arrow(d: str, color=INK, width=4, head=True) -> str:
+    marker = ' marker-end="url(#ah)"' if head else ""
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"{marker}/>'
+
+
+ARROW_DEFS = (f'<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+              f'<path d="M0 0 L10 5 L0 10 z" fill="{INK}"/></marker>'
+              f'<marker id="ahw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+              f'<path d="M0 0 L10 5 L0 10 z" fill="{WATER}"/></marker></defs>')
+
+
+def _rain(x0, x1, y0, y1, n=18) -> str:
+    out = []
+    for i in range(n):
+        x = x0 + (x1 - x0) * ((i * 37) % n) / n
+        y = y0 + (y1 - y0) * ((i * 53) % n) / n
+        out.append(f'<path d="M{x:.0f} {y:.0f} l-7 16"/>')
+    return f'<g stroke="#8FD3FF" stroke-width="4" stroke-linecap="round">{"".join(out)}</g>'
+
+
+def _house(x, y, wall=PAPER, roof=CORAL, s=1.0) -> str:
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M-6 40 L50 0 L106 40 Z" fill="{roof}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<rect x="4" y="40" width="92" height="70" fill="{wall}" stroke="{INK}" stroke-width="3"/>'
+            f'<rect x="58" y="66" width="24" height="44" fill="{INK}"/><rect x="18" y="58" width="26" height="22" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/></g>')
+
+
+def _tree(x, y, s=1.0) -> str:
+    return (f'<g transform="translate({x},{y}) scale({s})"><rect x="-6" y="0" width="12" height="44" fill="#7A4A2A"/>'
+            f'<circle cx="0" cy="-14" r="34" fill="{LEAF}" stroke="{INK}" stroke-width="3"/></g>')
+
+
+def _callout(x, y, w, h, n, head, lines, fill=PAPER) -> str:
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{fill}" stroke="{INK}" stroke-width="2.5"/>'
+            + _num(x + 4, y + 4, n) + _t(x + 34, y + 32, head, 20, 800)
+            + _lines(x + 18, y + 60, lines, 17, 500, INK))
+
+
+# --------------------------------------------------------------------------------------------
+# 1. How runoff reaches the creek
+
+
+def runoff_to_creek() -> str:
+    id_ = "runoff-to-creek"
+    wa = lambda d: _arrow(d, WATER, 5).replace('url(#ah)', 'url(#ahw)')
+    b = [ARROW_DEFS, _title("How street runoff reaches the creek",
+                            "In a separate storm sewer system, rain that runs off streets goes to the creek, not to the treatment plant.")]
+    b.append(f'<rect x="0" y="120" width="{W}" height="540" fill="{SKY}"/>')
+    b.append(_rain(60, 700, 130, 230, 22))
+    b.append(_house(90, 246, PAPER, CORAL))
+    b.append(_house(250, 246, SUN, INK))
+    b.append(_tree(440, 316, 0.9))
+    # ground: level under the street, then a bank sloping down to the creek
+    b.append(f'<path d="M0 356 H660 Q820 362 930 452 H1200 V660 H0 Z" fill="#EFE4D6"/>')
+    b.append(f'<path d="M640 356 H660 Q820 362 930 452" fill="none" stroke="{GREEN}" stroke-width="8" stroke-linecap="round"/>')
+    b.append(f'<path d="M0 356 H560 V368 H0 Z" fill="{CONCRETE}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M560 356 H640 V376 H560 Z" fill="#7C8794" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<rect x="578" y="352" width="44" height="10" fill="{INK}"/>')
+    b.append(f'<rect x="572" y="362" width="56" height="96" fill="#AEB8C2" stroke="{INK}" stroke-width="3"/>')
+    # creek
+    b.append(f'<path d="M930 452 Q1060 446 1200 452 V510 H930 Z" fill="{WATER}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M980 476 q16 -8 32 0 M1050 472 q16 -8 32 0 M1120 478 q16 -8 32 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>')
+    b.append(_t(1080, 545, "Creek", 22, 800, INK, "middle"))
+    # storm sewer to the outfall headwall in the bank
+    b.append(f'<path d="M628 424 H880" fill="none" stroke="{INK}" stroke-width="30"/>')
+    b.append(f'<path d="M626 424 H882" fill="none" stroke="#AEB8C2" stroke-width="22"/>')
+    b.append(f'<rect x="880" y="396" width="22" height="58" fill="{CONCRETE}" stroke="{INK}" stroke-width="3"/>')
+    b.append(wa("M650 424 H860"))
+    b.append(wa("M906 426 Q926 432 940 462"))
+    b.append(wa("M200 350 H540"))
+    b.append(wa("M556 346 Q590 340 598 356"))
+    # sanitary sewer
+    b.append(f'<path d="M150 356 V560 H760" fill="none" stroke="{INK}" stroke-width="18" stroke-linejoin="round"/>')
+    b.append(f'<path d="M150 356 V560 H760" fill="none" stroke="{SOIL}" stroke-width="11" stroke-linejoin="round"/>')
+    b.append(_arrow("M760 560 H812"))
+    b.append(_lines(820, 556, ["Sanitary sewer: to the", "wastewater treatment plant"], 18, 700))
+    b.append(_num(380, 172, 1) + _lines(408, 166, ["Rain falls on roofs,", "streets and parking lots"], 18, 700))
+    b.append(_num(220, 404, 2) + _t(246, 410, "Runoff flows along the gutter", 18, 700))
+    b.append(_num(560, 500, 3) + _lines(586, 496, ["The inlet and storm sewer carry it,", "kept separate from sewage"], 18, 700))
+    b.append(_num(870, 220, 4) + _lines(896, 214, ["The outfall discharges to", "the creek, often untreated"], 18, 700))
+    b.append(_arrow("M900 250 Q920 320 896 384", INK, 3))
+    b.append(f'<rect x="40" y="600" width="740" height="104" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_lines(60, 632, ["A municipal separate storm sewer includes streets, curbs, gutters, catch basins,",
+                              "ditches and storm drains. It is not a combined sewer and not part of a sewage",
+                              "treatment plant, so anything washed into it can reach the creek."], 17, 500))
+    b.append(rainy_g(880, 650, 1.3, "worried"))
+    return _doc(id_, "How street runoff reaches the creek",
+                "Cross-section: rain falls on houses and a street, runs along the gutter into a storm drain inlet, "
+                "travels through a storm sewer pipe and leaves through an outfall into a creek. A separate sanitary "
+                "sewer pipe from the house goes to the wastewater treatment plant instead.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: 40 CFR 122.26(b)(8); U.S. EPA MS4 program page")
+
+
+# --------------------------------------------------------------------------------------------
+# 2. The six minimum control measures
+
+_MCM = [
+    ("Public education and outreach", "Tell residents and businesses how", "to keep pollutants out of runoff"),
+    ("Public involvement and participation", "Give the public a say in the program", "and ways to take part"),
+    ("Illicit discharge detection and elimination", "Map outfalls, find non-stormwater", "flows and stop them"),
+    ("Construction site runoff control", "Erosion and sediment control on sites", "that disturb an acre or more"),
+    ("Post-construction stormwater management", "Long-term controls on new development", "and redevelopment"),
+    ("Pollution prevention and good housekeeping", "Clean up the municipality's own", "operations and train staff"),
+]
+_MCM_COLORS = [SKY, "#E9FBF8", "#FFE3DC", "#FFF6DC", "#DDF3E8", "#EEF3F6"]
+
+
+def _mcm_icon(i: int, x: float, y: float) -> str:
+    g = f'<g transform="translate({x},{y})">'
+    if i == 0:  # megaphone
+        g += (f'<path d="M-22 -8 L10 -24 V24 L-22 8 Z" fill="{CORAL}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+              f'<rect x="-32" y="-10" width="12" height="20" rx="3" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>'
+              f'<path d="M18 -12 q8 12 0 24 M26 -20 q14 20 0 40" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>')
+    elif i == 1:  # people
+        for dx, c in ((-16, SUN), (16, AQUA)):
+            g += (f'<circle cx="{dx}" cy="-12" r="10" fill="{c}" stroke="{INK}" stroke-width="3"/>'
+                  f'<path d="M{dx - 16} 24 Q{dx - 16} 2 {dx} 2 Q{dx + 16} 2 {dx + 16} 24 Z" fill="{c}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    elif i == 2:  # outfall pipe with drip
+        g += (f'<rect x="-30" y="-20" width="34" height="30" fill="{CONCRETE}" stroke="{INK}" stroke-width="3"/>'
+              f'<circle cx="-4" cy="-5" r="11" fill="{INK}"/>'
+              f'<path d="M8 2 C2 12 0 16 0 20 A8 8 0 0 0 16 20 C16 16 14 12 8 2 Z" fill="{BROWN_WATER}" stroke="{INK}" stroke-width="2.5"/>'
+              f'<circle cx="20" cy="-14" r="12" fill="none" stroke="{INK}" stroke-width="3"/><path d="M28 -6 l10 10" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>')
+    elif i == 3:  # silt fence on slope
+        g += (f'<path d="M-34 24 L34 -4 V24 Z" fill="{SOIL}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+              f'<path d="M0 -26 V12 M16 -30 V6" stroke="#7A4A2A" stroke-width="4"/>'
+              f'<path d="M-4 -22 L20 -26 V4 L-4 10 Z" fill="#2F3A46" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>')
+    elif i == 4:  # rain garden
+        g += (f'<path d="M-34 4 Q0 30 34 4 Z" fill="{AQUA}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+              f'<path d="M-36 4 H36" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+              f'<path d="M-14 4 V-14 M-14 -8 q-8 -6 -6 -14 M-14 -6 q8 -6 8 -14 M14 4 V-12 M14 -6 q-8 -6 -6 -14" fill="none" stroke="{GREEN}" stroke-width="3.5" stroke-linecap="round"/>')
+    else:  # broom
+        g += (f'<path d="M22 -30 L-4 8" stroke="#7A4A2A" stroke-width="5" stroke-linecap="round"/>'
+              f'<path d="M-18 4 L6 12 L0 28 L-28 20 Z" fill="{SUN}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    return g + "</g>"
+
+
+def six_mcms() -> str:
+    id_ = "six-minimum-control-measures"
+    b = [_title("The six minimum control measures", "What every small MS4 stormwater management program must cover")]
+    cw, ch, gx, gy = 360, 270, 30, 30
+    x0, y0 = 40, 130
+    for i, (name, l1, l2) in enumerate(_MCM):
+        col, row = i % 3, i // 3
+        x, y = x0 + col * (cw + gx), y0 + row * (ch + gy)
+        b.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="20" fill="{_MCM_COLORS[i]}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_num(x + 34, y + 36, i + 1, PAPER))
+        b.append(_mcm_icon(i, x + cw - 64, y + 64))
+        words, lines, cur = name.split(), [], ""
+        for wd in words:
+            if len(cur) + len(wd) + 1 > 22 and cur:
+                lines.append(cur)
+                cur = wd
+            else:
+                cur = f"{cur} {wd}".strip()
+        lines.append(cur)
+        b.append(_lines(x + 24, y + 128, lines, 24, 800, INK, gap=1.2))
+        b.append(_lines(x + 24, y + 128 + len(lines) * 29 + 22, [l1, l2], 17, 500, MUTED))
+    return _doc(id_, "The six minimum control measures",
+                "Six numbered tiles: 1 public education and outreach, 2 public involvement and participation, "
+                "3 illicit discharge detection and elimination, 4 construction site stormwater runoff control, "
+                "5 post-construction stormwater management in new development and redevelopment, "
+                "6 pollution prevention and good housekeeping for municipal operations.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: 40 CFR 122.34(b)(1)-(6)")
+
+
+# --------------------------------------------------------------------------------------------
+# 3. Silt fence: how it is installed and when to clean it
+
+
+def silt_fence() -> str:
+    id_ = "silt-fence-installation"
+    wa = lambda d: _arrow(d, WATER, 5).replace('url(#ah)', 'url(#ahw)')
+    ft = 70  # pixels per foot in the cross-section
+    gy, fx = 470, 620  # ground level at the fence, fabric x
+    b = [ARROW_DEFS, _title("Silt fence: installed to hold, cleaned before half full",
+                            "Cross-section of a silt fence at the bottom of a disturbed slope (drawn to scale)")]
+    b.append(_rain(80, 520, 130, 230, 14))
+    b.append(f'<path d="M40 262 Q300 330 600 {gy} L1160 {gy + 4} V620 H40 Z" fill="{SOIL}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    b.append(wa("M110 290 Q300 344 500 430"))
+    b.append(_t(140, 262, "Sheet flow off bare soil", 19, 700))
+    # trapped sediment and ponded water upslope of the fabric
+    b.append(f'<path d="M430 {gy - 34} Q520 {gy - 30} {fx} {gy - 44} V{gy} L520 {gy - 18} Z" fill="{SOIL_DARK}"/>')
+    b.append(f'<path d="M470 {gy - 36} Q540 {gy - 46} {fx} {gy - 86} V{gy - 44} Q520 {gy - 30} 470 {gy - 36} Z" fill="{BROWN_WATER}" opacity="0.85"/>')
+    top = gy - 2 * ft
+    b.append(f'<rect x="{fx}" y="{top}" width="7" height="{3 * ft}" fill="#2F3A46" stroke="{INK}" stroke-width="2"/>')
+    px = fx + 9
+    b.append(f'<rect x="{px}" y="{top - 6}" width="16" height="{4 * ft + 6}" fill="#8A5A34" stroke="{INK}" stroke-width="2.5"/>')
+    for dx in (-36, -20, 44, 60):
+        b.append(f'<path d="M{fx + dx - 7} {gy + 18} h14 M{fx + dx - 7} {gy + 32} h14" stroke="{INK}" stroke-width="2.5"/>')
+    half = gy - ft
+    b.append(f'<path d="M300 {half} H{fx}" stroke="{CORAL}" stroke-width="4" stroke-dasharray="12 8"/>')
+    b.append(_t(fx - 12, top - 14, "Filter fabric on posts", 19, 800, INK, "end"))
+
+    def dim(x, y1, y2, lines):
+        return (f'<path d="M{x} {y1} V{y2} M{x - 10} {y1} H{x + 10} M{x - 10} {y2} H{x + 10}" stroke="{INK}" stroke-width="3"/>'
+                + _lines(x + 18, (y1 + y2) / 2 - 8, lines, 18, 700))
+    b.append(f'<path d="M{fx} {gy + ft} H690" stroke="{INK}" stroke-width="2" stroke-dasharray="4 6"/>')
+    b.append(dim(700, gy, gy + ft, ["Fabric buried in a", "slit about 12 in deep,", "soil compacted on", "both sides"]))
+    b.append(f'<path d="M{px + 16} {gy + 2 * ft} H950" stroke="{INK}" stroke-width="2" stroke-dasharray="4 6"/>')
+    b.append(dim(960, gy, gy + 2 * ft, ["Posts driven about", "2 ft into the ground,", "about 5 ft apart"]))
+    b.append(f'<rect x="60" y="{half + 60}" width="360" height="84" rx="12" fill="{PAPER}" stroke="{CORAL}" stroke-width="3"/>')
+    b.append(_lines(78, half + 94, ["Remove sediment before it", "reaches half the fence height"], 19, 800))
+    b.append(f'<path d="M300 {half + 60} V{half + 4}" stroke="{CORAL}" stroke-width="3"/>')
+    # plan view inset
+    ix, iy, iw, ih = 820, 130, 340, 250
+    b.append(f'<rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" rx="16" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(ix + 18, iy + 34, "Seen from above", 20, 800))
+    for yy in (70, 110, 150):
+        b.append(f'<path d="M{ix + 20} {iy + yy} Q{ix + 170} {iy + yy - 12} {ix + iw - 20} {iy + yy}" fill="none" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="6 6"/>')
+    b.append(_t(ix + iw - 22, iy + 62, "contours", 14, 600, MUTED, "end"))
+    fy = iy + 180
+    b.append(f'<path d="M{ix + 40} {fy - 56} Q{ix + 36} {fy} {ix + 80} {fy} H{ix + iw - 80} Q{ix + iw - 36} {fy} {ix + iw - 40} {fy - 56}" '
+             f'fill="none" stroke="#2F3A46" stroke-width="7" stroke-linecap="round"/>')
+    b.append(wa(f"M{ix + 170} {iy + 78} V{fy - 14}"))
+    b.append(_t(ix + 18, iy + ih - 22, "On the contour, ends turned upslope", 17, 700))
+    b.append(f'<rect x="40" y="640" width="1000" height="72" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_lines(58, 670, ["Keep the drainage area above any fence to about a quarter acre; water over the top in a normal rain",
+                              "means it is too large. Silt fence is a last line of defense, so stabilize the soil first."], 17, 500))
+    b.append(rainy_g(1110, 440, 1.0, "curious"))
+    return _doc(id_, "Silt fence: installed to hold, cleaned before half full",
+                "Cross-section of a silt fence at the bottom of a bare slope. Runoff carries sediment down the slope, where it "
+                "ponds behind filter fabric. The fabric's bottom is buried in a slit about 12 inches deep with soil compacted on "
+                "both sides, and support posts are driven about 2 feet into the ground, about 5 feet apart. A dashed line marks "
+                "half the fence height: sediment must be removed before it reaches that line. An inset plan view shows the fence "
+                "following the contour with both ends turned upslope.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: EPA Silt Fences fact sheet (2021); EPA 2022 CGP Part 2.2.3")
+
+
+# --------------------------------------------------------------------------------------------
+# 4. Outfall screening: what to look for
+
+
+def outfall_indicators() -> str:
+    id_ = "outfall-screening-indicators"
+    b = [ARROW_DEFS, _title("Dry-weather outfall screening: what to look for",
+                            "Visit at least 48 hours after the last rain that produced runoff. Any flow you find is probably not stormwater.")]
+    b.append('<g transform="translate(330,0) scale(0.9,1) translate(-300,0)">')
+    # scene: stream bank with headwall and pipe at left-center
+    b.append(f'<rect x="300" y="130" width="600" height="440" rx="20" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<circle cx="840" cy="190" r="34" fill="{SUN}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M300 330 Q450 330 560 380 L900 380 V570 H300 Z" fill="{SOIL}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    b.append(f'<path d="M300 300 Q450 300 560 360 L900 360 V384 L560 384 Q450 334 300 334 Z" fill="{LEAF}"/>')
+    # headwall
+    b.append(f'<rect x="420" y="300" width="160" height="150" fill="{CONCRETE}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<circle cx="500" cy="390" r="44" fill="#5B6B7C" stroke="{INK}" stroke-width="4"/>')
+    b.append(f'<circle cx="500" cy="390" r="34" fill="#1F2B38"/>')
+    # stain below pipe
+    b.append(f'<path d="M470 434 Q468 470 480 520 L520 520 Q532 470 530 434 Z" fill="#B0763C" opacity="0.65"/>')
+    # flow out
+    b.append(f'<path d="M500 420 C500 460 540 480 600 500" fill="none" stroke="{BROWN_WATER}" stroke-width="14" stroke-linecap="round"/>')
+    # pool / stream
+    b.append(f'<path d="M560 490 Q700 470 900 490 V570 H520 Q520 510 560 490 Z" fill="#7FA88E" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M620 520 q10 -6 20 0 M700 530 q10 -6 20 0 M790 515 q10 -6 20 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>')
+    # floatable bits
+    b.append(f'<rect x="660" y="500" width="16" height="8" rx="2" fill="{PAPER}" stroke="{INK}" stroke-width="2" transform="rotate(-12 668 504)"/>')
+    # abnormal vegetation tufts at the pool edge
+    for x in (575, 840):
+        b.append(f'<path d="M{x} 494 q-6 -20 -2 -34 M{x} 494 q4 -22 12 -30 M{x} 494 q10 -14 22 -16" fill="none" stroke="{GREEN}" stroke-width="4" stroke-linecap="round"/>')
+    # benthic growth inside pipe lip
+    b.append(f'<path d="M470 416 Q500 430 530 416" fill="none" stroke="#6FBF4A" stroke-width="6" stroke-linecap="round"/>')
+    # crack in headwall (damage)
+    b.append(f'<path d="M560 310 l-12 22 l10 14 l-14 26" fill="none" stroke="{INK}" stroke-width="3"/>')
+    b.append(rainy_g(360, 520, 1.1, "curious"))
+    b.append("</g>")
+    # left column: flowing outfalls
+    b.append(f'<rect x="30" y="130" width="282" height="440" rx="16" fill="#FFF6DC" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_lines(48, 166, ["If it is flowing,", "rate each one:"], 21, 800))
+    for i, (h, d) in enumerate([("Odor", "sewage, sulfide, sour, gas"), ("Color", "brown, gray, yellow, green"),
+                                ("Turbidity", "slightly cloudy to opaque"), ("Floatables", "sewage, suds, oil sheen")]):
+        y = 246 + i * 76
+        b.append(_t(48, y, h, 21, 800) + _t(48, y + 26, d, 17, 500, MUTED))
+    b.append(_lines(48, 544, ["Rate 1 to 3. Trash doesn't count."], 16, 700, MUTED))
+    # right column: any outfall
+    b.append(f'<rect x="888" y="130" width="282" height="440" rx="16" fill="#DDF3E8" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_lines(906, 166, ["Flowing or not,", "look for:"], 21, 800))
+    for i, (h, d) in enumerate([("Outfall damage", "spalling, cracking, corrosion"), ("Deposits and stains", "oily, flow line, paint"),
+                                ("Abnormal vegetation", "excessive or inhibited"), ("Poor pool quality", "odor, color, suds, sheen, algae"),
+                                ("Pipe benthic growth", "brown, orange or green")]):
+        y = 236 + i * 62
+        b.append(_t(906, y, h, 20, 800) + _t(906, y + 24, d, 16, 500, MUTED))
+    # bottom
+    b.append(f'<rect x="30" y="600" width="1140" height="96" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_lines(50, 632, ["Also record the background (date, crew, weather, rain in the last 24 and 48 hours), the outfall's ID,",
+                              "location, material, shape and size, and for flowing outfalls an estimate of the flow rate and the",
+                              "results of any field tests."], 17, 500))
+    return _doc(id_, "Dry-weather outfall screening: what to look for",
+                "A storm sewer outfall in a concrete headwall on a creek bank on a dry, sunny day, with flow coming out. "
+                "The left panel lists indicators to rate for flowing outfalls: odor, color, turbidity and floatables (not trash), each rated "
+                "1 to 3. The right panel lists indicators for any outfall, flowing or not: outfall damage, deposits and "
+                "stains, abnormal vegetation, poor pool quality and pipe benthic growth.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: CWP/EPA IDDE Guidance Manual (2004), pp. 91, 103-109")
+
+
+# --------------------------------------------------------------------------------------------
+# 5. Outfall designations and next steps
+
+
+def outfall_designations() -> str:
+    id_ = "outfall-designations"
+    rows = [
+        ("Obvious discharge", "An illicit discharge so clear it doesn't need a sample to confirm",
+         ["Stop the survey, track down the source", "and call the enforcement agency"], CORAL),
+        ("Suspect discharge", "Flowing, with high severity on one or more physical indicators",
+         ["Problem outfall: test it with indicator", "monitoring to find the flow type"], SUN),
+        ("Potential discharge", "Flowing or not, with two or more physical indicators",
+         ["Problem outfall: counts toward", "the reach's problem-outfall total"], "#8FD3FF"),
+        ("Unlikely discharge", "Not flowing, with no physical indicators of an illicit discharge",
+         ["Not counted as a problem outfall"], "#9ED9B8"),
+    ]
+    b = [ARROW_DEFS, _title("After the outfall visit: designate, then decide",
+                            "Each outfall screened in dry weather gets one of four designations")]
+    b.append(_t(330, 160, "What you saw", 20, 800, MUTED))
+    b.append(_t(760, 160, "What it means", 20, 800, MUTED))
+    for i, (name, saw, nxt, col) in enumerate(rows):
+        y = 180 + i * 122
+        b.append(f'<rect x="40" y="{y}" width="1120" height="104" rx="18" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+        b.append(f'<path d="M40 {y + 18} Q40 {y} 58 {y} H300 V{y + 104} H58 Q40 {y + 104} 40 {y + 86} Z" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        words = name.split()
+        b.append(_lines(64, y + 46, words, 24, 800, INK, gap=1.15))
+        # wrap "saw" text at ~38 chars
+        sw, cur, lines = saw.split(), "", []
+        for wd in sw:
+            if len(cur) + len(wd) + 1 > 32 and cur:
+                lines.append(cur)
+                cur = wd
+            else:
+                cur = f"{cur} {wd}".strip()
+        lines.append(cur)
+        b.append(_lines(330, y + 44 + (0 if len(lines) > 1 else 12), lines, 19, 600, INK))
+        b.append(_arrow(f"M{690} {y + 52} H740"))
+        b.append(_lines(760, y + 46 + (0 if len(nxt) > 1 else 12), nxt, 18, 800, INK))
+    b.append(rainy_g(1120, 690, 0.9, "happy"))
+    return _doc(id_, "After the outfall visit: designate, then decide",
+                "Four rows. Obvious discharge: an illicit discharge so clear it needs no sample to confirm; stop the survey, "
+                "track down the source and call the enforcement agency. Suspect discharge: flowing with high severity on one or "
+                "more physical indicators; a problem outfall to test with indicator monitoring. Potential discharge: flowing or "
+                "not, with two or more physical indicators; counts as a problem outfall. Unlikely discharge: not flowing, no "
+                "physical indicators; not counted as a problem outfall.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: CWP/EPA IDDE Guidance Manual (2004), pp. 63, 98, 113-114")
+
+
+# --------------------------------------------------------------------------------------------
+# 6. The MS4 permit cycle
+
+
+def ms4_permit_cycle() -> str:
+    id_ = "ms4-permit-cycle"
+    steps = [
+        ("Permit", ["Coverage for a fixed term", "of up to 5 years"]),
+        ("Written program", ["How you will meet each", "of the six measures"]),
+        ("Do the work", ["Tasks, schedules and", "measurable requirements"]),
+        ("Evaluate", ["Compliance, effectiveness,", "progress on goals"]),
+        ("Keep records", ["At least 3 years,", "open to the public"]),
+        ("Report", ["Each year in the first term,", "then years 2 and 4"]),
+    ]
+    cx, cy, r = 600, 418, 236
+    import math
+    b = [ARROW_DEFS, _title("The MS4 permit cycle", "What a small MS4 permit requires, step by step, every permit term")]
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{AQUA}" stroke-width="10" stroke-dasharray="2 22" stroke-linecap="round"/>')
+    n = len(steps)
+    pts = []
+    for i in range(n):
+        a = -math.pi / 2 + 2 * math.pi * i / n
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    for i in range(n):
+        a0 = -math.pi / 2 + 2 * math.pi * (i + 0.28) / n
+        a1 = -math.pi / 2 + 2 * math.pi * (i + 0.72) / n
+        x0, y0 = cx + r * math.cos(a0), cy + r * math.sin(a0)
+        x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
+        b.append(_arrow(f"M{x0:.0f} {y0:.0f} A{r} {r} 0 0 1 {x1:.0f} {y1:.0f}", INK, 5))
+    fills = [SUN, SKY, "#E9FBF8", "#FFE3DC", "#EEF3F6", "#DDF3E8"]
+    for i, ((name, lines), (x, y)) in enumerate(zip(steps, pts)):
+        bw, bh = 270, 108
+        bx, by = x - bw / 2, y - bh / 2
+        b.append(f'<rect x="{bx:.0f}" y="{by:.0f}" width="{bw}" height="{bh}" rx="16" fill="{fills[i]}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_num(bx + 2, by + 2, i + 1, PAPER))
+        b.append(_t(bx + 30, by + 36, name, 22, 800))
+        b.append(_lines(bx + 18, by + 64, lines, 17, 500))
+    b.append(rainy_g(cx, cy - 64, 1.5, "happy"))
+    b.append(_lines(cx, cy + 6, ["Each report also", "lists changes made", "to the program"], 17, 700, INK, "middle"))
+    return _doc(id_, "The MS4 permit cycle",
+                "A loop of six steps. 1 Permit: coverage for a fixed term of up to 5 years. 2 Written program describing how "
+                "each of the six minimum control measures will be met. 3 Do the work: tasks, schedules and measurable "
+                "requirements. 4 Evaluate compliance, program effectiveness and progress on measurable goals. 5 Keep records "
+                "for at least 3 years and make them available to the public. 6 Report: each year in the first permit term, "
+                "then in years two and four of later terms unless the permitting authority requires more. In the center: each report "
+                "also lists changes made to the program.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: 40 CFR 122.34(a), (b), (d); 40 CFR 122.46(a)")
+
+
+DIAGRAMS = {
+    "runoff-to-creek": runoff_to_creek,
+    "six-minimum-control-measures": six_mcms,
+    "silt-fence-installation": silt_fence,
+    "outfall-screening-indicators": outfall_indicators,
+    "outfall-designations": outfall_designations,
+    "ms4-permit-cycle": ms4_permit_cycle,
+}
+
+
+def write_diagrams(out_dir: Path) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for id_, fn in DIAGRAMS.items():
+        p = out_dir / f"{id_}.svg"
+        p.write_text(fn(), encoding="utf-8")
+        written.append(p)
+    return written

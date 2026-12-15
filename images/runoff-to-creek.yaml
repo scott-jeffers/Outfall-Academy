@@ -1,0 +1,26 @@
+id: runoff-to-creek
+title: How street runoff reaches the creek
+kind: diagram
+file: runoff-to-creek.svg
+alt: >-
+  Cross-section of a street and creek. Rain falls on two houses and the street, runs along the
+  gutter into a storm drain inlet, flows through a storm sewer pipe and leaves through an outfall
+  into the creek. A separate sanitary sewer pipe from a house runs to the wastewater treatment plant.
+caption: >-
+  In a separate storm sewer system, the inlet in the street does not lead to the treatment plant.
+  Streets, gutters, catch basins and storm drains are all part of the municipal separate storm
+  sewer, which is not a combined sewer and not part of a sewage treatment plant, so polluted runoff
+  is often discharged untreated to local waters.
+topics: [runoff-basics, ms4-program, outreach]
+modules: [stormwater-regulatory-foundations, illicit-discharge-detection, ms4-public-outreach]
+cites:
+  - id: cfr-40-122-26
+    section: "122.26(b)(8)"
+    note: definition of municipal separate storm sewer
+  - id: epa-ms4-program
+    note: "polluted stormwater runoff ... often discharged, untreated, into local water bodies"
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
+  notes: Drawn 2026-12-15 from the cited definition and EPA page.
