@@ -39,9 +39,6 @@ p { margin: 0; }
 .menu-btn .bars::before { top: -6px; } .menu-btn .bars::after { top: 6px; }
 .menu-btn[aria-expanded="true"] { background: var(--ink); color: #FFFFFF; }
 .menu-btn[aria-expanded="true"] .bars, .menu-btn[aria-expanded="true"] .bars::before, .menu-btn[aria-expanded="true"] .bars::after { background: #FFFFFF; }
-.state-switch { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
-.state-switch select { font-size: 15px; font-weight: 700; padding: 7px 10px; min-height: 40px; width: 150px; border-color: var(--line); }
-.state-switch.set select { border-color: var(--aqua); background: var(--sky-wash); }
 .subnav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; padding: 6px; background: var(--paper); border: 2px solid var(--line); border-radius: 16px; width: fit-content; max-width: 100%; }
 .subnav a { padding: 9px 14px; border-radius: 11px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 15px; }
 .subnav a:hover { background: var(--sky-wash); }
@@ -380,7 +377,6 @@ table.data th { background: var(--sky-wash); }
 .scroll-x { overflow-x: auto; }
 
 @media (min-width: 1241px) and (max-width: 1340px) {
-  .state-switch > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .head-row { gap: 14px; }
 }
 @media (max-width: 1240px) {
@@ -390,8 +386,6 @@ table.data th { background: var(--sky-wash); }
   .js .nav-links { flex-direction: column; }
   .js .nav-links a { padding: 12px 14px; font-size: 17px; }
   .js .nav-end { flex-wrap: wrap; padding-top: 12px; border-top: 2px dashed var(--line); }
-  .js .state-switch { flex: 1 1 100%; }
-  .js .state-switch select { width: auto; flex: 1; }
   .js .btn.search { display: inline-block; }
 }
 @media (max-width: 1000px) {

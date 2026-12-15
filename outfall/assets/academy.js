@@ -63,15 +63,19 @@
     stateListeners.forEach(function (fn) { if (fn !== from) fn(code); });
   }
   function onState(fn) { stateListeners.push(fn); return fn; }
-  var pick = document.querySelector("[data-state-pick]");
-  if (pick) {
-    var showPick = onState(function (code) {
-      pick.value = code || "";
-      pick.parentNode.classList.toggle("set", !!code);
+  // "Change state" next to a chosen state: show that section's state question again
+  $all("[data-change-state]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sec = b.closest("section") || document;
+      var prompt = sec.querySelector("[data-state-prompt], [data-path-prompt]");
+      if (!prompt) return;
+      b.parentNode.hidden = true;
+      prompt.hidden = false;
+      var f = prompt.querySelector("select");
+      if (f) f.focus();
     });
-    showPick(getState());
-    pick.addEventListener("change", function () { setState(pick.value, showPick); showPick(pick.value); });
-  }
+  });
+
   // Course pages: offer the version for the visitor's state
   var nudge = onState(function (code) {
     $all("[data-for-state]").forEach(function (n) { n.hidden = !code || n.getAttribute("data-for-state") !== code.toLowerCase(); });
@@ -134,7 +138,7 @@
     var count = document.querySelector("[data-course-count]");
     var local = document.getElementById("state-local");
     var stateName = function (code) {
-      var o = document.querySelector('[data-state-pick] option[value="' + code + '"]');
+      var o = document.querySelector('[data-state-field] option[value="' + code + '"]');
       return o ? o.textContent : code;
     };
     var placeOk = function (li) {
@@ -483,12 +487,11 @@
         blocks.forEach(function (b) { b.hidden = b.getAttribute("data-path-state") !== lc; if (!b.hidden) mine = b; });
         var prompt = pathPage.querySelector("[data-path-prompt]"), none = pathPage.querySelector("[data-path-none]");
         if (prompt) prompt.hidden = !!code;
-        if (none) {
-          none.hidden = !code || !!mine;
-          var nm = none.querySelector("[data-path-state-name]");
-          var o = document.querySelector('[data-state-pick] option[value="' + code + '"]');
-          if (nm) nm.textContent = o ? o.textContent : code;
-        }
+        var showing = pathPage.querySelector("[data-path-showing]");
+        if (none) none.hidden = !code || !!mine;
+        if (showing) showing.hidden = !code || !mine;
+        var o = document.querySelector('[data-state-field] option[value="' + code + '"]');
+        $all("[data-path-state-name]", pathPage).forEach(function (nm) { nm.textContent = o ? o.textContent : code; });
         var ordered = [], next = null, finished = 0;
         $all("li.step", pathPage).forEach(function (li) {
           var cid = li.getAttribute("data-course"), info = all[cid], a = li.querySelector("a.step-card");

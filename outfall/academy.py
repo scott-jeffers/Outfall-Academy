@@ -268,8 +268,6 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <nav id="site-nav" class="site-nav" aria-label="Main">
 <div class="nav-links">{nav}</div>
 <div class="nav-end">
-<label class="state-switch" data-state-switch><span>Your state</span>
-<select data-state-pick aria-label="Your state"><option value="">Pick your state</option>{_state_options()}</select></label>
 <a class="btn search small" href="{up}search/index.html"{CURRENT if active == "search" else ""}>Search</a>
 {my_link}</div>
 </nav></div>{art.wave()}</header>""" if chrome else '<a class="skip" href="#main">Skip to content</a>'
@@ -445,7 +443,8 @@ def catalog_html(cfg, courses, lib, creds) -> str:
 <p><b>Which state do you work in?</b> Pick it to see its courses. The site remembers it.</p>
 <select data-state-field aria-label="Your state"><option value="">Choose a state</option>{_state_options()}</select>
 <button type="button" class="btn small" data-all-states>Show all states</button></div>
-<p class="state-note" data-state-note hidden><span></span> <button type="button" class="linkish" data-all-states>Show all states</button></p>"""
+<p class="state-note" data-state-note hidden><span></span> <button type="button" class="linkish" data-change-state>Change state</button>
+<button type="button" class="linkish" data-all-states>Show all states</button></p>"""
     sections = "".join(
         f'<section class="cat-section" id="{key}" aria-labelledby="{key}-h" data-cat-section>'
         f'<div class="cat-head"><h2 id="{key}-h" class="h3">{e(title)} <span class="count" data-section-count>{len(groups[key])}</span></h2>'
