@@ -1,0 +1,24 @@
+id: shelby-manual-jurisdiction
+title: "Where the Shelby manual applies"
+kind: diagram
+file: shelby-manual-jurisdiction.svg
+alt: >-
+  Schematic map of Shelby County with the Mississippi River on the west. Memphis and the unincorporated
+  county are shaded where the manual applies; Arlington, Bartlett, Collierville, Germantown, Lakeland and
+  Millington have dashed outlines as outside it.
+caption: >-
+  The Memphis/Shelby County Stormwater Management Manual applies in the City of Memphis and unincorporated
+  Shelby County only. The county's six other cities and towns follow their own rules.
+topics: [ms4-program]
+modules: [shelby-manual-orientation, shelby-county-program-orientation]
+cites:
+  - id: shelby-manual-3e
+    section: "2.2.8"
+    pages: "13"
+    note: applies within the City and unincorporated County; covers ROW, drainage and public-use easements, and all private conveyance, detention, retention and water quality facilities
+  - id: ctas-shelby-county
+    note: incorporated cities and towns in Shelby County
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

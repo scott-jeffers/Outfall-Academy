@@ -1,0 +1,35 @@
+id: memphis-flood-gauge-2011
+title: Mississippi River flood gauge at Beale Street, Memphis, May 2011
+kind: photo
+file: memphis-flood-gauge-2011.jpg
+alt: >-
+  Brown floodwater flows past a concrete bridge pier painted with a staff gauge marked in feet, with the
+  number 48 near the top, under the Waterfront Trolley Bridge at Beale Street. A flooded street and a
+  traffic signal are in the background.
+caption: >-
+  The Mississippi River flood gauge on the Waterfront Trolley Bridge at Beale Street in Memphis reads just
+  under 47 1/2 feet on May 14, 2011, a few days after the crest. River floods like this back water up
+  Shelby County's tributaries.
+topics: [runoff-basics]
+modules: [shelby-manual-orientation, shelby-county-program-orientation]
+cites:
+  - id: shelby-manual-3e
+    section: "1.5.2"
+    pages: "4-5"
+    note: Mississippi River floods produce backwater on the Loosahatchie, Wolf and Nonconnah
+license: PD-USGov
+credit: "Photo: Lance Cheung, U.S. Department of Agriculture (public domain)"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Mississippi_River_Floods_May_2011_(20110514-NRCS-LSC-0327).jpg
+  original_url: https://www.flickr.com/photos/usdagov/5721088796
+  author: Lance Cheung, U.S. Department of Agriculture
+  publisher: USDA (Flickr), via Wikimedia Commons
+  date: "2011-05-14"
+  retrieved: "2026-12-15"
+  license_url: https://www.usa.gov/government-copyright
+  license_check: >-
+    Credited "USDA Photos by Lance Cheung" on USDA's own Flickr account (USDAgov), where it carries the
+    Public Domain Mark; Commons tags it PD-USGov-USDA and FlickreviewR 2 confirmed it (2026-03-02). USDA
+    publishes it as its own photo, taken for the department's coverage of the 2011 floods.
+changes: Resized to 1280 px wide.
+review: {status: draft}

@@ -2141,6 +2141,223 @@ def inspection_report() -> str:
                 "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA 2022 CGP Parts 2.1.4, 4.6.4, 4.7, 5.1, 5.2, 5.4 (pp. 11-12, 35-38)")
 
 
+# --------------------------------------------------------------------------------------------
+# 37-40. Shelby County (Memphis/Shelby County Stormwater Management Manual, 3rd ed.)
+
+LOESS = "#E2C48F"
+CYPRESS = "#2F6B4F"
+SILT = "#8A4B2A"
+WASH = "#F7EEDC"
+
+
+def shelby_jurisdiction() -> str:
+    id_ = "shelby-manual-jurisdiction"
+    b = [_title("Where the Shelby manual applies",
+                "Memphis and unincorporated Shelby County. The other six towns run their own rules")]
+    b.append(f'<rect x="40" y="126" width="700" height="530" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    # county outline (schematic) and river
+    b.append(f'<path d="M170 150 H720 V630 H190 C170 580 200 540 180 500 C160 450 200 410 176 360 C156 310 196 270 172 220 C160 190 176 170 170 150 Z" fill="{WASH}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M140 130 C190 190 120 250 150 320 C180 390 120 450 150 520 C170 570 140 620 160 660" fill="none" stroke="{SILT}" stroke-width="34" opacity="0.85"/>')
+    b.append(f'<text x="96" y="420" transform="rotate(-82 96 420)" font-size="16" font-weight="800" fill="{INK}" font-family="{DISPLAY}">Mississippi River</text>')
+    # Memphis (applies)
+    b.append(f'<path d="M200 330 C230 290 330 280 400 300 C470 320 520 360 520 420 C520 480 470 540 400 560 C320 580 230 570 205 520 C190 470 185 380 200 330 Z" fill="#CFE8C9" stroke="{CYPRESS}" stroke-width="3"/>')
+    b.append(_t(350, 440, "Memphis", 22, 800, CYPRESS, "middle", family=DISPLAY))
+    b.append(_t(350, 466, "manual applies", 15, 700, CYPRESS, "middle"))
+    # six towns (own programs)
+    towns = [("Millington", 300, 190, 70, 34), ("Bartlett", 520, 300, 58, 34), ("Lakeland", 650, 300, 50, 30),
+             ("Arlington", 660, 210, 52, 30), ("Germantown", 565, 470, 64, 36), ("Collierville", 660, 545, 56, 36)]
+    for name, cx, cy, rx, ry in towns:
+        b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#E4E8ED" stroke="{MUTED}" stroke-width="2.5" stroke-dasharray="7 5"/>')
+        b.append(_t(cx, cy + 6, name, 14, 800, INK, "middle"))
+    b.append(_t(460, 618, "Unincorporated Shelby County: manual applies", 15, 800, SILT, "middle"))
+    b.append(_t(700, 646, "Schematic, not to scale", 12.5, 600, MUTED, "end"))
+    # legend + scope
+    rx = 770
+    b.append(f'<rect x="{rx}" y="126" width="390" height="250" rx="16" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(rx + 20, 160, "Who follows it", 19, 800))
+    b.append(f'<rect x="{rx + 20}" y="178" width="34" height="22" rx="5" fill="#CFE8C9" stroke="{CYPRESS}" stroke-width="2.5"/>')
+    b.append(_lines(rx + 66, 194, ["City of Memphis"], 15.5, 700))
+    b.append(f'<rect x="{rx + 20}" y="214" width="34" height="22" rx="5" fill="{WASH}" stroke="{INK}" stroke-width="2"/>')
+    b.append(_lines(rx + 66, 230, ["Unincorporated Shelby County"], 15.5, 700))
+    b.append(f'<rect x="{rx + 20}" y="250" width="34" height="22" rx="11" fill="#E4E8ED" stroke="{MUTED}" stroke-width="2.5" stroke-dasharray="6 4"/>')
+    b.append(_lines(rx + 66, 266, ["Arlington, Bartlett, Collierville,", "Germantown, Lakeland, Millington:", "outside the manual. Check that", "town's own stormwater rules"], 15, 600))
+    b.append(f'<rect x="{rx}" y="394" width="390" height="262" rx="16" fill="#FFF6DC" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(rx + 20, 428, "Inside those limits it covers", 18, 800))
+    b.append(_lines(rx + 20, 462, ["• Systems built in City or County", "  rights-of-way",
+                                   "• Drainage easements across public", "  or private property",
+                                   "• Easements for public use",
+                                   "• All privately owned conveyance,", "  detention, retention and water", "  quality facilities"], 15, 600))
+    b.append(rainy_g(1110, 434, 0.55, "curious"))
+    b.append(_lines(40, 690, ["Near a city line? Confirm which government has jurisdiction before you act on a site or a complaint."], 15.5, 600, MUTED))
+    return _doc(id_, "Where the Shelby manual applies",
+                "A schematic map of Shelby County with the Mississippi River on the west. The City of Memphis and unincorporated "
+                "Shelby County are shaded as areas where the Memphis/Shelby County Stormwater Management Manual applies. Six "
+                "other incorporated towns, Arlington, Bartlett, Collierville, Germantown, Lakeland and Millington, are shown "
+                "with dashed outlines as outside the manual. A box lists what the manual covers inside its limits: systems in "
+                "City or County rights-of-way, drainage easements, easements for public use, and all privately owned "
+                "conveyance, detention, retention and water quality facilities.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: Shelby manual (3rd ed.) 2.2.8, p. 13; CTAS Shelby County profile")
+
+
+def shelby_bluff_to_river() -> str:
+    id_ = "shelby-bluff-to-river"
+    b = [ARROW_DEFS, _title("From the bluff to the big river",
+                            "Shelby County's three landscapes, and why its streams behave the way they do (not to scale)")]
+    b.append(f'<rect x="40" y="126" width="1120" height="420" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_rain(560, 1100, 140, 190, 14))
+    # ground profile: west (left) Mississippi & delta, bluff, uplands, creek bottom, uplands
+    ground = "M40 380 H300 L330 360 C350 300 360 250 400 240 H620 C650 240 660 300 700 320 H820 C860 320 870 250 900 240 H1160"
+    b.append(f'<path d="{ground} V546 H40 Z" fill="{LOESS}" stroke="{INK}" stroke-width="3"/>')
+    # delta clay band
+    b.append(f'<path d="M40 380 H300 L310 400 H40 Z" fill="#7C6A5A" opacity="0.6"/>')
+    # fragipan line under uplands
+    b.append(f'<path d="M410 300 H610 M910 300 H1150" stroke="{SILT}" stroke-width="5" stroke-dasharray="14 8"/>')
+    # Mississippi river
+    b.append(f'<path d="M60 370 H260 Q250 390 160 392 Q70 390 60 370 Z" fill="{BROWN_WATER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(160, 360, "Mississippi River", 15, 800, INK, "middle"))
+    # channelized creek bottom
+    b.append(f'<path d="M730 320 L745 300 H795 L810 320 Z" fill="{BROWN_WATER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M730 320 L742 304 M810 320 L798 304" stroke="{INK}" stroke-width="2"/>')
+    # backwater arrow
+    b.append(f'<rect x="60" y="144" width="290" height="96" rx="12" fill="{PAPER}" stroke="{CORAL}" stroke-width="2.5"/>')
+    b.append(_lines(76, 168, ["When the Mississippi floods, it backs", "up the Loosahatchie, Wolf and", "Nonconnah, so they can flood even", "with little flow of their own"], 13.5, 700))
+    # buildings on bluff
+    for x in (430, 470, 520):
+        b.append(f'<rect x="{x}" y="200" width="30" height="40" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+    b.append(_tree(580, 210, 0.55) + _tree(960, 210, 0.55) + _tree(1040, 210, 0.55))
+    # labels for landscapes
+    labels = [(170, 430, "1  Mississippi Delta", ["Sandy or clayey topsoil; classic", "Sharkey clay soaks up little"]),
+              (510, 340, "2  Memphis Bluff and Coastal Plain", ["Highest ground; some soils have a", "hardpan (fragipan) that limits percolation"]),
+              (770, 370, "3  Creek and river bottoms", ["Collins, Convent, Falaya, Waverly soils:", "flood-prone, slow to infiltrate"])]
+    for x, y, h, lines in labels:
+        b.append(_t(x, y, h, 16, 800, INK, "middle"))
+        b.append(_lines(x, y + 22, lines, 13.5, 600, INK, "middle"))
+    b.append(_t(1000, 290, "Fragipan", 13.5, 800, SILT, "middle"))
+    b.append(_t(770, 296, "Channelized creek", 13, 800, INK, "middle"))
+    # aquifer band
+    b.append(f'<rect x="40" y="474" width="1120" height="30" fill="#9AA4AE" opacity="0.7"/>')
+    b.append(f'<rect x="40" y="504" width="1120" height="40" fill="#8FD3FF" opacity="0.8"/>')
+    b.append(_t(60, 494, "Clay layer: protects the water below", 14, 800))
+    b.append(_t(60, 530, "Memphis aquifer (Memphis Sand): Shelby County's main drinking water supply", 14, 800))
+    # facts strip
+    facts = [("784 sq mi", "county area; elevation about 200-440 ft"),
+             ("54 in.", "average yearly rain, heaviest in winter and spring"),
+             ("1900-1970", "when most channels were dug straight"),
+             ("#1 problem", "streams heavy with eroded soil")]
+    for i, (big, small) in enumerate(facts):
+        x = 40 + i * 284
+        b.append(f'<rect x="{x}" y="566" width="268" height="110" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+        b.append(_t(x + 18, 604, big, 24, 800, SILT, family=DISPLAY))
+        words, line, out = small.split(), "", []
+        for w in words:
+            if len(line) + len(w) > 30:
+                out.append(line); line = w
+            else:
+                line = (line + " " + w).strip()
+        out.append(line)
+        b.append(_lines(x + 18, 632, out, 14.5, 600, MUTED))
+    b.append(rainy_g(1110, 170, 0.6, "happy"))
+    return _doc(id_, "From the bluff to the big river",
+                "A west-to-east cross-section of Shelby County, not to scale. On the west, the Mississippi River and the "
+                "Mississippi Delta, with clayey Sharkey soils. Then the Memphis Bluff and West Tennessee Coastal Plain uplands, "
+                "where some soils have a fragipan that limits percolation. Then creek and river bottoms with a straight, "
+                "channelized creek and flood-prone, slow-infiltrating soils. An arrow shows Mississippi River floods backing up "
+                "the tributaries. Under everything, a clay layer protects the Memphis aquifer, the county's main drinking water "
+                "supply. Facts: 784 square miles, elevations about 200 to 440 feet, about 54 inches of rain a year, most "
+                "channels dug 1900 to 1970, and sediment is the biggest water quality problem.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: Shelby manual (3rd ed.) 1.5, pp. 4-8, and 2.5.7, p. 19; CAESER, The Memphis aquifer")
+
+
+def shelby_plan_review() -> str:
+    id_ = "shelby-plan-review-flow"
+    b = [ARROW_DEFS, _title("A project's path under the Shelby manual",
+                            "From preliminary plan to long-term maintenance, for the stormwater system")]
+    steps = [("Preliminary plan", "#FFF6DC", "3.5.3, p. 33",
+              ["To the Land Use Control", "Board. Shows existing and", "proposed watercourses,", "subbasin acreage, inflow", "and outflow points, and", "effects on a receiving pipe"]),
+             ("Technical review", "#E3F4FC", "3.5.4, p. 34",
+              ["The Technical Review", "Committee (County and City", "public works, engineering,", "planning, code enforcement)", "checks policies, laws and", "a reasonable degree of", "flood safety"]),
+             ("Design and build", "#DDF3E8", "2.8.5, 3.6, pp. 24-35",
+              ["Use the City engineering", "checklists, including the", "post-construction runoff", "control plan checklist.", "Required detention goes in", "first and may serve as a", "sediment trap"]),
+             ("As-built", "#F1E8FF", "3.8, p. 37",
+              ["Before bonds are released:", "geo-referenced survey by a", "TN surveyor; a TN engineer", "certifies it matches the", "design; as-built pond", "storage stated"]),
+             ("Inspect and maintain", "#FFE3DC", "3.9, pp. 37-38",
+              ["An Inspection and", "Maintenance Agreement", "signed by the owner;", "inspection reports to the", "City or County every year"])]
+    for i, (h, col, cite, lines) in enumerate(steps):
+        x = 40 + i * 226
+        b.append(f'<rect x="{x}" y="130" width="208" height="370" rx="16" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_num(x + 28, 164, i + 1))
+        b.append(_lines(x + 54, 160, h.split(" ", 1) if len(h) > 14 else [h], 17, 800))
+        b.append(_lines(x + 16, 226, lines, 13.5, 600))
+        b.append(_t(x + 16, 480, cite, 12.5, 700, MUTED))
+        if i < 4:
+            b.append(_arrow(f"M{x + 210} 315 h14", INK, 4))
+    b.append(f'<rect x="40" y="524" width="1120" height="110" rx="16" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(64, 558, "Along the way", 18, 800))
+    b.append(_lines(64, 588, ["Every certified product needs a Tennessee-registered professional (2.2.9, p. 13). Where a project could raise peaks",
+                              "downstream, the Designer reports detention routing effects to the City or County Engineer (2.8.5.3, p. 25)."], 15, 500))
+    b.append(rainy_g(1120, 574, 0.5, "happy"))
+    return _doc(id_, "A project's path under the Shelby manual",
+                "Five steps for a project's stormwater system under the Memphis/Shelby County manual. 1, preliminary plan to the "
+                "Land Use Control Board, showing watercourses, subbasin acreage, inflow and outflow points and effects on a "
+                "receiving pipe. 2, technical review by the Technical Review Committee for policy and legal compliance and a "
+                "reasonable degree of flood safety. 3, design and build using City engineering checklists, with required "
+                "detention installed first and usable as a sediment trap. 4, as-built survey and engineer certification before "
+                "bonds are released. 5, an Inspection and Maintenance Agreement signed by the owner with yearly inspection "
+                "reports. Note: certified products need Tennessee-registered professionals, and downstream detention routing "
+                "effects are reported to the City or County Engineer.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: Shelby manual (3rd ed.) 2.2.9, 2.8.5, 3.5-3.9, pp. 13-38")
+
+
+def shelby_maintenance_agreement() -> str:
+    id_ = "shelby-maintenance-agreement"
+    b = [ARROW_DEFS, _title("The Shelby Inspection and Maintenance Agreement",
+                            "What keeps a development's stormwater control measures working after construction")]
+    # document
+    b.append(f'<rect x="52" y="140" width="500" height="540" rx="10" fill="#EEF2F6" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="40" y="128" width="500" height="540" rx="10" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(64, 172, "Inspection and Maintenance", 20, 800, INK, family=DISPLAY))
+    b.append(_t(64, 198, "Agreement", 20, 800, INK, family=DISPLAY))
+    b.append(_t(64, 230, "Made of two parts:", 16, 800, SILT))
+    b.append(_num(84, 262, 1, SUN) + _lines(112, 268, ["Maintenance Agreement Plan, signed by", "the Developer or the SCM owner"], 15, 600))
+    b.append(_num(84, 324, 2, SUN) + _lines(112, 330, ["TDEC Post-Construction Runoff", "Control Plan"], 15, 600))
+    b.append(f'<path d="M64 372 H516" stroke="{INK}" stroke-width="1.5" stroke-dasharray="5 5"/>')
+    b.append(_t(64, 402, "The agreement must:", 16, 800, SILT))
+    b.append(_lines(64, 430, ["• Go to the City or County with the planned",
+                              "  development and site plan applications",
+                              "• Make the property owner responsible for",
+                              "  inspecting and maintaining the SCMs and",
+                              "  private system parts outside the right-of-way",
+                              "• Include a plat or system map locating",
+                              "  easements and SCMs",
+                              "• Be signed by the Developer or SCM owner"], 15, 600))
+    # requirements
+    rx = 590
+    b.append(f'<rect x="{rx}" y="128" width="570" height="200" rx="16" fill="#DDF3E8" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(rx + 20, 162, "What it requires", 19, 800))
+    b.append(_lines(rx + 20, 196, ["As-built plans of the post-construction runoff control", "plan, certified by a Tennessee professional surveyor,",
+                                    "submitted to the City or County"], 15.5, 600))
+    b.append(f'<rect x="{rx + 20}" y="262" width="530" height="50" rx="12" fill="{SUN}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(rx + 40, 294, "Inspection reports to the City or County every year", 17, 800))
+    b.append(f'<rect x="{rx}" y="346" width="570" height="150" rx="16" fill="#E3F4FC" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(rx + 20, 380, "Who it covers", 19, 800))
+    b.append(_lines(rx + 20, 412, ["TDEC stormwater control measures in a development or", "significant redevelopment, which must be maintained and",
+                                    "periodically inspected"], 15.5, 600))
+    b.append(f'<rect x="{rx}" y="514" width="570" height="154" rx="16" fill="#FFF6DC" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(rx + 20, 548, "A credential to know", 19, 800))
+    b.append(_lines(rx + 20, 580, ["The manual lists TDEC's SCM Inspection and Maintenance", "Certification among the Tennessee credentials a project",
+                                    "may require."], 15.5, 600))
+    b.append(rainy_g(1110, 620, 0.55, "happy"))
+    return _doc(id_, "The Shelby Inspection and Maintenance Agreement",
+                "Left, an agreement document made of a Maintenance Agreement Plan signed by the Developer or SCM owner and a TDEC "
+                "Post-Construction Runoff Control Plan. It must be submitted with planned development and site plan "
+                "applications, make the property owner responsible for inspecting and maintaining SCMs and private system parts "
+                "outside the right-of-way, include a plat or system map of easements and SCMs, and be signed. Right: it "
+                "requires surveyor-certified as-built plans and yearly inspection reports to the City or County; it covers TDEC "
+                "stormwater control measures in development or significant redevelopment; and the manual lists TDEC's SCM "
+                "Inspection and Maintenance Certification among Tennessee credentials.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: Shelby manual (3rd ed.) 3.9, pp. 37-38; Table B.1, p. 127")
+
+
 DIAGRAMS = {
     "runoff-to-creek": runoff_to_creek,
     "six-minimum-control-measures": six_mcms,
@@ -2178,6 +2395,10 @@ DIAGRAMS = {
     "common-stormwater-pollutants": stormwater_pollutants,
     "grab-vs-composite-sampling": grab_vs_composite,
     "inspection-report-anatomy": inspection_report,
+    "shelby-manual-jurisdiction": shelby_jurisdiction,
+    "shelby-bluff-to-river": shelby_bluff_to_river,
+    "shelby-plan-review-flow": shelby_plan_review,
+    "shelby-maintenance-agreement": shelby_maintenance_agreement,
 }
 
 
