@@ -30,7 +30,7 @@ questions:
     prompt: Under DOEE's self-inspection program, who may inspect and maintain a rainwater harvesting cistern in DC?
     choices:
       - The owner, after reading the manual
-      - A qualified professional; maintenance by an ARCSA-certified Inspector Specialist
+      - A qualified professional; maintenance by an ARCSA-certified Inspector Specialist (today, ASSE 21130)
       - Anyone, as long as photos are submitted
       - Only DOEE staff
     answer: 1

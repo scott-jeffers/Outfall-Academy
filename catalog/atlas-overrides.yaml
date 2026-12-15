@@ -1,0 +1,19 @@
+# Where we have checked the issuer and an Atlas value is wrong, the value here replaces it in
+# catalog/credentials/<id>.yaml when `outfall refresh-credentials` runs. Only name, provider and
+# url can be overridden. Every entry needs a reason and a source. Report each one to the Atlas
+# (github.com/scott-jeffers/usa-stormwater) and drop it once the Atlas is fixed.
+overrides:
+  tn-tnepsc:
+    provider: Tennessee Water Resources Research Center, University of Tennessee (TDEC training workshop)
+    url: https://tnepsc.org/Level1CompA.asp?tab=0
+    reason: >-
+      Atlas 2026.12.47 links tnstormwatertraining.org, an older portal. The Level I course,
+      schedule and registration are on tnepsc.org, run by the Tennessee Water Resources Research
+      Center at UT (checks payable to The University of Tennessee). Checked 2026-12-15.
+    source: https://tnepsc.org/Level1CompA.asp?tab=0
+  ut-rsi:
+    url: https://engineering.usu.edu/cee/transportation/ltap/swppp/information-registered-stormwater-inspector.php
+    reason: >-
+      Atlas 2026.12.47 links .../registered-storm-water-inspectors, which is the list of current
+      holders. The program requirements are on the information page. Checked 2026-12-15.
+    source: https://engineering.usu.edu/cee/transportation/ltap/swppp/information-registered-stormwater-inspector.php

@@ -9,9 +9,9 @@ sources:
     section: "Part 7.2.1"
     pages: "34"
 ---
-The **Utah Registered SWPPP Writer (RSW)** is the first qualification UTRC00000 lists for a
-"qualified" SWPPP writer. Its sister credential, the **Registered SWPPP Reviewer (RSR)**, is for plan
-reviewers. Both are run through **Utah LTAP**, and their purpose is a uniform quality of SWPPPs and plan
+Utah LTAP runs one program, the **Registered SWPPP Writer & Reviewer (RSW/RSR)**. The **Registered
+SWPPP Writer (RSW)** is the first qualification UTRC00000 lists for a "qualified" SWPPP writer, and the
+**Registered SWPPP Reviewer (RSR)** is for plan reviewers. Both are run through **Utah LTAP**, and their purpose is a uniform quality of SWPPPs and plan
 reviews across Utah.
 
 ### To earn it

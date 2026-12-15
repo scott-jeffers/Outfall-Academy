@@ -11,6 +11,9 @@
   outfall scaffold-credentials [--dry-run]
                                       add placeholder credential records and modules from
                                       Stormwater Atlas data (never overwrites a file)
+  outfall refresh-credentials [--dry-run]
+                                      update each credential record's name and atlas block
+                                      from Stormwater Atlas data (keeps our own fields)
   outfall stubs [--layer state/ga]    list placeholder modules still to be written
 """
 from __future__ import annotations
@@ -142,6 +145,20 @@ def cmd_scaffold(args) -> int:
     return 0
 
 
+def cmd_refresh(args) -> int:
+    from .refresh import plan_refresh
+
+    changes = plan_refresh()
+    for path in sorted(changes):
+        print(f"{'would update' if args.dry_run else 'updated'} {rel(path)}")
+    if not args.dry_run:
+        for path, text in changes.items():
+            path.write_text(text, encoding="utf-8")
+    print(f"{len(changes)} credential record(s) {'to refresh (--dry-run)' if args.dry_run else 'refreshed'}; "
+          "only name and the atlas block change.")
+    return 0
+
+
 def cmd_stubs(args) -> int:
     lib = Library()
     rows = []
@@ -260,6 +277,10 @@ def main(argv=None) -> int:
     sc = sub.add_parser("scaffold-credentials")
     sc.add_argument("--dry-run", action="store_true", help="list what would be written")
     sc.set_defaults(fn=cmd_scaffold)
+    rf = sub.add_parser("refresh-credentials",
+                        help="update name and the atlas block of each credential record from the Atlas data")
+    rf.add_argument("--dry-run", action="store_true", help="list what would change")
+    rf.set_defaults(fn=cmd_refresh)
     stb = sub.add_parser("stubs")
     stb.add_argument("--layer", help="only this layer, e.g. national or state/ga")
     stb.set_defaults(fn=cmd_stubs)

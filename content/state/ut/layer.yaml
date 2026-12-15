@@ -4,5 +4,5 @@ kind: state
 description: >
   Utah permits and credentials: DWQ's construction general permit UTRC00000 (2024) with its qualified
   inspector and qualified SWPPP writer rules, the small MS4 permit UTR090000 (2026), and Utah LTAP's
-  Registered Storm Water Inspector (RSI) and Registered SWPPP Writer (RSW) programs.
+  Registered Storm Water Inspector (RSI) and Registered SWPPP Writer & Reviewer (RSW/RSR) programs.
 requires: [core]

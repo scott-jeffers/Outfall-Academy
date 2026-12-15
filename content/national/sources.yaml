@@ -1,8 +1,8 @@
 # Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
 sources:
 - id: arcsa-inspector-program
-  title: 'ARCSA Inspector Specialist (rainwater harvesting systems): program page'
-  short: ARCSA Inspector Specialist (rainwater harvesting systems)
+  title: 'ASSE Series 21000 Rainwater Catchment Systems Personnel certification (formerly ARCSA Inspector Specialist): ARCSA certifications page'
+  short: ARCSA certifications page (ASSE 21000)
   publisher: American Rainwater Catchment Systems Association (ARCSA International)
   kind: web_page
   url: https://arcsainternational.org/arcsa-education/certifications
@@ -14,9 +14,9 @@ sources:
   short: Certified Erosion, Sediment and Storm Water Inspector (CESSWI)
   publisher: EnviroCert International
   kind: web_page
-  url: https://www.envirocertintl.org/
+  url: https://envirocert.org/
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: EnviroCert's site (envirocertintl.org now points here; Stormwater Atlas 2026.12.47 uses envirocert.org).
 - id: cisec-program
   title: 'Certified Inspector of Sediment and Erosion Control (CISEC): program page'
   short: Certified Inspector of Sediment and Erosion Control (CISEC)
@@ -31,9 +31,9 @@ sources:
   short: Certified Professional in Erosion and Sediment Control (CPESC)
   publisher: EnviroCert International
   kind: web_page
-  url: https://www.envirocertintl.org/
+  url: https://envirocert.org/cpesc/
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: EnviroCert's CPESC page (Stormwater Atlas 2026.12.47).
 - id: cpswq-program
   title: 'Certified Professional in Stormwater Quality (CPSWQ): program page'
   short: Certified Professional in Stormwater Quality (CPSWQ)

@@ -58,7 +58,11 @@ narrow it).
    only adds: new credential records, modules for new credentials or states, and new sources
    appended to an existing `sources.yaml`. It never changes a file that exists, so work in
    progress is safe.
-3. Compare the new data with what we have written (`git diff data/stormwater-atlas/`): a changed
+3. Run `outfall refresh-credentials --dry-run`, then without `--dry-run`. It rewrites only the
+   `name` and `atlas:` block of each existing record, so our own fields (eligibility, exam, cost,
+   renewal, notes) are kept. Where we know an Atlas value is wrong, `catalog/atlas-overrides.yaml`
+   replaces it; each override records its reason and source, and should be reported to the Atlas.
+4. Compare the new data with what we have written (`git diff data/stormwater-atlas/`): a changed
    rule means the matching state lesson needs a look.
 
 The Atlas data is CC BY 4.0. Any page or course that shows it carries the attribution in

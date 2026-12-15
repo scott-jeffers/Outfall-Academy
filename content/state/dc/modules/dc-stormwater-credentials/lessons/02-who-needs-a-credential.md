@@ -12,6 +12,8 @@ sources:
   - id: dc-post-construction-inspectors-rule
     section: "Rainwater Harvesting; Who may perform the inspections?"
     pages: "8, 16"
+  - id: arcsa-inspector-program
+    note: ARCSA training is now the prerequisite for ASSE Series 21000 certification
 ---
 ### Contractor inspectors
 
@@ -30,12 +32,15 @@ hire**.
 
 DOEE's self-inspection manual says maintenance of **rainwater harvesting (cistern)** systems must be done
 by an **Inspector Specialist certified by the American Rainwater Catchment Systems Association
-(ARCSA)**. For other facilities, owners may inspect their own when it is safe and simple, and DOEE points
+(ARCSA)**. That is the 2018 manual's wording. ARCSA no longer issues its own credential: its training
+is now the prerequisite for **ASSE International's Series 21000 Rainwater Catchment Systems Personnel
+certification**, and the inspector standard is **ASSE 21130**. For other facilities, owners may inspect their own when it is safe and simple, and DOEE points
 to professionals for complex ones.
 
 !!! state "One credential DC names outright"
-    Few places name a credential for post-construction work. DC does it for cisterns: plan on an ARCSA
-    Inspector Specialist for those systems.
+    Few places name a credential for post-construction work. DC does it for cisterns: plan on an
+    ASSE 21130-certified inspector (the credential the manual calls an ARCSA Inspector Specialist) for
+    those systems.
 
 > **Rainy's field tip:** check the approved stormwater management plan before you send a crew. If the
-> facility list includes a cistern, book an ARCSA-certified inspector for that part.
+> facility list includes a cistern, book an ASSE 21130-certified inspector (trained by ARCSA) for that part.

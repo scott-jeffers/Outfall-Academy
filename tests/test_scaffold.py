@@ -96,3 +96,29 @@ def test_scaffold_into_empty_layers_then_validates(tmp_path):
         PLACEHOLDER_MARK) == 1
     report = validate_repo(root)
     assert report.ok, report.errors
+
+
+def test_credential_records_match_the_atlas():
+    """Every record's name and atlas block already match the Atlas data (plus our overrides)."""
+    from outfall.refresh import plan_refresh
+
+    changes = plan_refresh(REPO)
+    assert not changes, sorted(p.name for p in changes)
+
+
+def test_refresh_keeps_our_own_fields(tmp_path):
+    import yaml
+
+    from outfall.refresh import plan_refresh
+
+    root = _copy_repo(tmp_path)
+    path = root / "catalog/credentials/cpesc.yaml"
+    before = yaml.safe_load(path.read_text())
+    text = path.read_text().replace("url: https://envirocert.org/cpesc/", "url: https://example.org/old", 1)
+    text = text.replace("  - state: AK\n    role: construction_inspector\n", "", 1)
+    path.write_text(text)
+    changes = plan_refresh(root)
+    assert list(changes) == [path]
+    after = yaml.safe_load(changes[path])
+    assert after == before
+    assert changes[path].startswith("# Credential record.")
