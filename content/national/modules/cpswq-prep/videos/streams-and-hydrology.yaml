@@ -1,0 +1,44 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: streams-and-hydrology
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: What development does to streams
+    points:
+      - Less infiltration, more surface runoff
+      - Faster delivery through storm drains
+      - More frequent, larger and flashier high flows
+    cite: {id: epa-caddis-urbanization, section: "Hydrology"}
+    say:
+      - In this lesson, we look at streams, watershed hydrology and hydraulics. EPA's CADDIS urbanization module summarizes decades of studies. Paving a watershed means less infiltration and more surface runoff.
+      - Storm drains deliver that water to streams faster.
+      - So streams see more frequent and larger high flows, flashier flows that rise and fall quickly, and a shorter lag between rain and the peak.
+  - heading: Channels change too
+    points:
+      - "Early: more sediment, and channels fill in"
+      - "Later: channels cut down and widen"
+    cite: {id: epa-caddis-urbanization, section: "Physical habitat"}
+    say:
+      - CADDIS describes a two-stage pattern. Early in development, disturbed soil raises the sediment supply, and channels fill in.
+      - Later, with more pavement and higher flows but less sediment, channels cut down and widen. That's why permits ask for channel protection, not just peak control.
+  - heading: Hydrology you should be able to do
+    points:
+      - "Time of concentration, by segments"
+      - "Curve number 98 for connected impervious area"
+      - "Unit hydrograph: peak factor 484, lag 0.6 Tc"
+    cite: {id: stormwater-atlas-model-manual, section: "4.4-4.6"}
+    say:
+      - The review manual teaches NRCS's TR-55 method. Know the time of concentration by segments, sheet flow first, limited to 100 feet in the draft model manual, then shallow concentrated flow, then channel flow.
+      - Curve numbers use 98 for directly connected impervious area.
+      - And the NRCS unit hydrograph uses a peak rate factor of 484, with lag equal to 0.6 times the time of concentration.
+  - heading: Pipe capacity
+    points:
+      - "Q = (0.463 ÷ n) × D^2.67 × S^0.5"
+      - "n = 0.013 for concrete and smooth plastic"
+      - "18-inch pipe on a 1 percent slope: about 10.5 cfs"
+    cite: {id: stormwater-atlas-model-manual, section: "8.3.2"}
+    say:
+      - For a pipe flowing full, Manning's equation gives Q equals 0.463 over n, times D to the 2.67 power, times the square root of the slope.
+      - Use n of 0.013 for concrete and smooth plastic pipe.
+      - So an 18-inch concrete pipe on a 1 percent slope carries about 10.5 cubic feet per second.

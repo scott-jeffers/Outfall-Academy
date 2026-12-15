@@ -1,0 +1,40 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: rules-and-permits
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Where stormwater permits come from
+    image: clean-water-act-to-permits
+    cite: {id: cwa-402p, section: "33 U.S.C. 1342(p)"}
+    say:
+      - In this lesson, we look at the federal rules behind the three permit programs. Section 402(p) of the Clean Water Act brought stormwater into the NPDES permit program. Its first round, Phase I, covered discharges from industrial activity, and municipal separate storm sewer systems serving 100,000 people or more.
+      - For MS4 permits, the statute sets three ideas. Permits may be system-wide. They must effectively prohibit non-stormwater discharges. And they must require controls that reduce pollutants to the maximum extent practicable.
+  - heading: The three programs
+    points:
+      - "Construction: 1 acre or more of disturbance"
+      - "Municipal: large, medium and small MS4s"
+      - "Industrial: 11 categories, unless there's no exposure"
+    cite: {id: cfr-40-122-26, section: "122.26(b)(14), (b)(15), (b)(16), (g)"}
+    say:
+      - Construction permits cover disturbance of 5 acres or more under Phase I, and 1 to 5 acres under Phase II, including smaller lots in a larger common plan.
+      - Municipal permits cover large and medium MS4s under Phase I, and small MS4s under Phase II.
+      - Industrial permits cover 11 categories of industrial activity. A facility is out if its materials and activities have no exposure to rain, snow or runoff, and it meets the conditions.
+  - heading: Six minimum control measures
+    image: six-minimum-control-measures
+    cite: {id: cfr-40-122-34, section: "122.34(b)"}
+    say:
+      - Small MS4 permits require a program built on six minimum control measures. Public education and outreach, public involvement, and illicit discharge detection and elimination.
+      - Then construction site runoff control, post-construction stormwater management, and pollution prevention and good housekeeping for municipal operations.
+  - heading: TMDLs
+    points:
+      - "TMDL = wasteload allocations + load allocations"
+    cite: {id: cfr-40-130-2, section: "(h)-(i)"}
+    say:
+      - Where a water is impaired, a total maximum daily load sets how much of a pollutant it can take. It's the sum of wasteload allocations for point sources, and load allocations for nonpoint sources and natural background. That's how TMDLs reach NPDES permits.
+  - heading: Enforcement
+    points:
+      - "Civil penalty: up to $68,445 per day per violation"
+    cite: {id: cfr-40-19-4, section: "Table 1, 33 U.S.C. 1319(d)"}
+    say:
+      - The Clean Water Act's civil penalty, adjusted for inflation, is up to $68,445 per day for each violation, for penalties assessed on or after January 8, 2025.

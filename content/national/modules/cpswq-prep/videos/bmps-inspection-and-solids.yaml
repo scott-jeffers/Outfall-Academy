@@ -1,0 +1,55 @@
+# Narrated overview of lesson 8. Every line restates the lesson; each scene cites where it comes from.
+lesson: bmps-inspection-and-solids
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The order most manuals follow
+    points:
+      - "1. Site design that makes less runoff"
+      - "2. Retain the water-quality volume"
+      - "3. Treat the rest (80 percent TSS, draft)"
+      - "4. Control peaks and protect channels"
+    cite: {id: stormwater-atlas-model-manual, section: "3.1-3.3"}
+    say:
+      - In this lesson, we look at permanent BMPs, inspection, and solids. The draft model manual describes the order most manuals follow.
+      - Start with site design that makes less runoff. Retain the water-quality volume where soils allow. Treat what can't be retained, to at least 80 percent TSS removal in the draft. Then control peaks and protect channels.
+  - heading: Construction inspections
+    points:
+      - "Every 7 calendar days, or"
+      - "Every 14 days, plus within 24 hours of a 0.25-inch storm"
+    cite: {id: epa-cgp-2022-text, section: "Part 4.2"}
+    say:
+      - On construction sites, EPA's permit requires inspections at least every 7 calendar days, or every 14 days plus within 24 hours of a storm producing 0.25 inches or more.
+  - heading: After construction
+    points:
+      - "MS4 ensures long-term operation and maintenance"
+      - "Draft: inspect each practice at least annually"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(5)(i)(C)"}
+    say:
+      - After construction, the MS4 must ensure adequate long-term operation and maintenance of the BMPs. The draft model manual proposes inspecting each practice at least once a year, and after major storms.
+  - heading: When to remove sediment
+    points:
+      - "Perimeter controls: before half the height"
+      - "Sediment basins: keep half the design capacity"
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.2.3, 2.2.12"}
+    say:
+      - Every BMP that catches sediment has to be emptied. Clean perimeter controls before sediment reaches half their above-ground height, and keep at least half the design capacity of a sediment basin.
+  - heading: Ponds and forebays
+    image: wet-pond
+    cite: {id: stormwater-atlas-model-manual, section: "9.6"}
+    say:
+      - This picture shows the parts of a wet pond, including the forebay where sediment settles first. The draft model manual cleans forebays at 50 percent full, and wet ponds at 25 percent of the permanent pool.
+  - heading: Bioretention media
+    points:
+      - "Ponding longer than 48 hours"
+      - "Replace the top few inches of media"
+    cite: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens), Table 1"}
+    say:
+      - In bioretention, replace the top few inches of media when ponding lasts more than 48 hours.
+  - heading: Where states differ
+    points:
+      - "17 of 17 state manuals with an interval: 7 days"
+    cite: {id: stormwater-atlas-esc-checks}
+    say:
+      - Inspection frequency and who may inspect are set by each state. All 17 state manuals in Stormwater Atlas that set a routine construction inspection interval use 7 days.

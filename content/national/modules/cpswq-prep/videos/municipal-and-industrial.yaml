@@ -1,0 +1,44 @@
+# Narrated overview of lesson 7. Every line restates the lesson; each scene cites where it comes from.
+lesson: municipal-and-industrial
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Six measures, six minimums
+    image: six-minimum-control-measures
+    cite: {id: cfr-40-122-34, section: "122.34(b)(1)-(6)"}
+    say:
+      - In this lesson, we look at running municipal and industrial stormwater programs. Federal rules set minimum elements for each of the six measures in a small MS4 program.
+      - Outreach and public involvement come first. Illicit discharge detection needs a storm sewer map of all outfalls, an ordinance banning non-stormwater discharges, and a plan to find and fix them.
+      - Construction and post-construction programs each need an ordinance, for sites of 1 acre or more. And good housekeeping needs an operation and maintenance program, with employee training.
+  - heading: Records and reports
+    points:
+      - "Keep records at least 3 years"
+      - "Annual reports in the first term, then years 2 and 4"
+      - "Evaluate each part of the program"
+    cite: {id: cfr-40-122-34, section: "122.34(d)"}
+    say:
+      - Keep permit records for at least 3 years, and make the written program description available to the public.
+      - Submit annual reports in the first permit term. After that, reports are due in years 2 and 4, unless the permitting authority wants more. And evaluate how well each part of the program works.
+  - heading: Combined sewers
+    image: runoff-to-creek
+    cite: {id: epa-cso-basics}
+    say:
+      - Some older cities have combined sewers that carry sewage and stormwater in the same pipe. In wet weather they can overflow, discharging untreated flow. EPA counts about 700 communities with these overflows.
+      - This picture shows the separate system for contrast. There, the street inlet leads to local waters, not to the treatment plant.
+  - heading: Industrial facilities
+    points:
+      - "11 categories, several by SIC code"
+      - "No-exposure exclusion when everything is sheltered"
+    cite: {id: cfr-40-122-26, section: "122.26(b)(14), (g)"}
+    say:
+      - Industrial permits cover 11 categories of activity, several defined by Standard Industrial Classification code.
+      - A facility where all industrial materials and activities are sheltered from rain, snow and runoff can claim the conditional no-exposure exclusion.
+  - heading: Where the MS4 meets industry
+    points:
+      - "Industrial runoff often flows through the MS4"
+      - "Keep your outfall map open on site visits"
+    cite: {id: envirocert-cpswq-scope, section: "Industrial; Municipal"}
+    say:
+      - Industrial runoff often discharges through the MS4. The scope of practice lists recognizing conditions of concern at industrial sites as a CPSWQ skill, and illicit discharge programs are where those skills meet the municipal permit.
+      - Rainy's field tip. Keep your outfall map open when you inspect an industrial site. Knowing which outfall its runoff reaches turns a site visit into evidence the MS4 can use.

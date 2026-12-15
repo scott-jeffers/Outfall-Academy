@@ -1,0 +1,28 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: exam-content-outline
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The manual is the outline
+    points:
+      - Rules, pollutants and removal
+      - Streams, hydrology and loads
+      - Construction, permanent BMPs, municipal and industrial
+      - Inspection, maintenance and solids
+    cite: {id: envirocert-cpswq-manual-toc, section: "ECI's information and advice; table of contents"}
+    say:
+      - In this lesson, we look at what the CPSWQ exam covers. ECI hasn't published weights for it. But it says every exam question points to a principle in its General Principles Review Manual, so the manual's 11 sections are the best outline. They start with rules and regulations, stormwater pollutants, and how pollutants are removed.
+      - Then the stream environment, watershed hydrology, and quantifying pollutant loads.
+      - Then construction site management, permanent stormwater BMPs, and municipal and industrial stormwater.
+      - And finally inspection, maintenance and solids management.
+  - heading: How the exam is written
+    points:
+      - National-level knowledge, not one state's rules
+      - Every calculation checked by experts
+      - It tests judgment, not just recall
+    cite: {id: envirocert-cpswq-manual-toc, section: "ECI's information and advice"}
+    say:
+      - ECI's notes say questions test national-level knowledge, not any one state's rules.
+      - Every calculation was checked by expert committees. If a question seems to be missing a fact, ECI says the information is there, so reread the question.
+      - The exam is meant to verify the judgment that comes with experience. Expect calculations in hydrology, loads and soil loss, and bring a calculator you know well.
