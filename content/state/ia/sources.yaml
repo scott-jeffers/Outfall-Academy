@@ -1,26 +1,24 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Iowa layer. GP2 is cited by its printed footer page numbers (printed = PDF page - 2).
 sources:
 - id: ia-construction-permit
-  title: NPDES General Permit No. 2
-  publisher: State of Iowa
+  title: "NPDES General Permit No. 2, Storm Water Discharge Associated with Industrial Activity for Construction Activities"
+  short: Iowa construction general permit (GP2)
+  publisher: Iowa Department of Natural Resources (DNR)
   kind: permit
+  url: https://www.iowadnr.gov/media/7475/download?inline
+  edition: "Effective March 1, 2023 through February 29, 2028"
+  retrieved: '2026-12-15'
+- id: ia-construction-program-page
+  title: "Stormwater Permits, Guidance & Forms"
+  short: Iowa DNR stormwater permits page
+  publisher: Iowa Department of Natural Resources (DNR)
+  kind: web_page
   url: https://www.iowadnr.gov/Environmental-Protection/Water-Quality/NPDES-Storm-Water/Permits-Guidance-Forms
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ia-construction-site-inspectors-rule
-  title: General Permit No. 2
-  publisher: State of Iowa
-  kind: permit
-  url: https://www.iowadnr.gov/media/9518/download
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ia-post-construction-rule
-  title: Iowa DNR list of required MS4 permittees
-  publisher: State of Iowa
-  kind: permit
+  title: "MS4 Permittees"
+  short: Iowa DNR list of required MS4 permittees
+  publisher: Iowa Department of Natural Resources (DNR)
+  kind: web_page
   url: https://www.iowadnr.gov/environmental-protection/water-quality/stormwater-program/ms4-required-permitees
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

@@ -1,22 +1,18 @@
 id: mo-stormwater-credentials
-title: Missouri stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Missouri, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Missouri stormwater permits, credentials and deadlines
+summary: How Missouri's land disturbance permit (MORA) works, what the environmental lead and qualified inspectors must know, and what the 2026 MS4 permit asks of cities and counties.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Missouri, and for which roles.
-- Identify the credentials Missouri accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe inspection, correction and stabilization rules under Missouri's MORA permit.
+  - Name where Missouri's land disturbance permit differs from EPA's 2022 CGP.
+  - Explain the environmental lead and qualified inspector roles.
+  - Describe construction oversight, training and reporting under MO-R04C000, and Missouri's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: The MORA text comes from an issued permit (MORA29579); confirm against DNR's master permit, which lists a February 7, 2027 expiration. MO-R04C000 text comes from Wentzville's posted copy; confirm it is the final issued permit.

@@ -1,7 +1,8 @@
 id: state/ia
 name: Iowa
 kind: state
-description: Iowa permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Iowa permits and credentials: DNR's NPDES General Permit No. 2 (2023-2028) for construction, with its
+  newspaper notice, co-permittee contractors and qualified inspection personnel, and Iowa's MS4
+  permittees.
+requires: [core]

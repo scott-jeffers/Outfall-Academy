@@ -1,7 +1,7 @@
 id: state/mo
 name: Missouri
 kind: state
-description: Missouri permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Missouri permits and credentials: DNR's land disturbance master general permit (MORA) with its
+  environmental lead and qualified inspector rules, and the 2026 small MS4 general permit MO-R04C000.
+requires: [core]
