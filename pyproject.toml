@@ -24,7 +24,7 @@ outfall = "outfall.cli:main"
 packages = ["outfall"]
 
 [tool.setuptools.package-data]
-outfall = ["assets/*"]
+outfall = ["assets/*", "assets/fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

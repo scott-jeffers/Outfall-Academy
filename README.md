@@ -63,17 +63,26 @@ pytest
 
 Open `dist/shelby-county-tn/site/index.html` in a browser to see the courses.
 
-## Public preview site
+## Public academy
 
-On every push to `main`, `.github/workflows/pages.yml` validates the content, runs
-`outfall pages`, and deploys the review site for every client program to GitHub Pages
-(<https://scott-jeffers.github.io/Outfall-Academy/>). Every page carries a draft banner until its
-modules are approved. Build it locally with `outfall pages --out _site`.
+`outfall pages` builds the public academy, a static site that GitHub Pages serves from
+`.github/workflows/pages.yml` on every push to `main`
+(<https://scott-jeffers.github.io/Outfall-Academy/>). Build it locally with
+`outfall pages --out _site`. It has:
 
-The site also has a catalog (`/catalog/`): the core curriculum and each state layer with written
-modules are readable under `/library/`; placeholder modules (review.status `stub`), unverified
-credential records and every state's requirements page are shown as outlines marked
-"Coming soon". Placeholders never get a player page.
+- **Courses** (`/courses/`): every module in the core, national, state and region layers. A course
+  with a state or regional overlay gets a local version (for example `/courses/<id>/tn/`). Lesson
+  pages show their sources beside the text; quizzes grade in the browser and show the source of each answer.
+- **Credentials** (`/credentials/`) and **states** (`/states/`): what each state requires by role,
+  from the Stormwater Atlas data, with a finder.
+- **My progress** (`/progress/`): lessons read and quiz results, kept in the visitor's browser
+  (localStorage). No account is needed; accounts come with the web app.
+- **Client review sites** (`/clients/<id>/`): each client program as its reviewer sees it.
+
+Placeholder modules (review.status `stub`) are listed as "in development" with their planned
+lessons and never get lesson pages. Site-wide settings (partner name, contact email, search
+indexing, preview banner) are in `site.yaml`. Fonts (Archivo, Newsreader) are self-hosted under
+`outfall/assets/fonts/` under the SIL Open Font License.
 
 ## Documentation
 

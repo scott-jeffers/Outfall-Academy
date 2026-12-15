@@ -1,0 +1,8 @@
+# Settings for the public academy built by `outfall pages`.
+# Blank values are placeholders until the partner details are confirmed.
+name: Outfall Academy
+partner: null          # partner nonprofit name, shown in the footer and About page
+contact_email: null    # where municipalities send program requests; blank shows "opening soon"
+repo_url: null         # set by the Pages workflow with --repo-url
+indexing: false        # true lets search engines index the site (turn on at launch)
+preview: true          # shows the "preview, content in review" banner

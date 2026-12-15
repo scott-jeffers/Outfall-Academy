@@ -1,0 +1,941 @@
+"""The public Outfall Academy site: home, course catalog, courses and lessons with their sources,
+quizzes, the credential finder, state and credential pages, and the municipal programs page.
+
+Everything is static HTML generated from the content in this repo, so it can be hosted anywhere
+(GitHub Pages today). Visitors need no account: lesson and quiz progress is kept in their own browser.
+Accounts, city workspaces and manager dashboards come later as a separate web app.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import re
+import shutil
+import urllib.parse
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .model import REPO_ROOT, Library, Module, read_yaml, resolve_program
+from .render import ASSETS, module_data
+from .scaffold import STATE_NAMES
+
+e = html.escape
+SITE_CONFIG = REPO_ROOT / "site.yaml"
+ATLAS_JSON = REPO_ROOT / "data" / "stormwater-atlas" / "requirements.json"
+CURRENT = ' aria-current="page"'
+PUBLIC_LAYER_KINDS = ("core", "national", "state", "region")
+
+# Role filters shown to visitors, and the module audiences each one covers.
+ROLES = [
+    ("inspector", "Construction inspector", {"inspector"}),
+    ("plan_reviewer", "Plan reviewer", {"plan_reviewer", "engineer"}),
+    ("program_manager", "MS4 program manager", {"program_manager", "municipal_staff"}),
+    ("field_crew", "Field crew", {"field_crew"}),
+    ("contractor", "Contractor", {"contractor"}),
+]
+ROLE_BLURBS = {
+    "inspector": "Erosion and sediment control, site inspection, documentation and state certification prep.",
+    "plan_reviewer": "Hydrology, storage design, permanent standards and SWMM5 model submittals.",
+    "program_manager": "Permits, the six minimum measures, annual reporting and running a program.",
+    "field_crew": "Outfall screening, SCM maintenance, spills and good housekeeping.",
+    "contractor": "What your permit and your inspector expect on site, in plain terms.",
+}
+STATUS_LABELS = {
+    "state_credential": "State credential required",
+    "credential_options": "One of several credentials required",
+    "training_required": "Training required, no named credential",
+    "voluntary": "Voluntary state credential",
+    "no_credential": "No credential named in the permit",
+    "not_checked": "Not checked yet",
+}
+
+LOGO = ('<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" '
+        'stroke="#0F2A3A" stroke-width="3"/><circle cx="17" cy="17" r="8" fill="#1F6F8B"/><path d="M17 25 C17 29 13 31 9 32" '
+        'stroke="#1F6F8B" stroke-width="3" fill="none" stroke-linecap="round"/></svg>')
+
+HERO_SVG = """<svg viewBox="0 0 560 500" role="img" aria-label="Drainage map of a small watershed: tributaries collect runoff from an inlet, a pond and a bioretention area and join a main channel that ends at an outfall.">
+<g fill="none" stroke="#B9C8CB" stroke-width="1.2">
+<path d="M20 80 C120 40 220 70 300 50 S470 30 540 70"/><path d="M20 140 C110 110 210 140 310 115 S470 100 540 140"/>
+<path d="M20 200 C120 180 200 215 300 190 S460 175 540 210"/><path d="M20 265 C130 245 210 285 310 260 S450 250 540 285"/>
+<path d="M20 330 C120 315 220 350 320 330 S460 320 540 355"/><path d="M20 395 C130 385 230 415 330 400 S470 395 540 425"/>
+<path d="M20 455 C140 450 240 475 340 465 S480 462 540 485"/></g>
+<g fill="none" stroke="#1F6F8B" stroke-linecap="round">
+<path d="M70 60 C110 120 150 150 205 205" stroke-width="2.5"/><path d="M245 40 C240 100 230 150 205 205" stroke-width="2.5"/>
+<path d="M480 70 C430 140 400 180 360 240" stroke-width="2.5"/><path d="M60 300 C120 300 170 310 230 330" stroke-width="2.5"/>
+<path d="M205 205 C230 260 240 300 270 345" stroke-width="5"/><path d="M360 240 C330 290 300 320 270 345" stroke-width="5"/>
+<path d="M230 330 C245 335 258 340 270 345" stroke-width="4"/><path d="M270 345 C320 390 380 420 452 438" stroke-width="9"/>
+<path class="flow" d="M70 60 C110 120 150 150 205 205 C230 260 240 300 270 345 C320 390 380 420 452 438" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 16" opacity="0.9"/></g>
+<g font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="#0F2A3A">
+<circle cx="70" cy="60" r="6" fill="#E8B53A" stroke="#0F2A3A" stroke-width="1.5"/><text x="84" y="56">Curb inlet</text>
+<circle cx="480" cy="70" r="6" fill="#E8B53A" stroke="#0F2A3A" stroke-width="1.5"/><text x="380" y="58">Detention pond</text>
+<rect x="44" y="288" width="24" height="24" rx="3" fill="#E8B53A" stroke="#0F2A3A" stroke-width="1.5"/><text x="40" y="332">Bioretention</text>
+<circle cx="462" cy="440" r="20" fill="#EEF3F2" stroke="#0F2A3A" stroke-width="4"/><circle cx="462" cy="440" r="9" fill="#1F6F8B"/>
+<text x="392" y="482" font-size="15" font-weight="800">Outfall 014</text></g></svg>"""
+
+
+# ---------------------------------------------------------------- data
+
+def load_site_config(path: Path = SITE_CONFIG) -> dict:
+    cfg = {"name": "Outfall Academy", "partner": None, "contact_email": None, "repo_url": None,
+           "indexing": False, "preview": True}
+    if path.exists():
+        cfg.update({k: v for k, v in (read_yaml(path) or {}).items() if v is not None})
+    return cfg
+
+
+def load_credentials(root: Path = REPO_ROOT) -> dict[str, dict]:
+    creds = {}
+    for f in sorted((root / "catalog" / "credentials").glob("*.yaml")):
+        c = read_yaml(f) or {}
+        if c.get("id"):
+            creds[c["id"]] = c
+    return creds
+
+
+def load_atlas(path: Path = ATLAS_JSON) -> tuple[dict[str, dict], dict]:
+    if not path.exists():
+        return {}, {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {s["state"]: s for s in data.get("states", [])}, data.get("roles", {})
+
+
+def _status(mod: Module) -> str:
+    return (mod.meta.get("review") or {}).get("status", "draft")
+
+
+def _layer_kind(lib: Library, layer: str) -> str:
+    return lib.layers[layer].meta.get("kind", layer.split("/")[0])
+
+
+def _place(layer: str) -> str:
+    """'national' for core and national layers, else the layer's last part (tn, memphis-shelby)."""
+    return "national" if layer in ("core", "national") else layer.split("/")[-1]
+
+
+def _place_label(lib: Library, layer: str) -> str:
+    if layer in ("core", "national"):
+        return "National"
+    return lib.layers[layer].meta.get("name", layer)
+
+
+@dataclass
+class Version:
+    slug: str            # "" for the base version
+    layer: str           # layer whose view this is
+    label: str
+    data: dict           # module_data() of the resolved module
+
+
+@dataclass
+class Course:
+    id: str
+    mod: Module
+    versions: list[Version] = field(default_factory=list)
+
+    @property
+    def base(self) -> Version:
+        return self.versions[0]
+
+
+def _with_prereqs(mods: dict[str, Module], ids: list[str]) -> list[str]:
+    out: list[str] = []
+
+    def visit(mid: str):
+        if mid in out:
+            return
+        for pre in mods[mid].meta.get("prerequisites", []):
+            visit(pre)
+        out.append(mid)
+
+    for mid in ids:
+        visit(mid)
+    return out
+
+
+def _resolve(lib: Library, mods: dict[str, Module], mid: str, top_layer: str) -> dict:
+    layers = _layer_chain(lib, top_layer)
+    manifest = {
+        "client": {"id": "academy", "name": "Outfall Academy"},
+        "layers": layers,
+        "tracks": [{"id": "all", "title": "All", "audience": "public", "modules": _with_prereqs(mods, [mid])}],
+        "delivery": {"lms": "none"},
+    }
+    program = resolve_program(lib, REPO_ROOT / "site.yaml", manifest)
+    return module_data(program.modules[mid], program)
+
+
+def _layer_chain(lib: Library, layer: str) -> list[str]:
+    out: list[str] = []
+
+    def visit(lid: str):
+        for req in lib.layers[lid].meta.get("requires", []):
+            visit(req)
+        if lid not in out:
+            out.append(lid)
+
+    visit(layer)
+    return out
+
+
+def build_courses(lib: Library) -> list[Course]:
+    """Every public module (core, national, state, region) with one version per overlay layer."""
+    mods = lib.modules()
+    courses = []
+    for mid, mod in mods.items():
+        if _layer_kind(lib, mod.layer) not in PUBLIC_LAYER_KINDS:
+            continue
+        course = Course(mid, mod)
+        if _status(mod) == "stub":
+            courses.append(course)
+            continue
+        course.versions.append(Version("", mod.layer, _place_label(lib, mod.layer), _resolve(lib, mods, mid, mod.layer)))
+        for lid, layer in lib.layers.items():
+            if _layer_kind(lib, lid) not in ("state", "region") or lid == mod.layer:
+                continue
+            if any(ov.target == mid for ov in layer.overlays):
+                course.versions.append(Version(_place(lid), lid, _place_label(lib, lid), _resolve(lib, mods, mid, lid)))
+        courses.append(course)
+    order = {"core": 0, "region": 2, "state": 1, "national": 3}
+    courses.sort(key=lambda c: (_status(c.mod) == "stub", order.get(_layer_kind(lib, c.mod.layer), 9), c.mod.title))
+    return courses
+
+
+# ---------------------------------------------------------------- page shell
+
+NAV = [("courses/index.html", "Courses", "courses"), ("credentials/index.html", "Credentials", "credentials"),
+       ("municipalities/index.html", "For municipalities", "municipalities"), ("about/index.html", "About", "about")]
+
+
+def page(cfg: dict, title: str, body: str, up: str, active: str = "", description: str = "",
+         body_attrs: str = "", head_extra: str = "", chrome: bool = True) -> str:
+    robots = "" if cfg.get("indexing") else '<meta name="robots" content="noindex">\n'
+    nav = "".join(
+        f'<a href="{up}{href}"{CURRENT if key == active else ""}>{label}</a>' for href, label, key in NAV)
+    preview = ""
+    if cfg.get("preview"):
+        preview = ('<div class="preview-note">Preview. Courses are written from the cited sources and are being reviewed '
+                   'by subject-matter experts before launch.</div>')
+    header = f"""<a class="skip" href="#main">Skip to content</a>
+{preview}
+<header class="site-head"><nav class="wrap" aria-label="Main">
+<a class="brand" href="{up}index.html">{LOGO}<span>{e(cfg['name'])}</span></a>
+<div class="nav-links">{nav}</div>
+<div class="nav-end"><a class="btn dark small" href="{up}progress/index.html">My progress</a></div>
+</nav></header>""" if chrome else '<a class="skip" href="#main">Skip to content</a>'
+    partner = f"A free program of {e(cfg['partner'])} for the stormwater community." if cfg.get("partner") else \
+        "Free training for the stormwater community."
+    footer = f"""<footer class="site-foot"><div class="wrap">
+<div style="flex:1 1 360px;max-width:34em"><strong>{e(cfg['name'])}</strong>
+<p style="margin-top:8px">{partner} Credential and state requirement data from
+<a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>, CC BY 4.0.</p></div>
+<div class="cols"><div><a href="{up}courses/index.html">Courses</a><a href="{up}credentials/index.html">Credentials</a>
+<a href="{up}states/index.html">States</a></div>
+<div><a href="{up}municipalities/index.html">For municipalities</a><a href="{up}about/index.html">About and accessibility</a>
+<a href="{up}clients/index.html">Client review sites</a></div></div>
+</div></footer>"""
+    desc = f'<meta name="description" content="{e(description)}">\n' if description else ""
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)} | {e(cfg['name'])}</title>
+{desc}{robots}<link rel="stylesheet" href="{up}assets/academy.css">
+<link rel="icon" href="data:image/svg+xml,{urllib.parse.quote(LOGO)}">
+{head_extra}</head>
+<body{body_attrs}>
+{header}
+<main id="main" tabindex="-1">
+{body}
+</main>
+{footer}
+<script src="{up}assets/academy.js" defer></script>
+</body></html>
+"""
+
+
+def _course_href(course: Course, version: Version | None, up: str, lesson: str | None = None) -> str:
+    base = f"{up}courses/{course.id}/"
+    if version is not None and version.slug:
+        base += f"{version.slug}/"
+    if lesson:
+        return base + f"{lesson}/index.html"
+    return base + "index.html"
+
+
+def _review_badge(status: str) -> str:
+    if status == "approved":
+        return '<span class="badge approved">Reviewed</span>'
+    if status == "stub":
+        return '<span class="badge soon">In development</span>'
+    return '<span class="badge">In expert review</span>'
+
+
+def _minutes(course: Course) -> int:
+    return course.base.data["minutes"] if course.versions else 0
+
+
+def _roles_of(mod: Module) -> list[str]:
+    aud = set(mod.meta.get("audiences", []))
+    return [rid for rid, _l, auds in ROLES if aud & auds]
+
+
+# ---------------------------------------------------------------- pages
+
+def home_html(cfg, courses, creds, lib, atlas) -> str:
+    up = ""
+    written = [c for c in courses if c.versions]
+    tn = next((c for c in written if any(v.slug == "tn" for v in c.versions)), None)
+    sample = ""
+    if tn:
+        v = next(v for v in tn.versions if v.slug == "tn")
+        local = next((l for l in v.data["lessons"] if l["layer"] == v.layer), None)
+        if local:
+            cites = "".join(f'<p style="margin-top:14px"><b>{e(c["title"])}</b><br>{e(c["text"])}</p>'
+                            for c in local["citations"])
+            sample = f"""<div class="sample">
+<div class="prose" style="margin-top:0"><p class="kicker local" style="font-family:var(--sans)">{e(tn.mod.title)}: {e(v.label)} version</p>
+<h3 style="margin-top:10px;font-family:var(--sans);font-size:24px">{e(local['title'])}</h3>
+{_first_paragraphs(local['html'], 2)}</div>
+<aside aria-label="Sources"><p style="font-weight:700">Sources</p>{cites}</aside></div>"""
+    roles = "".join(
+        f'<a href="courses/index.html?role={rid}"><b>{e(label)}</b><span>{e(ROLE_BLURBS[rid])}</span></a>'
+        for rid, label, _a in ROLES)
+    state_opts = "".join(f'<option value="{c}"{" selected" if c == "TN" else ""}>{e(n)}</option>'
+                         for c, n in sorted(STATE_NAMES.items(), key=lambda kv: kv[1]))
+    role_opts = "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in _atlas_roles().items())
+    body = f"""<div class="wrap hero">
+<div><h1 class="display">Free training for the people who keep stormwater clean.</h1>
+<p class="lede">Courses, exam prep and field references for inspectors, plan reviewers, field crews and MS4 managers.
+Every lesson cites the permit, manual or rule it teaches, down to the section and page.</p>
+<div class="actions"><a class="btn primary" href="courses/index.html">Browse courses</a>
+<a class="btn" href="credentials/index.html">Find what your state requires</a></div>
+<p class="small muted" style="margin-top:24px">No account needed. Your progress is saved in this browser.</p>
+<p data-continue hidden style="margin-top:12px"><a class="btn dark small" href="progress/index.html">Continue</a></p></div>
+<figure>{HERO_SVG}</figure></div>
+
+<section class="band-white" aria-labelledby="roles"><div class="wrap section">
+<h2 id="roles" class="h2">Start from the work you do</h2>
+<div class="ruled-grid">{roles}</div></div></section>
+
+<section class="band-ink" aria-labelledby="finder"><div class="wrap section row" style="align-items:flex-end">
+<div style="flex:1 1 420px"><h2 id="finder" class="h2">What do you need to be certified in your state?</h2>
+<p class="lede" style="margin-top:14px">Required and accepted credentials for all 50 states and DC, with the rule's own
+words, the issuer and a free prep course where we have one.</p></div>
+<form class="finder-form" action="credentials/index.html" method="get" style="flex:1 1 520px">
+<label>State<select name="state">{state_opts}</select></label>
+<label>Role<select name="role"><option value="all">Any role</option>{role_opts}</select></label>
+<button class="btn hivis" type="submit">Show requirements</button></form></div></section>
+
+<section aria-labelledby="cites"><div class="wrap section row">
+<div style="flex:1 1 360px"><h2 id="cites" class="h2" style="font-size:40px;line-height:1.05">Every lesson shows its work.</h2>
+<p class="lede" style="margin-top:20px">Rules change by state, by permit and by city. Each lesson names the document behind
+it so you can check it yourself, and tells you when your state's rule differs from the national one.</p>
+<p class="lede" style="margin-top:16px">Lessons are written by practitioners and approved by an engineer or regulator.</p>
+{f'<p style="margin-top:24px"><a class="btn" href="{_course_href(tn, next(v for v in tn.versions if v.slug == "tn"), up)}">See a sample course</a></p>' if tn else ''}</div>
+<div style="flex:1 1 560px;min-width:0">{sample}</div></div></section>
+
+<section class="band-white" aria-labelledby="muni"><div class="wrap section">
+<div class="row" style="align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 520px"><h2 id="muni" class="h2" style="font-size:40px;line-height:1.05">Run a stormwater program? We'll build training around your permit and your manual.</h2>
+<p class="lede" style="margin-top:18px">At no cost to your municipality. Your staff get a track for their role, and you
+can export everything to your own LMS at any time.</p></div>
+<a class="btn dark" href="municipalities/index.html">How it works</a></div>
+{_steps_html()}</div></section>
+"""
+    return page(cfg, "Free stormwater training", body, up,
+                description="Free stormwater training, exam prep and credential requirements for every state.")
+
+
+def _first_paragraphs(h: str, n: int) -> str:
+    parts = h.split("</p>")
+    return "</p>".join(parts[:n]) + "</p>" if len(parts) > n else h
+
+
+def _atlas_roles() -> dict:
+    _s, roles = load_atlas()
+    return roles
+
+
+def _steps_html() -> str:
+    steps = [("Interview", "A 60 to 90 minute call with you and your leads about your permit, roles and priorities."),
+             ("Build", "We assemble a track per role from national, state and regional courses, then write lessons on your own documents."),
+             ("Review", "Your reviewer checks every lesson against its source and signs off."),
+             ("Launch and keep current", "Staff start learning. We update lessons when your permit or manual changes.")]
+    return '<ol class="steps">' + "".join(
+        f'<li><span class="n">Step {i}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(steps, 1)) + "</ol>"
+
+
+def catalog_html(cfg, courses, lib, creds) -> str:
+    up = "../"
+    items = []
+    places = {}
+    # Courses ready to take first, then the ones still in development (shown so people can see what is coming).
+    for c in sorted(courses, key=lambda c: not c.versions):
+        mod = c.mod
+        place = _place(mod.layer)
+        if place != "national":
+            places[place] = _place_label(lib, mod.layer)
+        for v in c.versions[1:]:
+            places[v.slug] = v.label
+        status = _status(mod)
+        href = _course_href(c, None, up)
+        prepares = [creds[p]["name"] if p in creds else p for p in mod.meta.get("prepares_for", [])]
+        local_versions = ", ".join(v.label for v in c.versions[1:])
+        meta = []
+        if c.versions:
+            meta.append(f'<span><b>{_minutes(c)}</b> min, {len(c.base.data["lessons"])} lessons</span>')
+        else:
+            meta.append(f"<span>{len(mod.lessons)} lessons planned</span>")
+        if prepares:
+            meta.append(f"<span>Prepares for {e(', '.join(prepares[:3]))}</span>")
+        if local_versions:
+            meta.append(f"<span>Local versions: {e(local_versions)}</span>")
+        meta.append(_review_badge(status))
+        extra_places = " ".join(v.slug for v in c.versions[1:])
+        items.append(
+            f'<li data-roles="{" ".join(_roles_of(mod))}" data-place="{e(place)}" data-status="{e(status)}"'
+            f' data-extra="{e(extra_places)}">'
+            f'<a class="course" href="{href}"><span class="c-main">'
+            f'<span class="c-scope{"" if place == "national" else " local"}">{e(_place_label(lib, mod.layer))}</span>'
+            f'<span class="c-title">{e(mod.title)}</span><span class="c-sum">{e(mod.meta.get("summary", ""))}</span></span>'
+            f'<span class="c-meta">{"".join(meta)}</span></a></li>')
+    chips = '<button type="button" class="chip" data-role-filter="all" aria-pressed="true">All roles</button>' + "".join(
+        f'<button type="button" class="chip" data-role-filter="{rid}" aria-pressed="false">{e(label)}</button>'
+        for rid, label, _a in ROLES)
+    place_opts = "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in sorted(places.items(), key=lambda kv: kv[1]))
+    body = f"""<div class="wrap page">
+<div class="row" style="align-items:flex-end;justify-content:space-between;gap:24px">
+<div style="flex:1 1 480px"><h1 class="title">Courses</h1>
+<p class="lede" style="margin-top:14px">Free and self-paced. National courses cover the federal rules; state and regional
+courses cover what changes where you work.</p></div>
+<label style="flex:0 1 420px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Search courses
+<input type="search" data-search placeholder="Try silt fence or outfall screening"></label></div>
+<div class="filters" role="group" aria-label="Filter by role">{chips}</div>
+<div class="row" style="margin-top:32px">
+<aside class="side-col" style="flex:1 1 240px;max-width:300px" aria-label="More filters">
+<label class="facet" style="gap:6px"><span style="font-weight:700">Where you work</span>
+<select data-place-filter><option value="all">Anywhere</option>{place_opts}</select></label>
+<p class="small muted">National courses show everywhere. Picking a state adds its own courses.</p>
+<label class="facet" style="flex-direction:row"><input type="checkbox" data-soon-filter checked> Show courses in development</label>
+<p class="small muted"><a href="../states/index.html">Requirements by state</a></p>
+</aside>
+<section class="main-col" aria-label="Courses">
+<p class="small muted" style="margin-bottom:12px" aria-live="polite"><span data-course-count>{len(courses)} courses</span></p>
+<ul class="course-list" data-course-list>{''.join(items)}</ul>
+<noscript><p class="small" style="margin-top:12px">Filters need JavaScript. Every course is listed above.</p></noscript>
+</section></div></div>"""
+    return page(cfg, "Courses", body, up, "courses", "Free stormwater courses and exam prep.")
+
+
+def course_html(cfg, course: Course, version: Version, lib, creds) -> str:
+    up = "../../" if not version.slug else "../../../"
+    mod, d = course.mod, version.data
+    base_layer = mod.layer
+    vlinks = ""
+    if len(course.versions) > 1:
+        vlinks = '<div class="versions" role="navigation" aria-label="Version"><span style="font-weight:700;margin-right:6px">Show the version for</span>' + "".join(
+            f'<a href="{_course_href(course, v, up)}"{CURRENT if v is version else ""}>{e(v.label)}</a>'
+            for v in course.versions) + "</div>"
+        note = ("The national version follows federal rules. Pick your state to see what changes where you work."
+                if not version.slug else
+                f"This version adds what is specific to {version.label}. Highlighted lessons and objectives are local.")
+        vlinks += f'<p class="small muted" style="margin-top:12px">{e(note)}</p>'
+    base_objs = set(course.base.data["objectives"])
+    objs = "".join(f'<li{"" if o in base_objs or not version.slug else " class=local"}>{e(o)}</li>' for o in d["objectives"])
+    lessons = []
+    for i, l in enumerate(d["lessons"], 1):
+        local = l["layer"] != base_layer and bool(version.slug)
+        key = f'{course.id}/{version.slug or "base"}/{l["id"]}'
+        meta = "; ".join(c["text"] for c in l["citations"][:2])
+        lessons.append(
+            f'<li{" class=local" if local else ""}><a href="{_course_href(course, version, up, l["id"])}">'
+            f'<span class="n">{i}</span><span class="t"><b>{e(l["title"])}</b><span>{"Added for " + e(version.label) + ". " if local else ""}{e(meta)}</span></span>'
+            f'<span class="m"><span class="done" data-progress-key="{e(key)}" hidden>Read. </span>{l["minutes"]} min</span></a></li>')
+    if d["quiz"]:
+        qkey = f'{course.id}/{version.slug or "base"}'
+        lessons.append(
+            f'<li><a href="{_course_href(course, version, up, "quiz")}"><span class="n">{len(d["lessons"]) + 1}</span>'
+            f'<span class="t"><b>Module quiz</b><span>{len(d["quiz"]["questions"])} questions. Pass at {d["quiz"]["passing_score"]} percent.</span></span>'
+            f'<span class="m"><span class="done" data-quiz-key="{e(qkey)}" hidden></span></span></a></li>')
+    srcs = {}
+    for l in d["lessons"]:
+        for c in l["citations"]:
+            srcs.setdefault(c["id"], (c["title"], c["publisher"], c["url"], set()))[3].add(c.get("section") or "")
+    src_html = "".join(
+        f'<li><b><a href="{e(url)}">{e(title)}</a></b><span class="muted">{e(pub)}'
+        f'{": " + e(", ".join(sorted(s for s in secs if s))) if any(secs) else ""}</span></li>'
+        for title, pub, url, secs in srcs.values())
+    prep = [p for p in mod.meta.get("prepares_for", []) if p in creds]
+    prep_html = ""
+    if prep:
+        prep_html = '<div class="panel"><h2>Helps you prepare for</h2><ul class="src-list">' + "".join(
+            f'<li><a href="{up}credentials/{e(p)}/index.html">{e(creds[p]["name"])}</a></li>' for p in prep) + "</ul></div>"
+    first = d["lessons"][0]["id"] if d["lessons"] else "quiz"
+    review = d["review"]
+    status = review.get("status")
+    banner = "" if status == "approved" else (
+        '<p class="banner"><b>In expert review.</b> This course is written from the sources listed and is waiting for '
+        'approval by a subject-matter reviewer. Check the sources before relying on it.</p>')
+    reviewed = (f"Reviewed by {e(str(review.get('reviewed_by')))}, {e(str(review.get('last_reviewed')))}."
+                if status == "approved" else "Review in progress.")
+    place_kicker = "National course" if version.layer in ("core", "national") else f"{version.label} course"
+    body = f"""<div class="wrap page">
+<p class="crumbs"><a href="{up}courses/index.html">Courses</a> / {e(mod.title)}</p>
+<div class="row">
+<div class="main-col">
+<p class="kicker{'' if not version.slug and base_layer in ('core', 'national') else ' local'}">{e(place_kicker)}{', with local versions' if len(course.versions) > 1 and not version.slug else ''}</p>
+<h1 class="title" style="margin-top:8px;max-width:18ch">{e(mod.title)}</h1>
+<p class="lede" style="margin-top:20px">{e(d['summary'])}</p>
+{banner}
+{vlinks}
+<h2 class="h3" style="margin-top:44px">What you will be able to do</h2>
+<ul class="objectives">{objs}</ul>
+<h2 class="h3" style="margin-top:44px">Lessons</h2>
+<ol class="lesson-list">{''.join(lessons)}</ol>
+</div>
+<aside class="side-col">
+<div class="panel"><p class="big-num">{d['minutes']} min</p>
+<p class="muted small">{len(d['lessons'])} lessons{' and a quiz' if d['quiz'] else ''}.</p>
+<p style="margin-top:20px"><a class="btn primary" style="display:block;text-align:center" href="{_course_href(course, version, up, first)}">Start course</a></p>
+<p class="small muted" style="margin-top:14px">No account needed. Progress is saved in this browser.</p></div>
+{prep_html}
+<div class="panel"><h2>Sources</h2><ul class="src-list">{src_html}</ul>
+<p class="small muted" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">{reviewed} Version {e(str(d['version']))}.</p></div>
+</aside></div></div>"""
+    return page(cfg, f"{mod.title}{'' if not version.slug else ' (' + version.label + ')'}", body, up, "courses", d["summary"])
+
+
+def _issue_link(cfg: dict, title: str, where: str) -> str:
+    repo = cfg.get("repo_url")
+    if not repo or "github.com" not in repo:
+        return ""
+    q = urllib.parse.urlencode({"title": f"Problem in lesson: {title}",
+                                "body": f"Page: {where}\n\nWhat is wrong or out of date?\n\n"})
+    return f'<a class="linkish" href="{e(repo.rstrip("/"))}/issues/new?{e(q)}">Report a problem with this lesson</a>'
+
+
+def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) -> str:
+    up = "../../../" if not version.slug else "../../../../"
+    d = version.data
+    lessons = d["lessons"]
+    l = lessons[idx]
+    total = len(lessons) + (1 if d["quiz"] else 0)
+    vkey = version.slug or "base"
+    nav = []
+    for i, x in enumerate(lessons):
+        key = f"{course.id}/{vkey}/{x['id']}"
+        cur = ' aria-current="page"' if i == idx else ""
+        nav.append(f'<li><a href="{_course_href(course, version, up, x["id"])}"{cur}>'
+                   f'<span class="tick" aria-hidden="true"><span data-progress-key="{e(key)}" hidden>&#10003;</span></span>'
+                   f'{e(x["title"])}</a></li>')
+    if d["quiz"]:
+        nav.append(f'<li><a href="{_course_href(course, version, up, "quiz")}"><span class="tick"></span>Module quiz</a></li>')
+    cites = []
+    for n, c in enumerate(l["citations"], 1):
+        src = sources.get(c["id"], {})
+        exp = ""
+        if src.get("expires"):
+            exp = f'<p class="exp">Expires {e(_date(src["expires"]))}. This lesson is re-checked when it is reissued.</p>'
+        where = ", ".join(x for x in [("Section " + c["section"]) if c.get("section") and c["section"][:1].isdigit()
+                                      else c.get("section"), ("pages " if "-" in str(c.get("pages") or "") else "page ") + str(c["pages"]) if c.get("pages") else None] if x)
+        cites.append(f'<li id="src-{n}"><p style="font-weight:700"><span style="color:var(--water)">{n}</span> {e(c["title"])}</p>'
+                     f'<p class="muted" style="margin-top:4px">{e(c["publisher"])}{". " + e(c["edition"]) if c.get("edition") else ""}'
+                     f'{". " + e(where) if where else ""}</p>'
+                     f'{"<p class=muted style=margin-top:4px>" + e(c["note"]) + "</p>" if c.get("note") else ""}'
+                     f'<p style="margin-top:8px"><a href="{e(c["url"])}" style="font-weight:600">Open the source</a></p>{exp}</li>')
+    local = l["layer"] != course.mod.layer
+    kicker = f'<p class="kicker{" local" if local else ""}">{e(_place_label_from(version, l["layer"]))} lesson, {l["minutes"]} minutes</p>'
+    prev_href = _course_href(course, version, up, lessons[idx - 1]["id"]) if idx > 0 else _course_href(course, version, up)
+    prev_label = "Previous lesson" if idx > 0 else "Course overview"
+    if idx + 1 < len(lessons):
+        nxt = f'<a class="btn primary" href="{_course_href(course, version, up, lessons[idx + 1]["id"])}">Next: {e(lessons[idx + 1]["title"])}</a>'
+    elif d["quiz"]:
+        nxt = f'<a class="btn primary" href="{_course_href(course, version, up, "quiz")}">Next: module quiz</a>'
+    else:
+        nxt = f'<a class="btn primary" href="{_course_href(course, version, up)}">Back to the course</a>'
+    pct = round(100 * (idx + 1) / total)
+    status = d["review"].get("status")
+    banner = "" if status == "approved" else '<p class="banner no-print">In expert review: check the cited sources before relying on this lesson.</p>'
+    body = f"""<div class="lesson-bar"><div class="wrap">
+<a href="{_course_href(course, version, up)}">Back to course</a>
+<p>{e(course.mod.title)}{' (' + e(version.label) + ')' if version.slug else ''} <b>Lesson {idx + 1} of {total}</b></p>
+<div class="meter" role="progressbar" aria-label="Place in course" aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:{pct}%"></div></div>
+<div style="display:flex;gap:8px"><button type="button" class="tool" data-text-size aria-label="Larger text">A+</button>
+<button type="button" class="tool" onclick="window.print()">Print</button></div>
+</div></div>
+<div class="wrap lesson-layout">
+<nav class="lesson-nav" aria-label="Lessons in this course"><ol>{''.join(nav)}</ol></nav>
+<article class="lesson-main">
+{kicker}
+<h1>{e(l['title'])}</h1>
+{banner}
+<div class="prose">{l['html']}</div>
+<div class="pager"><a href="{prev_href}" style="font-weight:700">{prev_label}</a>
+{_issue_link(cfg, l['title'], f"courses/{course.id}/{version.slug + '/' if version.slug else ''}{l['id']}/")}
+{nxt}</div>
+</article>
+<aside class="sources-rail" aria-label="Sources for this lesson"><h2>Sources</h2><ol>{''.join(cites)}</ol></aside>
+</div>"""
+    return page(cfg, l["title"], body, up, "courses", body_attrs=f' data-lesson="{e(course.id)}/{e(vkey)}/{e(l["id"])}"')
+
+
+def _place_label_from(version: Version, layer: str) -> str:
+    if layer in ("core", "national"):
+        return "National"
+    return version.label if layer == version.layer else layer.split("/")[-1].upper()
+
+
+def _date(v) -> str:
+    if isinstance(v, (dt.date, dt.datetime)):
+        return v.strftime("%B %-d, %Y")
+    try:
+        return dt.date.fromisoformat(str(v)).strftime("%B %-d, %Y")
+    except ValueError:
+        return str(v)
+
+
+def quiz_html(cfg, course: Course, version: Version) -> str:
+    up = "../../../" if not version.slug else "../../../../"
+    d = version.data
+    q = d["quiz"]
+    key = f"{course.id}/{version.slug or 'base'}"
+    qs = []
+    for i, x in enumerate(q["questions"], 1):
+        multi = x["type"] == "multiple"
+        kind = "checkbox" if multi else "radio"
+        choices = "".join(
+            f'<label class="choice"><input type="{kind}" name="q{i}" value="{j}"><span>{e(str(c))}</span></label>'
+            for j, c in enumerate(x["choices"]))
+        cite = x["citation"]
+        qs.append(f"""<fieldset class="question" data-answer="{','.join(str(a) for a in x['answer'])}">
+<legend>{i}. {e(x['prompt'])}</legend>{'<p class="hint">Choose all that apply.</p>' if multi else ''}
+{choices}
+<div class="feedback" hidden><p><b data-verdict></b> {e(x['explanation'])}</p>
+<p class="small" style="margin-top:6px">Source: <a href="{e(cite['url'])}">{e(cite['text'])}</a></p></div>
+</fieldset>""")
+    body = f"""<div class="lesson-bar"><div class="wrap"><a href="{_course_href(course, version, up)}">Back to course</a>
+<p>{e(course.mod.title)} <b>Module quiz</b></p></div></div>
+<div class="wrap page" style="max-width:900px">
+<h1 class="title" style="font-size:44px">Module quiz</h1>
+<p class="lede" style="margin-top:14px">{len(q['questions'])} questions. Pass at {q['passing_score']} percent. Each answer shows
+the source it comes from.</p>
+<form data-quiz="{e(key)}" data-pass="{q['passing_score']}" data-title="{e(course.mod.title)}{' (' + e(version.label) + ')' if version.slug else ''}">
+{''.join(qs)}
+<p style="margin-top:28px"><button class="btn primary" type="submit">Check my answers</button></p>
+<noscript><p class="banner">Checking answers needs JavaScript.</p></noscript>
+</form>
+<div data-quiz-result hidden tabindex="-1" role="status"><p class="h3" data-score></p><p style="margin-top:8px" data-outcome></p>
+<div data-record hidden style="margin-top:14px"><p class="small">Certificates you can verify will come with accounts.
+For now, print this page as your record.</p>
+<p style="margin-top:10px"><button class="btn small" type="button" onclick="window.print()">Print my result</button>
+<a class="btn small" href="{up}progress/index.html">My progress</a></p></div></div>
+</div>"""
+    return page(cfg, f"Quiz: {course.mod.title}", body, up, "courses")
+
+
+def stub_html(cfg, course: Course, lib, creds) -> str:
+    up = "../../"
+    m = course.mod.meta
+    prep = [p for p in m.get("prepares_for", []) if p in creds]
+    body = f"""<div class="wrap page" style="max-width:960px">
+<p class="crumbs"><a href="{up}courses/index.html">Courses</a> / {e(course.mod.title)}</p>
+<p class="kicker local">{e(_place_label(lib, course.mod.layer))} course, in development</p>
+<h1 class="title" style="margin-top:8px">{e(course.mod.title)}</h1>
+<p class="lede" style="margin-top:18px">{e(m.get('summary', ''))}</p>
+<p class="banner"><b>Not written yet.</b> This is the outline. The lessons are written once the issuer's current rules are confirmed.</p>
+<h2 class="h3" style="margin-top:36px">Planned objectives</h2><ul class="objectives">{''.join(f'<li>{e(o)}</li>' for o in m.get('objectives', []))}</ul>
+<h2 class="h3" style="margin-top:36px">Planned lessons</h2><ol class="objectives">{''.join(f'<li>{e(l.title)}</li>' for l in course.mod.lessons)}</ol>
+{'<h2 class="h3" style="margin-top:36px">For the credential</h2><ul class="objectives">' + ''.join(f'<li><a href="{up}credentials/{e(p)}/index.html">{e(creds[p]["name"])}</a></li>' for p in prep) + '</ul>' if prep else ''}
+</div>"""
+    return page(cfg, course.mod.title, body, up, "courses")
+
+
+def _prep_for(cred: dict, by_id: dict[str, Course]) -> Course | None:
+    for p in cred.get("prep_modules") or []:
+        if p in by_id:
+            return by_id[p]
+    return None
+
+
+def credentials_index_html(cfg, creds, atlas, roles, by_id) -> str:
+    up = "../"
+    data = {"states": {}, "credentials": {}, "roleLabels": roles, "statusLabels": STATUS_LABELS}
+    for code, name in STATE_NAMES.items():
+        st = atlas.get(code) or {}
+        data["states"][code] = {"name": name, "status": st.get("status", "not_checked"), "headline": st.get("headline"),
+                                "roles": st.get("roles", []), "href": f"../states/{code.lower()}/index.html"}
+    for cid, c in creds.items():
+        prep = _prep_for(c, by_id)
+        data["credentials"][cid] = {
+            "name": c["name"], "href": f"{cid}/index.html",
+            "prep": {"title": prep.mod.title, "href": f"../courses/{prep.id}/index.html"} if prep and prep.versions else None}
+    state_opts = "".join(f'<option value="{c}"{" selected" if c == "TN" else ""}>{e(n)}</option>'
+                         for c, n in sorted(STATE_NAMES.items(), key=lambda kv: kv[1]))
+    role_opts = "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in roles.items())
+    rows = []
+    for c in sorted(creds.values(), key=lambda c: ((c.get("atlas") or {}).get("scope") != "national", c["name"])):
+        a = c.get("atlas") or {}
+        states = sorted({w["state"] for w in a.get("required_or_accepted_in") or []})
+        rows.append(f'<tr><td><a href="{e(c["id"])}/index.html">{e(c["name"])}</a></td><td>{e(a.get("provider") or "")}</td>'
+                    f'<td>{e(", ".join(states)) or "National"}</td></tr>')
+    payload = json.dumps(data).replace("</", "<\\/")
+    body = f"""<div class="wrap page">
+<h1 class="title">Credential finder</h1>
+<p class="lede" style="margin-top:14px">Who must hold which credential to inspect sites, prepare SWPPPs or inspect permanent
+practices, state by state, quoted from the permit or rule.</p>
+<form class="finder-form panel" data-finder style="margin-top:28px">
+<label>State<select name="state">{state_opts}</select></label>
+<label>Role<select name="role"><option value="all">Any role</option>{role_opts}</select></label>
+<button class="btn dark" type="submit">Show requirements</button></form>
+<div class="cred-results" data-finder-results aria-live="polite"><noscript><p>The finder needs JavaScript. Use
+<a href="../states/index.html">the list of states</a> instead.</p></noscript></div>
+<script type="application/json" id="finder-data">{payload}</script>
+<h2 class="h2" style="margin-top:56px">All credentials</h2>
+<div class="scroll-x" style="margin-top:16px"><table class="data"><thead><tr><th scope="col">Credential</th>
+<th scope="col">Issued by</th><th scope="col">Required or accepted in</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<p class="small muted" style="margin-top:16px">Requirement data from <a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>,
+CC BY 4.0. Exam, cost and renewal details are checked against each issuer's own pages before we show them.</p>
+</div>"""
+    return page(cfg, "Credential finder", body, up, "credentials",
+                "Stormwater credential requirements for every state, with the permit's own words.")
+
+
+def _fact(label: str, value) -> str:
+    shown = e(str(value)) if value not in (None, "", []) else '<span class="tbd">Being confirmed with the issuer</span>'
+    return f"<dt>{e(label)}</dt><dd>{shown}</dd>"
+
+
+def credential_html(cfg, c: dict, roles: dict, by_id: dict[str, Course]) -> str:
+    up = "../../"
+    a = c.get("atlas") or {}
+    exam = c.get("exam") or {}
+    renewal = c.get("renewal") or {}
+    provider = e(a.get("provider") or "")
+    if a.get("url"):
+        provider = f'<a href="{e(a["url"])}">{provider or e(a["url"])}</a>'
+    where = a.get("required_or_accepted_in") or []
+    where_html = "".join(
+        f'<li><a href="{up}states/{e(w["state"].lower())}/index.html">{e(STATE_NAMES.get(w["state"], w["state"]))}</a>'
+        f'<span class="muted">: {e(roles.get(w.get("role"), w.get("role") or ""))}</span></li>' for w in where)
+    prep = _prep_for(c, by_id)
+    prep_html = ""
+    if prep:
+        status = "Free prep course" if prep.versions else "Prep course in development"
+        prep_html = (f'<div class="panel"><h2>{status}</h2><p style="font-weight:700">{e(prep.mod.title)}</p>'
+                     f'<p style="margin-top:12px"><a class="btn primary small" href="{up}courses/{e(prep.id)}/index.html">'
+                     f'{"Start prep course" if prep.versions else "See the outline"}</a></p></div>')
+    verified = c.get("status") == "verified"
+    body = f"""<div class="wrap page">
+<p class="crumbs"><a href="{up}credentials/index.html">Credentials</a> / {e(c['name'])}</p>
+<div class="row"><div class="main-col">
+<h1 class="title" style="max-width:20ch">{e(c['name'])}</h1>
+{'' if verified else '<p class="banner">We have not yet checked this credential against the issuer&#39;s current pages. Facts still being confirmed are marked.</p>'}
+<dl class="facts" style="margin-top:28px">
+<dt>Issued by</dt><dd>{provider or '<span class="tbd">Being confirmed</span>'}</dd>
+{_fact("Eligibility", c.get("eligibility"))}{_fact("Exam format", exam.get("format"))}
+{_fact("Questions and time", f"{exam['questions']} questions, {exam['minutes']} minutes" if exam.get("questions") and exam.get("minutes") else None)}
+{_fact("Passing score", exam.get("passing_score"))}{_fact("Cost", c.get("cost"))}
+{_fact("Renewal", f"Every {renewal['period_years']} years" if renewal.get("period_years") else None)}
+{_fact("Continuing education", renewal.get("continuing_education"))}{_fact("Last verified", c.get("last_verified"))}
+</dl>
+{'<h2 class="h3" style="margin-top:40px">Required or accepted in</h2><ul class="objectives">' + where_html + '</ul>' if where_html else ''}
+</div><aside class="side-col">{prep_html}</aside></div></div>"""
+    return page(cfg, c["name"], body, up, "credentials")
+
+
+def states_index_html(cfg, atlas, lib) -> str:
+    up = "../"
+    items = []
+    for code, name in sorted(STATE_NAMES.items(), key=lambda kv: kv[1]):
+        st = atlas.get(code) or {}
+        items.append(f'<li><a href="{code.lower()}/index.html">{e(name)}<span>{e(STATUS_LABELS.get(st.get("status", "not_checked"), ""))}</span></a></li>')
+    body = f"""<div class="wrap page"><h1 class="title">Requirements by state</h1>
+<p class="lede" style="margin-top:14px">What each state's permits require of inspectors, SWPPP preparers and program staff,
+with the courses for that state.</p><ul class="state-grid">{''.join(items)}</ul></div>"""
+    return page(cfg, "Requirements by state", body, up, "credentials")
+
+
+def state_html(cfg, code: str, lib, atlas, roles, creds, courses) -> str:
+    up = "../../"
+    name = STATE_NAMES[code]
+    st = atlas.get(code) or {}
+    permit = st.get("permit") or {}
+    rules = []
+    for r in st.get("roles", []):
+        progs = "".join(
+            f'<li><a href="{up}credentials/{e(p)}/index.html">{e(creds[p]["name"])}</a></li>' if p in creds else f"<li>{e(p)}</li>"
+            for p in r.get("programs", []))
+        src = r.get("source") or {}
+        rules.append(f"""<li><h3 class="h3" style="font-size:19px">{e(roles.get(r['role'], r['role']))}</h3>
+<p style="margin-top:6px">{e(r.get('rule', ''))}</p>
+{'<blockquote class="quote">' + e(r['quote']) + '</blockquote>' if r.get('quote') else ''}
+{'<p class="small muted" style="margin-top:8px">Source: <a href="' + e(src['url']) + '">' + e(src.get('label') or src['url']) + '</a></p>' if src.get('url') else ''}
+{'<ul class="src-list" style="margin-top:12px">' + progs + '</ul>' if progs else ''}</li>""")
+    lid = f"state/{code.lower()}"
+    here = [c for c in courses if c.mod.layer == lid or any(v.layer == lid for v in c.versions[1:])]
+    course_items = "".join(
+        f'<li><a class="course" href="{up}courses/{e(c.id)}/{(code.lower() + "/") if c.mod.layer != lid else ""}index.html">'
+        f'<span class="c-main"><span class="c-title" style="font-size:19px">{e(c.mod.title)}</span>'
+        f'<span class="c-sum">{e(c.mod.meta.get("summary", ""))}</span></span><span class="c-meta">{_review_badge(_status(c.mod))}</span></a></li>'
+        for c in here)
+    checked = f" Checked {e(_date(st['checked']))}." if st.get("checked") else ""
+    body = f"""<div class="wrap page">
+<p class="crumbs"><a href="{up}states/index.html">States</a> / {e(name)}</p>
+<p class="kicker">{e(STATUS_LABELS.get(st.get('status', 'not_checked'), ''))}</p>
+<h1 class="title" style="margin-top:8px">{e(name)}</h1>
+<p class="lede" style="margin-top:16px">{e(st.get('headline') or 'Not yet checked against the permit text.')}</p>
+{'<p class="small muted" style="margin-top:10px">Permit: <a href="' + e(permit['url']) + '">' + e(permit.get('name', '')) + '</a>.' + checked + '</p>' if permit.get('url') else ''}
+{'<h2 class="h2" style="margin-top:48px">Who needs what</h2><ul class="rule-list">' + ''.join(rules) + '</ul>' if rules else ''}
+<h2 class="h2" style="margin-top:48px">Courses for {e(name)}</h2>
+{'<ul class="course-list" style="margin-top:16px">' + course_items + '</ul>' if course_items else '<p style="margin-top:12px">National courses apply here. State courses are in development. <a href="' + up + 'courses/index.html">Browse national courses</a>.</p>'}
+</div>"""
+    return page(cfg, f"{name} stormwater requirements", body, up, "credentials")
+
+
+def municipalities_html(cfg) -> str:
+    up = "../"
+    if cfg.get("contact_email"):
+        subject = urllib.parse.quote("Training program request")
+        ask = f'<a class="btn dark" href="mailto:{e(cfg["contact_email"])}?subject={subject}">Request a program</a>'
+    else:
+        ask = '<p class="banner">Program requests open soon. The request form arrives with city workspaces.</p>'
+    body = f"""<div class="wrap page">
+<h1 class="title" style="max-width:20ch">Training built around your permit and your manual</h1>
+<p class="lede" style="margin-top:18px">Outfall Academy builds a free training program for your stormwater staff: a track for
+each role, lessons on your own permit, ordinances and design manual, and records ready for your annual report.</p>
+<div style="margin-top:28px">{ask}</div>
+<h2 class="h2" style="margin-top:56px">How it works</h2>
+{_steps_html()}
+<h2 class="h2" style="margin-top:56px">What you get</h2>
+<div class="ruled-grid">
+<div><b>A track for each role</b><span>Inspectors, plan reviewers, SCM inspectors, field crews and program staff, each with due dates and refreshers.</span></div>
+<div><b>Lessons on your documents</b><span>Your permit, your ordinances and your design manual, each lesson citing section and page.</span></div>
+<div><b>Records for your annual report</b><span>Who completed what and when, ready to attach. Coming with city workspaces.</span></div>
+<div><b>No lock-in</b><span>Export every course as SCORM 1.2, cmi5 or a Moodle backup for your own LMS, at any time.</span></div>
+</div>
+<p class="small muted" style="margin-top:32px">See an example: <a href="{up}clients/index.html">client review sites</a>.</p>
+</div>"""
+    return page(cfg, "For municipalities", body, up, "municipalities")
+
+
+def about_html(cfg, counts) -> str:
+    up = "../"
+    partner = f"Outfall Academy is a free program of {e(cfg['partner'])}." if cfg.get("partner") else \
+        "Outfall Academy is a free program run with a stormwater nonprofit."
+    body = f"""<div class="wrap page" style="max-width:860px">
+<h1 class="title">About Outfall Academy</h1>
+<div class="prose" style="font-size:19px">
+<p>{partner} It exists because the people who inspect sites, review plans and keep municipal stormwater systems working
+deserve good training that costs them nothing.</p>
+<h2>How courses are made</h2>
+<p>Every lesson is written from public documents: federal and state permits, regulations, design manuals and issuer
+materials. Each lesson names its sources with section and page, and every quiz answer cites where it comes from.
+A subject-matter reviewer, an engineer or regulator, checks each lesson against its sources before it is marked
+reviewed. Until then it carries an "In expert review" label.</p>
+<p>Today the academy has {counts['written']} written courses and {counts['stubs']} more in development, covering
+{counts['credentials']} credentials and the requirements of all 50 states and DC.</p>
+<h2>Keeping it current</h2>
+<p>Each source has an effective date and, where it has one, an expiry. When a permit is reissued or a manual is revised,
+every lesson that cites it is re-checked. You can report a problem from any lesson.</p>
+<h2>Your privacy</h2>
+<p>There are no ads and no tracking. Your lesson and quiz progress is stored only in your own browser; clearing your
+browser data, or the button on the My progress page, removes it.</p>
+<h2>Accessibility</h2>
+<p>We aim to meet WCAG 2.2 AA. Pages work with a keyboard and screen readers, text can be enlarged, motion is reduced
+when your device asks for it, and every lesson prints cleanly. If something does not work for you, please report it.</p>
+<h2>Credits</h2>
+<p>Credential and state requirement data come from <a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>
+under CC BY 4.0. Typefaces are Archivo and Newsreader, under the SIL Open Font License.</p>
+</div></div>"""
+    return page(cfg, "About", body, up, "about")
+
+
+def progress_html(cfg) -> str:
+    up = "../"
+    body = """<div class="wrap page" style="max-width:900px">
+<h1 class="title">My progress</h1>
+<div data-my-progress style="margin-top:20px"><noscript><p>Progress tracking needs JavaScript.</p></noscript></div>
+<p class="small muted" style="margin-top:40px">Progress is kept in this browser only. Accounts, which keep progress across
+devices and issue certificates you can verify, are coming.</p>
+<p style="margin-top:12px"><button type="button" class="btn small" data-clear-progress>Clear my progress</button></p>
+</div>"""
+    return page(cfg, "My progress", body, up)
+
+
+def clients_index_html(cfg, programs: list[dict]) -> str:
+    up = "../"
+    items = "".join(
+        f'<li><a class="course" href="{e(p["client"]["id"])}/index.html"><span class="c-main">'
+        f'<span class="c-title">{e((p.get("branding") or {}).get("title") or p["client"]["name"])}</span>'
+        f'<span class="c-sum">{len(p["tracks"])} tracks, {len(p["modules"])} modules. Built from {e(p["built_from"])}.</span></span></a></li>'
+        for p in programs)
+    body = f"""<div class="wrap page"><h1 class="title">Client review sites</h1>
+<p class="lede" style="margin-top:14px">Each client program as its reviewer sees it before sign-off.</p>
+<ul class="course-list" style="margin-top:24px">{items}</ul></div>"""
+    return page(cfg, "Client review sites", body, up)
+
+
+# ---------------------------------------------------------------- build
+
+def _write(path: Path, text: str):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None, repo_url: str | None = None) -> dict:
+    """Write the public site into `out`. Returns counts."""
+    lib = lib or Library()
+    cfg = dict(cfg or load_site_config())
+    if repo_url:
+        cfg["repo_url"] = repo_url
+    creds = load_credentials()
+    atlas, roles = load_atlas()
+    courses = build_courses(lib)
+    by_id = {c.id: c for c in courses}
+    sources = lib.sources()
+
+    assets = out / "assets"
+    (assets / "fonts").mkdir(parents=True, exist_ok=True)
+    for name in ("academy.css", "academy.js"):
+        shutil.copy(ASSETS / name, assets / name)
+    for f in (ASSETS / "fonts").iterdir():
+        shutil.copy(f, assets / "fonts" / f.name)
+
+    _write(out / "index.html", home_html(cfg, courses, creds, lib, atlas))
+    _write(out / "courses" / "index.html", catalog_html(cfg, courses, lib, creds))
+    for c in courses:
+        cdir = out / "courses" / c.id
+        if not c.versions:
+            _write(cdir / "index.html", stub_html(cfg, c, lib, creds))
+            continue
+        for v in c.versions:
+            vdir = cdir / v.slug if v.slug else cdir
+            _write(vdir / "index.html", course_html(cfg, c, v, lib, creds))
+            for i, l in enumerate(v.data["lessons"]):
+                _write(vdir / l["id"] / "index.html", lesson_html(cfg, c, v, i, sources))
+            if v.data["quiz"]:
+                _write(vdir / "quiz" / "index.html", quiz_html(cfg, c, v))
+    _write(out / "credentials" / "index.html", credentials_index_html(cfg, creds, atlas, roles, by_id))
+    for cid, c in creds.items():
+        _write(out / "credentials" / cid / "index.html", credential_html(cfg, c, roles, by_id))
+    _write(out / "states" / "index.html", states_index_html(cfg, atlas, lib))
+    for code in STATE_NAMES:
+        _write(out / "states" / code.lower() / "index.html", state_html(cfg, code, lib, atlas, roles, creds, courses))
+    counts = {
+        "written": sum(1 for c in courses if c.versions),
+        "stubs": sum(1 for c in courses if not c.versions),
+        "versions": sum(len(c.versions) for c in courses),
+        "credentials": len(creds),
+        "states": len(STATE_NAMES),
+    }
+    _write(out / "municipalities" / "index.html", municipalities_html(cfg))
+    _write(out / "about" / "index.html", about_html(cfg, counts))
+    _write(out / "progress" / "index.html", progress_html(cfg))
+    not_found = page(cfg, "Page not found", '<div class="wrap page"><h1 class="title">Page not found</h1>'
+                     '<p class="lede" style="margin-top:14px">That page has moved or does not exist. '
+                     'Try <a href="index.html">the home page</a> or <a href="courses/index.html">the course catalog</a>.</p></div>', "")
+    # GitHub Pages serves 404.html at whatever depth was asked for, so pin its links to the project site's root.
+    m = re.match(r"https://github\.com/[^/]+/([^/]+?)/?$", cfg.get("repo_url") or "")
+    if m:
+        not_found = not_found.replace("<head>", f'<head><base href="/{m.group(1)}/">', 1)
+    _write(out / "404.html", not_found)
+    return counts
