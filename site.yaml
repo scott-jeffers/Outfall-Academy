@@ -1,6 +1,7 @@
 # Settings for the public academy built by `outfall pages`.
 # Blank values are placeholders until the partner details are confirmed.
 name: Outfall Academy
+domain: outfallacademy.org   # custom domain for GitHub Pages; outfallacademy.com forwards here
 partner: null          # partner nonprofit name, shown in the footer and About page
 contact_email: null    # where municipalities send program requests; blank shows "opening soon"
 repo_url: null         # set by the Pages workflow with --repo-url
