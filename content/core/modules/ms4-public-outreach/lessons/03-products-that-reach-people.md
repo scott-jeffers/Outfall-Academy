@@ -74,3 +74,9 @@ vandalism (volunteer programs sheet, p. 5).
 > **Where states differ:** Tennessee counts outreach **activities**, and asks
 > for each activity's description, date, issues addressed, audience and the approximate number
 > reached (Part 4.2.1.1, p. 16), so log the reach number when you hand something out.
+
+Fig. 1 shows a storm drain marker in Lexington, Massachusetts, and Fig. 2 one on the University of Washington campus in Seattle that names the lake the drain leads to.
+
+!!! figure "storm-drain-marker-lexington"
+
+!!! figure "storm-drain-marker-uw-seattle"

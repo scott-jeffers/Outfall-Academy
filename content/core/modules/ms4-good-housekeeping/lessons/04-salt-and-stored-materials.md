@@ -35,6 +35,12 @@ domes, silos or other permanent structures, and to site them **outside the 100-y
   be reused as brine for pre-wetting salt. A wash area next to the storage shed can also catch brine
   that leaks from the pile (p. 3).
 
+Fig. 1 sums up EPA's salt storage advice. Fig. 2 shows a bulk salt shed run by the Oregon Department of Transportation in Arlington, Oregon.
+
+!!! figure "salt-storage"
+
+!!! figure "salt-shed-arlington-oregon"
+
 ### Put down only what's needed
 
 - **Plow first.** Clear accumulated snow before salting so the salt works better (p. 2).
@@ -46,6 +52,10 @@ domes, silos or other permanent structures, and to site them **outside the 100-y
   mile per degree below 32°F, or per inch of snow, lets you set a reduction goal each year (p. 2).
 - **Train** crews and contractors regularly on storage and application, stressing the smallest
   amount that makes roads safe (p. 3).
+
+Fig. 3 shows a road in New Jersey sprayed with salt brine ahead of a snowstorm; the white streaks are dried brine.
+
+!!! figure "salt-brine-road"
 
 ### Choosing a material
 

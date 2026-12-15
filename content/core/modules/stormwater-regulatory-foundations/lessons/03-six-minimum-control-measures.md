@@ -20,6 +20,10 @@ so it is the map for the rest of this course.
 | 5 | Post-construction stormwater management | Permanent stormwater control measures on new development, maintenance agreements, inspections |
 | 6 | Pollution prevention and good housekeeping | Municipal yards, fleet washing, salt and material storage, street sweeping, staff training |
 
+Fig. 1 shows the six measures together.
+
+!!! figure "six-minimum-control-measures"
+
 ### Measurable goals
 
 For each measure the program sets **measurable goals**: how many outfalls screened, how many

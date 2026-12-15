@@ -20,6 +20,10 @@ notice and report.
    handles those.
 5. **Clean up and dispose** of used absorbent as the material requires.
 
+Fig. 1 shows what a municipal spill plan covers, before, during and after a spill.
+
+!!! figure "spill-response-plan"
+
 ### Report these too
 
 - Flow from a pipe or ditch during dry weather.

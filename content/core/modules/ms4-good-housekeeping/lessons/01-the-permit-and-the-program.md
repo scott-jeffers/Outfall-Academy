@@ -46,6 +46,10 @@ Whether a recommendation becomes a requirement depends on your state's permit.
 > **O&M Facility Plan** for each applicable facility (pp. 46-47). Read your own permit for its
 > list and frequencies.
 
+Fig. 1 shows where good housekeeping sits among the six minimum control measures.
+
+!!! figure "six-minimum-control-measures"
+
 ### Start with an inventory
 
 EPA's facilities fact sheet starts with knowing what you have. Make a list of every municipal

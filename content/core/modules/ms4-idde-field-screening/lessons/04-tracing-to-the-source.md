@@ -29,6 +29,10 @@ manholes**. There are three ways to attack the network:
 All three need an accurate storm drain map. Without one, crews can use **dye** to work out which
 manholes connect.
 
+Fig. 1 shows the three ways to work through the network: up the trunk, split at junctions, or down from the headwaters.
+
+!!! figure "idde-tracing-up-the-network"
+
 ### Intermittent discharges
 
 A discharge that runs only sometimes, such as a washing machine, won't be flowing when you open

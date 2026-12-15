@@ -37,6 +37,10 @@ and flow easier to interpret.
 5. **Physical indicators for any outfall, flowing or not**: deposits and stains, abnormal
    vegetation (too much or none), poor pool quality, pipe benthic growth, outfall damage.
 
+Fig. 1 sums up what to look for at the outfall, flowing or not.
+
+!!! figure "outfall-screening-indicators"
+
 ### Designate and decide
 
 | Designation | What you saw | Next step |
@@ -48,6 +52,10 @@ and flow easier to interpret.
 
 > **Field tip:** photograph every outfall from the same position each visit. A photo series is the
 > fastest way to show a stain or growth that keeps coming back.
+
+Fig. 2 shows the four designations and what each one leads to.
+
+!!! figure "outfall-designations"
 
 ### Safety first
 
