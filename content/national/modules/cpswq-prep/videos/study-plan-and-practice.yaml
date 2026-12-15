@@ -1,0 +1,24 @@
+# Narrated overview of lesson 9. Every line restates the lesson; each scene cites where it comes from.
+lesson: study-plan-and-practice
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: A six-week plan
+    points:
+      - "Weeks 1-3: rules, pollutants, hydrology"
+      - "Week 4: loads for your own city"
+      - "Week 5: your MS4 permit beside 40 CFR 122.34"
+      - "Week 6: example questions and the quiz"
+    cite: {id: envirocert-cpswq-manual-toc, section: "Table of contents"}
+    say:
+      - In this lesson, we lay out a six-week study plan. Spend the first three weeks on the rules, pollutants and removal, and streams and hydrology, reworking the examples with your own numbers.
+      - In week 4, compute the phosphorus load for a drainage area in your own city. In week 5, read your own MS4 permit side by side with the federal rule. In week 6, work the example questions and this module's quiz.
+  - heading: Practice questions
+    points:
+      - "ECI publishes example CPSWQ questions"
+      - "Work them after this module"
+    cite: {id: envirocert-cpswq-sample-questions}
+    say:
+      - The certifying body publishes example questions with an answer key. They're its copyright, so we don't reproduce them here. Work them after this module.
+      - Rainy's field tip. This exam rewards people who can connect the permit to the field. Every time you read a requirement, picture who does it, where, and what record it leaves.

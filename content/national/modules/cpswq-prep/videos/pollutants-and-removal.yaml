@@ -1,0 +1,40 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: pollutants-and-removal
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Three kinds of pollutants
+    image: common-stormwater-pollutants
+    cite: {id: epa-nps-basics, note: common pollutants and their sources}
+    say:
+      - In this lesson, we look at stormwater pollutants and how BMPs remove them. The CPSWQ review manual groups pollutants as physical, chemical and biological. Physical pollutants include sediment and heat, from construction sites, eroding streambanks and hot pavement.
+      - Chemical pollutants include nutrients, oil and grease, metals, salt and pesticides. Biological pollutants are bacteria and pathogens, from livestock, pet waste and faulty septic systems.
+  - heading: Removal mechanisms
+    points:
+      - "Settling: sediment basins and traps"
+      - "Filtration: bioretention"
+      - "Infiltration: trenches, permeable pavement"
+      - "Plant uptake and volume reduction"
+    cite: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens); Green Roofs; Infiltration Trench"}
+    say:
+      - BMPs remove pollutants with a handful of mechanisms, and matching the mechanism to the pollutant is the core skill. Settling lets particles sink in still water, as in sediment basins and traps.
+      - Filtration passes water through media that holds particles, as in bioretention.
+      - Infiltration soaks water and dissolved pollutants into the soil, as in infiltration trenches.
+      - Plants take up nutrients, and any practice that retains water reduces the load leaving the site.
+  - heading: Two cautions
+    image: sand-filter
+    cite: {id: epa-bmp-menu-construction, section: "Sediment Basins and Rock Dams; Sediment Traps"}
+    say:
+      - Fine particles settle slowly, so short detention times don't remove silts and clays well.
+      - And infiltration can move pollutants to groundwater. That's why runoff from hotspots, like gas stations, shouldn't be infiltrated without pretreatment.
+  - heading: Source control first
+    points:
+      - Cover or contain materials
+      - Keep spill kits ready
+      - Clean up spills right away
+    cite: {id: epa-cgp-2022-text, section: "Part 2.3", pages: "19-24"}
+    say:
+      - The cheapest pollutant to remove is one that never reaches runoff. EPA's CGP builds pollution prevention that way. Cover or contain materials.
+      - Keep spill kits ready.
+      - And clean up spills right away. At industrial sites, full shelter can earn the no-exposure exclusion.
