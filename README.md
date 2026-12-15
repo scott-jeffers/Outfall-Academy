@@ -59,6 +59,7 @@ outfall impact shelby-manual-3e --section 4.8   # what to update when a source c
 outfall credentials TN                    # a state's credential rules (Stormwater Atlas data)
 outfall new-client city-of-example-tn     # start a new client from the intake template
 outfall stubs                             # placeholder modules still to be written
+outfall video --module epa-cgp-inspector-prep   # narrated lesson videos (see docs/videos.md)
 outfall scaffold-credentials --dry-run    # what a Stormwater Atlas refresh would add
 pytest
 ```

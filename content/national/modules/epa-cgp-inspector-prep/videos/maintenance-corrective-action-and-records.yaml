@@ -1,0 +1,49 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: maintenance-corrective-action-and-records
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Two kinds of problems
+    points:
+      - Routine maintenance
+      - Corrective action
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.1.4 and 5.1", pages: "11-12, 36"}
+    say:
+      - The 2022 permit sorts problems into two kinds. The first is routine maintenance.
+      - The second is corrective action. Each has its own deadline and paperwork, and on the exam, deciding which kind you're looking at is usually the whole question.
+  - heading: Routine maintenance
+    image: silt-fence-installation
+    cite: {id: epa-cgp-2022-text, section: "Part 2.1.4", pages: "11-12"}
+    say:
+      - Routine maintenance is minor upkeep that keeps a control working, like removing sediment from behind silt fence, or cleaning inlet protection.
+      - Start immediately, and finish by the close of the next business day. If that isn't feasible, document why and finish within 7 calendar days.
+      - If you make the same fix to the same control at the same spot three or more times, it becomes a corrective action, unless you document why it's still routine.
+  - heading: What triggers corrective action
+    points:
+      - A significant repair or new control is needed
+      - A control was never installed, or installed wrong
+      - Discharges don't meet water quality standards
+      - A prohibited discharge happened
+    cite: {id: epa-cgp-2022-text, section: "Part 5.1", pages: "36"}
+    say:
+      - Corrective action is required when a control needs a significant repair, or a new or replacement control is needed.
+      - It's required when a control was never installed, or was installed incorrectly.
+      - It's required when discharges don't meet water quality standards.
+      - And it's required when a prohibited discharge happened, such as concrete washout water or spilled fuel. Dewatering problems are a trigger too.
+  - heading: Deadlines and the log
+    points:
+      - Act immediately
+      - "Finish: next business day, or 7 days for significant work"
+      - Log it within 24 hours, both finding and fix
+    cite: {id: epa-cgp-2022-text, section: "Parts 5.2 and 5.4", pages: "37-38"}
+    say:
+      - When corrective action is triggered, immediately take all reasonable steps to address the problem.
+      - Finish by the close of the next business day, or within 7 calendar days if a new control or significant repair is needed.
+      - Record the problem in the corrective action log within 24 hours of finding it, and record the fix within 24 hours of finishing.
+  - heading: Inspection reports and records
+    image: inspection-report-anatomy
+    cite: {id: epa-cgp-2022-text, section: "Part 4.7", pages: "35-36"}
+    say:
+      - Complete an inspection report within 24 hours of each inspection. The operator's signatory signs it.
+      - Keep reports and the log where they can be produced right away, and keep them for at least 3 years after permit coverage ends.

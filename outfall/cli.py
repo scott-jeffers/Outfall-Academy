@@ -15,6 +15,10 @@
                                       update each credential record's name and atlas block
                                       from Stormwater Atlas data (keeps our own fields)
   outfall stubs [--layer state/ga]    list placeholder modules still to be written
+  outfall video [--module ID] [--lesson ID] [--out dist/videos] [--have names.txt] [--list]
+                                      render narrated lesson videos (needs ffmpeg, Node and
+                                      `npm ci` in tools/video); --list prints current file names
+  outfall pages --media DIR           also add each lesson's video found in DIR
 """
 from __future__ import annotations
 
@@ -195,6 +199,42 @@ def _add_review_bar(site: Path, data: dict) -> None:
         f.write_text(text, encoding="utf-8")
 
 
+def cmd_video(args) -> int:
+    from .academy import topic_of
+    from .figures import images_by_id
+    from .video import load_scripts, media_name, render
+
+    report = validate_repo()
+    if not report.ok:
+        for e in report.errors:
+            print(f"error: {e}")
+        return 1
+    lib = Library()
+    images = images_by_id()
+    sources = lib.sources()
+    scripts = [s for s in load_scripts(lib)
+               if (not args.module or s.module.id == args.module) and (not args.lesson or s.data["lesson"] == args.lesson)]
+    if args.list:
+        for s in scripts:
+            print(media_name(s, images))
+        return 0
+    have = set()
+    if args.have and Path(args.have).exists():
+        have = {Path(x.strip()).stem for x in Path(args.have).read_text().split() if x.strip()}
+    out = Path(args.out)
+    made = 0
+    for s in scripts:
+        name = media_name(s, images)
+        if name in have or (out / f"{name}.mp4").exists():
+            print(f"have  {name}")
+            continue
+        path = render(s, images, sources, topic_of(s.module), out, motion=args.motion)
+        made += 1
+        print(f"made  {rel(path)}")
+    print(f"{made} rendered, {len(scripts) - made} already current")
+    return 0
+
+
 def cmd_pages(args) -> int:
     from .academy import clients_index_html, load_site_config, write_academy
     from .export import build
@@ -212,7 +252,7 @@ def cmd_pages(args) -> int:
     cfg = load_site_config()
     if args.repo_url:
         cfg["repo_url"] = args.repo_url
-    counts = write_academy(out, lib, cfg)
+    counts = write_academy(out, lib, cfg, media=Path(args.media) if args.media else None)
     programs = []
     for mf in sorted((REPO_ROOT / "clients").glob("*/manifest.yaml")):
         program = resolve_program(lib, mf)
@@ -291,7 +331,16 @@ def main(argv=None) -> int:
     pg = sub.add_parser("pages")
     pg.add_argument("--out", default=str(REPO_ROOT / "_site"), help="output folder (default _site)")
     pg.add_argument("--repo-url", help="link to the source repository on the landing page")
+    pg.add_argument("--media", help="folder of rendered videos (outfall video --out); lessons with a current video get a player")
     pg.set_defaults(fn=cmd_pages)
+    vd = sub.add_parser("video", help="render narrated lesson videos")
+    vd.add_argument("--module", help="only this module")
+    vd.add_argument("--lesson", help="only this lesson id")
+    vd.add_argument("--out", default=str(REPO_ROOT / "dist" / "videos"))
+    vd.add_argument("--have", help="file listing names already rendered (one per line); those are skipped")
+    vd.add_argument("--list", action="store_true", help="print each script's current file name and stop")
+    vd.add_argument("--motion", action="store_true", help="add a slow push-in to each scene (about 3x larger files)")
+    vd.set_defaults(fn=cmd_video)
     args = ap.parse_args(argv)
     try:
         return args.fn(args)

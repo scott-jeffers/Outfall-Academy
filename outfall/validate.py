@@ -187,6 +187,16 @@ def validate_repo(root: Path = REPO_ROOT, today: dt.date | None = None) -> Repor
                 _check_citation(report, c, sources, rel(lesson.path))
                 cited.add(c["id"])
 
+    # Narrated videos: schema, then the lesson, its sources and the image library.
+    from .figures import images_by_id
+    from .video import script_files, video_problems
+    for f in script_files(root):
+        script = read_yaml(f)
+        report.check("video", script, rel(f))
+        _lint_text(report, f.read_text(encoding="utf-8"), rel(f))
+    if (root / "images").is_dir():
+        report.errors.extend(video_problems(lib, images_by_id(root)))
+
     # Placeholders: a stub module is fine on its own, but its placeholder text must be gone before
     # the module moves on to draft, and every credential a module prepares for must be catalogued.
     catalog = {}

@@ -1,0 +1,47 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites the permit part it comes from.
+lesson: controls-and-deadlines
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Install controls first
+    image: erosion-vs-sediment-control
+    cite: {id: epa-cgp-2022-text, section: "Part 2.1.3", pages: "11"}
+    say:
+      - In this lesson, we look at the controls an inspector checks most often under EPA's 2022 Construction General Permit.
+      - First, timing. Downgradient sediment controls, like buffers, perimeter controls, exit controls and inlet protection, must be installed and working before earth disturbance starts in that part of the site.
+  - heading: Perimeter controls
+    image: silt-fence-installation
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.3", pages: "13"}
+    say:
+      - Perimeter controls, such as silt fence or compost filter socks, go downslope of disturbed areas.
+      - Look for controls installed on the contour, with the ends turned upslope like a crescent, so water can't run around them.
+      - Sediment must be removed before it reaches half the control's above-ground height. And after a storm, any undercutting, or any spot where water went around, gets fixed.
+  - heading: Track-out
+    image: construction-exit-track-out
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.4", pages: "13-14"}
+    say:
+      - Vehicles should leave only through designated exits, and those exits must be stabilized, for example with stone over geotextile.
+      - Sediment tracked onto paved roads is removed by the end of the same business day, by sweeping, shoveling or vacuuming. Hosing it, or sweeping it, into an inlet is prohibited.
+  - heading: Inlet protection
+    image: inlet-protection
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.10", pages: "15"}
+    say:
+      - Every inlet that carries site runoff to a receiving water needs protection, where the operator has access to it.
+      - Clean or replace that protection as it fills or clogs, and remove sediment built up beside it by the end of the same business day.
+  - heading: Stabilization deadlines
+    image: stabilization-deadlines
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.14", pages: "16-18"}
+    say:
+      - Where work has stopped for good, or will stop for 14 or more calendar days, stabilization starts immediately.
+      - It must be finished within 14 calendar days when 5 acres or less are disturbed at once. The deadline is 7 days when more than 5 acres are disturbed, or when the site drains to a sediment- or nutrient-impaired water.
+  - heading: The inspector's habit
+    points:
+      - Is the control there?
+      - Is it installed correctly?
+      - Is it working?
+    cite: {id: epa-cgp-2022-text, section: "Part 5.1", pages: "36"}
+    say:
+      - For every control, ask three questions. First, is it there?
+      - Second, is it installed correctly?
+      - And third, is it working? A control that's missing, or was put in wrong, is a corrective action, not routine maintenance. The next lesson explains why that matters.

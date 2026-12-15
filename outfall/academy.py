@@ -23,6 +23,7 @@ from .images import thumb_src
 from .model import REPO_ROOT, Library, Module, read_yaml, resolve_program
 from .render import ASSETS, module_data
 from .scaffold import STATE_NAMES
+from .video import card_html, copy_media, lesson_video, scripts_by_lesson
 
 e = html.escape
 SITE_CONFIG = REPO_ROOT / "site.yaml"
@@ -675,7 +676,7 @@ def _course_nav(course: Course, version: Version, up: str, current: str, on_page
             + "".join(nav) + "</ol></nav>")
 
 
-def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) -> str:
+def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict, video: dict | None = None) -> str:
     up = "../../../" if not version.slug else "../../../../"
     d = version.data
     lessons = d["lessons"]
@@ -726,6 +727,7 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
 <article class="lesson-main">
 {kicker}
 <h1 class="squiggle">{e(l['title'])}</h1>
+{card_html(video, up, l["citations"], sources) if video else ""}
 <div class="prose">{lesson_body}</div>
 <section class="lesson-sources" aria-labelledby="src-h"><h2 id="src-h">Sources for this lesson</h2><ol>{''.join(cites)}</ol></section>
 <div class="pager"><a href="{prev_href}" style="font-weight:700">{prev_label}</a>
@@ -1195,7 +1197,8 @@ def license_html(cfg) -> str:
     return page(cfg, "Licensing and reuse", body, up, "", "How Outfall Academy content and code may be reused.")
 
 
-def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None, repo_url: str | None = None) -> dict:
+def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None, repo_url: str | None = None,
+                  media: Path | None = None) -> dict:
     """Write the public site into `out`. Returns counts."""
     lib = lib or Library()
     cfg = dict(cfg or load_site_config())
@@ -1206,6 +1209,13 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
     courses = build_courses(lib)
     by_id = {c.id: c for c in courses}
     sources = lib.sources()
+    vscripts = scripts_by_lesson(lib) if media else {}
+    vimages = images_by_id(lib.root) if media else {}
+    videos: dict[tuple[str, str], dict] = {}
+    for key, sc in vscripts.items():
+        v = lesson_video(sc, vimages, media, cfg.get("video_base"))
+        if v:
+            videos[key] = v
 
     assets = out / "assets"
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
@@ -1225,9 +1235,14 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
             vdir = cdir / v.slug if v.slug else cdir
             _write(vdir / "index.html", course_html(cfg, c, v, lib, creds))
             for i, l in enumerate(v.data["lessons"]):
-                _write(vdir / l["id"] / "index.html", lesson_html(cfg, c, v, i, sources))
+                vid = videos.get((c.mod.id, l["id"]))
+                if vid and vid["script"].lesson.layer != l["layer"]:
+                    vid = None   # an overlay replaced this lesson; the video no longer matches it
+                _write(vdir / l["id"] / "index.html", lesson_html(cfg, c, v, i, sources, vid))
             if v.data["quiz"]:
                 _write(vdir / "quiz" / "index.html", quiz_html(cfg, c, v))
+    if videos:
+        copy_media(list(videos.values()), media, out)
     _write(out / "credentials" / "index.html", credentials_index_html(cfg, creds, atlas, roles, by_id))
     _write(out / "credentials" / "all" / "index.html", credentials_all_html(cfg, creds, by_id))
     for cid, c in creds.items():
@@ -1241,6 +1256,7 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
         "versions": sum(len(c.versions) for c in courses),
         "credentials": len(creds),
         "states": len(STATE_NAMES),
+        "videos": len(videos),
     }
     _write(out / "municipalities" / "index.html", municipalities_html(cfg))
     _write(out / "about" / "index.html", about_html(cfg, counts))
