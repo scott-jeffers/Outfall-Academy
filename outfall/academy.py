@@ -990,16 +990,8 @@ def about_html(cfg, counts) -> str:
 <h1 class="title squiggle">About Outfall Academy</h1>
 <div class="prose" style="font-size:19px">
 <p>{partner} It exists because the people who inspect sites, review plans and keep municipal stormwater systems working
-deserve good training that costs them nothing.</p></div></div>
-<section class="band-white" aria-labelledby="muni"><div class="wrap section">
-<div class="row" style="align-items:flex-end;justify-content:space-between">
-<div style="flex:1 1 520px"><h2 id="muni" class="h2">Run a stormwater program? We'll build training around your permit and your manual.</h2>
-<p class="lede" style="margin-top:18px">At no cost to your municipality. Your staff get a track for their role, and you
-can export everything to your own LMS at any time.</p></div>
-<a class="btn dark" href="{up}municipalities/index.html">How it works</a></div>
-{_steps_html()}</div></section>
-<div class="wrap page" style="max-width:860px;padding-top:0"><div class="prose" style="font-size:19px">
-<h2 style="margin-top:0">How courses are made</h2>
+deserve good training that costs them nothing.</p>
+<h2>How courses are made</h2>
 <p>Every lesson is written from public documents: federal and state permits, regulations, design manuals and issuer
 materials. Each lesson names its sources with section and page, and every quiz answer cites where it comes from.
 A subject-matter reviewer, an engineer or regulator, checks each lesson against its sources before it is marked
