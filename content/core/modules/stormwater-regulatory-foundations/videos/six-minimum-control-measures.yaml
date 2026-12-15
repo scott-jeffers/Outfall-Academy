@@ -1,0 +1,36 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: six-minimum-control-measures
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The six measures
+    image: six-minimum-control-measures
+    cite: {id: cfr-40-122-34, section: "122.34(b)(1)-(6)"}
+    say:
+      - In this lesson, we look at the six minimum control measures. Federal rules for small MS4s organize the program around them, and most states keep this structure.
+      - Public education and outreach. Public involvement. Illicit discharge detection and elimination. Construction site runoff control. Post-construction stormwater management. And pollution prevention and good housekeeping for the city's own operations.
+  - heading: What they look like day to day
+    points:
+      - "Storm drain markers and cleanups"
+      - "Outfall screening and complaint response"
+      - "Plan review and site inspections"
+      - "Municipal yards, salt storage, sweeping"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(1)-(6)"}
+    say:
+      - Day to day, that means storm drain markers and stream cleanups, outfall screening and complaint response, plan review and construction inspections, maintenance agreements for permanent controls, and good practices at municipal yards.
+  - heading: Measurable goals
+    points:
+      - "How many outfalls screened"
+      - "How many construction inspections"
+      - "What share of staff trained"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(1)-(6)"}
+    say:
+      - For each measure, the program sets measurable goals, like how many outfalls are screened, or how many construction inspections are done. The goals and the records behind them go into the annual report.
+  - heading: Training runs through all six
+    points:
+      - "The sixth measure requires employee training"
+      - "Keep records of who was trained, on what, and when"
+    cite: {id: epa-bmp-municipal-employee-training}
+    say:
+      - Training isn't a seventh measure, but it runs through all six. The sixth measure expressly requires training for employees whose work could pollute stormwater. Keeping a record of who was trained, on what, and when, is part of complying with the permit.

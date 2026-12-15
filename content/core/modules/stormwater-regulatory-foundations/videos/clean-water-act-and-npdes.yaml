@@ -1,0 +1,35 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: clean-water-act-and-npdes
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Why stormwater is regulated
+    image: runoff-to-creek
+    cite: {id: epa-ms4-program}
+    say:
+      - In this lesson, we look at the Clean Water Act and NPDES. Rain that falls on roofs, streets, and parking lots picks up sediment, oil, metals, bacteria, nutrients, and trash. Storm drains carry it to creeks and rivers, usually with no treatment.
+      - That's why stormwater is regulated as a discharge of pollutants, not just as a drainage problem.
+  - heading: NPDES in one paragraph
+    points:
+      - "No point-source discharge without a permit"
+      - "NPDES permits authorize discharges and set conditions"
+      - "Most states issue their own"
+    cite: {id: epa-ms4-program}
+    say:
+      - The Clean Water Act prohibits discharging pollutants from a point source without a permit. The National Pollutant Discharge Elimination System is the permit program that authorizes those discharges and sets their conditions. Most states are authorized to issue these permits themselves.
+  - heading: Two duties for cities
+    points:
+      - "1. Effectively prohibit non-stormwater discharges"
+      - "2. Reduce pollutants to the maximum extent practicable"
+    cite: {id: cwa-402p, section: "402(p)"}
+    say:
+      - Section 402(p), added in 1987, brought stormwater into the program. For municipal storm sewers, it asks for two things.
+      - First, effectively prohibit non-stormwater discharges into the storm sewers. That's the legal root of every illicit discharge program. Second, reduce pollutants to the maximum extent practicable.
+      - Almost everything a municipal program does, from answering a dumping complaint to reviewing a site plan, traces back to one of these two duties.
+  - heading: Permits you will hear about
+    image: clean-water-act-to-permits
+    cite: {id: cwa-402p, section: "402(p)"}
+    say:
+      - This picture traces the path from the Clean Water Act to three kinds of permits. The city or county holds the MS4 permit. Site operators hold construction permits. And facilities hold industrial permits.
+      - Your program enforces its own MS4 permit, but it works alongside the other two. Municipal inspectors see permitted construction sites every week.

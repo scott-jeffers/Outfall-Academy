@@ -1,0 +1,31 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: what-is-an-ms4
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The definition
+    image: curb-gutter-inlet
+    cite: {id: cfr-40-122-26, section: "122.26(b)(8)"}
+    say:
+      - In this lesson, we look at what an MS4 is. A municipal separate storm sewer is a system of roads with drainage, streets, catch basins, curbs, gutters, ditches, channels, and storm drains. It's owned or operated by a public body, carries stormwater, and isn't a combined sewer.
+  - heading: The key word is separate
+    image: storm-drain-behind-houses
+    cite: {id: cfr-40-122-26, section: "122.26(b)(2)"}
+    say:
+      - The key word is separate. The system carries stormwater apart from sanitary sewage. Anything other than stormwater that enters it is, with listed exceptions, an illicit discharge.
+      - Both this open channel behind houses, and the curb inlet before it, are part of the storm sewer system.
+  - heading: Phase I and Phase II
+    points:
+      - "Phase I (1990): systems serving about 100,000 or more"
+      - "Phase II (1999): smaller systems in urbanized areas"
+      - "Phase II: six minimum control measures"
+    cite: {id: epa-ms4-program}
+    say:
+      - Phase I, from 1990, covers medium and large systems, generally serving 100,000 people or more, usually under an individual permit.
+      - Phase II, from 1999, covers smaller systems in urbanized areas, usually under a statewide general permit, with a program built around six minimum control measures.
+  - heading: What the program means
+    image: ms4-permit-cycle
+    cite: {id: epa-ms4-program}
+    say:
+      - An MS4 permit doesn't list every action. It requires the permittee to develop, implement, and enforce a stormwater management program, set measurable goals, keep records, and report each year. This picture shows how a small MS4's program runs through one permit term.
