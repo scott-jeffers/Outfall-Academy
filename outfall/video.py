@@ -52,7 +52,7 @@ SAY = {
     "MS4": "M S 4", "MS4s": "M S 4s", "NPDES": "N P D E S", "IDDE": "I D D E", "BMP": "B M P",
     "BMPs": "B M Ps", "TMDL": "T M D L", "SCM": "S C M", "SCMs": "S C Ms", "CESSWI": "SESS-wee",
     "CPESC": "C P E S C", "CPSWQ": "C P S W Q", "CISEC": "SIGH-sek", "NGICP": "N G I C P",
-    "TDEC": "T deck", "SWMM": "swim", "SWMM5": "swim 5", "AI": "A I", "DC": "D C", "TSS": "T S S",
+    "TDEC": "T deck", "SWMM": "swim", "SWMM5": "swim 5", "AI": "A I", "DC": "D C", "TSS": "T S S", "ASSE": "A S S E",
 }
 _SAY_RE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, SAY), key=len, reverse=True)) + r")\b")
 

@@ -1,0 +1,23 @@
+# Narrated overview of lesson 7. Every line restates the lesson; each scene cites where it comes from.
+lesson: study-plan-and-practice
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: A three-week plan
+    points:
+      - "Week 1: sketch a system from roof to tap"
+      - "Week 2: the Inspector Class, and a practice report"
+      - "Week 3: standards 63 and 78, and the quiz"
+    cite: {id: arcsa-classes, section: "ARCSA Professional Rainwater Harvesting Inspector Class"}
+    say:
+      - In this lesson, we lay out a three-week study plan. In week 1, read the listed manual chapters, and sketch a system from roof to tap with every part labeled.
+      - In week 2, take the Inspector Class, and fill in DC's inspection report for a real system, even a rain barrel. In week 3, read standards 63 and 78, and take this module's quiz.
+  - heading: Before the exam
+    points:
+      - "At least 100 questions, 75% to pass"
+      - "First attempt within 30 days of the class"
+    cite: {id: arcsa-inspector-program}
+    say:
+      - The exam has at least 100 questions, and you need 75 percent, so budget your time. You get your first attempt within 30 days of finishing the online class.
+      - Rainy's field tip. If you can explain to an owner why their tank must be emptied between storms, you understand the stormwater half of this job.

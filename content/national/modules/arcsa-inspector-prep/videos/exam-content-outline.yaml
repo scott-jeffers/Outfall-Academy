@@ -1,0 +1,30 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: exam-content-outline
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: No published blueprint
+    points:
+      - "All of the ASSE standard for the role"
+      - "ARCSA/ASPE/ANSI 63, the rainwater standard"
+    cite: {id: arcsa-inspector-program}
+    say:
+      - In this lesson, we look at what the exam covers. There's no published weighted blueprint. The written exam covers all aspects of the certifier's standard for the role, and the rainwater catchment systems standard, number 63.
+  - heading: What the class reviews
+    points:
+      - "System components"
+      - "A typical inspection checklist"
+      - "Inappropriate, concerning or dangerous conditions"
+    cite: {id: arcsa-classes, section: "ARCSA Professional Rainwater Harvesting Inspector Class"}
+    say:
+      - The Inspector Class reviews system components, a typical inspection checklist, and conditions that are inappropriate, concerning, or dangerous.
+  - heading: What this course can't do
+    points:
+      - "The manual and standards are sold separately"
+      - "This course teaches from public sources"
+      - "Read the standards before the exam"
+    cite: {id: arcsa-classes, section: "ARCSA Professional Rainwater Harvesting Inspector Class"}
+    say:
+      - The manual and the standards are copyrighted and sold separately, so this course doesn't reproduce them. It teaches the same ground from public sources. Read the standards themselves before the exam.
+      - Rainy's field tip. The exam tests a standard, but the field tests your eyes. Learn the components well enough to sketch a system from memory, from roof to tap.

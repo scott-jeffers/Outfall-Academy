@@ -1,0 +1,48 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: how-systems-work
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: From roof to tap
+    image: rainwater-cistern-system
+    cite: {id: twdb-rwh-manual, section: "Chapter 2 (components, first-flush diverters, roof washers, storage tanks)"}
+    say:
+      - In this lesson, we look at how rainwater harvesting systems work. The Texas Water Development Board describes six parts. A catchment surface, usually a roof. Gutters and downspouts. Leaf screens, first-flush diverters, and roof washers. Storage tanks. Delivery, by gravity or a pump. And treatment, for drinking water.
+      - This picture follows the parts an inspector checks, from the gutter screen to backflow protection on the backup supply.
+  - heading: Passive systems
+    image: rain-barrel-arlington
+    cite: {id: epa-rainwater-harvesting-2013, section: "2.1.1 Technical"}
+    say:
+      - Passive systems, like rain barrels, usually hold 50 to 100 gallons, and serve outdoor uses like watering a garden. Sunlight feeds algae, so EPA recommends opaque containers.
+  - heading: Active systems
+    image: rainwater-cistern-berkeley
+    cite: {id: epa-rainwater-harvesting-2013, section: "2.1.1 Technical"}
+    say:
+      - Active systems, or cisterns, add pumps, level sensors, controllers, and treatment. Many have a backup supply from a city system or well, connected through backflow prevention or an air gap.
+  - heading: First flush
+    points:
+      - "Divert at least 10 gallons per 1,000 sq ft"
+      - "Roof washers must be cleaned"
+    cite: {id: twdb-rwh-manual, section: "Chapter 2 (components, first-flush diverters, roof washers, storage tanks)"}
+    say:
+      - A roof collects dust, leaves, and droppings between storms, and the first rain washes it off. A first-flush diverter sends that water away before the rest goes to the tank. One rule of thumb is to divert at least 10 gallons per 1,000 square feet of roof.
+      - Roof washers sit just before the tank. They must be cleaned, or they clog and can breed pathogens.
+  - heading: How much a roof yields
+    points:
+      - "gallons = rain × area × 0.62 × efficiency"
+      - "1.5 in × 1,800 sq ft × 0.62 × 0.85"
+      - "About 1,420 gallons"
+    cite: {id: twdb-rwh-manual, section: "Chapter 4 (how much water can be captured)"}
+    say:
+      - A roof can collect about 0.62 gallons per square foot per inch of rain, and the board's examples assume about 85 percent efficiency.
+      - Here's an example with invented values. An 1,800-square-foot roof gets 1.5 inches of rain. That's about 1,420 gallons. Measure the roof footprint, not the sloped surface.
+  - heading: Tanks are heavy
+    points:
+      - "A full 1,500-gallon tank: about 12,400 lb"
+      - "A stable, level pad"
+      - "Covered, with screened vents"
+    cite: {id: twdb-rwh-manual, section: "Chapter 2 (components, first-flush diverters, roof washers, storage tanks)"}
+    say:
+      - Water weighs just over 8 pounds a gallon, so a full 1,500-gallon tank weighs about 12,400 pounds. Tanks need a stable, level pad, and must be covered, with screened vents to keep mosquitoes out.
+      - Rainy's field tip. The first few minutes of a storm are when I'm dirtiest. If the first-flush diverter is clogged or missing, all that grime goes straight into the tank.
