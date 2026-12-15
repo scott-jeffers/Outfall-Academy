@@ -1,7 +1,8 @@
 id: state/ar
 name: Arkansas
 kind: state
-description: Arkansas permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Arkansas permits and credentials: DEQ's construction stormwater general permit ARR150000
+  (effective November 1, 2026), with automatic coverage for small sites, and the small MS4 general
+  permit ARR040000 (2024-2029).
+requires: [core]

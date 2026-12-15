@@ -1,26 +1,27 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Oklahoma layer.
+# OKR10 is cited by printed page numbers (printed = PDF page - 4).
+# OKR04 (modified December 1, 2025) is a scanned PDF; it is cited by its printed page numbers.
 sources:
 - id: ok-construction-permit
-  title: OKR10 Construction Stormwater General Permit
-  publisher: State of Oklahoma
+  title: "General Permit OKR10 for Stormwater Discharges from Construction Activities within the State of Oklahoma (second modification)"
+  short: Oklahoma construction general permit OKR10
+  publisher: Oklahoma Department of Environmental Quality (DEQ)
   kind: permit
+  url: https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/OKR10-permit-mod2-final-1.pdf
+  edition: "Original effective October 18, 2022; modified April 1, 2023 and November 1, 2023; expires October 17, 2027"
+  retrieved: '2026-12-15'
+- id: ok-construction-program-page
+  title: "OKR10 Construction Stormwater"
+  short: DEQ OKR10 construction stormwater page
+  publisher: Oklahoma Department of Environmental Quality (DEQ)
+  kind: web_page
   url: https://oklahoma.gov/deq/divisions/water-quality/wastewater-stormwater/stormwater/construction-stormwater.html
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ok-construction-site-inspectors-rule
-  title: OKR10, qualified person definition
-  publisher: State of Oklahoma
-  kind: permit
-  url: https://applications.deq.ok.gov/permitspublic/storedpermits/8539.pdf
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ok-post-construction-rule
-  title: OKR04 small MS4 general permit (effective June 1, 2021; stated expiration May 31, 2026)
-  publisher: State of Oklahoma
+  title: "General Permit OKR04 for Phase II Small Municipal Separate Storm Sewer System Discharges within the State of Oklahoma (modified)"
+  short: Oklahoma small MS4 general permit OKR04
+  publisher: Oklahoma Department of Environmental Quality (DEQ)
   kind: permit
-  url: https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/OKR04-Final-Permit-6.1.21.pdf
+  url: https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Modified%20OKR04%20General%20Permit%20%20December%201%202025.pdf
+  edition: "Original effective June 1, 2021; modification effective December 1, 2025; expires May 31, 2026"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

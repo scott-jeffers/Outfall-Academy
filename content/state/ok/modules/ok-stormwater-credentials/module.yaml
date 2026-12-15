@@ -1,22 +1,18 @@
 id: ok-stormwater-credentials
-title: Oklahoma stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Oklahoma, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Oklahoma stormwater permits, credentials and deadlines
+summary: How Oklahoma's OKR10 construction stormwater permit works, including high priority sites and fees, who counts as a qualified inspector, and what the OKR04 small MS4 permit asks of cities.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Oklahoma, and for which roles.
-- Identify the credentials Oklahoma accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NOI timing, fees, inspection, stabilization and corrective action rules under OKR10.
+  - Tell what makes an Oklahoma site a high priority construction site.
+  - Name where Oklahoma's construction permit differs from EPA's 2022 CGP.
+  - Describe the construction inspection and reporting duties of Oklahoma small MS4s.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: OKR04 as modified December 1, 2025 still states an expiration of May 31, 2026; check DEQ for the reissued permit. The modified OKR04 PDF is a scan; page 29 (Table V-5) and page 34 (Part VI) were checked visually against the 2021 text. Fees are from DEQ's web page.

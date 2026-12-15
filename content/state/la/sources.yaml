@@ -1,18 +1,27 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Louisiana layer.
+# LAR100000 is cited by printed page numbers (printed = PDF page - 1).
+# LAR040000 is cited by its "Page N of X" numbers within each Part.
 sources:
 - id: la-construction-permit
-  title: LPDES General Permit LAR100000
-  publisher: State of Louisiana
+  title: "LPDES General Permit for Storm Water Discharges from Construction Activities Five (5) Acres or More (LAR100000)"
+  short: Louisiana large construction general permit LAR100000
+  publisher: Louisiana Department of Environmental Quality (LDEQ)
   kind: permit
   url: https://www.deq.louisiana.gov/assets/docs/Permits/LAR100000.pdf
+  edition: "Effective October 1, 2024; expires September 30, 2029 (dates from LDEQ's general permits page)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: la-post-construction-rule
-  title: LAR040000
-  publisher: State of Louisiana
+  title: "LPDES General Permit for Discharges from Small Municipal Separate Storm Sewer Systems (LAR040000)"
+  short: Louisiana small MS4 general permit LAR040000
+  publisher: Louisiana Department of Environmental Quality (LDEQ)
   kind: permit
   url: https://deq.louisiana.gov/assets/docs/Permits/LAR040000.pdf
+  edition: "Effective November 20, 2023; expires November 19, 2028 (dates from LDEQ's general permits page)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: la-general-permits-page
+  title: "LPDES General Permits"
+  short: LDEQ general permits page
+  publisher: Louisiana Department of Environmental Quality (LDEQ)
+  kind: web_page
+  url: https://deq.louisiana.gov/page/612
+  retrieved: '2026-12-15'

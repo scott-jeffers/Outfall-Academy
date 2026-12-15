@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ok-noi
+    type: single
+    prompt: How far ahead must a new Oklahoma construction project file its OKR10 NOI?
+    choices: ["At least 14 days before construction starts", "The day construction starts", "Within 30 days after starting", "No NOI is needed"]
+    answer: 0
+    explanation: Part 3.5.A requires an NOI at least 14 days before construction activities begin.
+    source: {id: ok-construction-permit, section: "Part 3.5.A", pages: "13"}
+  - id: ok-priority
+    type: multiple
+    prompt: Which of these make an Oklahoma site a high priority construction site? Select all that apply.
+    choices: ["Disturbing 40 acres or more", "Discharging within 1 mile of a water impaired for sediment or turbidity", "Being in a watershed with a TMDL", "Using a portable toilet"]
+    answer: [0, 1, 2]
+    explanation: Part 3.4 lists 40 disturbed acres, discharge within a mile of a sediment- or turbidity-impaired water, and location in an ARC, ORW or TMDL/watershed plan area.
+    source: {id: ok-construction-permit, section: "Part 3.4", pages: "13"}
+  - id: ok-storm
+    type: single
+    prompt: What storm size triggers an OKR10 inspection within 24 hours?
+    choices: ["0.5 inch or more", "0.25 inch or more", "1 inch or more", "Any rain"]
+    answer: 0
+    explanation: Part 5.4.B requires inspections within 24 hours of the end of a storm of 0.5 inches or greater, and of snowmelt discharges.
+    source: {id: ok-construction-permit, section: "Part 5.4.B", pages: "33"}
+  - id: ok-hp-inspect
+    type: single
+    prompt: How often must a high priority Oklahoma construction site be routinely inspected?
+    choices: ["Once every 7 calendar days, plus storm and snowmelt inspections", "Once every 14 days", "Once a month", "Once a quarter"]
+    answer: 0
+    explanation: Table 5-1 sets weekly routine inspections for high priority sites and every 14 days for standard sites.
+    source: {id: ok-construction-permit, section: "Part 5.4, Table 5-1", pages: "33"}
+  - id: ok-corrective
+    type: single
+    prompt: Under OKR10, how long do you have to complete a required repair or new control?
+    choices: ["7 calendar days from discovery, or document why it is infeasible", "24 hours", "30 days", "Until the next quarterly inspection"]
+    answer: 0
+    explanation: Part 5.5.A requires completion within seven calendar days, with documentation and a schedule if that is infeasible.
+    source: {id: ok-construction-permit, section: "Part 5.5.A", pages: "34"}
+  - id: ok-qualified
+    type: single
+    prompt: Who may serve as qualified personnel for OKR10 inspections?
+    choices: ["The operator's employees or outside people with erosion control knowledge and training", "Only DEQ staff", "Only licensed engineers", "Anyone, with no training"]
+    answer: 0
+    explanation: Part 1.FF defines qualified personnel by knowledge, skills and training, whether employees or outside personnel.
+    source: {id: ok-construction-permit, section: "Part 1.FF", pages: "3"}
+  - id: ok-ms4-report
+    type: single
+    prompt: An Oklahoma MS4 runs its program on a calendar year. When is its OKR04 annual report due?
+    choices: ["April 30 of the next year", "October 31", "March 10", "December 1"]
+    answer: 0
+    explanation: Part VI.C sets April 30 for calendar-year programs and October 31 for July-to-June fiscal-year programs.
+    source: {id: ok-post-construction-rule, section: "Part VI.C", pages: "34"}

@@ -1,22 +1,18 @@
 id: la-stormwater-credentials
-title: Louisiana stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Louisiana, for which roles, and how to
-  get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Louisiana stormwater permits, credentials and deadlines
+summary: How Louisiana's two construction stormwater general permits work, including prepaid annual fees and automatic termination, who may inspect, and what the small MS4 permit asks of local governments.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Louisiana, and for which roles.
-- Identify the credentials Louisiana accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Tell which Louisiana construction general permit applies by site size.
+  - Describe fees, authorization, inspection and termination rules under LAR100000.
+  - Name where Louisiana's construction permit differs from EPA's 2022 CGP.
+  - Describe the construction, post-construction and reporting duties of Louisiana small MS4s.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: Lesson 1 covers LAR100000 (5 acres or more) in detail; LAR200000 (1 to 5 acres, 2023-2028) is named only. Effective and expiration dates come from LDEQ's general permits page because the PDFs have no cover page. Fees are as printed in LAR100000 Part I.C.

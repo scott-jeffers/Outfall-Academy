@@ -1,7 +1,7 @@
 id: state/nd
 name: North Dakota
 kind: state
-description: North Dakota permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  North Dakota permits and credentials: NDDEQ's construction stormwater general permit NDR11-0000
+  (2025-2030) and small MS4 general permit NDR04-0000 (2026-2031).
+requires: [core]
