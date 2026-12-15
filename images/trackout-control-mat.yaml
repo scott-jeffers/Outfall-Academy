@@ -1,0 +1,25 @@
+id: trackout-control-mat
+kind: photo
+file: trackout-control-mat.jpg
+title: Roller compacting a plastic track-out control mat at a construction exit
+alt: >-
+  A ride-on vibratory roller drives over a yellow plastic mat covered in short raised spikes, laid at
+  the edge of a graded construction site with earthmoving equipment in the distance.
+caption: >-
+  A roller on an HDPE track-out control mat, one kind of stabilized construction entrance (2018).
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep]
+license: CC-BY-SA-4.0
+credit: "Photo: Natebarker5, CC BY-SA 4.0"
+source:
+  url: "https://commons.wikimedia.org/wiki/File:FODS_Connect202_TC-1_TRACKOUT_CONROL_STABILIZED_CONSTRUCTION_ENTRANCE_2.jpg"
+  author: Natebarker5
+  publisher: Wikimedia Commons
+  date: "2018-05-01"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  license_check: >-
+    Commons file page marks it as the uploader's own work ({{own}}) and licenses it {{self|cc-by-sa-4.0}}.
+    The photo shows a commercial mat product; the caption names only the type of control.
+changes: Resized to 1280 px wide.
+review: {status: draft}

@@ -1,0 +1,31 @@
+id: mississippi-flood-crump-park-2011
+kind: photo
+file: mississippi-flood-crump-park-2011.jpg
+title: Mississippi River over its banks near the Harahan Bridge, Memphis, May 2011
+alt: >-
+  A wide brown river covers the bank up to the crowns of trees, with only a few treetops showing above the water. A long railroad bridge on stone piers runs along the right side.
+caption: >-
+  The Mississippi River over its banks, covering mature trees, seen from Crump Park in Memphis on May 14, 2011. The Harahan Bridge is at right.
+topics: [runoff-basics]
+modules: [shelby-manual-orientation]
+cites:
+  - id: shelby-manual-3e
+    section: "1.5.2"
+    pages: "4-5"
+    note: Mississippi River floods produce backwater on the Loosahatchie, Wolf and Nonconnah
+license: PD-USGov
+credit: "Photo: Lance Cheung, U.S. Department of Agriculture (public domain)"
+source:
+  url: "https://commons.wikimedia.org/wiki/File:Mississippi_River_Floods_May_2011_(20110514-NRCS-LSC-0286).jpg"
+  original_url: https://www.flickr.com/photos/usdagov/5720479183
+  author: Lance Cheung, U.S. Department of Agriculture
+  publisher: USDA (Flickr), via Wikimedia Commons
+  date: "2011-05-14"
+  retrieved: "2026-12-15"
+  license_url: https://www.usa.gov/government-copyright
+  license_check: >-
+    Credited "USDA Photos by Lance Cheung" on USDA's own Flickr account (USDAgov), where it carries the
+    Public Domain Mark; Commons tags it PD-USGov-USDA and FlickreviewR 2 confirmed it (2026-03-02). Same
+    USDA series as the flood gauge photo already in the library.
+changes: Resized to 1280 px wide.
+review: {status: draft}

@@ -1,0 +1,23 @@
+id: salt-shed-interior-oregon
+kind: photo
+file: salt-shed-interior-oregon.jpg
+title: Inside an empty Oregon DOT salt shed
+alt: >-
+  The inside of a large, empty metal storage building with a steel truss roof, a paved floor and tall concrete walls along the back and sides.
+caption: >-
+  Inside the Oregon Department of Transportation salt shed in Arlington, Oregon, before it is filled for winter (2020).
+topics: [good-housekeeping]
+modules: [ms4-good-housekeeping, municipal-pollution-prevention]
+license: CC-BY-2.0
+credit: "Photo: Oregon Department of Transportation, CC BY 2.0"
+source:
+  url: https://www.flickr.com/photos/28364885@N02/50490683042/
+  author: Oregon Department of Transportation
+  publisher: Flickr
+  date: "2020-09-01"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/2.0/
+  license_check: >-
+    Posted on Oregon DOT's own Flickr account (OregonDOT), which shows the license as CC BY 2.0.
+changes: Re-saved from the 799 px copy; not resized.
+review: {status: draft}

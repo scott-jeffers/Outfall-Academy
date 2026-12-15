@@ -1,0 +1,27 @@
+id: pond-outlet-weir-hales-corners
+kind: photo
+file: pond-outlet-weir-hales-corners.jpg
+title: Concrete weir outlet of a stormwater pond in Hales Corners, Wisconsin
+alt: >-
+  Two concrete walls frame a low weir opening between a vegetated pond and a calm channel of water
+  in the foreground, with riprap stones along the right bank.
+caption: >-
+  The weir outlet structure of the Grange Avenue stormwater pond in Hales Corners, Wisconsin. The
+  water in front is the channel downstream of the pond (2006).
+topics: [post-construction]
+modules: [post-construction-scm-inspection]
+license: CC-BY-2.0
+credit: "Photo: Aaron Volkening, CC BY 2.0"
+source:
+  url: https://commons.wikimedia.org/wiki/File:HalesCorners_GrangePond_OutletWeir.jpg
+  original_url: https://www.flickr.com/photos/87297882@N03/8067188871/
+  author: Aaron Volkening
+  publisher: Flickr, via Wikimedia Commons
+  date: "2006-08-13"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/2.0/
+  license_check: >-
+    The photographer's own Flickr page shows CC BY 2.0, and the Commons copy carries the same license.
+    The caption follows the photographer's description.
+changes: Resized to 1280 px wide.
+review: {status: draft}

@@ -1,0 +1,23 @@
+id: salt-shed-arlington-oregon
+kind: photo
+file: salt-shed-arlington-oregon.jpg
+title: Oregon DOT bulk salt shed in Arlington, Oregon
+alt: >-
+  A long tan metal building with a dark roof and an open, roofed loading bay at one end, standing on a wide paved lot in dry, hilly country.
+caption: >-
+  The outside of an Oregon Department of Transportation salt shed in Arlington, Oregon (2020). ODOT says it has 26 bulk salt sheds statewide.
+topics: [good-housekeeping]
+modules: [ms4-good-housekeeping, municipal-pollution-prevention]
+license: CC-BY-2.0
+credit: "Photo: Oregon Department of Transportation, CC BY 2.0"
+source:
+  url: https://www.flickr.com/photos/28364885@N02/50490533466/
+  author: Oregon Department of Transportation
+  publisher: Flickr
+  date: "2020-08-05"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/2.0/
+  license_check: >-
+    Posted on Oregon DOT's own Flickr account (OregonDOT), which shows the license as CC BY 2.0.
+changes: Re-saved from the 1023 px copy; not resized.
+review: {status: draft}

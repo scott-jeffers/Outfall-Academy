@@ -1,0 +1,24 @@
+id: rainwater-cistern-berkeley
+kind: photo
+file: rainwater-cistern-berkeley.jpg
+title: Rainwater cistern beside a house at the Berkeley EcoHouse
+alt: >-
+  A large, dark green, round plastic tank sits next to the white wall of a small house under a window,
+  with a young tree beside it.
+caption: >-
+  A rainwater harvesting cistern at the Ecology Center's EcoHouse in Berkeley, California (2009).
+topics: [post-construction]
+modules: [arcsa-inspector-prep]
+license: CC-BY-2.0
+credit: "Photo: Ecology Center, CC BY 2.0"
+source:
+  url: https://www.flickr.com/photos/34712369@N07/3265916964/
+  author: Ecology Center
+  publisher: Flickr
+  date: "2009-02-08"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by/2.0/
+  license_check: >-
+    Posted on the Ecology Center's own Flickr account (ecologycenterberkeley), which shows the license as CC BY 2.0.
+changes: Resized to 1280 px wide.
+review: {status: draft}
