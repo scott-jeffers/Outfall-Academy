@@ -65,12 +65,29 @@
   function onState(fn) { stateListeners.push(fn); return fn; }
   var pick = document.querySelector("[data-state-pick]");
   if (pick) {
+    var chip = document.querySelector("[data-state-chip]"), sbtn = document.querySelector("[data-state-btn]");
+    var slabel = document.querySelector("[data-state-label]");
     var showPick = onState(function (code) {
       pick.value = code || "";
-      pick.parentNode.classList.toggle("set", !!code);
+      if (chip) chip.classList.toggle("set", !!code);
+      if (slabel) slabel.textContent = code && pick.selectedIndex > 0 ? pick.options[pick.selectedIndex].textContent : "All states";
     });
     showPick(getState());
-    pick.addEventListener("change", function () { setState(pick.value, showPick); showPick(pick.value); });
+    var closeChip = function (focus) {
+      if (!chip || !chip.classList.contains("open")) return;
+      chip.classList.remove("open"); sbtn.setAttribute("aria-expanded", "false");
+      if (focus) sbtn.focus();
+    };
+    if (sbtn) {
+      sbtn.addEventListener("click", function () {
+        var open = chip.classList.toggle("open");
+        sbtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) pick.focus();
+      });
+      document.addEventListener("click", function (ev) { if (!chip.contains(ev.target)) closeChip(false); });
+      chip.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { ev.stopPropagation(); closeChip(true); } });
+    }
+    pick.addEventListener("change", function () { setState(pick.value, showPick); showPick(pick.value); closeChip(true); });
   }
   // Course pages: offer the version for the visitor's state
   var nudge = onState(function (code) {
