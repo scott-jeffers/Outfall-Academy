@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import html
 import re
+import urllib.parse
 from pathlib import Path
 
-from .art import DROP, rainy
+from .art import DROP, rainy, rainy_g
 from .model import ContentError, Program, read_yaml, rel
 
 e = html.escape
@@ -152,12 +153,11 @@ def _track_html(t: dict, mods: dict, color: str) -> str:
         badge = "" if status == "approved" else f' <span class="badge">{e(status)}</span>'
         items.append(f'<li><a href="{e(mid)}/index.html">{e(m["title"])}</a> '
                      f'<span class="muted">{m["minutes"]} min · {e(layer)}</span>{badge}</li>')
-    first = t["modules"][0]
     return f"""<article class="track" id="track-{e(t['id'])}">
 <svg class="trib" viewBox="0 0 40 20" aria-hidden="true"><path d="M40 10 Q30 2 20 10 T0 10" fill="none" stroke="{color}" stroke-width="5" stroke-linecap="round"/></svg>
 <div class="track-main"><h3>{e(t['title'])}</h3>{opt('<p>{}</p>', t.get('description'))}</div>
 <p class="track-meta">{'<br>'.join(e(x) for x in meta)}</p>
-<a class="btn dark" href="{e(first)}/index.html">Start track<span class="sr-only">: {e(t['title'])}</span></a>
+<a class="btn dark" href="tracks/{e(t['id'])}/index.html">Start track<span class="sr-only">: {e(t['title'])}</span></a>
 <details class="track-mods"><summary>See the {len(t['modules'])} modules</summary><ol>{''.join(items)}</ol></details>
 </article>"""
 
@@ -186,9 +186,7 @@ def client_home_html(data: dict) -> str:
             nav.append((key, label))
     nav_html = "".join(f'<a href="#{k}">{e(v)}</a>' for k, v in nav)
 
-    drafts = sum(1 for m in mods.values() if m["review"]["status"] != "approved")
-    banner = (f'<p class="draft" role="note"><b>Draft preview.</b> {drafts} of {len(mods)} modules are waiting for a '
-              f'subject-matter reviewer. Do not rely on this content for compliance decisions.</p>') if drafts else ""
+    banner = _draft_banner(data, list(mods))
 
     # Hero
     rainy_box = ""
@@ -286,36 +284,69 @@ def client_home_html(data: dict) -> str:
             for s in page["sources"])
         src_html = f'<section id="sources" class="wrap sec"><h2 class="h-small">Sources for this page</h2><ol class="sources">{rows}</ol></section>'
 
-    css_vars = ";".join(f"--{k.replace('_', '-')}:{v}" for k, v in pal.items())
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<link rel="stylesheet" href="client.css">
-<style>:root{{{css_vars}}}</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-{banner}
-<header class="head"><div class="wrap head-row">
-<span class="oa">{_drop_svg(30, "#3FD0C9")}<span>Outfall Academy</span></span>
-<span class="divider" aria-hidden="true"></span>
-<span class="wordmark"><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path d="M2 24 L12 24 C15 24 15 8 20 7 L38 6" fill="none" stroke="{pal['earth_dark']}" stroke-width="3.5" stroke-linecap="round"/><path d="M2 26 Q8 22 14 26" fill="none" stroke="{pal['accent']}" stroke-width="2.5" stroke-linecap="round"/></svg>
-<span><b>{e(mark['name'])}</b>{opt('<small>{}</small>', mark.get('tagline'))}</span></span>
-<nav aria-label="On this page">{nav_html}</nav>
-</div>
-<svg class="wave" viewBox="0 0 1440 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V6 Q1380 16 1320 6 T1200 6 T1080 6 T960 6 T840 6 T720 6 T600 6 T480 6 T360 6 T240 6 T120 6 T0 6 Z" fill="#FFFFFF"/></svg>
-</header>
-<main id="main">
-<section class="wrap hero">{hero_html}{side}</section>
+    body = f"""<section class="wrap hero">{hero_html}{side}</section>
 <div class="wrap">{facts}</div>
 {tracks_html}
 {ground_html}
 {history_html}
 {jur_html}
-{src_html}
+{src_html}"""
+    return _shell(data, title, body, root="", nav_html=nav_html, banner=banner)
+
+
+# ---------------------------------------------------------------- shared shell, track pages, player theme
+
+def favicon_link() -> str:
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -40 60 80">{rainy_g()}</svg>'
+    return f'<link rel="icon" href="data:image/svg+xml,{urllib.parse.quote(svg)}">'
+
+
+def _theme(data: dict) -> tuple[dict, dict, str]:
+    page = data.get("page") or {}
+    pal = page.get("palette") or DEFAULT_PALETTE
+    client = data["client"]
+    mark = page.get("wordmark") or {"name": client["name"], "tagline": "Stormwater training program"}
+    title = (data.get("branding") or {}).get("title") or f"{client['name']} Stormwater Training"
+    return pal, mark, title
+
+
+def _css_vars(pal: dict) -> str:
+    return ";".join(f"--{k.replace('_', '-')}:{v}" for k, v in pal.items())
+
+
+def _wordmark(pal: dict, mark: dict) -> str:
+    return (f'<span class="wordmark"><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true">'
+            f'<path d="M2 24 L12 24 C15 24 15 8 20 7 L38 6" fill="none" stroke="{pal["earth_dark"]}" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<path d="M2 26 Q8 22 14 26" fill="none" stroke="{pal["accent"]}" stroke-width="2.5" stroke-linecap="round"/></svg>'
+            f'<span><b>{e(mark["name"])}</b>{opt("<small>{}</small>", mark.get("tagline"))}</span></span>')
+
+
+def _shell(data: dict, page_title: str, body: str, root: str, nav_html: str, banner: str = "") -> str:
+    pal, mark, title = _theme(data)
+    client = data["client"]
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(page_title)}</title>
+{favicon_link()}
+<link rel="stylesheet" href="{root}client.css">
+<style>:root{{{_css_vars(pal)}}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{banner}
+<header class="head"><div class="wrap head-row">
+<a class="oa" href="{root}index.html">{_drop_svg(30, "#3FD0C9")}<span>Outfall Academy</span><span class="sr-only">: {e(title)} home</span></a>
+<span class="divider" aria-hidden="true"></span>
+{_wordmark(pal, mark)}
+<nav aria-label="Program">{nav_html}</nav>
+</div>
+<svg class="wave" viewBox="0 0 1440 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V6 Q1380 16 1320 6 T1200 6 T1080 6 T960 6 T840 6 T720 6 T600 6 T480 6 T360 6 T240 6 T120 6 T0 6 Z" fill="#FFFFFF"/></svg>
+</header>
+<main id="main">
+{body}
 </main>
 <footer class="foot">
 <svg class="land" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 L0 96 C120 92 200 96 280 94 C320 92 330 40 370 34 C470 24 620 40 760 36 C900 32 1060 48 1200 40 C1300 36 1380 44 1440 42 L1440 150 Z" fill="{pal['earth']}"/><path d="M0 150 L0 120 C200 112 400 126 600 118 C800 110 1000 124 1200 116 C1320 112 1400 118 1440 116 L1440 150 Z" fill="{pal['green']}"/><path d="M0 150 L0 132 C160 126 320 138 520 132 C720 126 980 140 1200 132 C1320 128 1400 134 1440 132 L1440 150 Z" fill="#13294B"/></svg>
@@ -324,3 +355,107 @@ def client_home_html(data: dict) -> str:
 </body>
 </html>
 """
+
+
+LAYER_NAMES = {"core": "Core skills", "region/memphis-shelby": "Shelby manual"}
+
+
+def _layer_label(m: dict) -> str:
+    def one(lid):
+        if lid in LAYER_NAMES:
+            return LAYER_NAMES[lid]
+        kind, _, rest = lid.partition("/")
+        return {"state": rest.upper() + " rules", "municipality": "Local program", "region": "Regional manual"}.get(kind, lid)
+    names = [one(m["layer"])] + [one(o.split(":")[0]) for o in m["overlays"]]
+    return " + ".join(dict.fromkeys(names))
+
+
+def _track_rules(t: dict) -> list[str]:
+    rules = []
+    if t.get("passing_score"):
+        rules.append(f'Pass each quiz at {t["passing_score"]}%')
+    if t.get("due_within_days"):
+        rules.append(f'Due within {t["due_within_days"]} days')
+    if t.get("refresh_months"):
+        rules.append(f'Refresh every {t["refresh_months"]} months')
+    return rules
+
+
+def track_page_html(data: dict, index: int) -> str:
+    """One page per track: the modules in order, as steps down to the river."""
+    pal, mark, title = _theme(data)
+    mods = data["modules"]
+    tracks = data["tracks"]
+    t = tracks[index]
+    colors = [c.format(**pal) for c in TRACK_COLORS]
+    color = colors[index % len(colors)]
+    total = sum(mods[mid]["minutes"] for mid in t["modules"])
+    root = "../../"
+    steps = []
+    for n, mid in enumerate(t["modules"], 1):
+        m = mods[mid]
+        status = m["review"]["status"]
+        badge = "" if status == "approved" else f' <span class="badge">{e(status)}</span>'
+        objectives = "".join(f"<li>{e(o)}</li>" for o in m["objectives"])
+        quiz = " · quiz" if m["quiz"] else ""
+        steps.append(f"""<li class="step">
+<span class="step-n" aria-hidden="true">{n}</span>
+<div class="step-card">
+<p class="step-meta">Module {n} of {len(t['modules'])} · {m['minutes']} min · {len(m['lessons'])} lessons{quiz} · {e(_layer_label(m))}{badge}</p>
+<h3><a href="{root}{e(mid)}/index.html">{e(m['title'])}</a></h3>
+<p>{e(m['summary'])}</p>
+<details><summary>What you will learn</summary><ul>{objectives}</ul></details>
+</div></li>""")
+    rules = "".join(f"<li>{e(r)}</li>" for r in _track_rules(t))
+    others = "".join(f'<li><a href="../{e(o["id"])}/index.html">{e(o["title"])}</a></li>'
+                     for o in tracks if o["id"] != t["id"])
+    body = f"""<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="{root}index.html">Program home</a> <span aria-hidden="true">›</span> <a href="{root}index.html#tracks">Tracks</a> <span aria-hidden="true">›</span> <span aria-current="page">{e(t['title'])}</span></nav>
+<section class="wrap hero track-hero">
+<div class="hero-card">
+<p class="eyebrow">Track {index + 1} of {len(tracks)}</p>
+<h1>{e(t['title'])}</h1>
+{opt('<p class="lede">{}</p>', t.get('description'))}
+<p class="actions"><a class="btn sun" href="{root}{e(t['modules'][0])}/index.html">Start with module 1</a></p>
+<svg class="hero-ground" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C80 6 160 30 260 20 S440 8 600 22 V40 H0 Z" fill="{pal['earth_dark']}"/><path d="M0 28 C90 20 200 38 300 30 S480 22 600 32 V40 H0 Z" fill="{pal['accent']}"/></svg>
+</div>
+<aside class="track-facts">
+<p class="fact-v">{len(t['modules'])} <span>modules</span></p>
+<p class="fact-v">{e(_minutes(total).replace('about ', ''))}</p>
+<ul>{rules}</ul>
+<div class="rainy-tip">{rainy(40, "happy")}<p>Take the modules in order. Your progress saves as you go, and every lesson lists the sources it teaches from.</p></div>
+</aside>
+</section>
+<section class="wrap sec">
+<div class="sec-head"><h2>The route</h2><p>Each module flows into the next, ending where the work does: in the field, on the plans or at the permit.</p></div>
+<ol class="steps" style="--track:{color}">{''.join(steps)}</ol>
+</section>
+<section class="wrap sec"><h2 class="h-small">Other tracks</h2><ul class="other-tracks">{others}</ul></section>"""
+    nav_html = (f'<a href="{root}index.html">Program home</a><a href="{root}index.html#tracks">All tracks</a>')
+    return _shell(data, f"{t['title']} | {title}", body, root=root, nav_html=nav_html, banner=_draft_banner(data, t["modules"]))
+
+
+def _draft_banner(data: dict, module_ids) -> str:
+    mods = [data["modules"][m] for m in module_ids]
+    drafts = sum(1 for m in mods if m["review"]["status"] != "approved")
+    if not drafts:
+        return ""
+    return (f'<p class="draft" role="note"><b>Draft preview.</b> {drafts} of {len(mods)} modules are waiting for a '
+            f'subject-matter reviewer. Do not rely on this content for compliance decisions.</p>')
+
+
+def player_theme(data: dict, mod_id: str, runtime: str) -> tuple[str, str]:
+    """(extra head tags, bar above the player) for a module page. Empty when the client has no theme page."""
+    if not data.get("page"):
+        return favicon_link(), ""
+    pal, mark, title = _theme(data)
+    head = (f'{favicon_link()}\n<link rel="stylesheet" href="client-player.css">\n'
+            f'<style>:root{{{_css_vars(pal)};--brand:{pal["deep"]}}}</style>')
+    links = ""
+    if runtime == "standalone":
+        tracks = [t for t in data["tracks"] if mod_id in t["modules"]]
+        parts = "".join(f'<a href="../tracks/{e(t["id"])}/index.html">{e(t["title"])}</a>' for t in tracks)
+        links = (f'<nav class="cp-links" aria-label="Program"><a href="../index.html">Program home</a>'
+                 f'{f"<span>In your track:</span>{parts}" if parts else ""}</nav>')
+    bar = (f'<div class="cp-bar"><div class="cp-row"><span class="oa">{_drop_svg(26, "#3FD0C9")}<span>Outfall Academy</span></span>'
+           f'<span class="divider" aria-hidden="true"></span>{_wordmark(pal, mark)}{links}</div></div>')
+    return head, bar

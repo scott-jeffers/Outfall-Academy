@@ -221,3 +221,27 @@ def test_shelby_county_home_page(tmp_path):
     assert (tmp_path / "site" / "client.css").exists()
     assert (tmp_path / "site" / "fonts" / "unbounded-latin.woff2").exists()
     assert "<script" not in page and "seal" not in page.lower()
+
+
+def test_shelby_track_and_module_pages_are_themed(tmp_path):
+    lib = Library(REPO)
+    program = resolve_program(lib, REPO / "clients" / "shelby-county-tn")
+    data = program_data(program)
+    build(data, program, tmp_path, ["html", "scorm12"])
+    site = tmp_path / "site"
+    home = (site / "index.html").read_text()
+    assert 'rel="icon"' in home
+    for t in data["tracks"]:
+        assert f'href="tracks/{t["id"]}/index.html"' in home
+        page = (site / "tracks" / t["id"] / "index.html").read_text()
+        assert 'rel="icon"' in page and "../../client.css" in page and t["title"] in page
+        for mid in t["modules"]:
+            assert f'href="../../{mid}/index.html"' in page
+    for mid in data["modules"]:
+        player = (site / mid / "index.html").read_text()
+        assert 'rel="icon"' in player and "client-player.css" in player and "Program home" in player
+        assert (site / mid / "fonts" / "bricolage-latin.woff2").exists()
+        with zipfile.ZipFile(tmp_path / "scorm12" / f"{mid}.zip") as z:
+            names = set(z.namelist())
+            assert {"client-player.css", "fonts/unbounded-latin.woff2"} <= names
+            assert "Program home" not in z.read("index.html").decode()  # no links out of an LMS package
