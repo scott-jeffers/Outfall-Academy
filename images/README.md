@@ -27,3 +27,26 @@ The schema is `schemas/image.schema.json`; `outfall validate` checks every recor
   come from EPA's silt fence fact sheet, whose photo credits name Fairfax County and a private
   contractor. Those are not public domain and are not in this library.
 - Resize to 1280 px wide or less (limit 600 KB) and say so in `changes`.
+
+## Thumbnails
+
+Every photo has a 480 px thumbnail in `images/thumbs/<id>.jpg`, used on gallery cards and course pages.
+After adding or replacing a photo, run `outfall thumbs` (needs Pillow: `pip install pillow`).
+`outfall validate` fails when a photo has no thumbnail.
+
+## Placing an image in a lesson
+
+Put a figure block in the lesson's markdown where the image should appear:
+
+```markdown
+!!! figure "concrete-washout-area-illinois"
+    Caption written for this lesson. Leave the indented line out to use the library caption.
+```
+
+- Figures are numbered in order (Fig. 1, Fig. 2), so the text can point to them. Mention every figure in the text near it.
+- The image's `modules` list must include the lesson's course, or `outfall validate` fails.
+- A caption that states a fact needs the same support as the lesson text: the lesson's sources must cover it.
+- Keep it to about one figure per 400 words.
+- The build adds an Enlarge button and a full-screen viewer, shows the course's figures under "In pictures"
+  on the course page, lists the lesson under "Used in" on the image's page, and copies the image files into
+  client sites and SCORM/cmi5 packages.

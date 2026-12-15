@@ -18,6 +18,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import accounts, art
+from .figures import images_by_id, localize
+from .images import thumb_src
 from .model import REPO_ROOT, Library, Module, read_yaml, resolve_program
 from .render import ASSETS, module_data
 from .scaffold import STATE_NAMES
@@ -562,6 +564,7 @@ def course_html(cfg, course: Course, version: Version, lib, creds) -> str:
 <div class="main-col">
 <h2 class="h3 squiggle">Lessons</h2>
 <ol class="lesson-list">{''.join(lessons)}</ol>
+{_pictures_strip(course, version, up, lib)}
 </div>
 <aside class="side-col">
 <div class="panel objectives-panel"><h2>What you will be able to do</h2><ul class="objectives">{objs}</ul></div>
@@ -570,6 +573,41 @@ def course_html(cfg, course: Course, version: Version, lib, creds) -> str:
 <p class="small muted" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">{reviewed} Version {e(str(d['version']))}.</p></details>
 </aside></div></div>"""
     return page(cfg, f"{mod.title}{'' if not version.slug else ' (' + version.label + ')'}", body, up, "courses", d["summary"])
+
+
+def _pictures_strip(course: Course, version: Version, up: str, lib, limit: int = 4) -> str:
+    """'In pictures': a few of the course's figures, each linking to the lesson that shows it."""
+    images = images_by_id(lib.root)
+    seen, items = set(), []
+    for l in version.data["lessons"]:
+        for iid in l.get("figures", []):
+            if iid in seen or iid not in images:
+                continue
+            seen.add(iid)
+            rec = images[iid]
+            items.append(f'<li><a href="{_course_href(course, version, up, l["id"])}">'
+                         f'<span class="pic-thumb"><img src="{up}images/{thumb_src(rec)}" alt="" loading="lazy"></span>'
+                         f'<span class="pic-title">{e(rec["title"])}</span><span class="pic-where">{e(l["title"])}</span></a></li>')
+    if not items:
+        return ""
+    more = (f'<p class="small muted pics-more">{len(items) - limit} more in the lessons.</p>' if len(items) > limit else "")
+    return (f'<section class="pics" aria-labelledby="pics-h"><h2 id="pics-h" class="h3">In pictures</h2>'
+            f'<ul class="pics-row">{"".join(items[:limit])}</ul>{more}</section>')
+
+
+def _figure_uses(courses: list[Course]) -> dict[str, list[dict]]:
+    """Which lessons show each image, for the image pages."""
+    uses: dict[str, list[dict]] = {}
+    for c in courses:
+        for v in c.versions:
+            for l in v.data["lessons"]:
+                if v.slug and l["layer"] == c.mod.layer:
+                    continue  # national lessons are listed once, from the base version
+                for iid in l.get("figures", []):
+                    uses.setdefault(iid, []).append({
+                        "h": _course_href(c, v, "", l["id"]), "t": l["title"],
+                        "c": c.mod.title + (f" ({v.label})" if v.slug else "")})
+    return uses
 
 
 def _split_title(title: str) -> str:
@@ -644,7 +682,7 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
     l = lessons[idx]
     total = len(lessons) + (1 if d["quiz"] else 0)
     vkey = version.slug or "base"
-    lesson_body, parts = _outline(lessons[idx]["html"])
+    lesson_body, parts = _outline(localize(lessons[idx]["html"], up + "images/files/", up + "images/"))
     on_page = ""
     if len(parts) >= 2:
         on_page = ('<ol class="on-page" aria-label="On this page" data-on-page>' + "".join(
@@ -694,7 +732,7 @@ def lesson_html(cfg, course: Course, version: Version, idx: int, sources: dict) 
 {_issue_link(cfg, l['title'], f"courses/{course.id}/{version.slug + '/' if version.slug else ''}{l['id']}/")}
 {nxt}</div>
 </article>
-</div>"""
+</div>{'<script src="' + up + 'assets/figures.js" defer></script>' if l.get("figures") else ""}"""
     return page(cfg, l["title"], body, up, "courses", body_attrs=f' class="player" data-lesson="{e(course.id)}/{e(vkey)}/{e(l["id"])}"')
 
 
@@ -1171,7 +1209,7 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
 
     assets = out / "assets"
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
-    for name in ("academy.css", "academy.js", "account.js", "qrcode.js"):
+    for name in ("academy.css", "academy.js", "account.js", "qrcode.js", "figures.js"):
         shutil.copy(ASSETS / name, assets / name)
     for f in (ASSETS / "fonts").iterdir():
         shutil.copy(f, assets / "fonts" / f.name)
@@ -1220,9 +1258,10 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
         _write(out / "paths" / learn.ROLE_SLUG[rid] / "index.html", learn.path_page(cfg, rid, label, courses, lib))
     _write(out / "search" / "index.html", learn.search_page(cfg))
     from .images import write_images
-    counts["images"] = write_images(out, cfg, sources, lib.modules(), page, crumbs, lib.root)
+    counts["images"] = write_images(out, cfg, sources, lib.modules(), page, crumbs, lib.root, _figure_uses(courses))
     _write(out / "data" / "courses.json", learn.course_index(courses))
-    _write(out / "data" / "search.json", learn.search_index(courses, creds, atlas))
+    _write(out / "data" / "search.json", learn.search_index(courses, creds, atlas,
+                                                            list(images_by_id(lib.root).values()) if cfg.get("image_library") == "public" else []))
     _write(out / "data" / "quizzes.json", json.dumps(quiz_keys(courses), separators=(",", ":"), sort_keys=True))
     not_found = page(cfg, "Page not found", '<div class="wrap page reading"><h1 class="title squiggle">Page not found</h1>'
                      '<p class="lede" style="margin-top:14px">That page has moved or does not exist. Search for it, or start from one of these.</p>'

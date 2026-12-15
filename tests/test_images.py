@@ -38,13 +38,16 @@ review: {status: draft}
 """
 
 
-def _add(repo: Path, name: str, text: str, data: bytes | str):
+def _add(repo: Path, name: str, text: str, data: bytes | str, thumb: bool = True):
     d = repo / "images"
     d.mkdir(exist_ok=True)
     (d / f"{name}.yaml").write_text(text)
     ext = "svg" if "kind: diagram" in text else "jpg"
     f = d / f"{name}.{ext}"
     f.write_bytes(data) if isinstance(data, bytes) else f.write_text(data)
+    if ext == "jpg" and thumb:
+        (d / "thumbs").mkdir(exist_ok=True)
+        (d / "thumbs" / f"{name}.jpg").write_bytes(b"\xff\xd8 thumb")
 
 
 def _errors(repo):
@@ -97,3 +100,27 @@ def test_committed_diagrams_match_the_generator():
     root = Path(__file__).resolve().parents[1] / "images"
     for id_, fn in DIAGRAMS.items():
         assert (root / f"{id_}.svg").read_text(encoding="utf-8") == fn(), f"run `outfall diagrams` ({id_}.svg is stale)"
+
+
+def test_photo_needs_a_thumbnail(mini_repo):
+    _add(mini_repo, "p1", PHOTO, b"\xff\xd8 x", thumb=False)
+    assert any("no thumbnail" in e for e in _errors(mini_repo))
+
+
+def test_figures_render_and_validate(tmp_path):
+    from outfall.figures import IMG_BASE, PAGE_BASE, figure_problems, localize, place_figures
+    from outfall.render import md
+    from outfall.images import load_images
+    repo = tmp_path
+    _add(repo, "d1", DIAGRAM, SVG)
+    text = 'Intro.\n\n!!! figure "d1"\n    Why it matters *here*.\n\nMore text.\n\n!!! figure "d1"\n'
+    out, used = place_figures(md(text), repo)
+    assert used == ["d1", "d1"]
+    assert "Fig. 1" in out and "Fig. 2" in out and "Why it matters <em>here</em>." in out
+    assert "A caption long enough" in out  # second figure falls back to the library caption
+    assert 'class="admonition' not in out
+    page = localize(out, "../files/", "../")
+    assert IMG_BASE not in page and PAGE_BASE not in page and 'src="../files/d1.svg"' in page
+    assert figure_problems(text, "m1", "lesson.md", repo) == []
+    assert any("does not list module 'm2'" in e for e in figure_problems(text, "m2", "lesson.md", repo))
+    assert any("not in the image library" in e for e in figure_problems('!!! figure "nope"\n', "m1", "x.md", repo))

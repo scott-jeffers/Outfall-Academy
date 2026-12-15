@@ -10,6 +10,7 @@ from pathlib import Path
 import markdown
 
 from .client_page import load_page, player_theme
+from .figures import PUBLIC_SITE, localize, place_figures
 from .model import REPO_ROOT, Module, Program
 
 ASSETS = Path(__file__).resolve().parent / "assets"
@@ -58,11 +59,13 @@ def module_data(mod: Module, program: Program, passing_score: int | None = None)
     sources = program.sources
     lessons = []
     for lesson in mod.lessons:
+        body, figs = place_figures(md(lesson.body))
         lessons.append({
             "id": lesson.id,
             "title": lesson.title,
             "minutes": lesson.meta["minutes"],
-            "html": md(lesson.body),
+            "html": body,
+            "figures": figs,
             "citations": [format_citation(c, sources) for c in lesson.meta["sources"]],
             "layer": lesson.layer,
         })
@@ -135,6 +138,8 @@ def player_html(mod: dict, data: dict, runtime: str) -> str:
     payload = json.dumps({"module": mod, "runtime": runtime, "program": title,
                           "built_from": data["built_from"]}, ensure_ascii=False)
     payload = payload.replace("</", "<\\/")
+    # Figures: the image files travel with the page (see export.build); their source pages are on the public site.
+    payload = localize(payload, "images/", PUBLIC_SITE + "images/")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -150,6 +155,7 @@ def player_html(mod: dict, data: dict, runtime: str) -> str:
 <div id="app" aria-live="polite"><noscript>This course needs JavaScript.</noscript></div>
 <script id="course-data" type="application/json">{payload}</script>
 <script src="player.js"></script>
+<script src="figures.js"></script>
 </body>
 </html>
 """

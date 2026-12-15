@@ -593,7 +593,7 @@
       var re = new RegExp("(" + terms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "ig");
       text.split(re).forEach(function (part, i) { node.appendChild(i % 2 ? el("mark", {}, part) : document.createTextNode(part)); });
     };
-    var KIND_RANK = { "Course": 0, "Credential": 1, "State": 2, "Lesson": 3, "Course outline": 4 };
+    var KIND_RANK = { "Course": 0, "Credential": 1, "State": 2, "Lesson": 3, "Course outline": 4, "Diagram": 5, "Photo": 5 };
     var runSearch = function (q) {
       var terms = q.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1; });
       sresults.innerHTML = "";

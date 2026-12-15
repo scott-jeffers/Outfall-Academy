@@ -230,6 +230,13 @@ def cmd_diagrams(args) -> int:
     return 0
 
 
+def cmd_thumbs(args) -> int:
+    from .images import make_thumbs
+    n = make_thumbs(force=args.force)
+    print(f"wrote {n} thumbnail(s) to images/thumbs/")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="outfall", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -256,6 +263,9 @@ def main(argv=None) -> int:
     stb = sub.add_parser("stubs")
     stb.add_argument("--layer", help="only this layer, e.g. national or state/ga")
     stb.set_defaults(fn=cmd_stubs)
+    th = sub.add_parser("thumbs", help="write 480 px thumbnails for the library's photos (needs Pillow)")
+    th.add_argument("--force", action="store_true")
+    th.set_defaults(fn=cmd_thumbs)
     sub.add_parser("diagrams", help="redraw the library's SVG diagrams from outfall/diagrams.py").set_defaults(fn=cmd_diagrams)
     pg = sub.add_parser("pages")
     pg.add_argument("--out", default=str(REPO_ROOT / "_site"), help="output folder (default _site)")
