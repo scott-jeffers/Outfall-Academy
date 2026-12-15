@@ -1,18 +1,47 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Texas layer. Page numbers are each document's printed page numbers.
 sources:
 - id: tx-construction-permit
-  title: TPDES Construction General Permit TXR150000 (2023)
-  publisher: State of Texas
+  title: "TPDES General Permit No. TXR150000 Relating to Stormwater Discharges Associated with Construction Activities (2023)"
+  short: TX CGP (TXR150000)
+  publisher: Texas Commission on Environmental Quality (TCEQ)
+  effective: 2023-03-05
+  expires: 2028-03-05
   kind: permit
-  url: https://www.tceq.texas.gov/permitting/stormwater/ms4/construction
+  url: https://www.tceq.texas.gov/downloads/permitting/stormwater/general/construction/2023-cgp-txr150000.pdf
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: tx-construction-site-inspectors-rule
-  title: TXR150000 (2023), Part III.F.7 (copy hosted by UT Austin)
-  publisher: State of Texas
+  notes: Printed page numbers match PDF pages. Inspection requirements are in Part III.F.8 (the Atlas cites III.F.7, which covers dewatering evaluations in this copy).
+- id: tx-cgp-page
+  title: "Stormwater Discharges from Construction Activities"
+  short: TCEQ construction stormwater page
+  publisher: Texas Commission on Environmental Quality (TCEQ)
   kind: web_page
-  url: https://ehs.utexas.edu/sites/default/files/CGP_2023.pdf
+  url: https://www.tceq.texas.gov/permitting/stormwater/construction
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: States the 2023 CGP's effective date (March 5, 2023), expiry (March 5, 2028) and the June 9, 2026 renewal stakeholder meeting.
+- id: tx-small-ms4-permit
+  title: "TCEQ General Permit No. TXR040000 Relating to Discharges from Small Municipal Separate Storm Sewer Systems (2024)"
+  short: TX Small MS4 GP (TXR040000)
+  publisher: Texas Commission on Environmental Quality (TCEQ)
+  effective: 2024-08-15
+  kind: permit
+  url: https://www.tceq.texas.gov/downloads/permitting/stormwater/general/ms4/2024-txr040000-general-permit-signed.pdf
+  license: Public record; quote with attribution
+  retrieved: '2026-12-15'
+  notes: Printed page numbers match PDF pages. Part II.F.13(a) makes the permit effective for five years from its effective date.
+- id: tx-small-ms4-renewal-notice
+  title: "Deadline to Renew Your Small MS4 General Permit Coverage"
+  short: TCEQ Advocate, MS4 renewal deadline
+  publisher: Texas Commission on Environmental Quality (TCEQ)
+  edition: January 2025
+  kind: web_page
+  url: https://www.tceq.texas.gov/assistance/resources/the-advocate-1/deadline-to-renew-your-small-municipal-separate-storm-sewer-system-ms4-general-permit-coverage
+  retrieved: '2026-12-15'
+- id: tx-small-ms4-page
+  title: "General Permit TXR040000 for Phase II (Small) MS4s"
+  short: TCEQ Phase II MS4 page
+  publisher: Texas Commission on Environmental Quality (TCEQ)
+  kind: web_page
+  url: https://www.tceq.texas.gov/permitting/stormwater/ms4/WQ_ms4_small_TXRO4.html
+  retrieved: '2026-12-15'
+  notes: Says 2024-term annual reports are filed on paper until the NeT-MS4 reporting module is ready.

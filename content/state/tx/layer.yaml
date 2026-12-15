@@ -1,7 +1,8 @@
 id: state/tx
 name: Texas
 kind: state
-description: Texas permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Texas permits: the TPDES Construction General Permit (TXR150000, 2023) and the Small MS4
+  General Permit (TXR040000, 2024). Texas names no stormwater credential; inspectors must know the
+  permit and the SWP3.
+requires: [core]

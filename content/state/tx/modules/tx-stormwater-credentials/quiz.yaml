@@ -1,0 +1,54 @@
+passing_score: 80
+questions:
+  - id: tx-storm-trigger
+    type: single
+    prompt: On the 14-day schedule, what storm triggers a Texas CGP inspection within 24 hours?
+    choices: ["0.25 inches or more", "0.5 inches or more", "1.0 inch or more", "Any measurable rain"]
+    answer: 1
+    explanation: Texas inspects every 14 days and within 24 hours of the end of a storm of 0.5 inches or greater.
+    source: {id: tx-construction-permit, section: "Part III.F.8(c)(i)", pages: "40"}
+  - id: tx-small-noi
+    type: true_false
+    prompt: An operator of a 3-acre small construction activity in Texas must file an NOI with TCEQ.
+    answer: false
+    explanation: Small construction operators don't submit an NOI; they post a signed small construction site notice and give the MS4 a copy.
+    source: {id: tx-construction-permit, section: "Part II.E.2", pages: "19"}
+  - id: tx-inspector-qual
+    type: single
+    prompt: What qualification does TXR150000 require of construction site inspectors?
+    choices:
+      - "CESSWI certification"
+      - "Knowledge of the permit, the site's construction activities and the SWP3"
+      - "A Texas professional engineer license"
+      - "Signatory authority for the inspection report"
+    answer: 1
+    explanation: Inspectors must be knowledgeable of the permit, the site's activities and the SWP3, and don't need signatory authority.
+    source: {id: tx-construction-permit, section: "Part III.F.8(a)", pages: "39"}
+  - id: tx-immediately
+    type: single
+    prompt: In TXR150000, what does "immediately" mean for starting stabilization?
+    choices: ["Within one hour", "No later than the end of the next work day", "Within 7 days", "Within 14 days"]
+    answer: 1
+    explanation: Immediately means as soon as practicable, but no later than the end of the next work day after work ceases.
+    source: {id: tx-construction-permit, section: "Part III.F.2(b)(iii)", pages: "35"}
+  - id: tx-schedule-change
+    type: single
+    prompt: How often can a Texas site change its inspection schedule?
+    choices: ["Any time", "Once per calendar month, in the first five business days", "Once per year", "Never"]
+    answer: 1
+    explanation: The schedule can change at most once per calendar month, within the first five business days, with the reason documented.
+    source: {id: tx-construction-permit, section: "Part III.F.8(c)(vi)", pages: "41"}
+  - id: tx-ms4-report
+    type: single
+    prompt: When is a Texas small MS4's annual report due?
+    choices: ["March 31, for the previous calendar year", "September 30, for the fiscal year", "October 15", "Every two years"]
+    answer: 0
+    explanation: The small MS4 operator submits an annual report by March 31 for the previous calendar year.
+    source: {id: tx-small-ms4-permit, section: "Part V.B.2", pages: "72"}
+  - id: tx-ms4-construction-training
+    type: single
+    prompt: What is TXR040000's measurable goal for training construction program staff?
+    choices: ["Train new hires within six months", "At least one training a year for 100% of those staff", "Certify every inspector as a CPESC", "Train once per permit term"]
+    answer: 1
+    explanation: Table 9 sets a minimum of one training annually for 100% of staff whose primary duties implement the construction program.
+    source: {id: tx-small-ms4-permit, section: "Part IV.D.4(b)(6), Table 9", pages: "51-52"}
