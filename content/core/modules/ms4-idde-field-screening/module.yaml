@@ -1,0 +1,32 @@
+id: ms4-idde-field-screening
+title: "MS4 deep dive: IDDE field screening, sampling and tracing"
+summary: >
+  For MS4 staff who run the illicit discharge program in the field: what the permit requires,
+  planning a stream walk, sampling and the flow chart method, tracing a discharge up the storm
+  drain to its source, getting it fixed and tracking the results for the annual report.
+audiences: [municipal_staff, program_manager, inspector, field_crew]
+prerequisites: [illicit-discharge-detection]
+objectives:
+  - Name the four federal minimum elements of a small MS4 IDDE program and the four parts EPA recommends for the plan.
+  - Plan an outfall reconnaissance inventory, including timing, crew, reaches and which pipes to record.
+  - Collect indicator samples under a written protocol and classify a dry-weather flow with the flow chart method.
+  - Choose a strategy to trace a discharge through the storm drain network, including intermittent flows.
+  - Assign responsibility and deadlines for a fix, confirm it, and track results for reporting.
+lessons:
+  - the-permit-and-the-plan
+  - planning-the-outfall-inventory
+  - sampling-and-the-flow-chart
+  - tracing-to-the-source
+  - fixing-and-tracking
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: >
+    Written 2026-12-15 from 40 CFR 122.34, the CWP/EPA IDDE Guidance Manual (2004) chapters
+    10-14, Tennessee's 2022 small MS4 general permit (TNS000000) as the state example, and OSHA
+    29 CFR 1910.146. Flow chart thresholds come from Alabama research and should be adjusted
+    locally; the manual's figure and text disagree on the fluoride cutoff, and the lesson says so.
+    A reviewer who runs an MS4 IDDE program should check it.
