@@ -1,0 +1,56 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: inspection-schedule-and-scope
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Pick one of two schedules
+    image: cgp-inspection-schedule
+    cite: {id: epa-cgp-2022-text, section: "Part 4.2", pages: "30-31"}
+    say:
+      - In this lesson, we look at when to inspect a construction site, and what to look at.
+      - At a minimum, inspect at least once every 7 calendar days. Or inspect once every 14 calendar days, and within 24 hours of a storm with 0.25 inches or more of rain in 24 hours.
+      - A snowmelt discharge from 3.25 inches or more of snow counts too.
+      - Inspections are required only during normal working hours. If the whole 24-hour window falls outside them, inspect by the end of the next business day.
+  - heading: Counting storms
+    points:
+      - Small storms add up within 24 hours
+      - "Storms lasting days: inspect after the first and last qualifying days"
+      - Use a rain gauge on site, or a nearby weather station
+    cite: {id: epa-cgp-2022-text, section: "Part 4.2", pages: "30-31"}
+    say:
+      - Several small storms count if together they reach 0.25 inches in 24 hours.
+      - A storm that lasts several days needs only two inspections, one after its first qualifying day and one after its last.
+      - Measure rain with a maintained gauge on site, or use a representative weather station.
+  - heading: When the schedule changes
+    points:
+      - "Sensitive waters: every 7 days and after storms"
+      - "Dewatering: each day it discharges"
+      - "Stabilized areas: twice in the first month, then monthly"
+      - Arid and frozen sites have their own schedules
+    cite: {id: epa-cgp-2022-text, section: "Parts 4.3 and 4.4", pages: "31-33"}
+    say:
+      - Where the site drains to a sediment- or nutrient-impaired water, or a Tier 2, 2.5 or 3 water, inspect every 7 days and also within 24 hours of a qualifying storm. You must do both.
+      - Inspect once on each day that a dewatering discharge occurs.
+      - Stabilized areas can drop to twice in the first month, no more than 14 days apart, and then monthly.
+      - Arid areas in their dry season, and frozen sites, have their own reduced schedules.
+  - heading: What to look at
+    points:
+      - Disturbed areas, every control, and track-out
+      - Storage, drainage, dewatering and discharge points
+      - Is each control installed, operating and working?
+    cite: {id: epa-cgp-2022-text, section: "Parts 4.5 and 4.6", pages: "33-35"}
+    say:
+      - Inspect disturbed areas that aren't stabilized yet, all stormwater controls, and any track-out onto paved surfaces.
+      - Also check storage and maintenance areas, places where stormwater flows, dewatering areas, and every point of discharge.
+      - At each control, ask whether it's properly installed, operational and working as intended. If a discharge is happening, record its color, odor, solids, foam and oil sheen.
+  - heading: "Exam tip: which schedule applies?"
+    points:
+      - "Minimum: Part 4.2"
+      - "Increased: Part 4.3"
+      - "Reduced: Part 4.4"
+    cite: {id: epa-cgp-2022-text, section: "Parts 4.2-4.4", pages: "30-33"}
+    say:
+      - For the exam, know the minimum schedule in Part 4.2,
+      - the increased schedule for sensitive waters in Part 4.3,
+      - and the reduced schedules in Part 4.4. Questions often describe a site and ask which one applies.

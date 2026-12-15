@@ -1,0 +1,10 @@
+{
+  "name": "outfall-video-renderer",
+  "private": true,
+  "description": "Voice and slide renderer for `outfall video`: Kokoro-82M narration and Playwright screenshots",
+  "type": "module",
+  "dependencies": {
+    "kokoro-js": "1.2.1",
+    "playwright": "1.63.0"
+  }
+}

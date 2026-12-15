@@ -6,3 +6,4 @@ __pycache__/
 _site/
 api/node_modules/
 api/.wrangler/
+tools/video/node_modules/

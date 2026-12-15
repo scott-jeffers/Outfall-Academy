@@ -1,0 +1,40 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: exam-content-outline
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Five modules, one permit
+    points:
+      - General overview
+      - 2022 CGP overview
+      - Erosion and sediment controls
+      - Pollution prevention controls
+      - Conducting inspections
+    cite: {id: epa-cgp-inspector-course, note: module titles}
+    say:
+      - In this lesson, we look at what EPA's course and final exam cover.
+      - The exam draws on all five of EPA's modules, and each one lines up with parts of the 2022 permit.
+      - Read those permit parts alongside the modules, because the exam asks what the permit requires.
+  - heading: When to inspect
+    image: cgp-inspection-schedule
+    cite: {id: epa-cgp-2022-text, section: "Part 4.2", pages: "30-31"}
+    say:
+      - Most exam questions test what triggers an action, and how long you have.
+      - Inspect every 7 days, or every 14 days plus within 24 hours of 0.25 inches of rain in 24 hours.
+      - A snowmelt discharge from 3.25 inches of snow triggers an inspection too.
+  - heading: Reports, repairs and records
+    image: inspection-report-anatomy
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.1.4, 4.7 and 5", pages: "11-12, 35-38"}
+    say:
+      - Inspection reports are due within 24 hours, and so are corrective action log entries.
+      - Routine maintenance is done by the close of the next business day. A significant repair or a new control is due within 7 calendar days.
+      - Keep records for 3 years after coverage ends.
+  - heading: Controls and stabilization
+    image: stabilization-deadlines
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2", pages: "12-18"}
+    say:
+      - Start stabilizing immediately once work stops for 14 or more days. Finish within 14 days at 5 acres or less disturbed at once, or within 7 days above 5 acres or for sensitive waters.
+      - Final stabilization means 70 percent of the native vegetative cover.
+      - Remove sediment from perimeter controls at half their height. Size sediment basins for the 2-year, 24-hour storm, or 3,600 cubic feet per acre drained.
+      - Natural buffers are 50 feet from receiving waters, or controls that do the same job. The next three lessons go through these rules in the permit's own order.

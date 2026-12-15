@@ -1,0 +1,38 @@
+# Narrated overview of lesson 6. Every line restates the lesson; each scene cites where it comes from.
+lesson: study-plan-and-practice
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: A one-week study plan
+    points:
+      - "Days 1 and 2: EPA modules 1 to 3, with the permit"
+      - "Days 3 to 5: modules 4 and 5, and the virtual inspections"
+      - "Day 6: this module's quiz"
+      - "Day 7: EPA's final exam"
+    cite: {id: epa-cgp-inspector-course}
+    say:
+      - Here's a one-week plan. On days 1 and 2, work through EPA's first three modules, and read the matching permit parts alongside.
+      - On days 3 to 5, finish modules 4 and 5, including the virtual site inspections.
+      - On day 6, take this module's quiz. For every miss, reread the cited permit part.
+      - On day 7, take EPA's final exam. It has 40 questions, and you need 80 percent to pass.
+  - heading: Know which permit you're under
+    points:
+      - "Routine inspection: every 17 states with a value use 7 days"
+      - "Storm trigger: the 4 states with a value use 0.5 inches"
+      - "Basin storage: 6 of 12 states use 3,600 cubic feet per acre"
+    cite: {id: stormwater-atlas-esc-checks, note: "state-level inspection frequency, storm trigger and basin values"}
+    say:
+      - EPA's course teaches EPA's permit, but most sites are covered by a state permit, and the numbers can differ. Stormwater Atlas compared state erosion and sediment control manuals. All 17 states with a value use a 7-day routine inspection.
+      - The 4 states with a storm trigger value use 0.5 inches, not 0.25.
+      - For sediment basin storage, 6 of 12 states use 3,600 cubic feet per acre, and 4 use 1,800.
+  - heading: Check the actual rule
+    points:
+      - Manual values can differ from the permit
+      - The Atlas values were checked by AI, not yet by a person
+      - Look up your site's permit before you inspect
+    cite: {id: stormwater-atlas-esc-checks}
+    say:
+      - These values come from design manuals, which can differ from the permit that governs a site.
+      - The Atlas also cautions that its values were checked by AI against the manuals' text, and no person has reviewed them.
+      - So use them to see that rules vary. Before you inspect, look up the actual rule in your site's permit.

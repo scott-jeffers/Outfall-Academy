@@ -1,0 +1,76 @@
+# Renders the narrated lesson videos (outfall video) and keeps them as assets on the GitHub release
+# "course-videos". Only scripts whose current render is missing are rendered; files no script
+# needs any more are deleted. The Pages workflow runs after this one and puts the videos on the site.
+#
+# Voice: Kokoro-82M (open source, Apache 2.0), voice "Heart", on the runner's CPU. No paid service.
+name: Course videos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**/videos/**"
+      - "content/**/lessons/**"
+      - "images/**"
+      - "outfall/video.py"
+      - "tools/video/**"
+      - ".github/workflows/videos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: course-videos
+  cancel-in-progress: false
+
+env:
+  TAG: course-videos
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/video/package-lock.json
+      - name: Install tooling
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m pip install -e .
+          npm ci --prefix tools/video
+          npx --prefix tools/video playwright install --with-deps chromium
+      - name: List videos already rendered
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Course videos" --latest=false \
+              --notes "Narrated lesson videos (MP4, captions, posters) made by the Course videos workflow. The Pages workflow copies them into the site."
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[].name' > have.txt
+          echo "$(wc -l < have.txt) files on the release"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Render new and changed videos
+        run: outfall video --out media --have have.txt
+      - name: Upload
+        run: |
+          shopt -s nullglob
+          files=(media/*)
+          if [ ${#files[@]} -gt 0 ]; then gh release upload "$TAG" "${files[@]}" --clobber; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Delete videos no script needs
+        run: |
+          outfall video --list > keep.txt
+          while read -r f; do
+            [ -z "$f" ] && continue
+            if ! grep -qxF "${f%.*}" keep.txt; then echo "delete $f"; gh release delete-asset "$TAG" "$f" -y; fi
+          done < have.txt
+        env:
+          GH_TOKEN: ${{ github.token }}

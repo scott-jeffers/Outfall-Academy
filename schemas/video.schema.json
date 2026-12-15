@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://outfall.academy/schemas/video.schema.json",
+  "title": "Narrated lesson video script",
+  "description": "content/<layer>/modules/<module>/videos/<lesson-id>.yaml. Every scene cites one of the lesson's own sources, and shows a picture from the image library or a short list of key points.",
+  "type": "object",
+  "required": ["lesson", "review", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "lesson": {"$ref": "common.schema.json#/$defs/id", "description": "The lesson this video summarizes; must match the file name"},
+    "voice": {"type": "string", "enum": ["af_heart"], "default": "af_heart"},
+    "review": {"$ref": "common.schema.json#/$defs/review"},
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["heading", "cite", "say"],
+        "additionalProperties": false,
+        "properties": {
+          "heading": {"type": "string", "minLength": 1, "maxLength": 60},
+          "image": {"$ref": "common.schema.json#/$defs/id", "description": "Image library id shown on screen"},
+          "points": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "minLength": 1, "maxLength": 90},
+                     "description": "Key points shown instead of a picture; with one point per line they appear as each line is spoken"},
+          "cite": {"$ref": "common.schema.json#/$defs/citation"},
+          "say": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        },
+        "oneOf": [{"required": ["image"], "not": {"required": ["points"]}}, {"required": ["points"], "not": {"required": ["image"]}}]
+      }
+    }
+  }
+}

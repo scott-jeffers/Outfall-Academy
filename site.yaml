@@ -9,4 +9,5 @@ api_url: https://api.outfallacademy.org         # accounts API, e.g. https://api
 repo_url: null         # set by the Pages workflow with --repo-url
 indexing: false        # true lets search engines index the site (turn on at launch)
 image_library: public    # public = linked from the footer; unlisted = built at /images/ but not linked
+video_base: null       # where lesson videos (MP4) are served from, e.g. an R2 bucket URL; blank = from this site (/media/videos/)
 preview: true          # shows the "preview, content in review" banner
