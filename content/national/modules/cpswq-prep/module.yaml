@@ -1,23 +1,42 @@
 id: cpswq-prep
-title: 'Certified Professional in Stormwater Quality (CPSWQ): exam prep'
-summary: 'Preparation for Certified Professional in Stormwater Quality (CPSWQ), issued by EnviroCert International.
-  Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- cpswq
+title: "CPSWQ: exam prep for the Certified Professional in Stormwater Quality"
+summary: >
+  Preparation for EnviroCert International's CPSWQ, the certification that spans construction,
+  municipal and industrial stormwater: eligibility and fees; the review manual's outline; federal
+  rules and permits; pollutants and removal; streams, hydrology and hydraulics; pollutant load
+  math; running MS4 and industrial programs; and permanent BMPs, inspection and maintenance.
+audiences: [program_manager, municipal_staff, engineer, plan_reviewer]
+prerequisites: [stormwater-regulatory-foundations]
+prepares_for: [cpswq]
 objectives:
-- Explain who issues Certified Professional in Stormwater Quality (CPSWQ), who needs it and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+  - Explain who issues the CPSWQ, who qualifies, what it costs and how it is kept current.
+  - Explain how the Clean Water Act and 40 CFR 122 regulate construction, municipal and industrial stormwater.
+  - Match stormwater pollutants to their sources and to the BMP mechanisms that remove them.
+  - Describe how urbanization changes stream flows and channels, and compute pipe capacity.
+  - Estimate annual pollutant loads with the Simple Method.
+  - Describe the minimum elements, records and reports of a small MS4 program, and how industrial and CSO programs connect to it.
+  - Set inspection and maintenance triggers for construction and permanent BMPs.
 lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - about-the-credential
+  - exam-content-outline
+  - rules-and-permits
+  - pollutants-and-removal
+  - streams-and-hydrology
+  - quantifying-loads
+  - municipal-and-industrial
+  - bmps-inspection-and-solids
+  - study-plan-and-practice
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: >
+    Written 2026-12-15 from ECI's CPSWQ pages, scope of practice and review manual contents, ECI's
+    Sept 2026 fee schedule, 33 U.S.C. 1342, 40 CFR 122.26, 122.34, 130.2 and 19.4, EPA's NPS,
+    CSO, industrial stormwater and CADDIS pages and BMP fact sheets, NYSDEC's Simple Method guide,
+    the EPA 2022 CGP and the Stormwater Atlas model manual (CC BY 4.0, a draft). ECI has not
+    published CPSWQ blueprint weights; the outline follows the review manual's 11 sections. ECI
+    material is paraphrased, never copied. Worked-example inputs are invented and labeled. A
+    reviewer holding CPSWQ should check it against the current review manual.

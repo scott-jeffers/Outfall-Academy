@@ -37,9 +37,10 @@ sources:
   short: Certified Professional in Stormwater Quality (CPSWQ)
   publisher: EnviroCert International
   kind: web_page
-  url: https://www.envirocertintl.org/
+  url: https://envirocert.org/cpswq/
+  license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: ECI's CPSWQ overview page (the Atlas listed ECI's home page). Confirmed 2026-12-15.
 - id: epa-cgp-inspector-program
   title: 'EPA Construction General Permit Inspector Training: program page'
   short: EPA Construction General Permit Inspector Training
@@ -278,3 +279,100 @@ sources:
   license: Public domain (17 U.S.C. 105)
   retrieved: '2026-12-15'
   notes: Cite the fact sheet by name in the section field, e.g. "Bioretention (Rain Gardens)".
+- id: envirocert-cpswq-requirements
+  title: "CPSWQ: Requirements, Fees & Processes"
+  short: "EnviroCert, CPSWQ requirements"
+  publisher: EnviroCert International, Inc.
+  kind: web_page
+  url: https://envirocert.org/cpswq/cpswq-requirements-fees-processes/
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Eligibility table is an image on the page (CPSWQ-2-1.png).
+- id: envirocert-cpswq-scope
+  title: "CPSWQ Scope of Practice, Version 1.01"
+  short: "CPSWQ Scope of Practice"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "Version 1.01, 2019-11-05"
+  url: https://envirocert.org/wp-content/uploads/CPSWQ_Scope-of-Practice_V1.01_11-5-19.pdf
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: envirocert-cpswq-manual-toc
+  title: "CPSWQ General Principles Review Manual: front matter and table of contents"
+  short: "CPSWQ review manual contents"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "2016 manual (2015 update)"
+  url: https://envirocert.org/wp-content/uploads/CPSWQ-TOC.pdf
+  license: All rights reserved; cite and paraphrase only
+  retrieved: '2026-12-15'
+  notes: Lists the manual's 11 sections and ECI's notes on how the exam is written.
+- id: envirocert-cpswq-sample-questions
+  title: "CPSWQ Example Exam Questions, Version 1.2"
+  short: "CPSWQ example questions v1.2"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "Version 1.2, May 2026"
+  url: https://envirocert.org/wp-content/uploads/CPSWQ-Exam-Sample-Questions_V.1.2_May-2026.pdf
+  license: All rights reserved; point learners to it, never copy its questions
+  retrieved: '2026-12-15'
+- id: epa-nps-basics
+  title: "Basic Information about Nonpoint Source (NPS) Pollution"
+  short: "EPA, nonpoint source basics"
+  publisher: U.S. EPA
+  kind: web_page
+  url: https://www.epa.gov/nps/basic-information-about-nonpoint-source-nps-pollution
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+- id: epa-caddis-urbanization
+  title: "CADDIS Volume 2: Urbanization (Hydrology; Physical Habitat)"
+  short: "EPA CADDIS, urbanization"
+  publisher: U.S. EPA
+  kind: web_page
+  url: https://www.epa.gov/caddis/urbanization-hydrology
+  license: Public domain (17 U.S.C. 105); reprinted figures belong to their publishers
+  retrieved: '2026-12-15'
+  notes: Physical habitat page is https://www.epa.gov/caddis/urbanization-physical-habitat
+- id: epa-cso-basics
+  title: "Combined Sewer Overflow Basics"
+  short: "EPA, CSO basics"
+  publisher: U.S. EPA
+  kind: web_page
+  url: https://www.epa.gov/npdes/combined-sewer-overflow-basics
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+- id: epa-industrial-stormwater
+  title: "Stormwater Discharges from Industrial Activities"
+  short: "EPA, industrial stormwater"
+  publisher: U.S. EPA
+  kind: web_page
+  url: https://www.epa.gov/npdes/stormwater-discharges-industrial-activities
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: States the 2021 MSGP expired 2026-02-28 and is administratively continued.
+- id: cfr-40-19-4
+  title: "40 CFR 19.4, Statutory civil monetary penalties, as adjusted for inflation"
+  short: "40 CFR 19.4"
+  publisher: U.S. EPA (eCFR)
+  kind: regulation
+  url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-A/part-19/section-19.4
+  license: Public domain (federal regulation)
+  retrieved: '2026-12-15'
+- id: cfr-40-130-2
+  title: "40 CFR 130.2, Definitions (water quality planning and management)"
+  short: "40 CFR 130.2"
+  publisher: U.S. EPA (eCFR)
+  kind: regulation
+  url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-130/section-130.2
+  license: Public domain (federal regulation)
+  retrieved: '2026-12-15'
+- id: nydec-simple-method
+  title: "Pollutant Load Reduction Calculator: background on the Simple Method"
+  short: "NYSDEC, Simple Method"
+  publisher: New York State Department of Environmental Conservation, Division of Water
+  kind: guidance
+  edition: "Prepared April 2017"
+  url: https://extapps.dec.ny.gov/docs/water_pdf/bmpcalcguide.pdf
+  license: State agency publication; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: "The guide's Rv line has a typo (1.05); use Rv = 0.05 + 0.009 I. Its Table 1 load columns appear swapped; don't reuse them."

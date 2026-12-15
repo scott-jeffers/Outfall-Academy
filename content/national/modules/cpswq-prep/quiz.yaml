@@ -1,0 +1,159 @@
+passing_score: 80
+questions:
+  - id: three-programs
+    type: single
+    prompt: Which stormwater programs does the CPSWQ cover?
+    choices:
+      - Construction only
+      - Municipal only
+      - Construction, municipal and industrial
+      - Industrial and combined sewer systems only
+    answer: 2
+    explanation: ECI's scope of practice says CPSWQ addresses all three target areas, construction, municipal and industrial stormwater.
+    source: {id: envirocert-cpswq-scope, section: "Technical field", pages: "1"}
+  - id: eligibility
+    type: single
+    prompt: What is the minimum combined experience and education credit for full CPSWQ certification?
+    choices: [2 years, 4 years, 7 years, 10 years]
+    answer: 2
+    explanation: ECI requires 7 years, plus a high school diploma or GED. CPSWQ-IT needs 2 years of experience.
+    source: {id: envirocert-cpswq-requirements, note: "eligibility table"}
+  - id: phase1
+    type: single
+    prompt: Under the Clean Water Act and 40 CFR 122.26, a "medium" MS4 serves what population?
+    choices: ["10,000 to 50,000", "50,000 to 100,000", "100,000 to less than 250,000", "250,000 or more"]
+    answer: 2
+    explanation: Medium MS4s serve 100,000 to under 250,000 people and large MS4s 250,000 or more, by the 1990 Census. Smaller MS4s fall under Phase II.
+    source: {id: cfr-40-122-26, section: "122.26(b)(4), (b)(7)"}
+  - id: ms4-statute
+    type: multiple
+    prompt: What does Clean Water Act section 402(p)(3)(B) say MS4 permits must or may do?
+    choices:
+      - May be issued system- or jurisdiction-wide
+      - Must effectively prohibit non-stormwater discharges into the storm sewers
+      - Must require controls to reduce pollutants to the maximum extent practicable
+      - Must require numeric limits on every outfall
+    answer: [0, 1, 2]
+    explanation: The statute sets those three requirements. It does not require numeric limits on every outfall.
+    source: {id: cwa-402p, section: "33 U.S.C. 1342(p)(3)(B)"}
+  - id: small-construction
+    type: single
+    prompt: Phase II "small construction activity" covers land disturbance of how much?
+    choices: [Any amount, At least 1 acre and less than 5 acres, 5 acres or more, 10 acres or more]
+    answer: 1
+    explanation: 40 CFR 122.26(b)(15) defines small construction activity as disturbing at least 1 and less than 5 acres, including smaller lots in a larger common plan. Five acres or more was covered in Phase I.
+    source: {id: cfr-40-122-26, section: "122.26(b)(15)"}
+  - id: no-exposure
+    type: true_false
+    prompt: An industrial facility whose materials and activities are all protected by storm-resistant shelter may qualify for a conditional "no exposure" exclusion.
+    answer: true
+    explanation: 40 CFR 122.26(g) provides the conditional no-exposure exclusion when all industrial materials and activities are sheltered from rain, snow, snowmelt and runoff and the conditions are met.
+    source: {id: cfr-40-122-26, section: "122.26(g)"}
+  - id: tmdl
+    type: single
+    prompt: Under 40 CFR 130.2, a TMDL is the sum of which parts?
+    choices:
+      - Wasteload allocations for point sources and load allocations for nonpoint sources and natural background
+      - Only the loads from MS4 outfalls
+      - The permit limits of all industrial facilities
+      - Annual rainfall times the runoff coefficient
+    answer: 0
+    explanation: A TMDL is the sum of the WLAs for point sources and LAs for nonpoint sources and natural background.
+    source: {id: cfr-40-130-2, section: "(i)"}
+  - id: mcm
+    type: multiple
+    prompt: Which are among the six minimum control measures for small MS4s?
+    choices:
+      - Illicit discharge detection and elimination
+      - Pollution prevention and good housekeeping for municipal operations
+      - Combined sewer overflow long-term control plan
+      - Post-construction stormwater management
+      - Public education and outreach
+    answer: [0, 1, 3, 4]
+    explanation: The six measures are public education, public involvement, IDDE, construction runoff control, post-construction management and pollution prevention/good housekeeping. CSO plans come from a different program.
+    source: {id: cfr-40-122-34, section: "122.34(b)"}
+  - id: idde-map
+    type: single
+    prompt: Under 40 CFR 122.34, what must a small MS4's storm sewer map show at a minimum?
+    choices:
+      - Every pipe size and material
+      - All outfalls and the names and locations of the waters receiving their discharges
+      - Every private parking lot
+      - Every sanitary sewer manhole
+    answer: 1
+    explanation: The IDDE measure requires a storm sewer system map showing all outfalls and the waters of the United States that receive their discharges.
+    source: {id: cfr-40-122-34, section: "122.34(b)(3)"}
+  - id: records
+    type: single
+    prompt: How long must a small MS4 keep the records its permit requires, at minimum?
+    choices: [1 year, 3 years, 5 years, Permanently]
+    answer: 1
+    explanation: 40 CFR 122.34(d)(2) requires records to be kept at least 3 years and the program description to be available to the public.
+    source: {id: cfr-40-122-34, section: "122.34(d)(2)"}
+  - id: urban-streams
+    type: multiple
+    prompt: Which flow changes does EPA's CADDIS commonly report in streams as watersheds urbanize?
+    choices:
+      - More frequent high flows
+      - Larger high flows
+      - Longer lag time between rain and peak flow
+      - Flashier flows that rise and fall quickly
+    answer: [0, 1, 3]
+    explanation: CADDIS reports more frequent, larger and flashier high flows, and shorter (not longer) lag times.
+    source: {id: epa-caddis-urbanization, section: "Hydrology"}
+  - id: channel-evolution
+    type: single
+    prompt: According to CADDIS, what typically happens to urban stream channels once development is established and sediment supply drops?
+    choices: [They fill with sediment, They incise and widen, They stop changing, They become more complex]
+    answer: 1
+    explanation: Early construction raises sediment supply and channels aggrade; later, higher flows with less sediment cause channels to cut down and widen.
+    source: {id: epa-caddis-urbanization, section: "Physical habitat"}
+  - id: pipe
+    type: single
+    prompt: Using Q = (0.463/n) × D^2.67 × S^0.5 with n = 0.013, what is the full-flow capacity of a 2 ft pipe on a 0.5 percent slope?
+    choices: [About 4 cfs, About 16 cfs, About 23 cfs, About 160 cfs]
+    answer: 1
+    explanation: "(0.463 / 0.013) × 2^2.67 × 0.005^0.5 = 35.6 × 6.36 × 0.0707 ≈ 16 cfs."
+    source: {id: stormwater-atlas-model-manual, section: "8.3.2"}
+  - id: simple-method
+    type: single
+    prompt: Using the Simple Method (L = 0.226 × R × C × A, with R = P × Pj × Rv), what is the annual load from 10 acres with P = 40 in, Pj = 0.9, Rv = 0.5 and C = 0.4 mg/L?
+    choices: [About 3.3 lb, About 16 lb, About 33 lb, About 163 lb]
+    answer: 1
+    explanation: "R = 40 × 0.9 × 0.5 = 18 in. L = 0.226 × 18 × 0.4 × 10 = 16.3 lb per year."
+    source: {id: nydec-simple-method, section: "Background"}
+  - id: pj
+    type: single
+    prompt: In the Simple Method, what does Pj represent and what is its usual default?
+    choices:
+      - The fraction of rainfall that produces runoff, usually 0.9
+      - The percent impervious, usually 50
+      - The pollutant concentration, usually 1 mg/L
+      - A unit conversion factor, always 0.226
+    answer: 0
+    explanation: Pj is the fraction of annual rainfall that produces runoff; the default is 90 percent.
+    source: {id: nydec-simple-method, section: "Background"}
+  - id: removal-mechanism
+    type: single
+    prompt: Which removal mechanism do treatment chemicals rely on at construction sites?
+    choices: [Plant uptake, Coagulation and flocculation, Evapotranspiration, Infiltration]
+    answer: 1
+    explanation: EPA's fact sheet explains that treatment chemicals aggregate fine particles into floc that settles or filters out.
+    source: {id: epa-bmp-menu-construction, section: "Treatment Chemicals for Particulate Removal from Construction Stormwater"}
+  - id: cso
+    type: true_false
+    prompt: Under the Clean Water Act, permits for combined sewer overflows must conform to EPA's 1994 CSO Control Policy.
+    answer: true
+    explanation: 33 U.S.C. 1342(q) requires permits, orders and decrees for combined sewer discharges issued after December 21, 2000 to conform to the CSO Control Policy signed April 11, 1994.
+    source: {id: cwa-402p, section: "33 U.S.C. 1342(q)"}
+  - id: msgp-status
+    type: single
+    prompt: What is the status of EPA's 2021 Multi-Sector General Permit as of December 2026?
+    choices:
+      - Replaced by a 2026 MSGP
+      - Expired February 28, 2026 and administratively continued for facilities already covered
+      - Withdrawn, so no industrial permits are required
+      - In effect until 2031
+    answer: 1
+    explanation: EPA says the 2021 MSGP expired February 28, 2026 without reissuance and is administratively continued for facilities that were covered.
+    source: {id: epa-industrial-stormwater}
