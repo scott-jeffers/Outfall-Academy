@@ -7,6 +7,7 @@
                                       list every lesson/question citing a source (for revisions)
   outfall credentials <STATE>         show a state's credential requirements (Stormwater Atlas data)
   outfall new-client <id>             start clients/<id>/ from the intake template
+  outfall pages [--out _site]         build the public preview site (every client's review site)
   outfall scaffold-credentials [--dry-run]
                                       add placeholder credential records and modules from
                                       Stormwater Atlas data (never overwrites a file)
@@ -156,6 +157,35 @@ def cmd_stubs(args) -> int:
     return 0
 
 
+def cmd_pages(args) -> int:
+    from .export import _copy_assets, build
+    from .render import pages_index_html, program_data
+
+    report = validate_repo()
+    if not report.ok:
+        for e in report.errors:
+            print(f"error: {e}")
+        return 1
+    out = Path(args.out)
+    if out.exists():
+        shutil.rmtree(out)
+    lib = Library()
+    programs = []
+    for mf in sorted((REPO_ROOT / "clients").glob("*/manifest.yaml")):
+        program = resolve_program(lib, mf)
+        data = program_data(program)
+        stage = out / ".build" / program.client["id"]
+        build(data, program, stage, ["html"])
+        shutil.copytree(stage / "site", out / "clients" / program.client["id"])
+        programs.append(data)
+    shutil.rmtree(out / ".build")
+    _copy_assets(out)
+    (out / "index.html").write_text(pages_index_html(programs, args.repo_url), encoding="utf-8")
+    (out / ".nojekyll").write_text("")
+    print(f"Built preview site for {len(programs)} client(s) -> {out}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="outfall", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -182,6 +212,10 @@ def main(argv=None) -> int:
     stb = sub.add_parser("stubs")
     stb.add_argument("--layer", help="only this layer, e.g. national or state/ga")
     stb.set_defaults(fn=cmd_stubs)
+    pg = sub.add_parser("pages")
+    pg.add_argument("--out", default=str(REPO_ROOT / "_site"), help="output folder (default _site)")
+    pg.add_argument("--repo-url", help="link to the source repository on the landing page")
+    pg.set_defaults(fn=cmd_pages)
     args = ap.parse_args(argv)
     try:
         return args.fn(args)

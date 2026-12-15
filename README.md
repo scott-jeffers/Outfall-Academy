@@ -63,6 +63,13 @@ pytest
 
 Open `dist/shelby-county-tn/site/index.html` in a browser to see the courses.
 
+## Public preview site
+
+On every push to `main`, `.github/workflows/pages.yml` validates the content, runs
+`outfall pages`, and deploys the review site for every client program to GitHub Pages
+(<https://scott-jeffers.github.io/Outfall-Academy/>). Every page carries a draft banner until its
+modules are approved. Build it locally with `outfall pages --out _site`.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md): the layer model, tracks, outputs and why the LMS is swappable
