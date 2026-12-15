@@ -228,3 +228,39 @@ sources:
     license: Public domain (17 U.S.C. 105)
     retrieved: '2026-12-15'
     notes: Predates EPA's 2016 MS4 remand rule, which moved the setting of measurable requirements into the permit itself (40 CFR 122.34(a)). Use it for how to write and track goals, not for who sets them.
+  - id: epa-bmp-outreach-strategies
+    title: "MS4 BMP fact sheet: Developing Outreach Strategies for Residents and Businesses (EPA-832-F-21-032C)"
+    short: "EPA BMP fact sheet, outreach strategies"
+    publisher: U.S. EPA
+    edition: "February 2023"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2023-01/bmp-developing-outreach-strategies-for-residents-and-businesses.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-outreach-products
+    title: "MS4 BMP fact sheet: Outreach Products and Program Promotion (EPA-832-F-21-032I)"
+    short: "EPA BMP fact sheet, outreach products"
+    publisher: U.S. EPA
+    edition: "February 2023"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2023-01/bmp-outreach-products-and-program-promotion.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-soliciting-public-opinion
+    title: "MS4 BMP fact sheet: Soliciting Public Opinion (EPA-832-F-21-033D)"
+    short: "EPA BMP fact sheet, soliciting public opinion"
+    publisher: U.S. EPA
+    edition: "February 2023"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2023-01/bmp-soliciting-public-opinion.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-volunteer-programs
+    title: "MS4 BMP fact sheet: Developing Volunteer Programs (EPA-832-F-21-033C)"
+    short: "EPA BMP fact sheet, volunteer programs"
+    publisher: U.S. EPA
+    edition: "February 2023"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2023-01/bmp-developing-volunteer-programs.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
