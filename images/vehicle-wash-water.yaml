@@ -1,0 +1,22 @@
+id: vehicle-wash-water
+title: "Where fleet wash water should go"
+kind: diagram
+file: vehicle-wash-water.svg
+alt: >-
+  A truck on a covered, paved wash pad that slopes to a sump, with berms at the edges. A pipe runs
+  from the sump through an oil/water separator to the sanitary sewer, a holding tank or recycling.
+  A nearby storm drain is crossed out. Five numbered practices sit beside it.
+caption: >-
+  EPA's municipal vehicle washing fact sheet: contain, treat or reuse wash water, wash only in a
+  marked wash area, limit detergents, keep a spill kit at the rack, capture wash water in the field,
+  and inspect and train.
+topics: [good-housekeeping]
+modules: [ms4-good-housekeeping, municipal-pollution-prevention]
+cites:
+  - id: epa-bmp-vehicle-washing
+    pages: "1-3"
+    note: wash water pollutants, wash area design (paving, berm or slope, sump, sanitary sewer with permission, holding tank, recycling), oil/water separators, good housekeeping list, field washing, maintenance
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

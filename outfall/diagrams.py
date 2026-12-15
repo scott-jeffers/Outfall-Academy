@@ -929,6 +929,217 @@ def bioretention_section() -> str:
                 "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Bioretention Design Handbook (2023), pp. 2-2 to 2-4, 5-3")
 
 
+# --------------------------------------------------------------------------------------------
+# 16. EPA CGP inspection schedules
+
+
+def cgp_inspections() -> str:
+    id_ = "cgp-inspection-schedule"
+    b = [ARROW_DEFS, _title("How often to inspect a construction site (EPA 2022 CGP)",
+                            "Pick one standard schedule; some sites must inspect more, some may inspect less")]
+    # two-week strips
+    days = 14
+    x0, cw = 300, 60
+    def strip(y, label, sub, marks, rain):
+        out = _t(40, y + 26, label, 20, 800) + _t(40, y + 52, sub, 15, 500, MUTED)
+        for d in range(days):
+            x = x0 + d * cw
+            out += f'<rect x="{x}" y="{y}" width="{cw - 6}" height="60" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
+            out += _t(x + (cw - 6) / 2, y + 18, f"Day {d + 1}", 11, 700, MUTED, "middle")
+        for d in rain:
+            x = x0 + d * cw
+            out += _rain(x + 8, x + cw - 14, y + 24, y + 40, 4)
+        for d, kind in marks:
+            x = x0 + d * cw + (cw - 6) / 2
+            col = SUN if kind == "routine" else AQUA
+            out += f'<circle cx="{x}" cy="{y + 42}" r="13" fill="{col}" stroke="{INK}" stroke-width="2.5"/>'
+            out += f'<path d="M{x - 6} {y + 42} l4 5 l8 -10" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+        return out
+    b.append(_t(40, 150, "The two standard schedules (Part 4.2)", 21, 800, INK))
+    b.append(strip(170, "Option A", "At least every 7 days", [(0, "routine"), (7, "routine")], [4]))
+    b.append(strip(262, "Option B", "Every 14 days + after storms", [(0, "routine"), (5, "storm")], [4]))
+    b.append(_lines(x0, 352, ["Rain on day 5 reached 0.25 in. in 24 hours, so Option B adds an inspection within 24 hours.",
+                              "Snowmelt from 3.25 in. or more of snow in 24 hours triggers one too. Option A needs no storm inspection."], 15, 600, INK))
+    b.append(f'<circle cx="{x0 + 640}" cy="142" r="10" fill="{SUN}" stroke="{INK}" stroke-width="2"/>' + _t(x0 + 656, 147, "Routine", 14, 700))
+    b.append(f'<circle cx="{x0 + 740}" cy="142" r="10" fill="{AQUA}" stroke="{INK}" stroke-width="2"/>' + _t(x0 + 756, 147, "Storm inspection", 14, 700))
+    # more / less boxes
+    boxes = [("Inspect more (Part 4.3)", "#FFE3DC",
+              ["Parts that drain to sediment- or nutrient-", "impaired waters, or Tier 2, 2.5 or 3 waters:", "every 7 days AND within 24 hours of a", "0.25 in. storm or 3.25 in. snowmelt"]),
+             ("Inspect less (Part 4.4)", "#DDF3E8",
+              ["Stabilized areas: twice in the first month,", "then monthly", "Arid areas in the dry season: monthly", "plus after storms", "Frozen sites: may pause, if conditions met"])]
+    for i, (h, col, lines) in enumerate(boxes):
+        x = 40 + i * 570
+        b.append(f'<rect x="{x}" y="410" width="550" height="200" rx="18" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_t(x + 24, 448, h, 22, 800, INK, family=DISPLAY))
+        b.append(_lines(x + 24, 484, lines, 17, 600))
+    b.append(_lines(40, 646, ["“Within 24 hours” is a continuous 24 hours; if it falls entirely outside working hours, inspect by the end of the",
+                              "next business day. Measure rain with an on-site gauge or a representative weather station."], 16, 500, MUTED))
+    return _doc(id_, "How often to inspect a construction site (EPA 2022 CGP)",
+                "Two 14-day strips compare the standard schedules. Option A: inspect at least every 7 days. Option B: inspect "
+                "every 14 days and within 24 hours of a storm producing 0.25 inches of rain in 24 hours, or snowmelt from 3.25 "
+                "inches or more of snow. A red box: parts of a site discharging to sediment- or nutrient-impaired waters or Tier "
+                "2, 2.5 or 3 waters must inspect every 7 days and within 24 hours of such a storm. A green box: stabilized areas "
+                "may drop to twice in the first month then monthly; arid areas in the dry season to monthly plus after storms; "
+                "frozen sites may pause if conditions are met.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA 2022 CGP Parts 4.2-4.4, pp. 30-33")
+
+
+# --------------------------------------------------------------------------------------------
+# 17. Permeable pavement layers
+
+
+def permeable_pavement() -> str:
+    id_ = "permeable-pavement-layers"
+    b = [ARROW_DEFS, _title("Permeable pavement, layer by layer",
+                            "Rain soaks through the surface and is stored in stone below (not to scale)")]
+    x0, x1 = 60, 620
+    b.append(_rain(120, 560, 130, 190, 20))
+    layers = [("Permeable surface", 210, 44, "#6E7884", ["Porous asphalt 2-4 in.; pervious concrete", "4-8 in.; pavers 3 1/8 in. (vehicles)"]),
+              ("Choker or bedding course", 254, 22, "#B9C2CC", ["1-2 in. of small, uniform stone", "for a level bed"]),
+              ("Filter course or base reservoir", 276, 44, "#9AA4AE", ["Typically 3-4 in. (e.g. No. 57 stone);", "transition layer, adds storage"]),
+              ("Subbase reservoir", 320, 170, "#7F8A96", ["Main storage and support; often 4 in.", "minimum, can exceed 24 in."]),
+              ("Subgrade (native soil)", 490, 110, "#C9A27A", ["Do not compact it: its infiltration", "rate sets how much water soaks out"])]
+    for i, (h, y, hh, col, lines) in enumerate(layers):
+        b.append(f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="{hh}" fill="{col}" stroke="{INK}" stroke-width="2.5"/>')
+    # surface texture: pavers on right third
+    for i in range(7):
+        b.append(f'<rect x="{x0 + 392 + i * 24}" y="212" width="20" height="40" fill="#8E98A3" stroke="{INK}" stroke-width="1.2"/>')
+    for i in range(40):
+        cx = x0 + 10 + (i * 37) % (x1 - x0 - 20)
+        cy = 330 + (i * 53) % 150
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{9 + i % 4}" fill="#A9B2BC" stroke="{INK}" stroke-width="1.2"/>')
+    # stored water band
+    b.append(f'<rect x="{x0}" y="420" width="{x1 - x0}" height="70" fill="{WATER}" opacity="0.35"/>')
+    b.append(_t(x0 + 20, 446, "Stored water", 16, 800, INK))
+    # underdrain optional
+    b.append(f'<rect x="{x0 + 30}" y="458" width="{x1 - x0 - 60}" height="18" rx="9" fill="{PAPER}" stroke="{INK}" stroke-width="2" stroke-dasharray="6 4"/>')
+    b.append(_t(x0 + 300, 472, "Underdrain (optional, for poorly draining soils)", 13, 700, INK, "middle"))
+    for xx in (180, 340, 500):
+        b.append(_arrow(f"M{xx} 194 V560", WATER, 4).replace('url(#ah)', 'url(#ahw)'))
+    b.append(_t(x0 + 392, 204, "Pavers", 13, 700, INK))
+    # labels on the right
+    rx = 650
+    ys = [176, 250, 318, 404, 545]
+    for (h, y, hh, col, lines), ly in zip(layers, ys):
+        b.append(f'<path d="M{x1} {y + hh / 2} H{rx - 30} L{rx - 8} {ly - 9}" fill="none" stroke="{INK}" stroke-width="2"/>')
+        b.append(_t(rx, ly - 4, h, 17, 800))
+        b.append(_lines(rx, ly + 16, lines, 14, 500, MUTED))
+    # maintenance strip
+    b.append(f'<rect x="40" y="620" width="1120" height="60" rx="14" fill="#FFF6DC" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_lines(60, 646, ["Clogging is the main maintenance issue. Keep sediment off it: don't use sand on snow or ice, divert runoff from",
+                              "disturbed areas until they're stabilized, remove fines periodically, and don't site it where hazardous materials are handled."], 15, 600))
+    return _doc(id_, "Permeable pavement, layer by layer",
+                "Cross-section of permeable pavement with rain passing through. From top: permeable surface (porous asphalt 2 to "
+                "4 inches, pervious concrete 4 to 8 inches, or pavers about 3 1/8 inches thick for vehicles); choker or bedding "
+                "course 1 to 2 inches; filter course or base reservoir typically 3 to 4 inches; subbase reservoir, the main "
+                "storage layer, often at least 4 inches and sometimes over 24; and the uncompacted subgrade soil. An optional "
+                "underdrain sits in the subbase. A note lists maintenance points to prevent clogging.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Permeable Pavements fact sheet (2021), pp. 1-4")
+
+
+# --------------------------------------------------------------------------------------------
+# 18. Vehicle wash water
+
+
+def vehicle_washing() -> str:
+    id_ = "vehicle-wash-water"
+    b = [ARROW_DEFS, _title("Where fleet wash water should go",
+                            "Wash water carries sediment, detergents, oil, grease and metals: keep it out of storm drains")]
+    b.append(f'<rect x="40" y="130" width="700" height="480" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    gy = 420
+    b.append(f'<rect x="40" y="{gy}" width="700" height="190" fill="#B89B7C" stroke="{INK}" stroke-width="2"/>')
+    # roof over wash pad
+    b.append(f'<path d="M90 200 H470 L450 176 H110 Z" fill="{CORAL}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    b.append(f'<path d="M110 200 V{gy} M450 200 V{gy}" stroke="{INK}" stroke-width="6"/>')
+    # sloped pad with berm
+    b.append(f'<path d="M80 {gy} L460 {gy} L460 {gy - 14} L270 {gy - 2} L80 {gy - 14} Z" fill="{CONCRETE}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M72 {gy} q8 -22 16 0 M452 {gy} q8 -22 16 0" fill="{CONCRETE}" stroke="{INK}" stroke-width="2.5"/>')
+    # truck
+    b.append(f'<g transform="translate(160,{gy - 96})"><rect x="0" y="10" width="140" height="62" rx="8" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+             f'<rect x="140" y="28" width="54" height="44" rx="6" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+             f'<circle cx="30" cy="78" r="12" fill="{INK}"/><circle cx="160" cy="78" r="12" fill="{INK}"/></g>')
+    # sump and pipes
+    b.append(f'<rect x="254" y="{gy}" width="32" height="50" fill="#7C8794" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M286 {gy + 40} H380" stroke="{INK}" stroke-width="12"/><path d="M286 {gy + 40} H380" stroke="#8FD3FF" stroke-width="6"/>')
+    b.append(f'<rect x="380" y="{gy + 16}" width="110" height="56" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_lines(435, gy + 40, ["Oil/water", "separator"], 13, 800, INK, "middle"))
+    b.append(f'<path d="M490 {gy + 44} H600" stroke="{INK}" stroke-width="12"/><path d="M490 {gy + 44} H600" stroke="#8FD3FF" stroke-width="6"/>')
+    b.append(_lines(606, gy + 40, ["To sanitary sewer", "(with permission),", "holding tank or", "recycling"], 13, 800))
+    b.append(_t(240, gy + 76, "Sump", 14, 800, INK, "end"))
+    # storm drain crossed out
+    b.append(f'<rect x="580" y="{gy - 12}" width="60" height="12" fill="{INK}"/>')
+    b.append(_lines(560, gy - 78, ["Storm drain:", "stencil “wash in", "wash area only”"], 13, 800))
+    b.append(f'<path d="M570 {gy - 30} l80 30 M650 {gy - 30} l-80 30" stroke="{CORAL}" stroke-width="5" stroke-linecap="round"/>')
+    b.append(_t(124, 228, "Covered when not in use", 14, 800))
+    b.append(_t(60, gy + 120, "Wash pad: paved, sloped to a sump; berms keep water in", 14, 700, INK))
+    b.append(rainy_g(640, 230, 1.0, "happy"))
+    # practices
+    rx = 770
+    tips = [("Wash only in the wash area", ["Mark it clearly; it collects and", "holds the water"]),
+            ("Skip detergents when you can", ["Otherwise use phosphate-free,", "biodegradable soap; a high-", "pressure nozzle helps"]),
+            ("Keep a spill kit there", ["Mount it near the rack with", "instructions"]),
+            ("Washing in the field?", ["Small job: berm it and use a", "wet/dry vacuum. Bigger: berms", "and a vacuum truck"]),
+            ("Inspect and train", ["Clean the pad and sump, check", "for leaks or overspray, refresh", "staff training"])]
+    y = 150
+    for i, (h, lines) in enumerate(tips):
+        b.append(_num(rx + 16, y + 4, i + 1))
+        b.append(_t(rx + 44, y + 10, h, 17, 800))
+        b.append(_lines(rx + 44, y + 32, lines, 14, 500, MUTED))
+        y += 34 + len(lines) * 19 + 10
+    return _doc(id_, "Where fleet wash water should go",
+                "A covered, paved wash pad sloped to a sump, with berms at the edges. Wash water flows from the sump through an "
+                "oil/water separator to the sanitary sewer with permission, a holding tank or a recycling system. A nearby storm "
+                "drain is crossed out and stenciled to remind staff to wash only in the wash area. Practices: wash only in the "
+                "marked wash area; avoid detergents or use phosphate-free biodegradable soap and a high-pressure nozzle; mount "
+                "a spill kit near the rack; in the field, berm the area and use a wet/dry vacuum or vacuum truck; inspect the "
+                "pad, sump and surroundings and train staff.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA MS4 fact sheet, Municipal Vehicle and Equipment Washing (2021), pp. 1-3")
+
+
+# --------------------------------------------------------------------------------------------
+# 19. Outreach strategy steps
+
+
+def outreach_steps() -> str:
+    id_ = "outreach-strategy-steps"
+    b = [ARROW_DEFS, _title("Building a stormwater outreach campaign",
+                            "EPA's steps for reaching residents and businesses, with a lawn-fertilizer example")]
+    steps = [("Set goals and objectives", "Goal: cut fertilizer use to curb algae.", "Objective: mail and canvass owners about alternatives."),
+             ("Understand your audience", "What they care about, whom they trust,", "how they get news, what they know."),
+             ("Find barriers and benefits", "Pet waste: people know, but it's a hassle.", "Fix: a pet waste station with signs."),
+             ("Write clear messages", "Ask for one specific action, like a soil", "test before fertilizing; skip jargon."),
+             ("Pick formats and go to people", "Short, visual, mobile-friendly; events,", "groups, social media; mind language."),
+             ("Measure and refine", "Count reach (views, handouts) AND", "outcomes (water quality); fix what fails.")]
+    cx, cy, rad = 420, 400, 210
+    import math
+    pos = []
+    for i in range(6):
+        a = -math.pi / 2 + i * math.pi / 3
+        pos.append((cx + rad * math.cos(a), cy + rad * math.sin(a)))
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="{rad}" fill="none" stroke="{AQUA}" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>')
+    b.append(rainy_g(cx, cy + 40, 1.3, "happy"))
+    b.append(_t(cx, cy - 50, "Repeat", 20, 800, MUTED, "middle"))
+    for i, (x, y) in enumerate(pos):
+        b.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="44" fill="{[SUN, AQUA, CORAL, LEAF, SUN, AQUA][i]}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_t(x, y + 11, str(i + 1), 32, 800, INK, "middle", family=DISPLAY))
+    # list on right
+    rx = 720
+    y = 150
+    for i, (h, l1, l2) in enumerate(steps):
+        b.append(_num(rx + 16, y + 4, i + 1))
+        b.append(_t(rx + 44, y + 10, h, 18, 800))
+        b.append(_lines(rx + 44, y + 32, [l1, l2], 14, 500, MUTED))
+        y += 82
+    return _doc(id_, "Building a stormwater outreach campaign",
+                "A six-step cycle. 1, set goals and objectives (for example, reduce fertilizer use to curb algal blooms, by "
+                "mailing and canvassing property owners). 2, understand your audience: what they care about, whom they trust, "
+                "how they like to get information and what they already know. 3, find barriers and benefits (dog owners may "
+                "know to pick up waste but find it inconvenient; a pet waste station helps). 4, write clear messages that ask "
+                "for a specific action. 5, choose formats and take messages to where people are. 6, measure reach and outcomes "
+                "and refine.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA fact sheet, Developing Outreach Strategies for Residents and Businesses (2023), pp. 1-3")
+
+
 DIAGRAMS = {
     "runoff-to-creek": runoff_to_creek,
     "six-minimum-control-measures": six_mcms,
@@ -945,6 +1156,10 @@ DIAGRAMS = {
     "spill-response-plan": spill_response,
     "storm-drain-cleaning": storm_drain_cleaning,
     "bioretention-cross-section": bioretention_section,
+    "cgp-inspection-schedule": cgp_inspections,
+    "permeable-pavement-layers": permeable_pavement,
+    "vehicle-wash-water": vehicle_washing,
+    "outreach-strategy-steps": outreach_steps,
 }
 
 

@@ -1,0 +1,21 @@
+id: outreach-strategy-steps
+title: "Building a stormwater outreach campaign"
+kind: diagram
+file: outreach-strategy-steps.svg
+alt: >-
+  Six numbered circles arranged in a loop around Rainy, with the word Repeat. Beside the loop, a list
+  names each step with a short example: set goals and objectives, understand your audience, find
+  barriers and benefits, write clear messages, pick formats and go to people, measure and refine.
+caption: >-
+  The steps in EPA's fact sheet on outreach strategies for residents and businesses, with the
+  fact sheet's own examples.
+topics: [outreach]
+modules: [ms4-public-outreach]
+cites:
+  - id: epa-bmp-outreach-strategies
+    pages: "1-3"
+    note: goals and objectives (fertilizer example), audience questions, barriers and benefits (pet waste station), specific messages (soil test), formats and distribution, process and outcome metrics
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
