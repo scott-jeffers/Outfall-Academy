@@ -1,0 +1,31 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: exam-content-outline
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Four sections, 18 objectives
+    points:
+      - "Watershed fundamentals: 11%"
+      - "GI practices: 23%"
+      - "GI methods and materials: 49%"
+      - "GI functionality and appearance: 16%"
+    cite: {id: envirocert-ngicp-jta, section: "Appendix G, final recommended blueprint and survey results"}
+    say:
+      - In this lesson, we look at what the exam covers. The blueprint has four sections and 18 objectives.
+      - Watershed fundamentals are 11 percent. Green infrastructure practices are 23 percent. Methods and materials are 49 percent. And functionality and appearance are 16 percent.
+  - heading: What the weights tell you
+    points:
+      - "Half the exam is hands-on work"
+      - "Written for an entry-level worker"
+    cite: {id: envirocert-ngicp-jta, section: "Appendix G, final recommended blueprint and survey results"}
+    say:
+      - Half the exam is the hands-on work of building and maintaining green infrastructure. Nine objectives each carry about 5 to 6 percent, so none can be skipped.
+      - The exam is written for a minimally qualified entry-level worker, not a designer. Expect to recognize, identify, and apply, not to size practices from scratch.
+  - heading: Bring a ruler and calculator
+    points:
+      - "Clear ruler and authorized calculator"
+      - "Simple field math: areas, volumes, drawdown"
+    cite: {id: ngicp-program}
+    say:
+      - The exam-day list includes a clear ruler and a calculator. Expect simple field math, like areas, volumes of material, and drawdown times.

@@ -1,0 +1,62 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: building-gi
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: "The biggest risk: compaction"
+    points:
+      - "Keep equipment off infiltration areas"
+      - "Build infiltrating practices last"
+      - "Keep muddy runoff out until stabilized"
+    cite: {id: stormwater-atlas-model-manual, section: "17.2-17.3"}
+    say:
+      - In this lesson, we look at building green infrastructure right. A practice that soaks water into the ground can be ruined before it ever works, by heavy equipment or by mud from the rest of the site.
+      - Keep traffic and equipment off infiltration areas, and don't use them for staging or stockpiles. Build infiltrating practices last, after the area draining to them is stabilized.
+  - heading: The permit says so too
+    points:
+      - "Limit compaction where infiltration will go"
+      - "Rehabilitate compacted soil before planting"
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.9"}
+    say:
+      - EPA's construction permit likewise requires operators to limit compaction where infiltration practices will go, and to rehabilitate compacted soil before planting.
+  - heading: Layout and grade checking
+    points:
+      - "Inlets below the surface that drains to them"
+      - "A level bottom"
+      - "Underdrain slope and cleanouts"
+      - "Overflow at the design ponding depth"
+    cite: {id: stormwater-atlas-model-manual, section: "9.1-9.3"}
+    say:
+      - The practice only works if water reaches it and leaves it at the right elevations. Before each layer is covered, the draft model manual calls for an inspector to check depths and elevations against the plans.
+      - Check that inlets sit below the surface that drains to them, that the bottom is level, that the underdrain slopes to its outlet, and that the overflow is set at the design ponding depth.
+  - heading: Check what's delivered
+    points:
+      - "Media: at least 70% sand, at most 5% clay"
+      - "Clean, washed No. 57 stone"
+      - "Geotextile on the sides only"
+      - "Aged hardwood mulch, not dyed"
+    cite: {id: stormwater-atlas-model-manual, section: "Appendix H"}
+    say:
+      - The draft material standards give you a delivery checklist. Bioretention media should be at least 70 percent sand, with no more than 5 percent clay. Storage stone should be clean and washed. Geotextile goes on the sides only. And mulch should be aged hardwood, not dyed. Flag anything that doesn't match the specifications.
+  - heading: Pavement installation
+    image: pervious-driveway-arlington
+    cite: {id: epa-bmp-menu-post-construction, section: "Permeable Pavements"}
+    say:
+      - For porous asphalt, compact with minimal pressure so the pores stay open, and keep traffic off for 24 to 48 hours. Place pervious concrete within about an hour of mixing, and never float or trowel it, which seals the surface. Here's a finished permeable paver driveway in Arlington, Virginia.
+  - heading: Before you dig
+    points:
+      - "Locate underground utilities first"
+      - "Contact the utility owners"
+    cite: {id: osha-1926-subpart-p, section: "1926.651(b)"}
+    say:
+      - Before an excavation is opened, OSHA requires the estimated location of underground utilities to be determined, and the utility owners contacted.
+  - heading: "Field math: ordering media"
+    points:
+      - "30 × 50 ft = 1,500 sq ft"
+      - "Media: 1,500 × 1.5 ft ÷ 27 = 83 cu yd"
+      - "Mulch: 1,500 × 0.25 ft ÷ 27 = 14 cu yd"
+    cite: {id: envirocert-ngicp-jta, section: "Appendix G, section 3 (objectives 3.01-3.03, 3.05, 3.06, 3.08, 3.09)"}
+    say:
+      - Here's a practice problem with invented values. A cell 30 feet by 50 feet is 1,500 square feet. 18 inches of media is 2,250 cubic feet, divided by 27, or 83 cubic yards. 3 inches of mulch is 14 cubic yards.
+      - Rainy's field tip. If a loader drives across the bottom of a rain garden, say so right away and write it down. Compacted soil can't be fixed by adding mulch on top.
