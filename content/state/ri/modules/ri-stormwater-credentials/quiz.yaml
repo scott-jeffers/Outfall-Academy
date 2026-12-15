@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ri-apply
+    type: single
+    prompt: How far ahead of land disturbance must a new Rhode Island site apply for CGP coverage?
+    choices: ["At least 30 days", "48 hours", "90 days", "After work starts"]
+    answer: 0
+    explanation: Part I.D.2.b requires the application at least thirty days before land disturbing activities begin.
+    source: {id: ri-construction-permit, section: "Part I.D.2.b", pages: "6"}
+  - id: ri-inspect
+    type: single
+    prompt: What inspection schedule does Rhode Island's 2026 CGP require?
+    choices: ["Every 7 calendar days and within 24 hours after a 0.25-inch storm or significant snowmelt", "Every 14 days only", "Monthly", "Only after storms over 1 inch"]
+    answer: 0
+    explanation: The inspection requirements call for inspections at least every seven calendar days and within 24 hours after 0.25 inch of rain or snowmelt runoff following 3.25 inches of snow.
+    source: {id: ri-construction-permit, section: "Part III, inspection requirements", pages: "18"}
+  - id: ri-cert
+    type: multiple
+    prompt: Which certifications does RIDEM say meet its "qualified" inspector standard? Select all that apply.
+    choices: ["CISEC", "CPESC", "A Rhode Island driver's license", "OSHA 10"]
+    answer: [0, 1]
+    explanation: The permit names CISEC and CPESC as certifications RIDEM recognizes as meeting the qualifications.
+    source: {id: ri-construction-permit, section: "Part III, qualified stormwater team personnel", pages: "19"}
+  - id: ri-stamp
+    type: multiple
+    prompt: Who may stamp and sign a Rhode Island SESC plan? Select all that apply.
+    choices: ["A Registered Professional Engineer", "A CPESC", "A CPSWQ", "Any site superintendent"]
+    answer: [0, 1, 2]
+    explanation: Part III.C allows a PE, CPESC, CPSWQ or Registered Landscape Architect; plans involving engineering need a PE.
+    source: {id: ri-construction-permit, section: "Part III.C", pages: "10"}
+  - id: ri-fix
+    type: single
+    prompt: A Rhode Island inspector finds a torn silt fence that routine maintenance can fix. When must it be fixed?
+    choices: ["By the close of the next workday", "Within 7 days", "Within 14 days", "At the next inspection"]
+    answer: 0
+    explanation: Work starts immediately and is finished by the close of the next workday when the problem needs no significant repair.
+    source: {id: ri-construction-permit, section: "Part III, corrective actions", pages: "20"}
+  - id: ri-not
+    type: single
+    prompt: What new item does a Rhode Island Notice of Termination include under the 2026 CGP?
+    choices: ["Photos documenting stabilized site conditions", "A turbidity sample", "A bond release", "A CPESC certificate"]
+    answer: 0
+    explanation: Part I.F lists site photos documenting stabilized conditions among the NOT requirements.
+    source: {id: ri-construction-permit, section: "Part I.F", pages: "8"}
+  - id: ri-ms4
+    type: single
+    prompt: What is the status of Rhode Island's small MS4 general permit?
+    choices: ["It expired in 2008 and is administratively continued until a new permit is issued", "It was reissued in 2026", "Rhode Island has no MS4 program", "EPA issues it"]
+    answer: 0
+    explanation: RIDEM's MS4 page says the 2003 permit expired in 2008 and has been administratively continued.
+    source: {id: ri-ms4-program-page}

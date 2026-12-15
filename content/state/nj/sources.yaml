@@ -1,26 +1,19 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the New Jersey layer. 5G3 is cited by its printed "Page N of 13" footer.
+# The Tier A permit is cited by the "Page N of 31" footer of Part IV (the narrative requirements).
 sources:
 - id: nj-construction-permit
-  title: NJPDES Construction Activity Stormwater General Permit 5G3 (effective March 1, 2022)
-  publisher: State of New Jersey
-  kind: permit
-  url: https://dep.nj.gov/stormwater/industrial-stormwater/general-permits/construction-activities-5g3/
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
-- id: nj-construction-site-inspectors-rule
-  title: 5G3 (2022), Part IV
-  publisher: State of New Jersey
+  title: "NJPDES Construction Activity Stormwater General Permit 5G3 (NJ0088323)"
+  short: New Jersey construction general permit (5G3)
+  publisher: New Jersey Department of Environmental Protection (NJDEP)
   kind: permit
   url: https://dep.nj.gov/wp-content/uploads/stormwater/5g3_final_permit.pdf
+  edition: "Issued February 28, 2022; effective March 1, 2022; expires February 28, 2027"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
-- id: nj-post-construction-rule
-  title: N.J.A.C. 7:8-5.8
-  publisher: State of New Jersey
-  kind: regulation
-  url: https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-8-5-8
+- id: nj-tier-a-permit
+  title: "NJPDES Tier A Municipal Stormwater General Permit NJ0141852 (authorization issued to Readington Township, NJG0149942)"
+  short: New Jersey Tier A MS4 general permit (NJ0141852)
+  publisher: New Jersey Department of Environmental Protection (NJDEP), posted by Readington Township
+  kind: permit
+  url: https://www.readington.gov/government/forms/engineering/138-tier-a-permit/file
+  edition: "Issued December 13, 2022; effective January 1, 2023; expires December 31, 2027"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.

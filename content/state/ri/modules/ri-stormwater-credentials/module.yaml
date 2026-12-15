@@ -1,23 +1,18 @@
 id: ri-stormwater-credentials
-title: Rhode Island stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Rhode Island, for which roles, and how
-  to get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- contractor
-- engineer
-- inspector
-- field_crew
+title: Rhode Island stormwater permits, credentials and deadlines
+summary: How Rhode Island's 2026 construction general permit works, which certifications RIDEM recognizes for inspectors and plan signers, and where the small MS4 program stands.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Rhode Island, and for which roles.
-- Identify the credentials Rhode Island accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- swppp-preparers
-- post-construction-inspectors
-version: 0.0.0
+  - Describe application, inspection, corrective action and termination rules under the 2026 RIPDES CGP.
+  - Name where Rhode Island's construction permit differs from EPA's 2022 CGP.
+  - Identify the credentials RIDEM recognizes for inspectors and for signing SESC plans.
+  - Describe the status of Rhode Island's small MS4 permit and Rhode Island's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: Lesson 3 relies on RIDEM's MS4 web page; the small MS4 general permit (expired 2008, administratively continued) is being reissued. Update when the new permit is final.
