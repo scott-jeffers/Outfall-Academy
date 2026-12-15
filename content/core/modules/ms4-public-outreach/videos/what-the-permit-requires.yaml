@@ -1,0 +1,37 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: what-the-permit-requires
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Education and outreach
+    image: runoff-to-creek
+    cite: {id: cfr-40-122-34, section: "122.34(b)(1)-(2), (d)(2)"}
+    say:
+      - In this lesson, we look at what the permit requires for public education and involvement, the first two of the six minimum measures.
+      - The permit must require a program that teaches the public about the impacts of stormwater on water bodies, and the steps people can take to reduce pollutants in runoff.
+  - heading: EPA's recommendations
+    points:
+      - "Use materials from others"
+      - "Tailor it to specific audiences"
+      - "Reach businesses like restaurants and garages"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(1)-(2), (d)(2)"}
+    say:
+      - You don't have to write everything yourself. You may use materials from the state, EPA, other groups, or other MS4s. EPA recommends tailoring the program to specific audiences, including businesses like restaurants and garages, and addressing the concerns of all communities.
+  - heading: Involvement and participation
+    points:
+      - "Follow public notice requirements"
+      - "Include the public in shaping the program"
+      - "Program description open to the public"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(1)-(2), (d)(2)"}
+    say:
+      - The involvement program must comply with state, tribal, and local public notice requirements. EPA recommends including the public in developing and reviewing the program, through panels, hearings, volunteering, and monitoring.
+  - heading: Where states differ
+    points:
+      - "Tennessee: a written PIE plan"
+      - "Minimum activities by population"
+      - "Over 50,000 people: 6 a year"
+    cite: {id: tns000000-2022, section: "Parts 4.2.1-4.2.2"}
+    say:
+      - Tennessee turns these into a written public information and education plan, with a minimum number of activities by population. An MS4 of over 50,000 people must hold 6 public activities a year. Each one reported needs a date, issues, audience, and the approximate number reached.
+      - Rainy's field tip. Before you design anything new, list what you already do, and who already does outreach near you. Tennessee counts activities you conduct or sponsor.

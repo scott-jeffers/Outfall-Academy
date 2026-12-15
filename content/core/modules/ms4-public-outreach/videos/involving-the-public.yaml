@@ -1,0 +1,34 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: involving-the-public
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Asking the public
+    points:
+      - "Informal feedback; surveys"
+      - "Public meetings and open houses"
+      - "Community groups; interviews and focus groups"
+    cite: {id: epa-bmp-soliciting-public-opinion, section: "Considerations; Outreach and Engagement Activities"}
+    say:
+      - In this lesson, we look at involving the public. Start with two questions. What do you want to hear, and from whom?
+      - Approaches range from comment forms and surveys, to public meetings and open houses, to working with community groups, and focus groups. Surveys reach many people, but respondents skew toward those already interested. Pick meeting times that fit people's work and home lives.
+  - heading: Volunteer programs
+    image: storm-drain-stenciling-nasa-goddard
+    cite: {id: epa-bmp-volunteer-programs, section: "Considerations; Types of Volunteer Programs"}
+    say:
+      - EPA describes five kinds of volunteer programs. Stream cleanups, adopt-a-stream, volunteer monitoring, storm drain marking, and planting. Here, volunteers stencil storm drains at NASA Goddard in Maryland. Volunteer safety is paramount, especially for youth groups.
+  - heading: Cleanups that collect data
+    image: roadside-litter-bread-and-cheese-creek
+    cite: {id: epa-bmp-volunteer-programs, section: "Considerations; Types of Volunteer Programs"}
+    say:
+      - Cleanup volunteers can also note clogged outfalls, bank erosion, and signs of dumping, which helps target maintenance. This is litter along Bread and Cheese Creek in Maryland, before a spring cleanup.
+      - Rainy's field tip. Hand every crew a simple form. Stream reach, bags collected, and anything odd they saw. The totals give you numbers to report.
+  - heading: Where states differ
+    points:
+      - "Tennessee: a citizen reporting mechanism"
+      - "Records of every opportunity"
+      - "Program document available to the public"
+    cite: {id: tns000000-2022, section: "Part 4.2.2"}
+    say:
+      - Tennessee's involvement program must include a citizen reporting mechanism for spills and dumping, chances for the public to help shape the program, a public notice process, and records of every opportunity.
