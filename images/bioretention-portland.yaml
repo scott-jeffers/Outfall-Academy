@@ -1,0 +1,28 @@
+id: bioretention-portland
+title: Planted rain garden beside a parking lot in Portland, Oregon
+kind: photo
+file: bioretention-portland.jpg
+alt: >-
+  A densely planted rain garden with grasses, shrubs and young trees, edged by a low chain fence, between
+  a sidewalk and a parking lot in front of a brick building. A metal trench grate crosses the sidewalk
+  into the garden.
+caption: >-
+  A bioretention system, or rain garden, in Portland, Oregon (April 2013). Dense, mixed plantings like
+  these are what a healthy cell looks like.
+topics: [post-construction]
+modules: [ngicp-prep, post-construction-scm-inspection]
+license: CC-BY-SA-3.0
+credit: "Photo: EmilyBlueGreen, CC BY-SA 3.0"
+source:
+  url: https://commons.wikimedia.org/wiki/File:Bioretention_system,_or_rain_garden,_in_Portland,_US.jpg
+  original_url: https://en.wikipedia.org/wiki/File:Bioretention_system,_or_rain_garden,_in_Portland,_US.jpg
+  author: EmilyBlueGreen
+  publisher: Wikimedia Commons
+  date: "2013-04"
+  retrieved: "2026-12-15"
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+  license_check: >-
+    Commons file page marks it as the uploader's own work ({{own}}) and licenses it
+    {{Self|GFDL|cc-by-sa-3.0}}; we use it under CC BY-SA 3.0.
+changes: Resized to 1280 px wide.
+review: {status: draft}

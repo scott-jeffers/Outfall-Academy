@@ -1,0 +1,21 @@
+id: common-stormwater-pollutants
+title: "What urban runoff carries"
+kind: diagram
+file: common-stormwater-pollutants.svg
+alt: >-
+  Seven cards with icons: sediment; oil, grease and toxic chemicals; pesticides and nutrients; viruses,
+  bacteria and nutrients; road salts; heavy metals; and thermal pollution, each with its usual sources.
+  An eighth card explains why they matter.
+caption: >-
+  The pollutants EPA lists for urban runoff and where they come from. Hard surfaces send more runoff,
+  faster, and it carries these to streams.
+topics: [runoff-basics]
+modules: [cpswq-prep, stormwater-regulatory-foundations]
+cites:
+  - id: epa-nps-urban-areas
+    section: Introduction
+    note: impervious surfaces increase runoff volume and velocity; seven pollutant groups and their sources; harms to fish, wildlife, vegetation, drinking water and recreation
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

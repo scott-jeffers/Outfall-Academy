@@ -1,0 +1,26 @@
+id: bioretention-maintenance-walkthrough
+title: "Walking a bioretention cell: what to check"
+kind: diagram
+file: bioretention-maintenance-walkthrough.svg
+alt: >-
+  Cross-section of a bioretention cell beside a street with six numbered stops: inlet and forebay,
+  ponding surface, plants, mulch, trash and weeds, and the outlet and overflow. A list beside it gives
+  what to check at each stop and how often.
+caption: >-
+  A routine walk-through of a bioretention cell, from the inlet to the overflow. EPA's numbers are
+  typical; your local manual or maintenance agreement sets the real schedule.
+topics: [post-construction]
+modules: [ngicp-prep, post-construction-scm-inspection]
+cites:
+  - id: epa-bmp-menu-post-construction
+    section: Bioretention (Rain Gardens), Table 1
+    pages: "4"
+    note: pruning 1-2 times a year, dead plant replacement yearly (10% can die in year one), inlet and outlet inspection after the first rain then monthly in the rainy season, monthly upkeep, replace top inches of media if ponding over 48 hours
+  - id: epa-bioretention-handbook-2023
+    section: "14.2 Maintaining specific design elements"
+    pages: "14-4 to 14-7"
+    note: inspect every six months and at least yearly during or after a 0.5 in. storm; clear inlets 3-4 times a year; remove sediment at 6 in. or 50% full; quarterly media checks; replace mulch every 2-3 years and do not overapply; keep overflow clear
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

@@ -1,0 +1,30 @@
+id: inspection-report-anatomy
+title: "Anatomy of a construction inspection report"
+kind: diagram
+file: inspection-report-anatomy.svg
+alt: >-
+  A clipboard report listing five required items, with signing and record rules below. Beside it, a flow
+  chart: a problem leads to routine maintenance or corrective action, then deadlines, then the
+  corrective action log and SWPPP update.
+caption: >-
+  What EPA's 2022 Construction General Permit asks an inspection report to hold, and how findings become
+  routine maintenance or corrective action. State permits can differ.
+topics: [construction]
+modules: [cisec-prep, epa-cgp-inspector-prep, construction-site-stormwater-inspection]
+cites:
+  - id: epa-cgp-2022-text
+    section: "Part 2.1.4"
+    pages: "11-12"
+    note: routine maintenance started immediately and finished by close of next business day, or within 7 days if documented; repeat fixes
+  - id: epa-cgp-2022-text
+    section: "Parts 4.6.4 and 4.7"
+    pages: "35-36"
+    note: report within 24 hours; date, names and titles, findings, rain or snow trigger readings, unsafe areas; signed, kept accessible, retained 3 years; update site map
+  - id: epa-cgp-2022-text
+    section: "Parts 5.1, 5.2 and 5.4"
+    pages: "36-38"
+    note: corrective action triggers, deadlines (next business day or 7 calendar days), SWPPP update within 7 days, corrective action log entries within 24 hours, signed, kept 3 years
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

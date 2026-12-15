@@ -1,0 +1,26 @@
+id: rainwater-cistern-system
+title: "Parts of a rainwater harvesting system"
+kind: diagram
+file: rainwater-cistern-system.svg
+alt: >-
+  A house roof drains through a gutter leaf screen and a first-flush diverter into an opaque tank on a
+  pad. A floating filter feeds a pump for non-potable use, an overflow pipe leaves the tank, and a backup
+  supply pipe ends above the tank with an air gap.
+caption: >-
+  The parts an inspector checks on a cistern system, from the gutter screen to backflow protection on the
+  backup supply. Local plumbing codes decide what is allowed.
+topics: [post-construction]
+modules: [arcsa-inspector-prep]
+cites:
+  - id: twdb-rwh-manual
+    section: "Chapter 2, Rainwater harvesting system components"
+    pages: "7-11, 17"
+    note: quarter-inch leaf screens; first flush at least 10 gal per 1,000 sq ft rule of thumb; opaque, covered tanks with screened vents on a level pad; overflow away from pad, foundations and septic drainfields; floating filter 10-16 in. below the surface; check valve
+  - id: epa-rainwater-harvesting-2013
+    section: "2.1 Active systems; Table 1"
+    pages: "3-4, 6"
+    note: backup supply by air gap refill or RPZ backflow preventer tested periodically; owner and inspector maintenance frequencies (from Virginia DCR spec No. 6)
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
