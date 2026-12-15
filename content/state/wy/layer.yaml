@@ -1,7 +1,8 @@
 id: state/wy
 name: Wyoming
 kind: state
-description: Wyoming permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Wyoming permits and credentials: the large construction general permit WYR10-0000 for sites of
+  5 acres or more, the no-application small construction permit and erosivity waiver, and the
+  small MS4 general permit for the state's two urbanized areas.
+requires: [core]

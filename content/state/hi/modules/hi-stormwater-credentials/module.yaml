@@ -1,22 +1,18 @@
 id: hi-stormwater-credentials
-title: Hawaii stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Hawaii, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Hawaii stormwater permits, credentials and deadlines
+summary: How Hawaii's construction general permit (HAR 11-55 Appendix C) works, who may inspect and who must be trained, and what the Appendix K small MS4 permit covers.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Hawaii, and for which roles.
-- Identify the credentials Hawaii accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NOI, start notice, inspection, maintenance, corrective action and reporting rules under Appendix C.
+  - Name where Hawaii's construction permit differs from EPA's 2022 CGP.
+  - State Hawaii's qualified person and staff training rules.
+  - Describe who holds Hawaii's small MS4 general permit and its construction program duties.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: Appendix C text dated January 29, 2024 does not print its effective date; confirm it with the Clean Water Branch. The MS4 lesson uses the July 2026 public notice of Appendix K amendments, which shows the current (2022) text with proposed edits; the annual report date is from that notice. Honolulu and HDOT Highways hold individual MS4 permits, not covered here.

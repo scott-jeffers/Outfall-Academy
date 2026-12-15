@@ -1,7 +1,8 @@
 id: state/az
 name: Arizona
 kind: state
-description: Arizona permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Arizona permits and credentials: ADEQ's 2025 construction general permit AZG2025-001, its
+  qualified person standard for SWPPP authors and inspectors, and the small MS4 general permit
+  AZG2021-002 that sets city construction inspection frequencies.
+requires: [core]

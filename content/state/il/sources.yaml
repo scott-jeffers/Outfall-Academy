@@ -1,27 +1,26 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Illinois layer. ILR10 is a scanned PDF (no text layer); pages are its printed
+# "Page N" headers (= PDF page). ILR40 pages are its "Page N" headers (= PDF page).
 sources:
 - id: il-construction-permit
-  title: ILR10 General NPDES Permit for Construction Site Activities (September 13, 2023 – August 31,
-    2028)
-  publisher: State of Illinois
-  kind: permit
-  url: https://epa.illinois.gov/topics/forms/water-permits/storm-water/general-permits.html
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: il-construction-site-inspectors-rule
-  title: ILR10 (2023), Part IV(D)(4)
-  publisher: State of Illinois
+  title: "General NPDES Permit No. ILR10 for Storm Water Discharges From Construction Site Activities"
+  short: Illinois construction general permit ILR10
+  publisher: Illinois Environmental Protection Agency, Division of Water Pollution Control
   kind: permit
   url: https://epa.illinois.gov/content/dam/soi/en/web/epa/topics/forms/water-permits/storm-water/documents/General-Npdes-Permit-ilr10-Construction.pdf
+  edition: "Issued September 13, 2023; effective September 22, 2023; expires August 31, 2028"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: il-post-construction-rule
-  title: ILR40 small MS4 general permit (2016; copy hosted by Mt. Zion)
-  publisher: State of Illinois
+- id: il-construction-program-page
+  title: "Storm Water General Permits"
+  short: Illinois EPA general permits page
+  publisher: Illinois Environmental Protection Agency
+  kind: web_page
+  url: https://epa.illinois.gov/topics/forms/water-permits/storm-water/general-permits.html
+  retrieved: '2026-12-15'
+- id: il-ms4-permit
+  title: "General NPDES Permit No. ILR40 for Discharges from Small Municipal Separate Storm Sewer Systems"
+  short: Illinois small MS4 general permit ILR40
+  publisher: Illinois Environmental Protection Agency, Division of Water Pollution Control
   kind: permit
-  url: https://mtzion.com/documents/70/NPDES_Permit_ILR40_2016-2021.pdf
+  url: https://www.peoriacounty.gov/DocumentCenter/View/18099/General-NPDES-Permit-ILR40-pdf
+  edition: "Issued July 8, 2025; effective August 1, 2025; expires July 31, 2030 (copy hosted by Peoria County; Illinois EPA's MS4 page still links the 2016 permit)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

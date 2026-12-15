@@ -1,7 +1,8 @@
 id: state/hi
 name: Hawaii
 kind: state
-description: Hawaii permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Hawaii permits and credentials: construction stormwater coverage under HAR 11-55 Appendix C
+  (modeled closely on EPA's CGP, with Hawaii's own notice, reporting and records rules) and the
+  Appendix K small MS4 general permit, which mostly covers state facilities and campuses.
+requires: [core]

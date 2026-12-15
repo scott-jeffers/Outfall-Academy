@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: az-coverage
+    type: single
+    prompt: On a routine Arizona site (not near impaired or OAW waters), when may the operator start discharging under AZG2025-001?
+    choices: ["Once the NOI is filed, fees are paid and myDEQ issues an Authorization to Discharge", "14 days after mailing the NOI", "After ADEQ approves the SWPPP in writing", "90 days after the NOI"]
+    answer: 0
+    explanation: Part 2.3.3(a) authorizes discharge after the NOI is submitted, the fees are paid in myDEQ and the Authorization to Discharge is issued.
+    source: {id: az-construction-permit, section: "Part 2.3.3(a)", pages: "11"}
+  - id: az-sensitive
+    type: single
+    prompt: A site has an outfall 800 feet upstream of an Outstanding Arizona Water. What changes about getting coverage?
+    choices: ["The operator submits the SWPPP and a sampling plan and waits 30 days", "Nothing changes", "Coverage is impossible under the general permit", "The operator only needs an erosivity waiver"]
+    answer: 0
+    explanation: Part 2.3.3(b) holds sites with outfalls within 1/4 mile upstream of impaired, not-attaining or OAW waters for 30 days after the NOI, SWPPP, sampling plan and fees are submitted.
+    source: {id: az-construction-permit, section: "Part 2.3.3(b)", pages: "11"}
+  - id: az-storm
+    type: single
+    prompt: An operator chose Arizona's 14-day inspection schedule. What rainfall triggers an extra inspection within 24 hours?
+    choices: ["0.5 inch or more in 24 hours", "0.25 inch", "Any measurable rain", "1 inch"]
+    answer: 0
+    explanation: Parts 4.2.1(b) and 4.2.2(c) require an inspection within 24 hours of 0.5 inch or more of rain in 24 hours on the 14-day schedule.
+    source: {id: az-construction-permit, section: "Parts 4.2.1-4.2.2", pages: "29"}
+  - id: az-qp
+    type: single
+    prompt: Which credential does AZG2025-001 require for construction site inspectors?
+    choices: ["None by name; inspectors must be qualified personnel as defined in Appendix A", "CESSWI", "An Arizona PE license", "EPA's construction inspector course"]
+    answer: 0
+    explanation: Part 4.1 requires qualified personnel as defined in Appendix A, a knowledge, skills and training standard with no named certification.
+    source: {id: az-construction-permit, section: "Part 4.1; Appendix A", pages: "29, 52"}
+  - id: az-repair
+    type: single
+    prompt: An inspection finds a failed sediment control on an Arizona site. By when must the repair be finished?
+    choices: ["Within 7 days of discovery, or the SWPPP must record why not and a new schedule", "By the end of the next business day", "Within 30 days", "Before final stabilization"]
+    answer: 0
+    explanation: Part 5.2 sets 7 calendar days from discovery; if that is infeasible, the SWPPP must give the reason and a schedule.
+    source: {id: az-construction-permit, section: "Part 5.2", pages: "34"}
+  - id: az-final
+    type: single
+    prompt: Native vegetation covered 40% of an Arizona site before construction. What vegetative cover is needed for final stabilization?
+    choices: ["28%", "70%", "40%", "100%"]
+    answer: 0
+    explanation: Part 3.4.2 requires 70% of the native background cover; 0.70 x 40% = 28%.
+    source: {id: az-construction-permit, section: "Part 3.4.2", pages: "20"}
+  - id: az-ms4
+    type: multiple
+    prompt: Under Arizona's small MS4 permit AZG2021-002, which statements are true? Select all that apply.
+    choices: ["Most construction sites get a city inspection within a month of starting and then quarterly", "Completing at least 80% of scheduled inspections each year counts as compliance", "The annual report is due September 30", "The city inspects every construction site daily"]
+    answer: [0, 1, 2]
+    explanation: Part 6.4(2)(f) sets the first-month and quarterly inspections and the 80% compliance target; Part 8.3 sets the September 30 annual report.
+    source: {id: az-ms4-permit, section: "Parts 6.4(2)(f) and 8.3", pages: "21-22, 33"}

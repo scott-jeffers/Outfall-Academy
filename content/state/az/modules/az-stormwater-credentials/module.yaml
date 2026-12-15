@@ -1,22 +1,18 @@
 id: az-stormwater-credentials
-title: Arizona stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Arizona, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Arizona stormwater permits, credentials and deadlines
+summary: How Arizona's 2025 construction general permit (AZG2025-001) works, who may write SWPPPs and inspect, and what the small MS4 permit (AZG2021-002) asks of city construction programs.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Arizona, and for which roles.
-- Identify the credentials Arizona accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, inspection, stabilization and termination rules under AZG2025-001.
+  - Name where Arizona's construction permit differs from EPA's 2022 CGP.
+  - State Arizona's qualified person standard and the stormwater team training duty.
+  - Describe the MS4 construction inspection frequencies and annual report under AZG2021-002.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: azdeq.gov blocked automated requests, so both permits were read from copies hosted by a municipality (CGP) and ASU (MS4); confirm against ADEQ's originals. The small MS4 permit expired September 29, 2026 and is administratively continued under Part 2.5; check for ADEQ's reissued permit. Fee amounts are not given in the permit and are left out.

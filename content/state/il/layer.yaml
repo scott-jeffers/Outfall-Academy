@@ -1,7 +1,8 @@
 id: state/il
 name: Illinois
 kind: state
-description: Illinois permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Illinois permits and credentials: Illinois EPA's construction general permit ILR10 (2023-2028),
+  its qualified personnel list for inspectors, and the 2025 small MS4 general permit ILR40 that
+  requires trained city construction staff and pre-disturbance inspections.
+requires: [core]

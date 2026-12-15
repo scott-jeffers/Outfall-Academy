@@ -1,22 +1,18 @@
 id: or-stormwater-credentials
-title: Oregon stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Oregon, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Oregon stormwater permits, credentials and deadlines
+summary: How Oregon's 2025 construction general permit (1200-C) works, which credentials it accepts for inspectors and ESCP authors, and what the Phase II MS4 permit asks of city construction programs.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Oregon, and for which roles.
-- Identify the credentials Oregon accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe application, public notice, inspection, stabilization, corrective action and termination rules under 1200-C.
+  - Name where Oregon's construction permit differs from EPA's 2022 CGP.
+  - List the credentials Oregon accepts for inspectors and for ESCP authors.
+  - Describe MS4 ESCP thresholds, inspections and staff training under the Phase II permit.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: Uses the 2025 1200-C (effective December 15, 2025). The 1200-CN permit for Qualified Local Program jurisdictions was being reissued in 2026 (public notice draft) and is only mentioned. The Phase II MS4 permit (effective 2019, modified 2021) is being renewed; DEQ took comments on a draft through April 2026 and had not posted a final as of 2026-12-15. Update lesson 3 when it is issued.

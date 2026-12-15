@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: or-lead
+    type: single
+    prompt: How far ahead must an Oregon 1200-C application be submitted?
+    choices: ["At least 30 days before construction starts", "14 days before", "The day work starts", "90 days before"]
+    answer: 0
+    explanation: Condition I.4 requires complete application materials at least 30 days before construction activities begin.
+    source: {id: or-construction-permit, section: "Condition I.4", pages: "5"}
+  - id: or-insp-cred
+    type: multiple
+    prompt: Which credentials does Oregon's 1200-C accept for a site inspector? Select all that apply.
+    choices: ["CESSWI", "Washington CESCL", "Oregon Registered Professional Engineer", "A general contractor license"]
+    answer: [0, 1, 2]
+    explanation: Schedule B.1 lists CESSWI, CPESC, CPSWQ, CISEC, Washington CESCL, RVSS ESCI, Oregon PE, RLA and CEG.
+    source: {id: or-construction-permit, section: "Schedule B.1", pages: "23"}
+  - id: or-escp
+    type: single
+    prompt: A project will disturb 25 acres. Who may develop and stamp its ESCP?
+    choices: ["A CPESC, CPSWQ, Oregon PE, RLA or CEG", "Any contractor", "Only DEQ staff", "A CESSWI"]
+    answer: 0
+    explanation: Schedule A.21.e requires a CPESC, CPSWQ, Oregon PE, RLA or CEG for sites of 20 acres or more.
+    source: {id: or-construction-permit, section: "Schedule A.21.e", pages: "19"}
+  - id: or-switch
+    type: single
+    prompt: A registrant chose the 14-day inspection option and wants to switch to weekly for the rainy season. What does 1200-C say?
+    choices: ["Switching to reduce the number of inspections is prohibited; any change needs DEQ approval", "It is allowed any time", "It is required in winter", "Only the MS4 can approve it"]
+    answer: 0
+    explanation: Schedule B.2.e prohibits switching frequencies to reduce inspections and requires DEQ approval for any change.
+    source: {id: or-construction-permit, section: "Schedule B.2.e", pages: "24"}
+  - id: or-ca
+    type: single
+    prompt: Under 1200-C, how fast must a new or replacement control be installed as a corrective action?
+    choices: ["Within 24 hours of discovery, or document why that is infeasible", "Within 7 days", "Before the NOT", "Within 30 days"]
+    answer: 0
+    explanation: Schedule A.25.f requires installation or repair within 24 hours, or documentation and a schedule if infeasible.
+    source: {id: or-construction-permit, section: "Schedule A.25.f", pages: "22"}
+  - id: or-ms4-escp
+    type: single
+    prompt: Under Oregon's Phase II MS4 permit, at what size must a small community require an ESCP?
+    choices: ["10,890 square feet (a quarter acre) or more", "1 acre or more", "5 acres or more", "Any size"]
+    answer: 0
+    explanation: Schedule A.3.d.ii sets 7,000 square feet for large communities and 10,890 square feet for small communities.
+    source: {id: or-ms4-permit, section: "Schedule A.3.d.ii", pages: "20"}
+  - id: or-ms4-train
+    type: single
+    prompt: When must new MS4 construction program staff in Oregon be trained?
+    choices: ["Within 30 days of their assignment to the program", "Within a year", "Before the annual report", "Only once per career"]
+    answer: 0
+    explanation: Schedule A.3.d.viii requires orientation and training within 30 days of assignment, and training for all staff at least once per permit term.
+    source: {id: or-ms4-permit, section: "Schedule A.3.d.viii", pages: "22-23"}

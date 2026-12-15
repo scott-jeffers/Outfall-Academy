@@ -1,26 +1,33 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Wyoming layer. LCGP pages are its "Page - N" footers (PDF page - 14; the PDF
+# starts with the fact sheet). MS4 permit pages are its "Page N" headers (PDF page - 4).
 sources:
 - id: wy-construction-permit
-  title: WYPDES Large Construction General Permit WYR10 (modified December 29, 2021)
-  publisher: State of Wyoming
-  kind: permit
-  url: https://deq.wyoming.gov/water-quality/wypdes/discharge-permitting/storm-water-permitting/large-and-small-construction-general-permit
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
-- id: wy-construction-site-inspectors-rule
-  title: Large CGP (with fact sheet), qualified person definition
-  publisher: State of Wyoming
+  title: "WYPDES Large Construction General Permit WYR10-0000 (WYR100000), with fact sheet"
+  short: Wyoming large construction general permit WYR10-0000
+  publisher: Wyoming Department of Environmental Quality, Water Quality Division
   kind: permit
   url: https://drive.google.com/uc?export=download&id=1_LikmHX_sewN-7WTUDycys5PQOTMSJtB
+  edition: "2020 renewal (administratively modified November 2021); expiration date August 1, 2025; continued under Part 3.10.8"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
-- id: wy-post-construction-rule
-  title: WYPDES small MS4 general permit (2008, posted on DEQ's Google Drive)
-  publisher: State of Wyoming
+- id: wy-construction-program-page
+  title: "Large and Small Construction General Permit"
+  short: WDEQ construction general permit page
+  publisher: Wyoming Department of Environmental Quality
+  kind: web_page
+  url: https://deq.wyoming.gov/water-quality/wypdes/discharge-permitting/storm-water-permitting/large-and-small-construction-general-permit
+  retrieved: '2026-12-15'
+- id: wy-ms4-permit
+  title: "General Permit to Discharge Storm Water Associated with Municipal Separate Storm Sewer Systems (MS4s), WYR04-0000"
+  short: Wyoming small MS4 general permit WYR04-0000
+  publisher: Wyoming Department of Environmental Quality, Water Quality Division
   kind: permit
   url: https://drive.google.com/file/d/1BnsqzQ_SVwm7YqjmqzZYvRCh-x99ztZh/view
+  edition: "Signed December 1, 2008; expiration date September 30, 2013 (latest version DEQ posts)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
-    edition and dates.
+- id: wy-ms4-program-page
+  title: "Municipal Separate Storm Sewer"
+  short: WDEQ MS4 page
+  publisher: Wyoming Department of Environmental Quality
+  kind: web_page
+  url: https://deq.wyoming.gov/water-quality/wypdes/discharge-permitting/storm-water-permitting/municipal-separate-storm-sewer/
+  retrieved: '2026-12-15'

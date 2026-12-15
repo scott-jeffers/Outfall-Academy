@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: wy-large
+    type: single
+    prompt: Which Wyoming construction sites must file an NOI under WYR10-0000?
+    choices: ["Sites disturbing 5 acres or more, or part of a larger plan that will", "All sites over 1 acre", "Only state projects", "Sites over 50 acres"]
+    answer: 0
+    explanation: The fact sheet explains that WYR10-0000 covers construction disturbing five or more acres; 1 to 5 acres is covered by the small construction permit.
+    source: {id: wy-construction-permit, section: "Fact sheet introduction", pages: "fact sheet p. 1"}
+  - id: wy-lead
+    type: single
+    prompt: How far ahead must the WYR10-0000 application package be submitted, without expediting?
+    choices: ["At least 30 days before construction", "14 days before", "The day work starts", "90 days before"]
+    answer: 0
+    explanation: Part 3.2 requires the application package at least 30 days before construction; Part 3.4 allows 10 days with just cause.
+    source: {id: wy-construction-permit, section: "Part 3.2", pages: "4"}
+  - id: wy-storm
+    type: single
+    prompt: Under Wyoming's 14-day inspection option, what triggers an extra inspection within 24 hours?
+    choices: ["Rain or snowmelt over 0.5 inch", "Any rain", "0.25 inch of rain", "High wind"]
+    answer: 0
+    explanation: Part 10.2.1.1 requires inspection within 24 hours of precipitation or snowmelt exceeding 0.5 inches.
+    source: {id: wy-construction-permit, section: "Part 10.2.1.1", pages: "24"}
+  - id: wy-sediment
+    type: single
+    prompt: Off-site sediment threatens a storm drain. How soon must it be removed under WYR10-0000?
+    choices: ["Within 7 days or before the next precipitation event, whichever is sooner", "Within 24 hours", "Within 30 days", "At final stabilization"]
+    answer: 0
+    explanation: Part 7.7.1 sets 7 days or before the next precipitation event, whichever is sooner.
+    source: {id: wy-construction-permit, section: "Part 7.7.1", pages: "12"}
+  - id: wy-qp
+    type: single
+    prompt: Who may inspect a Wyoming large construction site?
+    choices: ["A qualified person familiar with the SWPPP and experienced with erosion and sediment control BMPs", "Only a Wyoming PE", "Only someone on DEQ's consultants list", "Any employee"]
+    answer: 0
+    explanation: Parts 10.1 and 10.4 require qualified personnel, defined by familiarity with the SWPPP and permit and BMP knowledge and experience.
+    source: {id: wy-construction-permit, section: "Part 10.4", pages: "25"}
+  - id: wy-stab
+    type: single
+    prompt: Once stabilization starts on an idle area of a Wyoming site, how long do you have to finish it?
+    choices: ["14 days", "7 days", "30 days", "No deadline"]
+    answer: 0
+    explanation: Part 7.12.6 requires temporary or final stabilization to be completed within 14 days of starting.
+    source: {id: wy-construction-permit, section: "Part 7.12.6", pages: "14"}
+  - id: wy-ms4
+    type: single
+    prompt: When is a Wyoming MS4 annual report due under WYR04-0000?
+    choices: ["February 1 each year", "October 1 each year", "July 1 each year", "Only at renewal"]
+    answer: 0
+    explanation: Part 7.4 requires annual reports by February 1 of each calendar year.
+    source: {id: wy-ms4-permit, section: "Part 7.4", pages: "19"}

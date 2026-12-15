@@ -1,22 +1,18 @@
 id: il-stormwater-credentials
-title: Illinois stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Illinois, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Illinois stormwater permits, credentials and deadlines
+summary: How Illinois's construction general permit ILR10 works, who counts as qualified personnel, and what the 2025 small MS4 permit ILR40 asks of city construction programs.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Illinois, and for which roles.
-- Identify the credentials Illinois accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NOI timing, inspections, stabilization, corrective action and reporting under ILR10.
+  - Name where Illinois's construction permit differs from EPA's 2022 CGP.
+  - List the credentials ILR10 and ILR40 give as examples of qualified personnel.
+  - Describe the MS4 construction program, inspections and annual report under ILR40.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: ILR10 is a scanned PDF and was read from page images; confirm wording against the original. The 2025 ILR40 was read from a Peoria County copy because Illinois EPA's MS4 page still links the 2016 permit; confirm against Illinois EPA's copy.
