@@ -1,0 +1,22 @@
+id: grassed-swale
+title: "Grassed swales: a ditch designed to treat"
+kind: diagram
+file: grassed-swale.svg
+alt: >-
+  Two drawings. A cross-section shows a wide grassy channel with gentle side slopes and its bottom
+  well above a dashed groundwater line. A profile below shows the swale sloping gently downhill with
+  small check dams holding back water. Five numbered design points sit beside them.
+caption: >-
+  A grassed swale is a vegetated open channel that slows runoff so sediment settles and water filters
+  or soaks in. EPA's fact sheet gives typical design ranges and the main variations.
+topics: [post-construction]
+modules: [post-construction-scm-inspection]
+cites:
+  - id: epa-bmp-menu-post-construction
+    section: Grassed Swales
+    pages: "1-3"
+    note: drainage area under 1 acre, 1-2% slope and check dams, side slopes flatter than 3:1, trapezoidal or parabolic, 2 ft above groundwater for dry swales and grassed channels, variations (dry swale 24-48 hr drain, wet swale), no hot spots
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

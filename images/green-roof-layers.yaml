@@ -1,0 +1,22 @@
+id: green-roof-layers
+title: "Green roof layers"
+kind: diagram
+file: green-roof-layers.svg
+alt: >-
+  Cross-section of a green roof under rain, with labeled layers from top to bottom: vegetation,
+  engineered growing medium, filter mat, drainage layer, moisture barrier and roof deck. Three cards
+  below compare extensive, semi-intensive and intensive green roofs.
+caption: >-
+  The typical layers of a green roof and EPA's three design types, which differ mainly by the depth
+  of the growing medium.
+topics: [post-construction]
+modules: [post-construction-scm-inspection]
+cites:
+  - id: epa-bmp-menu-post-construction
+    section: Green Roofs
+    pages: "2-3"
+    note: layers top to bottom, extensive 6 in. or less, intensive over 6 in., semi-intensive 25% rule, 10-40 psf saturated load, leak testing before planting
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

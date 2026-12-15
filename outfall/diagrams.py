@@ -1352,6 +1352,227 @@ def idde_flow_chart() -> str:
                 "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: CWP IDDE Guidance Manual (2004), Sec. 12.4 and Figure 47, pp. 130-131")
 
 
+def _side_list(rx, y, items, head=17, body=14, gap=10, fill=SUN):
+    out = []
+    for i, (h, lines) in enumerate(items):
+        out.append(_num(rx + 16, y + 4, i + 1, fill))
+        out.append(_t(rx + 44, y + 10, h, head, 800))
+        out.append(_lines(rx + 44, y + 32, lines, body, 500, MUTED))
+        y += 32 + len(lines) * (body + 5) + gap
+    return "".join(out)
+
+
+# --------------------------------------------------------------------------------------------
+# 24. Wet pond
+
+
+def wet_pond() -> str:
+    id_ = "wet-pond"
+    b = [ARROW_DEFS, _title("How a wet pond works",
+                            "A permanent pool lets sediment settle and plants take up nutrients (plan view)")]
+    b.append(f'<rect x="40" y="130" width="720" height="500" rx="18" fill="#CFE8C9" stroke="{INK}" stroke-width="2.5"/>')
+    # inflow pipe
+    b.append(f'<path d="M40 380 H110" stroke="{INK}" stroke-width="18"/><path d="M40 380 H110" stroke="#AEB8C2" stroke-width="11"/>')
+    b.append(_t(54, 352, "Inflow", 15, 800))
+    # forebay
+    b.append(f'<ellipse cx="170" cy="380" rx="70" ry="80" fill="#8FC9C4" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M240 330 Q252 380 240 430" stroke="#8D7A5E" stroke-width="12" stroke-linecap="round"/>')
+    b.append(_lines(170, 488, ["Forebay: about 10%", "of the pool volume"], 14, 800, INK, "middle"))
+    # main pool with bench
+    b.append(f'<path d="M260 220 Q520 170 640 260 Q700 380 640 500 Q520 590 260 540 Q220 380 260 220 Z" fill="#7FD0C8" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M290 250 Q520 210 615 280 Q665 380 615 480 Q520 550 290 510 Q258 380 290 250 Z" fill="{WATER}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="6 5"/>')
+    for (x, y) in ((300, 236), (420, 212), (560, 232), (650, 330), (648, 440), (560, 538), (420, 552), (290, 528)):
+        b.append(f'<path d="M{x} {y} q-3 -12 -8 -16 M{x} {y} q1 -14 3 -18 M{x} {y} q4 -10 9 -14" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round"/>')
+    b.append(_lines(450, 370, ["Permanent pool", "(sized for the water", "quality volume)"], 16, 800, PAPER, "middle"))
+    b.append(_t(450, 196, "Aquatic bench with wetland plants", 14, 800, INK, "middle"))
+    b.append(_arrow("M250 380 Q300 330 380 330", PAPER, 4))
+    b.append(_t(450, 470, "Length at least 1.5 x width", 14, 800, PAPER, "middle"))
+    # riser and outfall
+    b.append(f'<rect x="652" y="364" width="36" height="36" rx="4" fill="{CONCRETE}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M688 382 H760" stroke="{INK}" stroke-width="16"/><path d="M688 382 H760" stroke="#AEB8C2" stroke-width="9"/>')
+    b.append(_lines(690, 420, ["Riser and", "outlet"], 14, 800))
+    b.append(f'<path d="M700 230 l40 -30" stroke="#8D99A6" stroke-width="14" stroke-linecap="round"/>')
+    b.append(_lines(626, 176, ["Emergency", "spillway"], 14, 800))
+    # buffer label
+    b.append(_t(70, 610, "Vegetated buffer around the pond", 15, 800, INK))
+    b.append(rainy_g(110, 220, 1.0, "happy"))
+    rx = 790
+    items = [("Settle coarse grit in a forebay", ["Crews clean the forebay instead", "of dredging the whole pond"]),
+             ("Make water stay longer", ["Length-to-width 1.5:1 or more;", "berms lengthen the flow path"]),
+             ("Plant the edges", ["An aquatic bench and buffer", "steady banks and take up nutrients"]),
+             ("Use a non-clogging outlet", ["Reverse-slope pipe or weir with a", "trash rack; orifices over 3 in."]),
+             ("Plan for big storms and upkeep", ["Emergency spillway, stable outfall,", "access, and a drain for dredging"])]
+    b.append(_side_list(rx, 150, items))
+    b.append(_lines(40, 666, ["Usually not for arid climates or dense urban areas; in humid regions they generally need 10-20 acres draining to them."], 15, 500, MUTED))
+    return _doc(id_, "How a wet pond works",
+                "Plan view of a wet pond. Runoff enters a forebay holding about 10 percent of the permanent pool volume, then "
+                "flows into the main permanent pool, ringed by an aquatic bench with wetland plants and a vegetated buffer. The "
+                "pool is at least 1.5 times as long as it is wide. A riser and outlet pipe and an emergency spillway sit at the "
+                "far end. Five design points: a forebay so crews clean it instead of dredging the pond; a long flow path; "
+                "planted edges; a non-clogging outlet such as a reverse-slope pipe or weir with a trash rack and orifices over "
+                "3 inches; an emergency spillway, stable outfall, access and a drain.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Wet Ponds fact sheet (2021), pp. 1-3")
+
+
+# --------------------------------------------------------------------------------------------
+# 25. Grassed swales
+
+
+def grassed_swale() -> str:
+    id_ = "grassed-swale"
+    b = [ARROW_DEFS, _title("Grassed swales: a ditch designed to treat",
+                            "Wide, flat and grassy, so runoff slows down, drops sediment and soaks in")]
+    # cross-section top
+    b.append(_t(40, 152, "Cross-section", 18, 800, MUTED))
+    b.append(f'<path d="M40 180 H170 L330 300 H470 L630 180 H760 V400 H40 Z" fill="#C9A27A" stroke="{INK}" stroke-width="3"/>')
+    for i in range(30):
+        x = 50 + i * 24
+        y = 180 if x < 170 or x > 630 else (180 + (x - 170) * 0.75 if x < 330 else (300 if x < 470 else 300 - (x - 470) * 0.75))
+        b.append(f'<path d="M{x} {y:.0f} q-2 -12 -6 -16 M{x} {y:.0f} q2 -12 6 -14" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round"/>')
+    b.append(f'<path d="M290 270 H510 L496 260 H304 Z" fill="{WATER}" opacity="0.7"/>')
+    b.append(f'<path d="M190 214 h64 v48" fill="none" stroke="{CORAL}" stroke-width="3"/>')
+    b.append(_lines(150, 206, ["Side slopes", "flatter than 3:1"], 14, 800, INK, "end"))
+    b.append(f'<path d="M40 380 H760" stroke="{WATER}" stroke-width="3" stroke-dasharray="10 6"/>')
+    b.append(_t(60, 372, "Seasonal high groundwater", 14, 800, INK))
+    b.append(f'<path d="M400 304 V376" stroke="{CORAL}" stroke-width="3" marker-end="url(#ah)"/>')
+    b.append(_t(410, 344, "2 ft or more (dry swales, grassed channels)", 13, 800, INK))
+    # profile bottom
+    b.append(_t(40, 448, "Profile along the swale", 18, 800, MUTED))
+    b.append(f'<path d="M40 470 L760 540 V620 H40 Z" fill="#C9A27A" stroke="{INK}" stroke-width="3"/>')
+    for x in (260, 480, 700):
+        yy = 470 + (x - 40) * 70 / 720
+        b.append(f'<path d="M{x} {yy:.0f} v-26 h12 v{26 + 1.2:.0f}" fill="#A4ADB6" stroke="{INK}" stroke-width="2"/>')
+        b.append(f'<path d="M{x - 90} {yy - 8:.0f} L{x} {yy - 24:.0f} V{yy:.0f} L{x - 90} {yy - 8:.0f} Z" fill="{WATER}" opacity="0.6"/>')
+    b.append(_t(470, 600, "Check dams slow flow where the slope is steeper", 14, 800, INK, "middle"))
+    b.append(_t(60, 500, "Ideal slope 1-2%", 14, 800, INK))
+    rx = 790
+    items = [("Small drainage areas", ["Generally under 1 acre; bigger", "areas need dry or wet swales"]),
+             ("Flat, wide channel", ["Trapezoidal or parabolic, side", "slopes flatter than 3:1"]),
+             ("Gentle slope", ["1-2% is typical; add check", "dams on steeper ground"]),
+             ("Know the variation", ["Dry swale: soil bed, maybe an", "underdrain, drains in 24-48 hr.", "Wet swale: holds water"]),
+             ("Keep hot spots out", ["No runoff from gas stations or", "industrial areas"])]
+    b.append(_side_list(rx, 150, items))
+    b.append(rainy_g(1110, 680, 0.9, "happy"))
+    return _doc(id_, "Grassed swales: a ditch designed to treat",
+                "Two drawings. A cross-section shows a wide grassy trapezoidal channel with side slopes flatter than 3 to 1 and "
+                "its bottom at least 2 feet above the seasonal high groundwater, as for dry swales and grassed channels. A "
+                "profile shows the swale's gentle 1 to 2 percent slope with check dams ponding water where the slope is "
+                "steeper. Notes: drainage areas generally under 1 acre; trapezoidal or parabolic shape; dry swales use a soil "
+                "bed and may have an underdrain and drain in 24 to 48 hours, wet swales hold water; no hot spot runoff.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Grassed Swales fact sheet (2021), pp. 1-3")
+
+
+# --------------------------------------------------------------------------------------------
+# 26. Sand filter
+
+
+def sand_filter() -> str:
+    id_ = "sand-filter"
+    b = [ARROW_DEFS, _title("How a sand filter works",
+                            "Two chambers: let the coarse grit settle, then strain out the fines")]
+    b.append(f'<rect x="40" y="130" width="740" height="470" rx="18" fill="#E2D2BC" stroke="{INK}" stroke-width="2.5"/>')
+    # inflow
+    b.append(f'<path d="M40 250 H90" stroke="{INK}" stroke-width="18"/><path d="M40 250 H90" stroke="#AEB8C2" stroke-width="11"/>')
+    b.append(_t(46, 190, "Inflow", 15, 800))
+    # chambers
+    b.append(f'<rect x="90" y="200" width="260" height="330" fill="{CONCRETE}" stroke="{INK}" stroke-width="4"/>')
+    b.append(f'<rect x="350" y="200" width="380" height="330" fill="{CONCRETE}" stroke="{INK}" stroke-width="4"/>')
+    b.append(f'<rect x="94" y="300" width="252" height="226" fill="{BROWN_WATER}" opacity="0.75"/>')
+    b.append(f'<path d="M94 470 Q220 440 346 470 V526 H94 Z" fill="{SOIL_DARK}"/>')
+    b.append(_lines(220, 250, ["Settling chamber", "(at least 25% of", "the water quality volume)"], 15, 800, INK, "middle"))
+    b.append(f'<path d="M346 300 h8" stroke="{INK}" stroke-width="3"/>')
+    b.append(_arrow("M300 310 Q360 290 420 330", WATER, 5).replace('url(#ah)', 'url(#ahw)'))
+    # filter layers
+    b.append(f'<rect x="354" y="330" width="372" height="22" fill="#8FD3FF" opacity="0.7"/>')
+    b.append(f'<rect x="354" y="352" width="372" height="110" fill="#E8D7A8" stroke="{INK}" stroke-width="1.5"/>')
+    for i in range(60):
+        b.append(f'<circle cx="{360 + (i * 41) % 360}" cy="{360 + (i * 29) % 96}" r="2" fill="#B89B5E"/>')
+    b.append(f'<rect x="354" y="462" width="372" height="64" fill="#9AA4AE" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(f'<rect x="374" y="482" width="332" height="18" rx="9" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+    for i in range(10):
+        b.append(f'<circle cx="{392 + i * 32}" cy="491" r="3" fill="{INK}"/>')
+    b.append(_t(540, 408, "Sand (or organic) filter bed", 16, 800, INK, "middle"))
+    b.append(_t(540, 518, "Gravel with perforated underdrain", 14, 800, INK, "middle"))
+    b.append(_t(540, 250, "Filter chamber", 15, 800, INK, "middle"))
+    b.append(f'<path d="M726 491 H780" stroke="{INK}" stroke-width="16"/><path d="M726 491 H780" stroke="#AEB8C2" stroke-width="9"/>')
+    b.append(_lines(736, 446, ["Filtered", "outflow"], 13, 800))
+    b.append(f'<path d="M40 590 H780" stroke="{WATER}" stroke-width="3" stroke-dasharray="10 6"/>')
+    b.append(_t(410, 582, "2 ft or more above seasonal high groundwater", 13, 800, INK, "middle"))
+    b.append(rainy_g(700, 172, 0.85, "curious"))
+    rx = 800
+    items = [("Small sites", ["Surface filters up to 10 acres,", "organic 5, underground and", "perimeter 2"]),
+             ("Needs a drop", ["Usually 4-8 ft of head; pocket", "filters can work with 2 ft"]),
+             ("Fits tight urban sites", ["Little surface space; lined", "versions suit hot spots"]),
+             ("Clean the settling chamber", ["When sediment fills half of it"]),
+             ("Replace the media", ["When water sits on the bed in", "dry weather"])]
+    b.append(_side_list(rx, 150, items))
+    b.append(_lines(40, 648, ["Underground filters are confined spaces: follow OSHA's rules for entry."], 15, 500, MUTED))
+    return _doc(id_, "How a sand filter works",
+                "Cross-section of a two-chamber sand filter. Runoff enters a settling chamber sized for at least 25 percent of "
+                "the water quality volume, where coarse sediment settles. Water then flows into a filter chamber, through a "
+                "sand or organic filter bed, and into a gravel layer with a perforated underdrain that carries filtered water "
+                "out. The bottom is at least 2 feet above the seasonal high groundwater. Notes: drainage areas up to 10 acres "
+                "for surface filters, 5 for organic and 2 for underground and perimeter filters; 4 to 8 feet of head; suits "
+                "dense urban sites; clean the settling chamber when half full; replace media when water pools in dry weather; "
+                "underground filters are confined spaces.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Sand and Organic Filters fact sheet (2021), pp. 1-3")
+
+
+# --------------------------------------------------------------------------------------------
+# 27. Green roof
+
+
+def green_roof() -> str:
+    id_ = "green-roof-layers"
+    b = [ARROW_DEFS, _title("Green roof layers",
+                            "Plants and growing media soak up rain on the roof (not to scale)")]
+    b.append(_rain(120, 640, 130, 180, 18))
+    x0, x1 = 60, 680
+    layers = [("Vegetation", 200, 46, None),
+              ("Engineered growing medium", 246, 90, "#7A5A3C"),
+              ("Filter mat", 336, 14, "#E9E2D0"),
+              ("Drainage layer", 350, 44, "#9AA4AE"),
+              ("Moisture barrier", 394, 14, "#2F3A46"),
+              ("Roof deck", 408, 40, CONCRETE)]
+    for h, y, hh, col in layers:
+        if col:
+            b.append(f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="{hh}" fill="{col}" stroke="{INK}" stroke-width="2"/>')
+    for i in range(26):
+        x = x0 + 14 + i * 24
+        b.append(f'<path d="M{x} 246 q-6 -20 -14 -28 M{x} 246 q0 -26 4 -36 M{x} 246 q8 -18 16 -24" fill="none" stroke="{GREEN}" stroke-width="4" stroke-linecap="round"/>')
+    for i in range(14):
+        x = x0 + 20 + i * 44
+        b.append(f'<path d="M{x} 360 h20 v20 h-20 z" fill="none" stroke="{INK}" stroke-width="1.5"/>')
+    ys = [214, 290, 340, 372, 404, 436]
+    rx = 720
+    for (h, y, hh, col), ly in zip(layers, ys):
+        b.append(f'<path d="M{x1} {y + hh / 2} H{rx - 10}" stroke="{INK}" stroke-width="1.5"/>')
+        b.append(_t(rx, ly + (hh / 2 if False else 0) + 5, h, 17, 800))
+    b.append(f'<path d="M{x1 - 30} 448 v40 h40" fill="none" stroke="{INK}" stroke-width="10"/>')
+    b.append(_t(x1 + 20, 500, "Excess water drains off", 14, 700))
+    # types
+    types = [("Extensive", "6 in. or less of growing medium", ["Sedums, grasses, wildflowers; low", "upkeep; usually no public access"], "#DDF3E8"),
+             ("Semi-intensive", "A mix of depths", ["At least 25% of the roof is deeper", "or shallower than 6 in."], "#FFF6DC"),
+             ("Intensive", "More than 6 in. of medium", ["Shrubs and small trees; can be a", "park; more cost and upkeep"], "#FFE3DC")]
+    for i, (h, l1, l2, col) in enumerate(types):
+        x = 40 + i * 380
+        b.append(f'<rect x="{x}" y="516" width="360" height="124" rx="14" fill="{col}" stroke="{INK}" stroke-width="2.5"/>')
+        b.append(_t(x + 18, 552, h, 20, 800, INK, family=DISPLAY))
+        b.append(_t(x + 18, 582, l1, 14.5, 700))
+        b.append(_lines(x + 18, 604, l2, 13.5, 500, MUTED))
+    b.append(_lines(40, 672, ["Check the roof can carry the saturated load, typically 10-40 lb per sq ft (design-specific), and leak-test before planting."], 15, 500, MUTED))
+    b.append(rainy_g(1110, 180, 1.0, "happy"))
+    return _doc(id_, "Green roof layers",
+                "Cross-section of a green roof under rain. From top to bottom: vegetation, an engineered growing medium, a "
+                "filter mat, a drainage layer, a moisture barrier and the roof deck; excess water drains off. Three cards "
+                "compare types: extensive roofs have 6 inches or less of growing medium, low-maintenance plants and usually no "
+                "public access; semi-intensive roofs mix depths with at least 25 percent of the roof deeper or shallower than 6 "
+                "inches; intensive roofs have more than 6 inches and can support shrubs, small trees and public use at higher "
+                "cost. A note says to check the roof can carry the saturated load, typically 10 to 40 pounds per square foot, "
+                "and to leak-test before planting.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Green Roofs fact sheet (2021), pp. 2-3")
+
+
 DIAGRAMS = {
     "runoff-to-creek": runoff_to_creek,
     "six-minimum-control-measures": six_mcms,
@@ -1376,6 +1597,10 @@ DIAGRAMS = {
     "construction-dewatering": dewatering,
     "swppp-contents": swppp_contents,
     "idde-flow-chart-method": idde_flow_chart,
+    "wet-pond": wet_pond,
+    "grassed-swale": grassed_swale,
+    "sand-filter": sand_filter,
+    "green-roof-layers": green_roof,
 }
 
 

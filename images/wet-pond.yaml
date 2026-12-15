@@ -1,0 +1,23 @@
+id: wet-pond
+title: "How a wet pond works"
+kind: diagram
+file: wet-pond.svg
+alt: >-
+  Plan view of a wet pond. Runoff enters a round forebay, then a larger permanent pool ringed by an
+  aquatic bench with wetland plants, inside a vegetated buffer. A riser and outlet pipe and an
+  emergency spillway are at the far end. Five numbered design points sit beside it.
+caption: >-
+  Wet ponds keep a permanent pool so sediment settles and plants take up nutrients. EPA's fact sheet
+  stresses a forebay, a long flow path, planted edges, a non-clogging outlet and room for big storms
+  and maintenance.
+topics: [post-construction]
+modules: [post-construction-scm-inspection]
+cites:
+  - id: epa-bmp-menu-post-construction
+    section: Wet Ponds
+    pages: "1-3"
+    note: permanent pool, settling and uptake, 10-20 acre drainage, forebay about 10% of pool, WQV sizing, 1.5:1 length to width, littoral zone and aquatic bench, reverse-slope pipe or weir with trash rack, orifices over 3 inches, emergency spillway, drain, arid and urban limits
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
