@@ -489,13 +489,13 @@ def course_html(cfg, course: Course, version: Version, lib, creds) -> str:
     base_layer = mod.layer
     vlinks = ""
     if len(course.versions) > 1:
-        vlinks = '<div class="versions" role="navigation" aria-label="Version"><span style="font-weight:700;margin-right:6px">Show the version for</span>' + "".join(
+        vlinks = '<div class="versions" role="navigation" aria-label="Version"><span class="v-label">Version</span>' + "".join(
             f'<a href="{_course_href(course, v, up)}"{CURRENT if v is version else ""}>{e(v.label)}</a>'
             for v in course.versions) + "</div>"
         note = ("The national version follows federal rules. Pick your state to see what changes where you work."
                 if not version.slug else
                 f"This version adds what is specific to {version.label}. Highlighted lessons and objectives are local.")
-        vlinks += f'<p class="small muted" style="margin-top:12px">{e(note)}</p>'
+        vlinks += f'<p class="small v-note">{e(note)}</p>'
     base_objs = set(course.base.data["objectives"])
     objs = "".join(f'<li{"" if o in base_objs or not version.slug else " class=local"}>{e(o)}</li>' for o in d["objectives"])
     lessons = []
@@ -545,26 +545,25 @@ def course_html(cfg, course: Course, version: Version, lib, creds) -> str:
         for v in course.versions[1:] if _state_of(lib, v.layer))
     body = f"""<div class="wrap page">
 {crumbs(up, [("courses/index.html", "Courses")] + ([(_course_href(course, None, ""), mod.title)] if version.slug else []), version.label + " version" if version.slug else mod.title)}
-<div class="row">
-<div class="main-col">
-<div class="course-hero t-{topic_of(mod)}"><div>
+<div class="course-hero t-{topic_of(mod)}"><div class="ch-text">
 <p class="tags"><span class="tag">{e(TOPICS[topic_of(mod)])}</span><span class="tag{'' if not version.slug and base_layer in ('core', 'national') else ' local'}">{e(place_kicker)}{', with local versions' if len(course.versions) > 1 and not version.slug else ''}</span>{_review_tag(status, "course")}</p>
 <h1 class="title course-title">{_split_title(mod.title)}</h1>
-<p class="lede" style="margin-top:16px">{e(d['summary'])}</p></div>{art.icon(topic_of(mod), 120)}</div>
+<p class="lede">{e(d['summary'])}</p>
+{vlinks}</div>
+<div class="panel start-panel" data-course-plan="{plan_json}">{art.rainy(48)}<p class="big-num">{d['minutes']} min</p>
+<p class="muted small" data-course-progress>{len(d['lessons'])} lessons{' and a quiz' if d['quiz'] else ''}.</p>
+<p style="margin-top:16px"><a class="btn primary" data-start style="display:block;text-align:center" href="{start_href}">Start course</a></p>
+<p class="small muted" style="margin-top:12px">No account needed. Progress is saved in this browser.</p></div></div>
 <div class="start-mobile" data-course-plan="{plan_json}"><div><b data-course-progress>{e(start_meta)}</b></div>
 <a class="btn primary" data-start href="{start_href}">Start course</a></div>
 {nudges}
-{vlinks}
-<h2 class="h3 squiggle" style="margin-top:40px">Lessons</h2>
+<div class="row course-body">
+<div class="main-col">
+<h2 class="h3 squiggle">Lessons</h2>
 <ol class="lesson-list">{''.join(lessons)}</ol>
-<h2 class="h3 squiggle" style="margin-top:44px">What you will be able to do</h2>
-<ul class="objectives">{objs}</ul>
 </div>
 <aside class="side-col">
-<div class="panel start-panel" data-course-plan="{plan_json}">{art.rainy(48)}<p class="big-num">{d['minutes']} min</p>
-<p class="muted small" data-course-progress>{len(d['lessons'])} lessons{' and a quiz' if d['quiz'] else ''}.</p>
-<p style="margin-top:20px"><a class="btn primary" data-start style="display:block;text-align:center" href="{start_href}">Start course</a></p>
-<p class="small muted" style="margin-top:14px">No account needed. Progress is saved in this browser.</p></div>
+<div class="panel objectives-panel"><h2>What you will be able to do</h2><ul class="objectives">{objs}</ul></div>
 {prep_html}
 <details class="panel src-fold"><summary><h2>Sources</h2><span class="count">{len(srcs)}</span></summary><ul class="src-list">{src_html}</ul>
 <p class="small muted" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">{reviewed} Version {e(str(d['version']))}.</p></details>
@@ -959,9 +958,9 @@ def states_index_html(cfg, atlas, lib, courses=()) -> str:
         f'<button type="button" class="lg s-{k}" data-status-filter="{k}" aria-pressed="false">'
         f'<span class="sw" aria-hidden="true"></span>{e(STATUS_LABELS[k])}<span class="n">{counts[k]}</span></button>'
         for k in STATUS_ORDER if counts.get(k))
-    body = f"""<div class="wrap page">{certify_tabs(up, "states")}<h1 class="title squiggle">Requirements by state</h1>
-<p class="lede" style="margin-top:14px">What each state's permits require of inspectors, SWPPP preparers and program staff,
-with the courses for that state. Pick a color to see only those states.</p>
+    body = f"""<div class="wrap page">{certify_tabs(up, "states")}<div class="states-head"><h1 class="title">Requirements by state</h1>
+<p class="lede">What each state's permits require of inspectors, SWPPP preparers and program staff.
+Pick a color to see only those states, or a state to see its rules and courses.</p></div>
 <div class="map-wrap" data-state-map>
 <div class="map-side"><div class="state-legend" role="group" aria-label="Show states by requirement" data-status-legend>
 <button type="button" class="lg all" data-status-filter="all" aria-pressed="true">All states<span class="n">{len(STATE_NAMES)}</span></button>{legend}</div>
@@ -1013,25 +1012,30 @@ def municipalities_html(cfg) -> str:
     up = "../"
     if cfg.get("contact_email"):
         subject = urllib.parse.quote("Training program request")
-        ask = f'<a class="btn dark" href="mailto:{e(cfg["contact_email"])}?subject={subject}">Request a program</a>'
+        ask = f'<a class="btn sun" href="mailto:{e(cfg["contact_email"])}?subject={subject}">Request a program</a>'
     else:
         ask = '<p class="banner">Program requests open soon. The request form arrives with city workspaces.</p>'
-    body = f"""<div class="wrap page">
-<h1 class="title" style="max-width:20ch">Training built around your permit and your manual</h1>
-<p class="lede" style="margin-top:18px">Outfall Academy builds a free training program for your stormwater staff: a track for
-each role, lessons on your own permit, ordinances and design manual, and records ready for your annual report.</p>
-<div style="margin-top:28px">{ask}</div>
-<h2 class="h2" style="margin-top:56px">How it works</h2>
-{_steps_html()}
-<h2 class="h2" style="margin-top:56px">What you get</h2>
-<div class="ruled-grid">
-<div><b>A track for each role</b><span>Inspectors, plan reviewers, SCM inspectors, field crews and program staff, each with due dates and refreshers.</span></div>
-<div><b>Lessons on your documents</b><span>Your permit, your ordinances and your design manual, each lesson citing section and page.</span></div>
-<div><b>Records for your annual report</b><span>Who completed what and when, ready to attach. Coming with city workspaces.</span></div>
-<div><b>No lock-in</b><span>Export every course as SCORM 1.2, cmi5 or a Moodle backup for your own LMS, at any time.</span></div>
+    gets = [("A track for each role", "Inspectors, plan reviewers, SCM inspectors, field crews and program staff, with due dates and refreshers."),
+            ("Lessons on your documents", "Your permit, ordinances and design manual, each lesson citing section and page."),
+            ("Records for your annual report", "Who completed what and when, ready to attach. Coming with city workspaces."),
+            ("No lock-in", "Export every course as SCORM 1.2, cmi5 or a Moodle backup for your own LMS.")]
+    get_html = "".join(f"<li><b>{e(t)}</b><span>{e(d)}</span></li>" for t, d in gets)
+    body = f"""<div class="wrap home-top programs-top">
+<section class="hero-card" aria-labelledby="prog-h">
+<div class="hero-text"><h1 id="prog-h" class="display">Training built around your permit and your manual</h1>
+<p class="lede">A free training program for your stormwater staff: a track for each role, lessons on your own permit,
+ordinances and design manual, and records ready for your annual report.</p>
+<div class="actions">{ask}</div>
+<h2 class="sr-only">What you get</h2>
+<ul class="gets">{get_html}</ul>
 </div>
-<p class="small muted" style="margin-top:32px">See an example: <a href="{up}clients/index.html">client review sites</a>.</p>
-</div>"""
+{art.ground_strip()}
+</section>
+<section class="start-panel-home" aria-labelledby="how">
+<h2 id="how" class="h3">How it works</h2>
+{_steps_html()}
+<p class="small muted start-foot">See an example: <a href="{up}clients/index.html">client review sites</a>.</p></section></div>
+"""
     return page(cfg, "For stormwater programs", body, up, "programs")
 
 
