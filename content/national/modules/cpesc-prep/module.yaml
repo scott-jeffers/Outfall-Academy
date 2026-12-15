@@ -1,24 +1,42 @@
 id: cpesc-prep
-title: 'Certified Professional in Erosion and Sediment Control (CPESC): exam prep'
-summary: 'Preparation for Certified Professional in Erosion and Sediment Control (CPESC), issued by EnviroCert
-  International. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- cpesc
+title: "CPESC: exam prep for the Certified Professional in Erosion and Sediment Control"
+summary: >
+  Preparation for EnviroCert International's CPESC certification: eligibility, fees and renewal;
+  the exam blueprint and its weights; site assessment and sequencing; predicting soil loss with
+  RUSLE; runoff management; stabilization, soil amendments and seed math; erosion and sediment
+  controls and advanced treatment; pollution prevention specifications; and a six-week study plan.
+audiences: [plan_reviewer, engineer, contractor, inspector]
+prerequisites: [construction-site-stormwater-inspection]
+prepares_for: [cpesc]
 objectives:
-- Explain who issues Certified Professional in Erosion and Sediment Control (CPESC), who needs it and
-  how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+  - Explain who issues the CPESC, who qualifies, what it costs and how it is kept current.
+  - Plan study time using the weights in ECI's exam blueprint.
+  - Assess a site and sequence construction to limit exposed soil.
+  - Calculate soil loss with RUSLE, including R for a construction window.
+  - Read peak-flow and water-quality volume calculations and use them to size controls.
+  - Choose stabilization methods and calculate seed quantities from pure live seed.
+  - Size and specify sediment controls, advanced treatment and pollution prevention measures.
 lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - about-the-credential
+  - exam-content-outline
+  - site-assessment-and-planning
+  - predicting-soil-loss
+  - runoff-management
+  - stabilization-soils-and-plants
+  - erosion-and-sediment-controls
+  - pollution-prevention-specifications
+  - study-plan-and-practice
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: >
+    Written 2026-12-15 from ECI's CPESC page, Job Task Analysis v1.1 (2024) and Sept 2026 fee
+    schedule; 7 CFR 610.12, USDA-ARS's RUSLE2 overview and EPA Fact Sheet 3.1 for soil loss; the
+    EPA 2022 CGP and EPA's construction BMP fact sheets and SWPPP guide; TxDOT and Penn State
+    Extension for pure live seed; and the Stormwater Atlas model manual (CC BY 4.0, a draft).
+    ECI material is paraphrased, never copied. Worked-example inputs are invented and labeled.
+    A reviewer holding CPESC should check it against the current General Principles Review
+    Manual. Exam length, time limit and pass mark are not published on ECI's pages.

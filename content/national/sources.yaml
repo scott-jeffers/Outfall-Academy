@@ -153,3 +153,74 @@ sources:
   license: Public domain (17 U.S.C. 105)
   retrieved: '2026-12-15'
   notes: Written for the 2007-era CGP; use for erosion basics, not current permit terms.
+- id: envirocert-cpesc-requirements
+  title: "CPESC: Requirements, Fees & Processes"
+  short: "EnviroCert, CPESC requirements"
+  publisher: EnviroCert International, Inc.
+  kind: web_page
+  url: https://envirocert.org/cpesc/cpesc-requirements-fees-processes/
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Eligibility table is an image on the page (CPESC-Requirements-2020-1.png).
+- id: envirocert-cpesc-jta
+  title: "CPESC Job Task Analysis Report, Version 1.1"
+  short: "CPESC Job Task Analysis v1.1"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "Version 1.1, 2024-05-16"
+  url: https://envirocert.org/wp-content/uploads/CPESC-JTA_V1.1_16-May-2024.pdf
+  license: "All rights reserved; the report may not be copied or reproduced. Cite and paraphrase only."
+  retrieved: '2026-12-15'
+  notes: Exam blueprint on report pages 1-44 to 1-47.
+- id: envirocert-cpesc-sample-questions
+  title: "CPESC Example Exam Questions, Version 1.1"
+  short: "CPESC example questions v1.1"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "Version 1.1, May 2026"
+  url: https://envirocert.org/wp-content/uploads/CPESC-Exam-Sample-Questions_V.1.1_6-May-2026.pdf
+  license: All rights reserved; point learners to it, never copy its questions
+  retrieved: '2026-12-15'
+- id: cfr-7-610-12
+  title: "7 CFR 610.12, Equations for predicting soil loss due to water erosion"
+  short: "7 CFR 610.12"
+  publisher: USDA Natural Resources Conservation Service
+  kind: regulation
+  url: https://www.ecfr.gov/current/title-7/subtitle-B/chapter-VI/subchapter-B/part-610/subpart-B/section-610.12
+  license: Public domain (federal regulation)
+  retrieved: '2026-12-15'
+- id: ars-rusle2-overview
+  title: "Revised Universal Soil Loss Equation 2: Overview of RUSLE2"
+  short: "USDA-ARS, RUSLE2 overview"
+  publisher: USDA Agricultural Research Service, National Sedimentation Laboratory
+  kind: web_page
+  url: https://www.ars.usda.gov/southeast-area/oxford-ms/national-sedimentation-laboratory/watershed-physical-processes-research/research/rusle2/revised-universal-soil-loss-equation-2-overview-of-rusle2/
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+- id: epa-erosivity-waiver-factsheet
+  title: "Stormwater Phase II Final Rule Fact Sheet 3.1: Construction Rainfall Erosivity Waiver"
+  short: "EPA Fact Sheet 3.1, erosivity waiver"
+  publisher: U.S. EPA
+  kind: guidance
+  edition: "EPA 833-F-00-014, revised March 2012"
+  url: https://19january2021snapshot.epa.gov/sites/static/files/2020-02/documents/fact3-11.pdf
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: Copy from EPA's January 2021 web snapshot.
+- id: txdot-pure-live-seed
+  title: "Pure Live Seed (PLS), TxDOT Vegetation Management Manual"
+  short: "TxDOT, Pure Live Seed"
+  publisher: Texas Department of Transportation
+  kind: manual
+  url: https://www.txdot.gov/manuals/mnt/veg/native_and_introduced_grasses_wildflowers_and_legu/general_wildflower_planting_guidelines-chdfagae/pure_live_seed_pls-i1011240.html
+  license: Public agency web page; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: psu-pure-live-seed
+  title: "Calculating the Price of Pure Live Seed"
+  short: "Penn State Extension, PLS"
+  publisher: Penn State Extension
+  kind: web_page
+  edition: "Updated 2025-10-01"
+  url: https://extension.psu.edu/calculating-the-price-of-pure-live-seed
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
