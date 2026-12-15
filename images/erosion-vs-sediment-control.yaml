@@ -12,7 +12,7 @@ caption: >-
   come from EPA's 2022 CGP. EPA's silt fence fact sheet calls silt fence a "last line of defense" and
   says to consider routing sediment-laden water to a sediment basin or other primary control too.
 topics: [construction]
-modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep, cisec-prep]
 cites:
   - id: epa-cgp-2022-text
     section: "Parts 2.2.3 (footnote 21), 2.2.4, 2.2.10, 2.2.12, 2.2.14"

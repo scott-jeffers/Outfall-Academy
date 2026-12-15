@@ -30,6 +30,10 @@ day 3.
 **Measuring rain.** Keep a maintained rain gauge on site, or use a representative weather station.
 Record the daily total for any day with 0.25 inches or more.
 
+Fig. 1 puts both schedules, and the cases that tighten or loosen them, on one page.
+
+!!! figure "cgp-inspection-schedule"
+
 ### When the schedule tightens (Part 4.3)
 
 - For any part of the site that drains to a **sediment- or nutrient-impaired water**, a **Tier 2,

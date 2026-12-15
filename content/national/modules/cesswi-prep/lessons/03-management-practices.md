@@ -32,6 +32,10 @@ record it.
 in place is cheaper and more reliable than catching it afterward. Sediment controls are the
 backstop.
 
+Fig. 1 puts erosion prevention and sediment control side by side.
+
+!!! figure "erosion-vs-sediment-control"
+
 ### Sizing sediment control by drainage area
 
 The model manual offers this rule of thumb. It's a draft proposal, so always follow the approved
@@ -61,6 +65,12 @@ surface**, through a skimmer or a similar outlet.
 | **Concrete washout** | Lined, leak-proof, emptied before it fills, clearly signed | Overflowing, torn liner, washing done on bare ground or near an inlet |
 | **Material storage** | Covered, with secondary containment for liquids, spill kit nearby | Uncovered bags and drums, stains, leaking equipment with no drip pans |
 
+Fig. 2 shows wattles being staked across a new slope, and Fig. 3 shows fiber rolls along the edge of disturbed ground. Look at where each one sits and how it meets the ground.
+
+!!! figure "straw-wattles-levee"
+
+!!! figure "fiber-rolls-light-rail-site"
+
 ### Maintenance triggers worth memorizing
 
 Different documents set different trigger points. Expect the exam to test the idea that controls
@@ -77,3 +87,7 @@ permit or plan.
 > **Exam habit:** when a question shows a failing practice, the inspector's answer is usually to
 > **document** the condition (with a photo and its location) and **report** it so the responsible
 > party fixes it. The answer is rarely for the inspector to redesign the practice.
+
+Fig. 4 shows the silt fence details an inspector checks, including the cleanout trigger.
+
+!!! figure "silt-fence-installation"

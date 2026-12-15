@@ -31,6 +31,10 @@ or more calendar days**. Then **finish** by:
 **Final stabilization** means perennial vegetation covering **70 percent or more** of the native
 cover, or permanent non-vegetative cover.
 
+Fig. 1 puts the stabilization clock on a timeline.
+
+!!! figure "stabilization-deadlines"
+
 ### What failing erosion controls look like
 
 | Control | Look for | Source |
@@ -69,3 +73,7 @@ find. Check:
 > washout fact sheet says to check them **daily and after heavy rain** for leaks and torn liners,
 > and to pump down or let evaporate any washout **more than 75 percent full**. Before a big storm,
 > lower the level or cover it so I can't make it overflow.
+
+Fig. 2 shows the washout rules.
+
+!!! figure "concrete-washout"

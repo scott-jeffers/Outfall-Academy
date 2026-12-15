@@ -36,3 +36,11 @@ schedule; your state module covers it.
 
 > **Field tip:** a control that looks fine on a dry day can fail in the next storm. Look for the
 > evidence of the last one: sediment fans past the fence, stained curb lines, scour at outlets.
+
+Fig. 1 shows a small habit that pays off in the report: a station number painted on the silt fence gives an exact location to write down.
+
+Fig. 2 is a good photo to practice on: the filter sock covers only part of the grate, so most of the water can get past it.
+
+!!! figure "silt-fence-station-number"
+
+!!! figure "inlet-cover-ferndale"

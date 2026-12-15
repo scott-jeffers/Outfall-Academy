@@ -10,7 +10,7 @@ caption: >-
   The minimum contents of a stormwater pollution prevention plan under Part 7.2 of EPA's 2022
   Construction General Permit, plus the rules for keeping it available (7.3) and updating it (7.4).
 topics: [construction]
-modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep, cisec-prep]
 cites:
   - id: epa-cgp-2022-text
     section: "Parts 7.2-7.4"

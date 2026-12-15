@@ -28,6 +28,10 @@ That split gives you the two families of controls:
 EPA's SWPPP guide says preventing erosion is usually **easier and cheaper** than controlling
 sediment. Erosion controls are the heart of a good SWPPP. Sediment controls are the backup.
 
+Fig. 1 puts erosion prevention and sediment control side by side.
+
+!!! figure "erosion-vs-sediment-control"
+
 ### Five kinds of erosion, from small to big
 
 1. **Raindrop (splash)**: drops knock particles loose.

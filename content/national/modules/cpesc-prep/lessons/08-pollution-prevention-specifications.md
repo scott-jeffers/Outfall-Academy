@@ -37,6 +37,10 @@ CGP's requirements as a model of what to specify. Your state permit governs.
   piles unused for **14 days or more**.
 - **Dust (Part 2.2.6):** water or other dust suppression on exposed soil.
 
+Fig. 1 sums up the track-out rules at a stabilized exit.
+
+!!! figure "construction-exit-track-out"
+
 ### Pollution prevention (Part 2.3)
 
 | Area | What to specify |
@@ -60,6 +64,12 @@ sheet's practices make a good specification:
 - When a washout is more than **75 percent full**, vacuum off or evaporate the water before it
   overflows; recycle hardened solids.
 
+Fig. 2 shows the washout rules, and Fig. 3 shows a marked washout area on a real site.
+
+!!! figure "concrete-washout"
+
+!!! figure "concrete-washout-area-illinois"
+
 ### Dewatering (Part 2.4)
 
 - Route pumped water through a **sediment control** (a trap, basin or filter bag) designed to
@@ -76,3 +86,7 @@ sheet's practices make a good specification:
 > **Exam habit:** a pollution prevention answer names **where** (location and distance from
 > drains and waters), **how it's contained**, **when it's inspected or emptied**, and **who
 > responds** to a spill.
+
+Fig. 4 walks through a dewatering setup under the CGP.
+
+!!! figure "construction-dewatering"

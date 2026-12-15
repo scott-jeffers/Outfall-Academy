@@ -43,6 +43,10 @@ On netting, the CGP encourages wildlife-friendly products: natural fiber or full
 netting with a loose weave and movable joints, rather than plastic netting (Part 2.2.14,
 footnote 36).
 
+Fig. 1 shows a hydroseeding crew covering a new slope that already has wattles in place.
+
+!!! figure "hydroseeding-levee"
+
 ### Deadlines and final stabilization
 
 Under the CGP, stabilization starts **immediately** once work in an area stops for 14 or more
@@ -50,6 +54,10 @@ days, and is complete within **14 days** (or **7 days** where more than 5 acres 
 once) (Part 2.2.14). The model manual's draft definition of final stabilization is permanent
 vegetation over at least **70 percent of the natural cover density**, or a permanent
 non-vegetative cover.
+
+Fig. 2 puts EPA's stabilization deadlines on a timeline.
+
+!!! figure "stabilization-deadlines"
 
 ### Soils and amendments
 

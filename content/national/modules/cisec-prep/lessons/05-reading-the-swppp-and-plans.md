@@ -26,6 +26,10 @@ the SWPPP is your answer key: you inspect the site against what it promises.
 | 7.2.8 | Turbidity monitoring for dewatering, if any | Where and when to sample |
 | 7.2.9-7.2.11 | Other requirements, the signed certification, and later additions | Proof the plan is official and current |
 
+Fig. 1 lists the required contents in one view.
+
+!!! figure "swppp-contents"
+
 ### What the site map must show (Part 7.2.4)
 
 Check that you can find each of these on the drawings:
