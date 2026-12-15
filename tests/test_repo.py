@@ -119,6 +119,25 @@ def test_pages_credentials_and_states(tmp_path):
     assert len(list((out / "states").glob("*/index.html"))) == 51
 
 
+def test_paths_and_search(tmp_path):
+    import json
+
+    from outfall.learn import PATHS, ROLE_SLUG
+
+    out = _pages(tmp_path)
+    courses = json.loads((out / "data" / "courses.json").read_text())
+    for role, spec in PATHS.items():
+        assert (out / "paths" / ROLE_SLUG[role] / "index.html").exists()
+        for cid in spec["core"] + spec["exams"]:
+            assert cid in courses, f"{role} path names {cid}, which is not a written course"
+    inspector = (out / "paths" / "inspector" / "index.html").read_text()
+    assert 'data-path-state="tn"' in inspector
+    items = json.loads((out / "data" / "search.json").read_text())
+    kinds = {i["k"] for i in items}
+    assert {"Course", "Lesson", "Credential", "State"} <= kinds
+    assert all((out / i["h"]).exists() for i in items)
+
+
 def test_pages_links_resolve(tmp_path):
     import re
 

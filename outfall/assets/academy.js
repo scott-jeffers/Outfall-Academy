@@ -428,8 +428,211 @@
     f.addEventListener("change", function () { if (f.value) setState(f.value, fill); });
   });
 
+
+  // Site root, from the stylesheet link every page carries
+  var css = document.querySelector('link[rel="stylesheet"][href$="assets/academy.css"]');
+  var ROOT = css ? css.getAttribute("href").replace(/assets\/academy\.css$/, "") : "";
+  var courseData = null;
+  function getCourses() {
+    if (!courseData) courseData = fetch(ROOT + "data/courses.json").then(function (r) { return r.json(); }).catch(function () { return {}; });
+    return courseData;
+  }
+  // Lessons read per course, counted once whichever state version they were read in
+  function readByCourse() {
+    var out = {}, p = load();
+    Object.keys(p.lessons).forEach(function (k) {
+      var parts = k.split("/");
+      if (parts.length < 3) return;
+      (out[parts[0]] = out[parts[0]] || {})[parts[parts.length - 1]] = true;
+    });
+    return out;
+  }
+  function courseDone(info, read, cid) {
+    var r = read[cid] || {};
+    return info.l.filter(function (id) { return r[id]; }).length;
+  }
+  function fillBar(bar, done, total) {
+    if (!bar) return;
+    bar.hidden = !done;
+    bar.firstChild.style.width = Math.round(100 * done / total) + "%";
+  }
+
+  // Catalog cards: how far you are in each course
+  if (document.querySelector("li[data-course] [data-card-progress]")) {
+    getCourses().then(function (all) {
+      var read = readByCourse();
+      $all("li[data-course]").forEach(function (li) {
+        var info = all[li.getAttribute("data-course")], label = li.querySelector("[data-card-progress]");
+        if (!info || !label) return;
+        var done = courseDone(info, read, li.getAttribute("data-course"));
+        if (!done) return;
+        label.textContent = done === info.n ? "Done" : done + " of " + info.n + " read";
+        li.classList.toggle("is-done", done === info.n);
+        fillBar(li.querySelector(".s-bar"), done, info.n);
+      });
+    });
+  }
+
+  // Path pages: step progress, the next step, your state's courses and versions
+  var pathPage = document.querySelector(".path-page");
+  if (pathPage) {
+    var showPath = function () {
+      getCourses().then(function (all) {
+        var read = readByCourse(), code = getState(), lc = code.toLowerCase();
+        var blocks = $all("[data-path-state]", pathPage), mine = null;
+        blocks.forEach(function (b) { b.hidden = b.getAttribute("data-path-state") !== lc; if (!b.hidden) mine = b; });
+        var prompt = pathPage.querySelector("[data-path-prompt]"), none = pathPage.querySelector("[data-path-none]");
+        if (prompt) prompt.hidden = !!code;
+        if (none) {
+          none.hidden = !code || !!mine;
+          var nm = none.querySelector("[data-path-state-name]");
+          var o = document.querySelector('[data-state-pick] option[value="' + code + '"]');
+          if (nm) nm.textContent = o ? o.textContent : code;
+        }
+        var ordered = [], next = null, finished = 0;
+        $all("li.step", pathPage).forEach(function (li) {
+          var cid = li.getAttribute("data-course"), info = all[cid], a = li.querySelector("a.step-card");
+          var vers = {}; try { vers = JSON.parse(li.getAttribute("data-versions") || "{}"); } catch (e) { /* none */ }
+          if (!a.hasAttribute("data-base")) a.setAttribute("data-base", a.getAttribute("href"));
+          a.setAttribute("href", vers[lc] || a.getAttribute("data-base"));
+          li.classList.remove("next", "is-done");
+          if (!info) return;
+          var done = courseDone(info, read, cid), st = li.querySelector("[data-step-status]");
+          fillBar(li.querySelector(".s-bar"), done, info.n);
+          li.classList.toggle("is-done", done === info.n);
+          st.textContent = done === info.n ? "Done" : done ? done + " of " + info.n + " read" : "";
+          var counted = !li.parentNode.hidden && !li.parentNode.classList.contains("opt");
+          if (counted) { ordered.push(li); if (done === info.n) finished++; else if (!next) next = li; }
+        });
+        if (next) { next.classList.add("next"); var ns = next.querySelector("[data-step-status]"); if (!ns.textContent) ns.textContent = "Next up"; }
+        var pp = pathPage.querySelector("[data-path-progress]");
+        if (pp) {
+          pp.innerHTML = "";
+          if (finished || next !== ordered[0]) {
+            pp.appendChild(document.createTextNode(finished + " of " + ordered.length + " courses done. "));
+          }
+          if (next) {
+            var go = el("a", { "class": "btn primary small", href: next.querySelector("a.step-card").getAttribute("href") },
+              (finished || next !== ordered[0] ? "Continue: " : "Start: ") + next.querySelector(".s-title").firstChild.textContent.trim());
+            pp.appendChild(go);
+          } else if (ordered.length) {
+            pp.appendChild(document.createTextNode("Path complete. Pick an exam below if you want a credential."));
+          }
+        }
+      });
+    };
+    onState(showPath);
+    showPath();
+  }
+
+  // My learning: courses in progress and done, with the next lesson for each
+  var learning = document.querySelector("[data-my-learning]");
+  function renderLearning() {
+    if (!learning) return;
+    getCourses().then(function (all) {
+      var read = readByCourse(), going = [], done = [];
+      Object.keys(read).forEach(function (cid) {
+        var info = all[cid]; if (!info) return;
+        var n = courseDone(info, read, cid);
+        if (!n) return;
+        (n === info.n ? done : going).push({ id: cid, info: info, n: n });
+      });
+      learning.innerHTML = "";
+      var section = function (title, list, cont) {
+        if (!list.length) return;
+        learning.appendChild(el("h2", { "class": "h3", style: "margin-top:28px" }, title + " (" + list.length + ")"));
+        var ul = el("ul", { "class": "learn-list" });
+        list.forEach(function (x) {
+          var li = el("li");
+          li.appendChild(el("a", { href: ROOT + x.info.h, "class": "l-title" }, x.info.t));
+          li.appendChild(el("span", { "class": "small muted" }, x.n + " of " + x.info.n + " lessons read"));
+          var bar = el("span", { "class": "s-bar", "aria-hidden": "true" }); bar.appendChild(el("span")); fillBar(bar, x.n, x.info.n);
+          li.appendChild(bar);
+          if (cont) {
+            var r = read[x.id] || {}, nextId = x.info.l.filter(function (id) { return !r[id]; })[0];
+            if (nextId) li.appendChild(el("a", { "class": "btn small", href: ROOT + "courses/" + x.id + "/" + nextId + "/index.html" },
+              "Next lesson " + (x.info.l.indexOf(nextId) + 1)));
+          }
+          ul.appendChild(li);
+        });
+        learning.appendChild(ul);
+      };
+      section("In progress", going, true);
+      section("Done", done, false);
+      var p = el("p", { style: "margin-top:24px" });
+      p.appendChild(el("a", { href: ROOT + "paths/index.html" }, going.length || done.length ? "See your path" : "Pick a path to start"));
+      learning.appendChild(p);
+    });
+  }
+  renderLearning();
+
+  // Site search
+  var sform = document.querySelector("[data-site-search]");
+  if (sform) {
+    var sinput = sform.querySelector("input[type=search]"), sstatus = document.querySelector("[data-search-status]");
+    var sresults = document.querySelector("[data-search-results]"), sdata = null;
+    var getIndex = function () {
+      if (!sdata) sdata = fetch(ROOT + "data/search.json").then(function (r) { return r.json(); }).then(function (items) {
+        items.forEach(function (it) { it._t = it.t.toLowerCase(); it._x = (it.x || "").toLowerCase(); it._c = (it.c || "").toLowerCase(); });
+        return items;
+      });
+      return sdata;
+    };
+    var snippet = function (text, terms) {
+      var low = text.toLowerCase(), at = -1;
+      terms.forEach(function (t) { var i = low.indexOf(t); if (i >= 0 && (at < 0 || i < at)) at = i; });
+      if (at < 0) return text.slice(0, 160) + (text.length > 160 ? "…" : "");
+      var start = Math.max(0, at - 70), end = Math.min(text.length, at + 130);
+      return (start ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
+    };
+    var highlight = function (node, text, terms) {
+      var re = new RegExp("(" + terms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "ig");
+      text.split(re).forEach(function (part, i) { node.appendChild(i % 2 ? el("mark", {}, part) : document.createTextNode(part)); });
+    };
+    var KIND_RANK = { "Course": 0, "Credential": 1, "State": 2, "Lesson": 3, "Course outline": 4 };
+    var runSearch = function (q) {
+      var terms = q.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1; });
+      sresults.innerHTML = "";
+      if (!terms.length) { sstatus.textContent = "Searches every course, lesson, credential and state."; return; }
+      getIndex().then(function (items) {
+        var hits = [];
+        items.forEach(function (it) {
+          var score = 0;
+          for (var i = 0; i < terms.length; i++) {
+            var t = terms[i], inT = it._t.indexOf(t) >= 0, inX = it._x.indexOf(t) >= 0, inC = it._c.indexOf(t) >= 0;
+            if (!inT && !inX && !inC) return;
+            score += inT ? 20 : inC ? 6 : Math.min(5, it._x.split(t).length - 1);
+          }
+          hits.push({ it: it, s: score - KIND_RANK[it.k] });
+        });
+        hits.sort(function (a, b) { return b.s - a.s; });
+        var shown = hits.slice(0, 40);
+        sstatus.textContent = hits.length ? (hits.length > 40 ? "Top 40 of " + hits.length : hits.length) + (hits.length === 1 ? " result" : " results") + " for “" + q + "”."
+          : "Nothing matches “" + q + "”. Try fewer or shorter words.";
+        shown.forEach(function (h) {
+          var it = h.it, li = el("li"), a = el("a", { href: ROOT + it.h });
+          li.appendChild(el("span", { "class": "r-kind" }, it.k + (it.c ? " in " + it.c : "")));
+          highlight(a, it.t, terms);
+          li.appendChild(a);
+          if (it.x) { var p = el("p"); highlight(p, snippet(it.x, terms), terms); li.appendChild(p); }
+          sresults.appendChild(li);
+        });
+      }).catch(function () { sstatus.textContent = "Search could not load. Browse all courses instead."; });
+    };
+    var timer = null;
+    sinput.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { runSearch(sinput.value.trim()); }, 180); });
+    sform.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var q = sinput.value.trim();
+      history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname);
+      runSearch(q);
+    });
+    var q0 = new URLSearchParams(location.search).get("q");
+    if (q0) { sinput.value = q0; runSearch(q0); }
+  }
+
   // For account.js: redraw after progress from the account has been merged into this browser.
-  window.OutfallAcademy = { load: load, save: save, refresh: function () { showTicks(); if (mine) renderMine(); } };
+  window.OutfallAcademy = { load: load, save: save, refresh: function () { showTicks(); if (mine) renderMine(); renderLearning(); } };
 
   // Continue banner on the home page and catalog
   var cont = document.querySelector("[data-continue]");
