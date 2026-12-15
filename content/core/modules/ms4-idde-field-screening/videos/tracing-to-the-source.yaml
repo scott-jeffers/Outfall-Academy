@@ -1,0 +1,35 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: tracing-to-the-source
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Work through the network
+    image: idde-tracing-up-the-network
+    cite: {id: cwp-idde-2004, section: "13.1-13.3, Table 53"}
+    say:
+      - In this lesson, we look at tracing a discharge to its source. Crews open manholes and check indicators until the discharge is isolated between two manholes.
+      - Move up the trunk from the outfall for small, simple networks. Split the network at key junctions for large ones. And move down from the headwaters for very large areas with many problems.
+  - heading: Intermittent discharges
+    points:
+      - "Sandbag dams, no more than 48 hours"
+      - "Optical brightener traps"
+    cite: {id: cwp-idde-2004, section: "13.1-13.3, Table 53"}
+    say:
+      - A discharge that runs only sometimes won't be flowing when you open the manhole. Lower a sandbag into a junction to make a small dam, for no more than 48 hours of dry weather. Or anchor an absorbent pad that shows, under fluorescent light, whether laundry detergent went by.
+  - heading: Find the exact connection
+    points:
+      - "Dye testing: fewer than 10 properties"
+      - "Smoke testing: notify the public first"
+      - "CCTV: when you can't get on site"
+    cite: {id: cwp-idde-2004, section: "13.1-13.3, Table 53"}
+    say:
+      - A windshield survey of the drainage area can point to likely sources. Then, on a short pipe segment, dye testing finds the exact connection, ideally for fewer than 10 properties. Smoke testing finds cross-connections, but notify the public first. And a pipe camera shows connections and cracks.
+  - heading: Manhole safety
+    points:
+      - "Test the air before the cover comes off"
+      - "Never climb in"
+      - "Confined spaces need a permit program"
+    cite: {id: osha-1910-146}
+    say:
+      - Rainy's field tip. Manholes are where field crews get hurt. Plan traffic control, lift covers properly, and test for toxic or flammable gas. Never climb in. Confined space entry takes its own training and permit.
