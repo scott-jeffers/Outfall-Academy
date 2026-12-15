@@ -1,26 +1,33 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Mississippi layer. MSR10 pages are its "Page N of 45" headers (PDF page - 6).
+# The 2026 MS4 permit is a public-notice DRAFT; pages are its printed numbers (PDF page - 5).
 sources:
 - id: ms-construction-permit
-  title: Large Construction General Permit MSR10
-  publisher: State of Mississippi
+  title: "Large Construction General Permit for Land Disturbing Activities of Five (5) or More Acres (MSR10)"
+  short: Mississippi large construction general permit MSR10
+  publisher: Mississippi Department of Environmental Quality (MDEQ), Environmental Quality Permit Board
   kind: permit
+  url: https://www.mdeq.ms.gov/wp-content/uploads/2017/06/Large-Construction-General-Permit-final.pdf
+  edition: "Issued February 4, 2022; expires January 31, 2027"
+  retrieved: '2026-12-15'
+- id: ms-construction-program-page
+  title: "Construction Stormwater"
+  short: MDEQ construction stormwater page
+  publisher: Mississippi Department of Environmental Quality
+  kind: web_page
   url: https://www.mdeq.ms.gov/construction-stormwater/
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ms-construction-site-inspectors-rule
-  title: MSR10, ACT6 (copy hosted by MDOT)
-  publisher: State of Mississippi
-  kind: permit
-  url: https://mdot.ms.gov/documents/Environmental/Permits/Stormwater/Large%20Construction%20General%20Permit%20(MRS10).pdf
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ms-post-construction-rule
-  title: Mississippi MS4 general permit, 2026 draft
-  publisher: State of Mississippi
+- id: ms-ms4-draft-permit
+  title: "2026 Small Municipal Separate Storm Sewer System (MS4) General Permit, draft for public notice"
+  short: Mississippi draft 2026 small MS4 general permit
+  publisher: Mississippi Department of Environmental Quality
   kind: permit
   url: https://www.mdeq.ms.gov/wp-content/uploads/2026/04/2026-MS4-Draft-General-Permit-for-Public-Notice.pdf
+  edition: "Draft, public notice April 15, 2026 (comments extended to July 10, 2026)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: ms-ms4-program-page
+  title: "MS4 - Small Municipal Separate Storm Sewer System"
+  short: MDEQ MS4 general permit page
+  publisher: Mississippi Department of Environmental Quality
+  kind: web_page
+  url: https://www.mdeq.ms.gov/permits/environmental-permits-division/applications-forms/generalpermits/ms4
+  retrieved: '2026-12-15'

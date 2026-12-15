@@ -1,20 +1,18 @@
 id: wv-stormwater-credentials
-title: West Virginia stormwater credentials
-summary: 'Who must hold a stormwater credential or training in West Virginia, for which roles, and how
-  to get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
+title: West Virginia stormwater permits, credentials and deadlines
+summary: How West Virginia's construction stormwater general permit (WV0115924) works, what its Qualified Person does, and what the 2025 small MS4 permit (WV0116025) asks of city construction programs.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in West Virginia, and for which roles.
-- Identify the credentials West Virginia accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-version: 0.0.0
+  - Describe application lead times, inspections, stabilization, repairs and termination under WV0115924.
+  - Name where West Virginia's construction permit differs from EPA's 2022 CGP.
+  - Explain the Qualified Person role and the quarterly crew training rule.
+  - Describe MS4 SWPPP review, inspection and reporting duties under WV0116025.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: The 2025 MS4 permit PDF is a scan; its citations were read from page images (pp 1-2, 17-19, 29). Fees are set by 47 CSR 26 and not quoted here.

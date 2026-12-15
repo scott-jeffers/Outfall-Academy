@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: vt-tiers
+    type: single
+    prompt: How does Vermont decide which construction permit path a project takes?
+    choices: ["By answering the Appendix A risk questions, which sort it into low risk, moderate risk or individual permit", "By acreage alone", "By the county it is in", "By the contractor's license"]
+    answer: 0
+    explanation: Part 1.4 has applicants answer Appendix A to classify the project as low risk, moderate risk or needing an individual permit.
+    source: {id: vt-construction-permit, section: "Part 1.4", pages: "5"}
+  - id: vt-acres
+    type: single
+    prompt: How much earth may a project under Vermont's CGP disturb at one time?
+    choices: ["5 acres, or a smaller limit chosen in Appendix A", "1 acre", "10 acres", "There is no limit"]
+    answer: 0
+    explanation: Parts 2.1.5 and 3.1.5 limit concurrent disturbance to five acres unless a smaller limit is specified.
+    source: {id: vt-construction-permit, section: "Part 3.1.5", pages: "23"}
+  - id: vt-winter
+    type: single
+    prompt: How often are disturbed, unstabilized areas inspected during Vermont's winter construction period?
+    choices: ["Daily", "Weekly", "Monthly", "Only after snowmelt"]
+    answer: 0
+    explanation: Part 3.3.2.C requires daily inspections from October 15 through April 15 of disturbed areas not yet finally stabilized.
+    source: {id: vt-construction-permit, section: "Part 3.3.2.C", pages: "25"}
+  - id: vt-ntu
+    type: single
+    prompt: A moderate risk site samples discolored runoff reaching a stream and gets 40 NTU. What must the OSPC do?
+    choices: ["Add BMPs as needed and send DEC a written report within 24 hours", "Nothing, the limit is 50 NTU", "Wait for the next weekly inspection", "Stop sampling"]
+    answer: 0
+    explanation: Part 3.3.3 says a sample over 25 NTU requires supplemental BMPs and a written report within 24 hours of discovery.
+    source: {id: vt-construction-permit, section: "Part 3.3.3", pages: "27-28"}
+  - id: vt-ospc
+    type: multiple
+    prompt: Which are true of Vermont's On-Site Plan Coordinator? Select all that apply.
+    choices: ["Has authority to stop or modify construction activities", "Must be on site, or have a designee on site, daily during active construction", "Must know erosion prevention and sediment control and have the skills and training to assess the site", "Must be the permit applicant"]
+    answer: [0, 1, 2]
+    explanation: Part 3.3.1 gives the OSPC stop-work authority, daily presence and a knowledge standard, and says the OSPC does not have to be the applicant.
+    source: {id: vt-construction-permit, section: "Part 3.3.1", pages: "24-25"}
+  - id: vt-ms4-report
+    type: single
+    prompt: When are Vermont small MS4 annual reports due?
+    choices: ["April 1 each year", "December 1 each year", "July 1 each year", "Every five years"]
+    answer: 0
+    explanation: Subpart 9.3 of permit 3-9014 sets an April 1 annual report deadline.
+    source: {id: vt-ms4-permit, section: "Subpart 9.3", pages: "33"}
+  - id: vt-qlp
+    type: single
+    prompt: Can a Vermont MS4's local program stand in for state construction permit coverage today?
+    choices: ["No. DEC has not yet recognized any qualifying local program", "Yes, in every MS4", "Yes, in Burlington only", "Only for low risk projects"]
+    answer: 0
+    explanation: Part 1.9 of the CGP says DEC has yet to recognize any MS4 as a qualifying local program.
+    source: {id: vt-construction-permit, section: "Part 1.9", pages: "9"}

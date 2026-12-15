@@ -1,7 +1,8 @@
 id: state/ms
 name: Mississippi
 kind: state
-description: Mississippi permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  Mississippi permits and credentials: the large construction general permit MSR10 (2022-2027) and
+  the separate small construction permit, staff training rules, and the 2026 draft small MS4
+  general permit that would replace the one that expired in 2021.
+requires: [core]

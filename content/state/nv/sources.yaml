@@ -1,26 +1,26 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Nevada layer. NVR100000 printed pages ("-N-") = PDF page - 3.
+# NVS040000 printed pages are the plain numbers at the foot of each page.
 sources:
 - id: nv-construction-permit
-  title: Construction Stormwater General Permit NVR100000
-  publisher: State of Nevada
-  kind: permit
-  url: https://ndep.nv.gov/water/water-pollution-control/permitting/stormwater-discharge-permits/construction-sites-greater-than-1-acre
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: nv-construction-site-inspectors-rule
-  title: NVR100000 (2015)
-  publisher: State of Nevada
+  title: "Stormwater General Permit NVR100000: Stormwater Discharges Associated with Construction Activity"
+  short: Nevada construction general permit NVR100000
+  publisher: Nevada Division of Environmental Protection (NDEP)
   kind: permit
   url: https://www.ndep.nv.gov/uploads/documents/Construction_SW_GPermit_2015_.pdf
+  edition: "Effective January 5, 2015; expiration date January 4, 2020; administratively continued"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: nv-post-construction-inspectors-rule
-  title: NVS040000 small MS4 general permit (posted as a draft; effective date October 1, 2026)
-  publisher: State of Nevada
+- id: nv-construction-program-page
+  title: "Construction Sites - One Acre or More"
+  short: NDEP construction stormwater page
+  publisher: Nevada Division of Environmental Protection (NDEP)
+  kind: web_page
+  url: https://ndep.nv.gov/water/water-pollution-control/permitting/stormwater-discharge-permits/construction-sites-greater-than-1-acre
+  retrieved: '2026-12-15'
+- id: nv-ms4-permit
+  title: "Permit NVS040000: Stormwater Discharges Associated with Small Municipal Separate Storm Sewer Systems"
+  short: Nevada small MS4 general permit NVS040000 (2026)
+  publisher: Nevada Division of Environmental Protection (NDEP)
   kind: permit
-  url: https://ndep.nv.gov/uploads/documents/NVS040000_Draft_Permit.pdf
+  url: https://ndep.nv.gov/uploads/water-wpc-permitting-forms-docs/Final_NDEP_Small_MS4_GP_NVS040000.pdf
+  edition: "Effective August 3, 2026; expires August 2, 2031"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

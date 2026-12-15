@@ -1,7 +1,8 @@
 id: state/nv
 name: Nevada
 kind: state
-description: Nevada permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Nevada permits and credentials: the construction stormwater general permit NVR100000 (2015,
+  administratively continued) and the 2026 small MS4 general permit NVS040000, including its
+  construction inspection frequencies and staff training rule.
+requires: [core]

@@ -1,18 +1,19 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the West Virginia layer. Pages are each permit's "Page N of ..." numbers.
 sources:
 - id: wv-construction-permit
-  title: Construction Stormwater General Permit WV0115924 (2024)
-  publisher: State of West Virginia
-  kind: permit
-  url: https://dep.wv.gov/wwe/programs/stormwater/csw/
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: wv-construction-site-inspectors-rule
-  title: WV0115924 (2024), definition of Qualified Person
-  publisher: State of West Virginia
+  title: "General WV/NPDES Water Pollution Control Permit WV0115924: Stormwater Associated with Construction Activities"
+  short: West Virginia construction general permit WV0115924
+  publisher: West Virginia Department of Environmental Protection, Division of Water and Waste Management
   kind: permit
   url: https://apps.dep.wv.gov/Documents/DWWM/Stormwater/Reissued%20permit%20WV0115924.pdf
+  edition: "Issued March 6, 2024; effective April 6, 2024; expires April 5, 2029"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: wv-ms4-permit
+  title: "General WV/NPDES Water Pollution Control Permit WV0116025: Stormwater Discharges from Municipal Separate Storm Sewer Systems"
+  short: West Virginia small MS4 general permit WV0116025 (2025)
+  publisher: West Virginia Department of Environmental Protection, Division of Water and Waste Management
+  kind: permit
+  url: https://apps.dep.wv.gov/Documents/DWWM/Stormwater/MS4/2025%20MS4%20General%20Permit%20-%20Signed.pdf
+  edition: "Issued September 8, 2025; effective October 8, 2025; expires September 7, 2030"
+  retrieved: '2026-12-15'
+  notes: Scanned PDF; read from page images.

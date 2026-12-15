@@ -1,18 +1,32 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Vermont layer. Pages are the printed page numbers in each permit's footer.
 sources:
 - id: vt-construction-permit
-  title: Construction General Permit 3-9020 (2020)
-  publisher: State of Vermont
+  title: "NPDES General Permit 3-9020 for Stormwater Runoff from Construction Sites (2025)"
+  short: Vermont construction general permit 3-9020 (2025)
+  publisher: Vermont Agency of Natural Resources, Department of Environmental Conservation (DEC)
   kind: permit
-  url: https://anr.vermont.gov/dec/sites/anr/files/documents/3-9020_Stormwater_ConstructionGeneralPermit_2020-02-19.pdf
+  url: https://dec.vermont.gov/sites/dec/files/documents/3-9020_Stormwater_Construction%20General%20Permit_06.25.pdf
+  edition: "Effective June 20, 2025; expires June 20, 2030"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: vt-post-construction-rule
-  title: Vermont DEC, annual inspection report instructions
-  publisher: State of Vermont
+- id: vt-construction-program-page
+  title: "Stormwater Construction Discharge Permits"
+  short: Vermont DEC construction stormwater page
+  publisher: Vermont Department of Environmental Conservation
   kind: web_page
-  url: https://anrweb.vt.gov/anr/anrdocs/anronline/dec/stormwater/swannualinspectionforminstructions.pdf
+  url: https://dec.vermont.gov/dec/node/4941
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: vt-ms4-permit
+  title: "General Permit 3-9014 (2023) for Stormwater Discharges from Regulated Small Municipal Separate Storm Sewer Systems (MS4s) and Certain Developed Lands (NPDES VTR040000)"
+  short: Vermont small MS4 general permit 3-9014 (2023)
+  publisher: Vermont Agency of Natural Resources, Department of Environmental Conservation (DEC)
+  kind: permit
+  url: https://dec.vermont.gov/sites/dec/files/wsm/stormwater/docs/MS4/Final%20VT%20MS4%20GP%202023.pdf
+  edition: "Signed September 28, 2023; in effect for five years from signing"
+  retrieved: '2026-12-15'
+- id: vt-ms4-program-page
+  title: "Municipal Separate Storm Sewer System (MS4) General Permit"
+  short: Vermont DEC MS4 page
+  publisher: Vermont Department of Environmental Conservation
+  kind: web_page
+  url: https://dec.vermont.gov/node/446
+  retrieved: '2026-12-15'

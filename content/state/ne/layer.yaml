@@ -1,7 +1,8 @@
 id: state/ne
 name: Nebraska
 kind: state
-description: Nebraska permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Nebraska permits and credentials: the state construction stormwater general permit NER210000
+  (December 2021, expiration date November 30, 2026, with an administrative continuation clause) and
+  how construction sites work with the state's permitted MS4s.
+requires: [core]

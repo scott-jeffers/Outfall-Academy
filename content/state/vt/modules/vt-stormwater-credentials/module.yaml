@@ -1,22 +1,18 @@
 id: vt-stormwater-credentials
-title: Vermont stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Vermont, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Vermont stormwater permits, credentials and deadlines
+summary: How Vermont's 2025 construction general permit (3-9020) sorts sites by risk, what the On-Site Plan Coordinator does, and what the 2023 small MS4 permit (3-9014) asks of cities.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Vermont, and for which roles.
-- Identify the credentials Vermont accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Tell low risk, moderate risk and individual-permit construction projects apart in Vermont.
+  - Describe Vermont's inspection, winter, stabilization and turbidity sampling rules.
+  - Name where Vermont's construction permit differs from EPA's 2022 CGP.
+  - Explain the On-Site Plan Coordinator role and the MS4 construction program duties under 3-9014.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: Uses the 2025 CGP 3-9020 (effective June 20, 2025), which replaced the 2020 permit the Stormwater Atlas cites. MS4 permit 3-9014 was signed September 28, 2023 and runs five years. Dewatering rules (3.3.4) and the Lake Champlain phosphorus and flow restoration plans are mentioned only briefly.

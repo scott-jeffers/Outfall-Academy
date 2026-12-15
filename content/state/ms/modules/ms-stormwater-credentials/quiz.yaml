@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ms-size
+    type: single
+    prompt: Which Mississippi permit covers a 7-acre subdivision?
+    choices: ["The large construction general permit MSR10", "The small construction general permit", "No permit is needed", "EPA's CGP"]
+    answer: 0
+    explanation: MSR10 is the general permit for land disturbing activities of five or more acres.
+    source: {id: ms-construction-permit, section: "Cover", pages: "cover"}
+  - id: ms-coverage
+    type: single
+    prompt: When may a Mississippi large construction site begin discharging stormwater?
+    choices: ["After receiving written notice of coverage from MDEQ staff", "14 days after the NOI", "As soon as the NOI is mailed", "After the first inspection"]
+    answer: 0
+    explanation: ACT3 S-1(4) authorizes discharge only upon written notification of approval of coverage.
+    source: {id: ms-construction-permit, section: "ACT3 S-1", pages: "6"}
+  - id: ms-inspect
+    type: single
+    prompt: What is the minimum routine inspection schedule under MSR10?
+    choices: ["At least weekly, for a minimum of four inspections a month", "Every 14 days", "Monthly", "Only after storms"]
+    answer: 0
+    explanation: ACT6 S-5 requires inspections at least weekly for a minimum of four per month, by qualified personnel.
+    source: {id: ms-construction-permit, section: "ACT6 S-5", pages: "26"}
+  - id: ms-fix
+    type: single
+    prompt: How quickly must deficiencies found in a Mississippi inspection be corrected?
+    choices: ["As soon as possible, not to exceed 24 hours, unless unsafe weather is documented", "Within 7 days", "Within 14 days", "Before termination"]
+    answer: 0
+    explanation: ACT5 T-16 requires correction as soon as possible but within 24 hours unless prevented by documented unsafe weather.
+    source: {id: ms-construction-permit, section: "ACT5 T-16", pages: "21"}
+  - id: ms-team
+    type: multiple
+    prompt: Under MSR10 T-20, which personnel on the stormwater team must understand the permit before construction starts? Select all that apply.
+    choices: ["People who install, maintain or repair stormwater controls", "People who conduct inspections", "People who take corrective actions", "The project's accountants"]
+    answer: [0, 1, 2]
+    explanation: T-20 lists personnel for controls, treatment chemicals, inspections and corrective actions.
+    source: {id: ms-construction-permit, section: "ACT5 T-20", pages: "22"}
+  - id: ms-stab
+    type: single
+    prompt: Work on part of a Mississippi site stops and won't resume for three weeks. When must vegetative stabilization start?
+    choices: ["Immediately, meaning no later than the next work day", "Within 14 days", "Within 30 days", "At final grading"]
+    answer: 0
+    explanation: MSR10 requires stabilization to start immediately, defined as no later than the next work day, when work stops for 14 days or more.
+    source: {id: ms-construction-permit, section: "ACT5 T-4 (soil stabilization)", pages: "14"}
+  - id: ms-rft
+    type: single
+    prompt: What ends coverage under MSR10?
+    choices: ["A Request for Termination with color photos within 30 days of final stabilization", "The last inspection report", "The MS4's final inspection", "Coverage ends automatically"]
+    answer: 0
+    explanation: ACT10 S-1 requires a Request for Termination form and color photographs within 30 days of final stabilization.
+    source: {id: ms-construction-permit, section: "ACT10 S-1", pages: "31"}

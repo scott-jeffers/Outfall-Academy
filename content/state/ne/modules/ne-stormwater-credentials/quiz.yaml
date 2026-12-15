@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ne-start
+    type: single
+    prompt: When is a Nebraska construction site authorized to discharge under NER210000?
+    choices: ["7 calendar days after submitting a complete NOI, unless the state delays it", "The day the NOI is mailed", "30 days after the NOI", "After the city approves it"]
+    answer: 0
+    explanation: Part II.A.1 authorizes discharge seven days after a complete and accurate NOI, unless the Director delays it.
+    source: {id: ne-construction-permit, section: "Part II.A.1", pages: "6"}
+  - id: ne-ms4
+    type: single
+    prompt: A Nebraska site drains through a city's MS4. What must the permittee send the city before construction?
+    choices: ["A copy of the NOI and the state's approval letter", "Nothing", "A bond for the full project", "Weekly inspection reports"]
+    answer: 0
+    explanation: Part II.D.2 requires a copy of the NOI and approval letter to the MS4 operator before construction begins.
+    source: {id: ne-construction-permit, section: "Part II.D.2", pages: "7"}
+  - id: ne-snow
+    type: single
+    prompt: Under Nebraska's 14-day inspection option, what besides a 0.25-inch storm triggers an inspection within 24 hours?
+    choices: ["Snowmelt runoff that causes a discharge", "A windy day", "Any work on weekends", "A change of subcontractor"]
+    answer: 0
+    explanation: Part VII.A.1.b includes runoff from snowmelt sufficient to cause a discharge.
+    source: {id: ne-construction-permit, section: "Part VII.A.1.b", pages: "16"}
+  - id: ne-corrective
+    type: single
+    prompt: How quickly must Nebraska corrective actions be completed?
+    choices: ["Within 7 days or before the next storm, whichever is practicable", "Within 24 hours", "Within 30 days", "By the end of the project"]
+    answer: 0
+    explanation: Part IV.F.8.c requires corrective actions within seven days or before the next storm event.
+    source: {id: ne-construction-permit, section: "Part IV.F.8.c", pages: "11"}
+  - id: ne-qualified
+    type: single
+    prompt: Under NER210000, who must prepare the SWPPP?
+    choices: ["Qualified personnel", "A Nebraska-licensed engineer only", "State staff", "Anyone"]
+    answer: 0
+    explanation: Part IV.A.1 requires the SWPPP to be prepared by qualified personnel, defined in Part VIII by knowledge and skills.
+    source: {id: ne-construction-permit, section: "Part IV.A.1", pages: "8"}
+  - id: ne-not
+    type: multiple
+    prompt: What must a Nebraska NOT include or meet? Select all that apply.
+    choices: ["Submitted within 30 days of meeting a termination condition", "The owner responsible for maintaining post-construction BMPs", "Plans for training those BMPs' operators or maintenance staff", "A new SWPPP for the next project"]
+    answer: [0, 1, 2]
+    explanation: Part VI requires the NOT within 30 days and asks for the post-construction BMP owner and training plans.
+    source: {id: ne-construction-permit, section: "Parts VI.A-VI.B", pages: "15"}
+  - id: ne-continue
+    type: single
+    prompt: NER210000 reached its expiration date before a new permit was issued. What happens to sites already covered?
+    choices: ["They stay covered under the administratively continued permit until it is reissued or replaced", "Their coverage ends that day", "They must stop work", "They switch to EPA's CGP"]
+    answer: 0
+    explanation: Part V.G administratively continues the permit and keeps existing permittees covered until reissuance or replacement.
+    source: {id: ne-construction-permit, section: "Part V.G", pages: "15"}
