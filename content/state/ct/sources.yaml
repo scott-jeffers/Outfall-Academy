@@ -1,26 +1,32 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Connecticut layer. Both DEEP permits are cited by the printed page numbers in their footers.
 sources:
 - id: ct-construction-permit
-  title: General Permit for the Discharge of Stormwater and Dewatering Wastewaters from Construction Activities
-  publisher: State of Connecticut
+  title: "NPDES General Permit for the Discharge of Stormwater from Construction Activities, CTR100000"
+  short: Connecticut construction stormwater general permit (2026)
+  publisher: Connecticut Department of Energy and Environmental Protection (DEEP)
   kind: permit
+  url: https://portal.ct.gov/-/media/deep/water_regulating_and_discharges/stormwater/construction/december-2025-reissuance-docs/2026-01-01-construction-stormwater-general-permit-final.pdf
+  edition: "Issued and effective January 1, 2026; expires December 31, 2030"
+  retrieved: '2026-12-15'
+- id: ct-construction-program-page
+  title: "Construction Stormwater General Permit"
+  short: DEEP construction stormwater page
+  publisher: Connecticut Department of Energy and Environmental Protection (DEEP)
+  kind: web_page
   url: https://portal.ct.gov/DEEP/Water-Regulating-and-Discharges/Stormwater/Construction-Stormwater-GP
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ct-construction-site-inspectors-rule
-  title: Construction GP, Section 2 definitions
-  publisher: State of Connecticut
-  kind: permit
-  url: https://portal.ct.gov/-/media/deep/permits_and_licenses/water_discharge_general_permits/stormconstgppdf.pdf
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ct-post-construction-rule
-  title: CT small MS4 general permit (copy hosted by UConn NEMO)
-  publisher: State of Connecticut
+  title: "NPDES General Permit for the Discharge of Stormwater from Small Municipal Separate Storm Sewer Systems, GSM000000 (CTR030000)"
+  short: Connecticut small MS4 general permit (2023 reissuance)
+  publisher: Connecticut Department of Energy and Environmental Protection (DEEP)
   kind: permit
-  url: https://nemo.media.uconn.edu/wp-content/uploads/sites/1924/2022/01/MS4permit.pdf
+  url: https://portal.ct.gov/-/media/deep/water_regulating_and_discharges/stormwater/municipal/20230929-ms4-general-permit-as-is-reissue.pdf
+  edition: "Effective October 1, 2023; expired September 30, 2025 and administratively continued (the 2017 permit terms reissued as is)"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: ct-ms4-program-page
+  title: "Municipal Stormwater"
+  short: DEEP municipal stormwater page
+  publisher: Connecticut Department of Energy and Environmental Protection (DEEP)
+  kind: web_page
+  url: https://portal.ct.gov/DEEP/Water-Regulating-and-Discharges/Stormwater/Municipal-Stormwater
+  retrieved: '2026-12-15'

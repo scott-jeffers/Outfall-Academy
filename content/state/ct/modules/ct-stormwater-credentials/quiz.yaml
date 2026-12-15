@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: ct-small
+    type: single
+    prompt: A private 3-acre project in a Connecticut town whose land-use commission approves its erosion and sediment control plan. What does DEEP require?
+    choices: ["A full application and SPCP review", "No state application; authorization starts on the town's written approval", "An individual permit", "Nothing at all, and no local approval"]
+    answer: 1
+    explanation: Section 2.5.3 says locally approvable small projects (1 to under 5 acres) need no application or SPCP review when a municipal commission approves the controls.
+    source: {id: ct-construction-permit, section: "Section 2.5.3", pages: "15"}
+  - id: ct-routine
+    type: single
+    prompt: How often must a Qualified Inspector do routine inspections under CTR100000?
+    choices: ["Every 14 days", "At least weekly and within 24 hours after a storm that generates a discharge", "Monthly", "Only after 1 inch of rain"]
+    answer: 1
+    explanation: Section 5.2.4.2 requires weekly inspections and inspections within 24 hours of the end of a storm that generates a discharge.
+    source: {id: ct-construction-permit, section: "Section 5.2.4.2", pages: "41"}
+  - id: ct-plan-impl
+    type: single
+    prompt: How many plan implementation inspections are required in the first 90 days of each phase?
+    choices: ["One", "At least three, at least 7 days apart, one within the first 30 days", "Five", "None"]
+    answer: 1
+    explanation: Section 5.2.4.1 requires one within the first 30 days and at least three, 7 or more days apart, within the first 90 days.
+    source: {id: ct-construction-permit, section: "Section 5.2.4.1", pages: "41"}
+  - id: ct-qi
+    type: multiple
+    prompt: Which can make someone a Connecticut Qualified Inspector? Select all that apply.
+    choices: ["EPA's CGP inspector training certificate plus two years of focused erosion control experience", "Certification by CTDOT", "A recognized professional certification plus two years of focused experience", "A valid driver's license"]
+    answer: [0, 1, 2]
+    explanation: The definition accepts an EPA or recognized professional license or certification plus two years of experience, or CTDOT certification.
+    source: {id: ct-construction-permit, section: "Section 10, Qualified Inspector", pages: "60"}
+  - id: ct-engineered
+    type: single
+    prompt: An inspection finds a problem needing an engineered corrective action. How long does CTR100000 allow to put it in place?
+    choices: ["24 hours", "7 calendar days", "14 calendar days", "30 days"]
+    answer: 1
+    explanation: Engineered corrective actions are implemented within 7 calendar days and added to the SPCP within 10.
+    source: {id: ct-construction-permit, section: "Section 5.2.4.2", pages: "42"}
+  - id: ct-stabilize
+    type: single
+    prompt: An area of a Connecticut site will sit idle for three weeks. What does Section 5.2.2.2 require?
+    choices: ["Nothing until work resumes", "Temporary seeding or soil protection within 7 days", "Stabilization within 30 days", "A Notice of Termination"]
+    answer: 1
+    explanation: Areas disturbed but inactive for at least 14 calendar days get temporary seeding or soil protection within 7 days.
+    source: {id: ct-construction-permit, section: "Section 5.2.2.2", pages: "35"}
+  - id: ct-ms4-report
+    type: single
+    prompt: When is a Connecticut small MS4 annual report due?
+    choices: ["January 1", "April 1", "June 30", "October 1"]
+    answer: 1
+    explanation: Section 6(j) requires the annual report by April 1 each year for the preceding year.
+    source: {id: ct-post-construction-rule, section: "Section 6(j)", pages: "45"}

@@ -1,7 +1,8 @@
 id: state/in
 name: Indiana
 kind: state
-description: Indiana permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Indiana permits and credentials: IDEM's Construction Stormwater General Permit INRA00000 (2021) with its
+  "trained individual" rule and local plan review, and the MS4 general permit INR040000 with its 12-hour
+  annual staff training requirement.
+requires: [core]

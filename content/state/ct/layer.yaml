@@ -1,7 +1,7 @@
 id: state/ct
 name: Connecticut
 kind: state
-description: Connecticut permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  Connecticut permits and credentials: DEEP's 2026 construction stormwater general permit CTR100000 with
+  its Qualified Inspector and Qualified Professional rules, and the continued small MS4 general permit.
+requires: [core]
