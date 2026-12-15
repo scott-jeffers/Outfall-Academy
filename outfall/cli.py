@@ -158,9 +158,9 @@ def cmd_stubs(args) -> int:
 
 
 def cmd_pages(args) -> int:
-    from .catalog_site import write_catalog
-    from .export import _copy_assets, build
-    from .render import pages_index_html, program_data
+    from .academy import clients_index_html, load_site_config, write_academy
+    from .export import build
+    from .render import program_data
 
     report = validate_repo()
     if not report.ok:
@@ -171,6 +171,10 @@ def cmd_pages(args) -> int:
     if out.exists():
         shutil.rmtree(out)
     lib = Library()
+    cfg = load_site_config()
+    if args.repo_url:
+        cfg["repo_url"] = args.repo_url
+    counts = write_academy(out, lib, cfg)
     programs = []
     for mf in sorted((REPO_ROOT / "clients").glob("*/manifest.yaml")):
         program = resolve_program(lib, mf)
@@ -179,12 +183,19 @@ def cmd_pages(args) -> int:
         build(data, program, stage, ["html"])
         shutil.copytree(stage / "site", out / "clients" / program.client["id"])
         programs.append(data)
-    shutil.rmtree(out / ".build")
-    _copy_assets(out)
-    counts = write_catalog(out, lib)
-    (out / "index.html").write_text(pages_index_html(programs, args.repo_url, counts), encoding="utf-8")
+    if (out / ".build").exists():
+        shutil.rmtree(out / ".build")
+    (out / "clients" / "index.html").write_text(clients_index_html(cfg, programs), encoding="utf-8")
+    # The first preview had /catalog/ and /library/; keep those addresses working.
+    for old in ("catalog", "library"):
+        (out / old).mkdir(parents=True, exist_ok=True)
+        (out / old / "index.html").write_text(
+            '<!doctype html><meta charset="utf-8"><title>Moved</title>'
+            '<meta http-equiv="refresh" content="0; url=../courses/index.html">'
+            '<p>This page has moved to <a href="../courses/index.html">Courses</a>.</p>', encoding="utf-8")
     (out / ".nojekyll").write_text("")
-    print(f"Built preview site for {len(programs)} client(s) and the catalog ({counts['stubs']} placeholders) -> {out}")
+    print(f"Built the academy ({counts['written']} courses in {counts['versions']} versions, {counts['stubs']} coming soon, "
+          f"{counts['credentials']} credentials, {counts['states']} states) and {len(programs)} client review site(s) -> {out}")
     return 0
 
 

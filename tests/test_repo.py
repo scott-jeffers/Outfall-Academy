@@ -59,39 +59,69 @@ def test_shelby_manual_is_never_called_swmm():
             assert bad not in t, f"{p} says '{bad}'"
 
 
-def test_pages_site(tmp_path):
+def _pages(tmp_path):
     from outfall.cli import main
 
     out = tmp_path / "site"
-    assert main(["pages", "--out", str(out), "--repo-url", "https://example.org/repo"]) == 0
+    assert main(["pages", "--out", str(out), "--repo-url", "https://github.com/example/repo"]) == 0
+    return out
+
+
+def test_pages_site(tmp_path):
+    out = _pages(tmp_path)
     index = (out / "index.html").read_text()
-    assert "Draft preview" in index
-    assert (out / "clients" / "shelby-county-tn" / "index.html").exists()
+    assert "courses/index.html" in index and "noindex" in index
+    assert (out / "assets" / "academy.css").exists() and (out / "assets" / "fonts" / "archivo-latin.woff2").exists()
+    assert (out / ".nojekyll").exists() and (out / "404.html").exists()
+    # client review sites still build
     client_index = (out / "clients" / "shelby-county-tn" / "index.html").read_text()
     assert "Draft preview" in client_index
-    assert (out / "player.css").exists() and (out / ".nojekyll").exists()
+    assert "shelby-county-tn/index.html" in (out / "clients" / "index.html").read_text()
+    # old preview addresses redirect
+    assert "courses/index.html" in (out / "catalog" / "index.html").read_text()
 
 
-def test_pages_catalog(tmp_path):
+def test_pages_courses_lessons_and_quiz(tmp_path):
+    out = _pages(tmp_path)
+    course = out / "courses" / "construction-site-stormwater-inspection"
+    assert (course / "index.html").exists()
+    tn = (course / "tn" / "index.html").read_text()
+    assert "Tennessee" in tn
+    quiz = (course / "tn" / "quiz" / "index.html").read_text()
+    assert "data-quiz" in quiz and "data-answer" in quiz
+    # every lesson page lists its sources and never calls the Shelby manual SWMM
+    lessons = [p for p in (out / "courses").rglob("index.html")
+               if 'data-lesson="' in p.read_text()]
+    assert len(lessons) > 30
+    for p in lessons:
+        t = p.read_text()
+        assert "Sources" in t, f"{p} has no sources"
+        for bad in ("SWMM 3.0", "Third Edition SWMM", "Stormwater Management Manual (SWMM)"):
+            assert bad not in t
+    # placeholders are listed but get no lessons
+    catalog = (out / "courses" / "index.html").read_text()
+    assert 'data-status="stub"' in catalog
+    stub_dir = out / "courses" / "cesswi-prep"
+    assert "in development" in (stub_dir / "index.html").read_text()
+    assert [p.name for p in stub_dir.iterdir()] == ["index.html"]
+
+
+def test_pages_credentials_and_states(tmp_path):
+    out = _pages(tmp_path)
+    assert "finder-data" in (out / "credentials" / "index.html").read_text()
+    assert (out / "credentials" / "cesswi" / "index.html").exists()
+    tn = (out / "states" / "tn" / "index.html").read_text()
+    assert "TNEPSC Level I" in tn
+    assert len(list((out / "states").glob("*/index.html"))) == 51
+
+
+def test_pages_links_resolve(tmp_path):
     import re
 
-    from outfall.cli import main
-
-    out = tmp_path / "site"
-    assert main(["pages", "--out", str(out)]) == 0
-    index = (out / "index.html").read_text()
-    assert "catalog/index.html" in index
-    catalog = (out / "catalog" / "index.html").read_text()
-    assert "Coming soon" in catalog
-    assert (out / "library" / "core" / "index.html").exists()
-    assert (out / "catalog" / "states" / "tn.html").exists()
-    assert (out / "catalog" / "credentials" / "cesswi.html").exists()
-    stub = (out / "catalog" / "modules" / "cesswi-prep.html").read_text()
-    assert "Coming soon" in stub and "Placeholder" in stub
-    # placeholders never get a player page
-    assert not list(out.glob("library/*/cesswi-prep"))
-    # every relative link resolves
+    out = _pages(tmp_path)
     for page in out.rglob("*.html"):
-        for href in re.findall(r'(?:href|src)="([^"#]+)', page.read_text()):
-            if not href.startswith(("http", "mailto")):
+        if page.name == "404.html":
+            continue  # served at any depth; uses links from the site root
+        for href in re.findall(r'(?:href|src)="([^"#?]+)', page.read_text()):
+            if not href.startswith(("http", "mailto", "data:")):
                 assert (page.parent / href).exists(), f"{page}: broken link {href}"
