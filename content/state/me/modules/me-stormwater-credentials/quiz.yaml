@@ -1,0 +1,59 @@
+passing_score: 80
+questions:
+  - id: me-deemed
+    type: single
+    prompt: When is a Maine CGP NOI deemed approved if DEP does not respond?
+    choices: ["Immediately", "7 calendar days after receipt", "14 calendar days after receipt", "30 days after receipt"]
+    answer: 2
+    explanation: Part IV.A.2 deems the NOI approved 14 calendar days after DEP receives it, unless DEP acts sooner.
+    source: {id: me-construction-permit, section: "Part IV.A.2", pages: "8"}
+  - id: me-inspect
+    type: single
+    prompt: How often must disturbed areas be inspected under Chapter 500 Appendix B?
+    choices:
+      - "Every 14 days"
+      - "At least weekly, and before and within 24 hours after a storm"
+      - "Monthly"
+      - "Only after 1-inch storms"
+    answer: 1
+    explanation: Appendix B 1(a) requires weekly inspections plus before and within 24 hours after rainfall.
+    source: {id: me-chapter-500-app-b, section: "Appendix B, 1(a)"}
+  - id: me-repair
+    type: single
+    prompt: When must repair of a damaged BMP begin under Maine's standards?
+    choices: ["Within 7 days", "Upon discovery, no later than the end of the next workday", "At the next weekly inspection", "Within 48 hours"]
+    answer: 1
+    explanation: Appendix B 1(b) requires repairs to start on discovery and no later than the end of the next workday.
+    source: {id: me-chapter-500-app-b, section: "Appendix B, 1(b)"}
+  - id: me-swppp
+    type: single
+    prompt: Who must prepare a Maine CGP SWPPP?
+    choices:
+      - "Any contractor"
+      - "A professional with DEP Certification in Erosion Control Practices or an accepted equivalent"
+      - "DEP staff"
+      - "The MS4"
+    answer: 1
+    explanation: The MCGP requires a professional with a valid DEP erosion control practices certification or an accepted equivalent.
+    source: {id: me-construction-permit, section: "Part III", pages: "5"}
+  - id: me-ms4-constr
+    type: single
+    prompt: How many inspections must a Maine MS4 complete during the active earth-moving phase of a covered project?
+    choices: ["One", "At least three", "Weekly", "None"]
+    answer: 1
+    explanation: MCM4 requires at least three inspections during active earth moving, with one at project completion.
+    source: {id: me-ms4-permit, section: "Part IV, MCM4", pages: "33"}
+  - id: me-ms4-report
+    type: single
+    prompt: When is the Maine MS4 Annual Compliance Report due?
+    choices: ["March 31", "June 30", "September 15", "December 31"]
+    answer: 2
+    explanation: The permit requires the Annual Compliance Report by September 15 each year.
+    source: {id: me-ms4-permit, section: "Part V", pages: "52"}
+  - id: me-postcon
+    type: single
+    prompt: Under Maine's MS4 permit, who completes the annual report on a private post-construction BMP?
+    choices: ["The MS4's mayor", "A qualified inspector, for the owner or operator", "DEP", "Nobody"]
+    answer: 1
+    explanation: MCM5 requires the owner or operator to give the town an annual report completed by a qualified inspector.
+    source: {id: me-ms4-permit, section: "Part IV, MCM5", pages: "34"}

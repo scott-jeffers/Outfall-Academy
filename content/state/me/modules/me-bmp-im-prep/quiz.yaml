@@ -1,0 +1,37 @@
+passing_score: 80
+questions:
+  - id: bmpim-score
+    type: single
+    prompt: What score is needed on Maine DEP's BMP inspection exam?
+    choices: ["50 of 75", "60 of 75 (more than 80%)", "70 of 75", "No exam is required"]
+    answer: 1
+    explanation: DEP requires more than 80%, which is 60 of 75 questions correct.
+    source: {id: me-bmp-im-program}
+  - id: bmpim-retake
+    type: single
+    prompt: How long must an applicant wait before requesting a new exam?
+    choices: ["1 day", "15 days", "6 months", "One year"]
+    answer: 1
+    explanation: DEP allows a new exam once at least 15 days have passed.
+    source: {id: me-bmp-im-program}
+  - id: bmpim-route3
+    type: single
+    prompt: An applicant with a high school diploma and 3 years of experience must submit what besides a résumé?
+    choices: ["Nothing else", "Two inspection and maintenance reports and two professional references", "A P.E. stamp", "A college transcript"]
+    answer: 1
+    explanation: Route 3 requires two reports with photos and action items and at least two references.
+    source: {id: me-bmp-im-program}
+  - id: bmpim-5yr
+    type: single
+    prompt: When must a Chapter 500 permit holder submit the five-year re-certification?
+    choices: ["Within three months after each five-year interval from permit issuance", "Every year", "Only when selling the property", "Never"]
+    answer: 0
+    explanation: Appendix B section 3 requires certification within three months of the end of each five-year interval.
+    source: {id: me-chapter-500-app-b, section: "Appendix B, section 3"}
+  - id: bmpim-60
+    type: single
+    prompt: Under Maine's MS4 permit, how soon must a BMP owner report a deficiency and its corrective action to the town?
+    choices: ["24 hours", "Within 60 days", "One year", "At the five-year certification"]
+    answer: 1
+    explanation: MCM5 requires the record within 60 days, or on an expeditious schedule set by the town.
+    source: {id: me-ms4-permit, section: "Part IV, MCM5", pages: "34"}

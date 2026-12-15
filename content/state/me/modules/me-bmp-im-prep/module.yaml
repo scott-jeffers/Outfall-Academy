@@ -1,24 +1,18 @@
 id: me-bmp-im-prep
-title: 'Certification in Inspection and Maintenance of Stormwater BMPs: exam prep'
-summary: 'Preparation for Certification in Inspection and Maintenance of Stormwater BMPs, issued by Maine
-  DEP. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- field_crew
-prepares_for:
-- me-bmp-im
+title: "Maine Certification in Inspection and Maintenance of Stormwater BMPs: prep"
+summary: Get ready for Maine DEP's post-construction BMP inspector certification, its qualification routes and 75-question online exam, and the five-year and MS4 inspections it supports.
+audiences: [inspector, engineer, municipal_staff, field_crew]
+prepares_for: [me-bmp-im]
+prerequisites: [me-stormwater-credentials]
 objectives:
-- Explain who issues Certification in Inspection and Maintenance of Stormwater BMPs, who needs it and
-  how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know the three qualification routes and the exam score.
+  - Describe what post-construction inspections under Chapter 500 and the MS4 permit cover.
+  - Plan the application and exam.
+lessons: [about-the-credential, the-inspection-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; Maine DEP certifies. Validity period and fees were not published on the certification page on 2026-12-15.

@@ -1,34 +1,55 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Maine layer. The MCGP and MS4 permit are cited by printed page
+# (MCGP printed = PDF page - 1; MS4 GP printed = PDF page - 1).
 sources:
 - id: me-construction-permit
-  title: Maine Construction General Permit (2024)
-  publisher: State of Maine
+  title: "Maine Construction General Permit (MCGP), Maine Pollutant Discharge Elimination System"
+  short: Maine CGP (2025)
+  publisher: Maine Department of Environmental Protection (DEP)
   kind: permit
   url: https://www.maine.gov/dep/land/stormwater/2024MCGP.pdf
+  edition: "Effective January 14, 2025"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: me-chapter-500-app-b
+  title: "06-096 C.M.R. ch. 500, Appendix B: Inspection and maintenance"
+  short: Maine Chapter 500, Appendix B
+  publisher: State of Maine (via Cornell LII)
+  kind: regulation
+  url: https://www.law.cornell.edu/regulations/maine/06-096-C-M-R-ch-500-app-B
+  retrieved: '2026-12-15'
+  notes: The MCGP adopts the Chapter 500 basic standards appendices (A to D) as its performance standards.
+- id: me-ms4-permit
+  title: "General Permit for the Discharge of Stormwater from Small MS4s (MER041000)"
+  short: Maine small MS4 permit (MER041000)
+  publisher: Maine Department of Environmental Protection (DEP)
+  kind: permit
+  url: https://www.maine.gov/dep/water/wd/ms4/2022-Municipal-MS4-GP.pdf
+  edition: "Effective July 1, 2022 for five years"
+  retrieved: '2026-12-15'
 - id: me-post-construction-inspectors-rule
-  title: Maine DEP, Certification in Inspection and Maintenance of Stormwater BMPs
-  publisher: State of Maine
+  title: "Certification in Inspection and Maintenance of Stormwater BMPs"
+  short: Maine DEP BMP inspection certification page
+  publisher: Maine Department of Environmental Protection (DEP)
   kind: web_page
   url: https://www.maine.gov/dep/land/stormwater/stormwaterbmps/certification/index.html
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: me-ecp-program
-  title: 'Certification in Erosion Control Practices: program page'
-  short: Certification in Erosion Control Practices
-  publisher: Maine DEP
-  kind: course
-  url: https://www.maine.gov/dep/land/training/ecp-certification.html
-  retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
 - id: me-bmp-im-program
-  title: 'Certification in Inspection and Maintenance of Stormwater BMPs: program page'
-  short: Certification in Inspection and Maintenance of Stormwater BMPs
-  publisher: Maine DEP
+  title: "Certification in Inspection and Maintenance of Stormwater BMPs"
+  short: Maine DEP BMP inspection certification
+  publisher: Maine Department of Environmental Protection (DEP)
   kind: course
   url: https://www.maine.gov/dep/land/stormwater/stormwaterbmps/certification/index.html
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: me-ecp-program
+  title: "Certification in Erosion Control Practices"
+  short: Maine DEP Erosion Control Practices certification
+  publisher: Maine Department of Environmental Protection, Nonpoint Source Training Center
+  kind: course
+  url: https://www.maine.gov/dep/land/training/ecp-certification.html
+  retrieved: '2026-12-15'
+- id: me-ecp-how-to
+  title: "How to Get Certified/Recertified/Reinstated in Erosion Control Practices"
+  short: Maine DEP ECP how-to page
+  publisher: Maine Department of Environmental Protection, Nonpoint Source Training Center
+  kind: web_page
+  url: https://www.maine.gov/dep/land/training/ecp-how-to.html
+  retrieved: '2026-12-15'
