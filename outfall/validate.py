@@ -10,6 +10,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
+from .figures import figure_problems
 from .client_page import page_problems
 from .scaffold import PLACEHOLDER_MARK
 from .model import (
@@ -174,6 +175,13 @@ def validate_repo(root: Path = REPO_ROOT, today: dt.date | None = None) -> Repor
             if ov.quiz is not None:
                 _check_quiz(report, ov.quiz, sources, rel(ov.path / ov.meta["quiz"]))
                 cited.update(q["source"]["id"] for q in ov.quiz.get("questions", []))
+        # Figures need the image library; a bare content copy (some tests) has none to check against.
+        for mod in layer.modules.values() if (root / "images").is_dir() else ():
+            for lesson in mod.lessons:
+                report.errors.extend(figure_problems(lesson.body, mod.id, rel(lesson.path), root))
+        for ov in layer.overlays if (root / "images").is_dir() else ():
+            for lesson in ov.lessons.values():
+                report.errors.extend(figure_problems(lesson.body, ov.target, rel(lesson.path), root))
         for lesson in lessons_by_file:
             for c in lesson.meta.get("sources", []):
                 _check_citation(report, c, sources, rel(lesson.path))

@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+images = ["Pillow>=10"]  # `outfall thumbs`
 
 [project.scripts]
 outfall = "outfall.cli:main"

@@ -104,6 +104,8 @@ def image_problems(images: list[dict], sources: dict, modules: dict, root: Path 
                     errors.append(f"{where}: the credit line must name the author ('{src.get('author')}') as the license requires")
                 if LICENSES[lic][0] not in rec.get("credit", ""):
                     errors.append(f"{where}: the credit line must name the license ('{LICENSES[lic][0]}')")
+            if not (d / "thumbs" / f"{rid}.jpg").is_file():
+                errors.append(f"{where}: no thumbnail images/thumbs/{rid}.jpg; run `outfall thumbs`")
             if path.stat().st_size > MAX_PHOTO_BYTES:
                 errors.append(f"{where}: '{f}' is {path.stat().st_size // 1024} KB; resize to 1280 px wide or less (limit {MAX_PHOTO_BYTES // 1024} KB)")
         for c in rec.get("cites", []):
@@ -112,6 +114,10 @@ def image_problems(images: list[dict], sources: dict, modules: dict, root: Path 
         for m in rec.get("modules", []):
             if m not in modules:
                 errors.append(f"{where}: unknown module '{m}'")
+    ids = {rec.get("id") for rec in images}
+    for p in sorted((d / "thumbs").glob("*.jpg")) if (d / "thumbs").is_dir() else []:
+        if p.stem not in ids:
+            errors.append(f"images/thumbs/{p.name}: thumbnail for an image that is not in the library")
     for p in sorted(d.glob("*")) if d.is_dir() else []:
         if p.suffix in (".svg", ".jpg", ".png") and p.name not in seen_files:
             errors.append(f"images/{p.name}: has no metadata record (images/{p.stem}.yaml)")
@@ -130,60 +136,92 @@ def _license_html(rec: dict) -> str:
     return f'<a href="{url}" rel="license">{_e(name)}</a>'
 
 
-def gallery_html(cfg: dict, images: list[dict], page) -> str:
+def thumb_src(rec: dict) -> str:
+    """Path, under /images/, of the small version used on cards: photos have a 480 px thumbnail, SVGs scale."""
+    return f"thumbs/{rec['id']}.jpg" if rec["kind"] == "photo" else f"files/{rec['file']}"
+
+
+def gallery_html(cfg: dict, images: list[dict], page, modules: dict | None = None) -> str:
     up = "../"
+    modules = modules or {}
     counts = {t: sum(1 for r in images if t in r["topics"]) for t in TOPICS}
     chips = "".join(f'<button type="button" class="chip" data-img-topic="{t}" aria-pressed="false">{_e(label)} '
                     f'<span class="muted">{counts[t]}</span></button>' for t, label in TOPICS.items() if counts[t])
-    kinds = ('<button type="button" class="chip" data-img-kind="diagram" aria-pressed="false">Diagrams</button>'
-             '<button type="button" class="chip" data-img-kind="photo" aria-pressed="false">Photos</button>')
+    course_counts: dict[str, int] = {}
+    for r in images:
+        for m in r.get("modules", []):
+            if m in modules:
+                course_counts[m] = course_counts.get(m, 0) + 1
+    course_opts = "".join(
+        f'<option value="{_e(m)}">{_e(modules[m].meta.get("title", m))} ({n})</option>'
+        for m, n in sorted(course_counts.items(), key=lambda kv: modules[kv[0]].meta.get("title", kv[0]).lower()))
     cards = []
     for r in images:
         topics = " ".join(r["topics"])
+        mods = " ".join(r.get("modules", []))
         tag = "Diagram" if r["kind"] == "diagram" else "Photo"
+        words = " ".join([r["title"], r["caption"], r.get("alt", "")]).lower()
         cards.append(
-            f'<li data-topics="{topics}" data-kind="{r["kind"]}"><a class="img-card" href="{r["id"]}/index.html">'
-            f'<span class="img-thumb"><img src="files/{_e(r["file"])}" alt="" loading="lazy"></span>'
-            f'<span class="img-body"><span class="tag">{tag}</span><span class="c-title">{_e(r["title"])}</span>'
-            f'<span class="img-credit">{_e(r["credit"])}</span></span></a></li>')
+            f'<li data-topics="{topics}" data-kind="{r["kind"]}" data-modules="{_e(mods)}" data-words="{_e(words)}">'
+            f'<a class="img-card" href="{r["id"]}/index.html">'
+            f'<span class="img-thumb"><img src="{_e(thumb_src(r))}" alt="" loading="lazy"></span>'
+            f'<span class="img-body"><span class="tag">{tag}</span><span class="c-title">{_e(r["title"])}</span></span></a></li>')
     body = f"""<div class="wrap page img-lib">
 <div class="img-head"><h1 class="title">Image library</h1>
-<p class="lede">Diagrams we draw from the cited rules and guidance, and real field photos that are free to reuse.
-Every image lists its source, license and how to credit it.</p></div>
-<div class="filters" role="group" aria-label="Filter images">
-<button type="button" class="chip" data-img-topic="all" aria-pressed="true">All <span class="muted">{len(images)}</span></button>{chips}
-<span class="img-sep" aria-hidden="true"></span>{kinds}</div>
+<p class="lede">Diagrams drawn from the cited rules and guidance, and field photos that are free to reuse.
+Each one lists its source, license and credit line.</p></div>
+<div class="img-tools">
+<label class="img-search"><span class="sr-only">Search images</span><input type="search" data-img-q placeholder="Search, e.g. silt fence" autocomplete="off"></label>
+<label class="img-course"><span class="sr-only">Show images for a course</span><select data-img-course><option value="">All courses</option>{course_opts}</select></label>
+<div class="seg" role="group" aria-label="Type"><button type="button" data-img-kind="" aria-pressed="true">All</button><button type="button" data-img-kind="diagram" aria-pressed="false">Diagrams</button><button type="button" data-img-kind="photo" aria-pressed="false">Photos</button></div>
+</div>
+<div class="filters img-chips" role="group" aria-label="Filter by topic">
+<button type="button" class="chip" data-img-topic="all" aria-pressed="true">All topics</button>{chips}</div>
 <p class="small muted" data-img-count aria-live="polite"></p>
 <ul class="img-grid">{''.join(cards)}</ul>
+<p class="small muted img-empty" data-img-empty hidden>No images match. Clear the search or pick another course.</p>
 <p class="small muted" style="margin-top:28px">Our own diagrams are <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>, like the rest of the course content.
 Photos keep their own licenses, shown on each one. Spot a mistake or a better photo? <a href="{_e((cfg.get('repo_url') or 'https://github.com/scott-jeffers/Outfall-Academy').rstrip('/'))}/issues">Tell us</a>.</p>
 </div>
 <script>
 (function () {{
-  var topic = "all", kind = "";
+  var topic = "all", kind = "", course = "", q = "";
   var items = [].slice.call(document.querySelectorAll(".img-grid > li"));
   var tb = [].slice.call(document.querySelectorAll("[data-img-topic]"));
   var kb = [].slice.call(document.querySelectorAll("[data-img-kind]"));
-  var count = document.querySelector("[data-img-count]");
+  var cs = document.querySelector("[data-img-course]"), qs = document.querySelector("[data-img-q]");
+  var count = document.querySelector("[data-img-count]"), empty = document.querySelector("[data-img-empty]");
+  var params = new URLSearchParams(location.search);
+  if (params.get("course")) {{ course = params.get("course"); cs.value = course; if (cs.value !== course) course = ""; }}
+  function has(list, v) {{ return (" " + list + " ").indexOf(" " + v + " ") >= 0; }}
   function apply() {{
-    var n = 0;
+    var n = 0, words = q.toLowerCase().split(/\\s+/).filter(Boolean);
     items.forEach(function (li) {{
-      var ok = (topic === "all" || (" " + li.dataset.topics + " ").indexOf(" " + topic + " ") >= 0) && (!kind || li.dataset.kind === kind);
+      var ok = (topic === "all" || has(li.dataset.topics, topic)) && (!kind || li.dataset.kind === kind)
+        && (!course || has(li.dataset.modules, course))
+        && words.every(function (w) {{ return li.dataset.words.indexOf(w) >= 0; }});
       li.hidden = !ok; if (ok) n++;
     }});
     tb.forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.imgTopic === topic ? "true" : "false"); }});
     kb.forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.imgKind === kind ? "true" : "false"); }});
     count.textContent = n + (n === 1 ? " image" : " images");
+    empty.hidden = n > 0;
   }}
   tb.forEach(function (b) {{ b.addEventListener("click", function () {{ topic = b.dataset.imgTopic; apply(); }}); }});
-  kb.forEach(function (b) {{ b.addEventListener("click", function () {{ kind = kind === b.dataset.imgKind ? "" : b.dataset.imgKind; apply(); }}); }});
+  kb.forEach(function (b) {{ b.addEventListener("click", function () {{ kind = b.dataset.imgKind; apply(); }}); }});
+  cs.addEventListener("change", function () {{
+    course = cs.value; var u = new URL(location.href);
+    if (course) u.searchParams.set("course", course); else u.searchParams.delete("course");
+    history.replaceState(null, "", u); apply();
+  }});
+  qs.addEventListener("input", function () {{ q = qs.value; apply(); }});
   apply();
 }})();
 </script>"""
     return page(cfg, "Image library", body, up, "", "Stormwater diagrams and free-to-reuse field photos, with sources and credits.")
 
 
-def image_html(cfg: dict, rec: dict, sources: dict, modules: dict, page, crumbs) -> str:
+def image_html(cfg: dict, rec: dict, sources: dict, modules: dict, page, crumbs, uses: list[dict] | None = None) -> str:
     up = "../../"
     f = rec["file"]
     cites = ""
@@ -206,9 +244,12 @@ def image_html(cfg: dict, rec: dict, sources: dict, modules: dict, page, crumbs)
         if rec.get("changes"):
             facts.append(("Changes", _e(rec["changes"])))
     facts.append(("Topics", _e(", ".join(TOPICS[t] for t in rec["topics"]))))
+    if uses:
+        facts.append(("Used in", "<ul class=\"img-uses\">" + "".join(
+            f'<li><a href="{up}{_e(u["h"])}">{_e(u["t"])}</a><span class="muted">{_e(u["c"])}</span></li>' for u in uses) + "</ul>"))
     used = [m for m in rec.get("modules", []) if m in modules]
     if used:
-        facts.append(("Fits", ", ".join(f'<a href="{up}courses/{m}/index.html">{_e(modules[m].meta.get("title", m))}</a>' for m in used)))
+        facts.append(("Courses", ", ".join(f'<a href="{up}courses/{m}/index.html">{_e(modules[m].meta.get("title", m))}</a>' for m in used)))
     facts_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
     status = (rec.get("review") or {}).get("status", "draft")
     review = ('<p class="small muted">In review: checked against the sources by its author, '
@@ -227,20 +268,50 @@ def image_html(cfg: dict, rec: dict, sources: dict, modules: dict, page, crumbs)
     return page(cfg, rec["title"], body, up, "", rec["caption"][:150])
 
 
-def write_images(out: Path, cfg: dict, sources: dict, modules: dict, page, crumbs, root: Path = REPO_ROOT) -> int:
+def write_images(out: Path, cfg: dict, sources: dict, modules: dict, page, crumbs, root: Path = REPO_ROOT,
+                 uses: dict[str, list[dict]] | None = None) -> int:
     images = load_images(root)
     if not images:
         return 0
-    files = out / "images" / "files"
+    uses = uses or {}
+    files, thumbs = out / "images" / "files", out / "images" / "thumbs"
     files.mkdir(parents=True, exist_ok=True)
+    thumbs.mkdir(parents=True, exist_ok=True)
     for r in images:
         shutil.copy(root / "images" / r["file"], files / r["file"])
-    (out / "images" / "index.html").write_text(gallery_html(cfg, images, page), encoding="utf-8")
+        t = root / "images" / "thumbs" / f"{r['id']}.jpg"
+        if r["kind"] == "photo" and t.is_file():
+            shutil.copy(t, thumbs / t.name)
+    (out / "images" / "index.html").write_text(gallery_html(cfg, images, page, modules), encoding="utf-8")
     for r in images:
         p = out / "images" / r["id"] / "index.html"
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(image_html(cfg, r, sources, modules, page, crumbs), encoding="utf-8")
+        p.write_text(image_html(cfg, r, sources, modules, page, crumbs, uses.get(r["id"])), encoding="utf-8")
     data = [{k: v for k, v in r.items() if not k.startswith("_")} for r in images]
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "data" / "images.json").write_text(json.dumps(data, separators=(",", ":"), sort_keys=True, default=str), encoding="utf-8")
     return len(images)
+
+
+THUMB_WIDTH = 480
+
+
+def make_thumbs(root: Path = REPO_ROOT, force: bool = False) -> int:
+    """Write images/thumbs/<id>.jpg (480 px wide) for every photo. Needs Pillow (pip install pillow)."""
+    from PIL import Image
+    out = root / "images" / "thumbs"
+    out.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for rec in load_images(root):
+        if rec["kind"] != "photo":
+            continue
+        dest = out / f"{rec['id']}.jpg"
+        src = root / "images" / rec["file"]
+        if dest.exists() and not force and dest.stat().st_mtime >= src.stat().st_mtime:
+            continue
+        im = Image.open(src).convert("RGB")
+        if im.width > THUMB_WIDTH:
+            im = im.resize((THUMB_WIDTH, round(im.height * THUMB_WIDTH / im.width)), Image.LANCZOS)
+        im.save(dest, quality=78, optimize=True, progressive=True)
+        n += 1
+    return n

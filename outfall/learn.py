@@ -162,8 +162,8 @@ def _plain(h: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
-def search_index(courses: list[Course], creds: dict, atlas: dict) -> str:
-    """Everything a visitor might look for: courses, lessons (full text), credentials and states."""
+def search_index(courses: list[Course], creds: dict, atlas: dict, images: list[dict] = ()) -> str:
+    """Everything a visitor might look for: courses, lessons (full text), credentials, states and images."""
     items = []
     for c in courses:
         href = f"courses/{c.id}/index.html"
@@ -186,6 +186,9 @@ def search_index(courses: list[Course], creds: dict, atlas: dict) -> str:
         st = atlas.get(code) or {}
         items.append({"k": "State", "t": f"{name} requirements", "h": f"states/{code.lower()}/index.html",
                       "x": st.get("headline") or ""})
+    for r in images:
+        items.append({"k": "Diagram" if r["kind"] == "diagram" else "Photo", "t": r["title"],
+                      "h": f"images/{r['id']}/index.html", "x": r["caption"]})
     return json.dumps(items, separators=(",", ":"))
 
 

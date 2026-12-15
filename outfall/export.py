@@ -9,7 +9,9 @@ from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
 from .client_page import client_home_html, track_page_html
+from .figures import images_by_id
 from .gift import module_gift
+from .images import IMAGES_DIR
 from .render import ASSETS, player_html
 from .reports import citations_markdown, matrix_markdown
 
@@ -23,11 +25,21 @@ def _write(path: Path, text: str):
 
 def _copy_assets(dest: Path, themed: bool = False):
     dest.mkdir(parents=True, exist_ok=True)
-    for name in ("player.js", "player.css"):
+    for name in ("player.js", "player.css", "figures.js"):
         shutil.copy(ASSETS / name, dest / name)
     if themed:  # the client's theme page: Rainy-look player with self-hosted fonts
         shutil.copy(ASSETS / "client-player.css", dest / "client-player.css")
         shutil.copytree(ASSETS / "fonts", dest / "fonts", dirs_exist_ok=True)
+
+
+def _copy_figures(dest: Path, mod: dict):
+    """Copy the image files a module's lessons show, so the page works offline (SCORM/cmi5 in an LMS)."""
+    images = images_by_id()
+    for lesson in mod["lessons"]:
+        for iid in lesson.get("figures", []):
+            f = images[iid]["file"]
+            (dest / "images").mkdir(parents=True, exist_ok=True)
+            shutil.copy(IMAGES_DIR / f, dest / "images" / f)
 
 
 def _zip_dir(src: Path, zpath: Path):
@@ -148,6 +160,7 @@ def build(data: dict, program, out: Path, formats: list[str]) -> list[Path]:
             _write(site / "tracks" / t["id"] / "index.html", track_page_html(data, i))
         for mid, mod in data["modules"].items():
             _copy_assets(site / mid, themed)
+            _copy_figures(site / mid, mod)
             _write(site / mid / "index.html", player_html(mod, data, "standalone"))
         written.append(site / "index.html")
 
@@ -158,6 +171,7 @@ def build(data: dict, program, out: Path, formats: list[str]) -> list[Path]:
         for mid, mod in data["modules"].items():
             d = stage / mid
             _copy_assets(d, themed)
+            _copy_figures(d, mod)
             _write(d / "index.html", player_html(mod, data, fmt))
             if fmt == "scorm12":
                 _write(d / "imsmanifest.xml", scorm12_manifest(mod, client_id))
