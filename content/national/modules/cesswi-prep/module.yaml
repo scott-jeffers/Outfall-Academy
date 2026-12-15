@@ -1,24 +1,34 @@
 id: cesswi-prep
-title: 'Certified Erosion, Sediment and Storm Water Inspector (CESSWI): exam prep'
-summary: 'Preparation for Certified Erosion, Sediment and Storm Water Inspector (CESSWI), issued by EnviroCert
-  International. Placeholder: the exam outline, study plan and practice questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- cesswi
+title: "CESSWI: exam prep for the Certified Erosion, Sediment and Storm Water Inspector"
+summary: >
+  Preparation for EnviroCert International's CESSWI certification: eligibility, fees and renewal;
+  the exam blueprint and its weights; management practices and how they fail; documentation,
+  communication and safety; permits, plans and the life of a site; and a four-week study plan.
+audiences: [inspector, contractor, municipal_staff]
+prerequisites: [construction-site-stormwater-inspection]
+prepares_for: [cesswi]
 objectives:
-- Explain who issues Certified Erosion, Sediment and Storm Water Inspector (CESSWI), who needs it and
-  how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+  - Explain who issues the CESSWI, who qualifies, what it costs and how it is kept current.
+  - Plan study time using the weights in ECI's exam blueprint.
+  - Recognize common erosion, sediment and pollution prevention practices and the signs that each is failing.
+  - Write inspection findings that someone else can act on, and communicate them safely and professionally.
+  - Follow a site from permit and plan through inspections to closeout.
 lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - about-the-credential
+  - exam-content-outline
+  - management-practices
+  - documentation-communication-and-safety
+  - permits-plans-and-site-management
+  - study-plan-and-practice
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: >
+    Written 2026-12-15 from ECI's CESSWI pages, Job Task Analysis v1.1 (2024) and Sept 2026 fee
+    schedule, the EPA 2022 CGP, EPA's construction BMP fact sheets and SWPPP guide, and the
+    Stormwater Atlas model manual (CC BY 4.0). ECI material is paraphrased, never copied. A
+    reviewer holding CESSWI should check it against the current General Principles Review Manual.
+    Exam length and time limit are not published on ECI's pages.

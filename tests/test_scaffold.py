@@ -44,7 +44,9 @@ def test_stub_module_cannot_go_into_a_client_program(tmp_path):
     text = mf.read_text()
     text = text.replace("layers: [core, ", "layers: [core, national, ", 1)
     assert "national" in text, "manifest layer list format changed; update this test"
-    text = text.replace("    modules:\n", "    modules:\n      - cesswi-prep\n", 1)
+    stub_id = next(mid for mid, m in Library(root).modules().items()
+                   if m.layer == "national" and m.meta["review"]["status"] == "stub")
+    text = text.replace("    modules:\n", f"    modules:\n      - {stub_id}\n", 1)
     mf.write_text(text)
     with pytest.raises(ContentError, match="placeholder"):
         resolve_program(Library(root), mf)
@@ -52,7 +54,9 @@ def test_stub_module_cannot_go_into_a_client_program(tmp_path):
 
 def test_placeholder_text_blocks_a_draft_module(tmp_path):
     root = _copy_repo(tmp_path)
-    mod = root / "content/national/modules/cpesc-prep/module.yaml"
+    stub_id = next(mid for mid, m in Library(root).modules().items()
+                   if m.layer == "national" and m.meta["review"]["status"] == "stub")
+    mod = root / f"content/national/modules/{stub_id}/module.yaml"
     mod.write_text(mod.read_text().replace("status: stub", "status: draft"))
     report = validate_repo(root)
     assert any("placeholder text" in e for e in report.errors)

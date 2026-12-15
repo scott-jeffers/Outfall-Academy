@@ -1,0 +1,184 @@
+passing_score: 80
+questions:
+  - id: qualified-person
+    type: single
+    prompt: A project got 2022 CGP coverage in June 2024. Which person may conduct its Part 4 site inspections?
+    choices:
+      - Anyone on the operator's staff who has read the SWPPP
+      - Someone who passed EPA's construction inspection course exam, or who holds a current inspection certification covering the topics in Part 6.3
+      - Only a licensed professional engineer
+      - Only an EPA employee
+    answer: 1
+    explanation: For coverage on or after February 17, 2023, a qualified person has passed EPA's course exam or holds a current certification or license from a program covering ESC and pollution prevention principles, installation and maintenance, and inspections and reporting.
+    source: {id: epa-cgp-2022-text, section: "Part 6.3", pages: "39-40"}
+  - id: exam-format
+    type: single
+    prompt: What must you score on EPA's 40-question final exam to receive the training certificate?
+    choices: [70 percent, 75 percent, 80 percent, 90 percent]
+    answer: 2
+    explanation: The final exam has 40 questions and requires a minimum score of 80 percent.
+    source: {id: epa-cgp-inspector-course}
+  - id: two-schedules
+    type: multiple
+    prompt: Which of these are allowed as the minimum inspection schedule under Part 4.2? Select all that apply.
+    choices:
+      - At least once every 7 calendar days
+      - Once every 14 calendar days and within 24 hours of a 0.25-inch storm or qualifying snowmelt
+      - Once every 30 days
+      - Only after storms of 1 inch or more
+    answer: [0, 1]
+    explanation: Part 4.2 offers a 7-day schedule, or a 14-day schedule plus inspections within 24 hours of a 0.25-inch storm or a snowmelt discharge from 3.25 inches of snow.
+    source: {id: epa-cgp-2022-text, section: "Part 4.2", pages: "30-31"}
+  - id: storm-days
+    type: single
+    prompt: "On the 14-day schedule, it rains 0.30 in. on day 1, 0.25 in. on day 2 and 0.10 in. on day 3. How many storm-triggered inspections are required?"
+    choices: [One, Two, Three, None]
+    answer: 1
+    explanation: A multi-day storm needs an inspection within 24 hours of the first day and of the last day with 0.25 inches or more. Day 3 did not reach 0.25 inches, so two inspections.
+    source: {id: epa-cgp-2022-text, section: "Part 4.2.2, footnote 69", pages: "31"}
+  - id: impaired-schedule
+    type: single
+    prompt: Part of a site drains to a sediment-impaired stream. What inspection schedule applies to that part?
+    choices:
+      - Every 14 days only
+      - Every 7 days and within 24 hours of a 0.25-inch storm or qualifying snowmelt
+      - Monthly
+      - The operator may choose either Part 4.2 schedule
+    answer: 1
+    explanation: Part 4.3.1 requires both the 7-day inspection and the storm-triggered inspection for discharges to sediment- or nutrient-impaired, Tier 2/2.5/3 or federal-jurisdiction waters.
+    source: {id: epa-cgp-2022-text, section: "Part 4.3.1", pages: "31-32"}
+  - id: twenty-four-hours
+    type: true_false
+    prompt: "\"Within 24 hours\" of a storm is counted in business hours, so a storm on Friday evening can wait until Tuesday."
+    answer: false
+    explanation: The 24 hours run continuously from the trigger. Only if the whole window falls outside normal working hours may the inspection wait until the end of the next business day.
+    source: {id: epa-cgp-2022-text, section: "Part 4.2, footnote 68", pages: "30"}
+  - id: report-deadline
+    type: single
+    prompt: How soon after a site inspection must the inspection report be completed?
+    choices: [By the end of the same day, Within 24 hours, Within 7 calendar days, Before the next inspection]
+    answer: 1
+    explanation: Part 4.7.1 requires an inspection report within 24 hours of completing the inspection.
+    source: {id: epa-cgp-2022-text, section: "Part 4.7.1", pages: "35"}
+  - id: perimeter-cleanout
+    type: single
+    prompt: When must sediment be removed from behind a perimeter control?
+    choices:
+      - When it reaches one-quarter of the above-ground height
+      - Before it reaches one-half of the above-ground height
+      - When it reaches the top of the control
+      - Only at final stabilization
+    answer: 1
+    explanation: Part 2.2.3 requires removing sediment before it accumulates to one-half of the above-ground height of the perimeter control.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.3", pages: "13"}
+  - id: track-out
+    type: single
+    prompt: Sediment was tracked onto a public street on a Wednesday. What does the permit require?
+    choices:
+      - Hose it into the nearest inlet that has inlet protection
+      - Remove it by sweeping, shoveling or vacuuming by the end of that business day
+      - Remove it within 7 days
+      - Nothing, if the street is owned by the city
+    answer: 1
+    explanation: Track-out must be removed by the end of the same business day (or the next business day if it happened on a non-business day). Hosing or sweeping it into an inlet, drainage feature or receiving water is prohibited.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.4", pages: "13-14"}
+  - id: basin-size
+    type: single
+    prompt: A sediment basin under the 2022 CGP must store which of the following?
+    choices:
+      - The 100-year storm
+      - The 2-year, 24-hour storm runoff, or 3,600 cubic feet per acre drained
+      - 1,000 cubic feet per acre drained
+      - Whatever the contractor prefers
+    answer: 1
+    explanation: Part 2.2.12 sets storage at the calculated 2-year, 24-hour runoff volume or 3,600 cubic feet per acre drained, and sediment must be removed to keep at least half the design capacity.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.12", pages: "15-16"}
+  - id: stabilization-large
+    type: single
+    prompt: Grading stopped on part of a site that has 8 acres disturbed at once, and won't resume for a month. When must stabilization be complete?
+    choices:
+      - Within 14 calendar days after it is started
+      - Within 7 calendar days after it is started, and it must be started immediately
+      - Within 30 days
+      - Only at the end of the project
+    answer: 1
+    explanation: Stabilization starts immediately where work stops for 14 or more days. With more than 5 acres disturbed at one time, it must be completed within 7 calendar days of starting.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.14, Table 2", pages: "17-18"}
+  - id: final-stabilization
+    type: single
+    prompt: What vegetative cover meets the CGP's final stabilization criteria?
+    choices:
+      - Any seeded area
+      - Uniform perennial vegetation providing 70 percent or more of the native cover
+      - 50 percent cover of any kind
+      - 100 percent sod
+    answer: 1
+    explanation: Final stabilization requires uniform, perennial vegetation covering 70 percent or more of the vegetative cover native to local undisturbed areas, or permanent non-vegetative cover.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.14c", pages: "19"}
+  - id: routine-or-corrective
+    type: single
+    prompt: Silt fence was installed straight across a slope and water is running around its end. How should this be handled?
+    choices:
+      - Routine maintenance, by the close of the next business day, with no log entry
+      - Corrective action, because the control was installed incorrectly, with a corrective action log entry
+      - Note it and check again at the next scheduled inspection
+      - It is acceptable if the fence is upright
+    answer: 1
+    explanation: A control installed incorrectly triggers corrective action under Part 5.1.2. Perimeter controls must be on the contour with ends turned upslope (Part 2.2.3).
+    source: {id: epa-cgp-2022-text, section: "Parts 5.1.2 and 2.2.3", pages: "13, 37"}
+  - id: third-repeat
+    type: true_false
+    prompt: If the same routine fix is needed on the same control at the same location for the third time, it must be handled as a corrective action unless you document why it is still routine.
+    answer: true
+    explanation: Part 2.1.4c treats three or more repeats of the same routine fix as a corrective action, unless the inspection report documents why it should remain routine maintenance.
+    source: {id: epa-cgp-2022-text, section: "Part 2.1.4", pages: "11-12"}
+  - id: new-control-deadline
+    type: single
+    prompt: An inspection finds that a new sediment trap is needed. What is the deadline to install it and make it operational?
+    choices:
+      - By the close of the next business day
+      - No later than 7 calendar days from discovery, or document why that is infeasible and set a schedule
+      - 14 calendar days
+      - Before the next storm of 1 inch
+    answer: 1
+    explanation: When a new or replacement control or significant repair is needed, Part 5.2.1 allows up to 7 calendar days, with documentation and a schedule if that is infeasible.
+    source: {id: epa-cgp-2022-text, section: "Part 5.2.1", pages: "37"}
+  - id: log-timing
+    type: single
+    prompt: When must a corrective action condition be recorded in the corrective action log?
+    choices:
+      - Within 24 hours of identifying it
+      - Within 7 days
+      - Only after it is fixed
+      - At the end of the month
+    answer: 0
+    explanation: Part 5.4.1 requires documenting the condition within 24 hours of identifying it, and the actions taken within 24 hours of completing them.
+    source: {id: epa-cgp-2022-text, section: "Part 5.4.1", pages: "38"}
+  - id: retention
+    type: single
+    prompt: How long must inspection reports and the corrective action log be kept?
+    choices:
+      - Until final stabilization
+      - At least 1 year after coverage ends
+      - At least 3 years from when permit coverage expires or is terminated
+      - Forever
+    answer: 2
+    explanation: Parts 4.7.4 and 5.4.4 require keeping both for at least three years from the date permit coverage expires or is terminated.
+    source: {id: epa-cgp-2022-text, section: "Parts 4.7.4 and 5.4.4", pages: "36, 38"}
+  - id: washout
+    type: single
+    prompt: Where must concrete washout water go?
+    choices:
+      - Onto bare ground where it can soak in
+      - Into a leak-proof container or a leak-proof, lined pit that cannot overflow
+      - Into a storm drain inlet with inlet protection
+      - Into the sediment basin
+    answer: 1
+    explanation: Part 2.3.4 requires a leak-proof container or lined pit, and prohibits dumping liquid wash wastes into drainage features or inlets or disposing of them on the ground.
+    source: {id: epa-cgp-2022-text, section: "Part 2.3.4", pages: "23"}
+  - id: state-trigger
+    type: true_false
+    prompt: Every state construction permit uses the same 0.25-inch storm trigger as EPA's CGP.
+    answer: false
+    explanation: State rules vary. The state erosion and sediment control manuals in Stormwater Atlas that set a trigger use 0.5 inches. Always check the permit that covers your site.
+    source: {id: stormwater-atlas-esc-checks, note: "criterion inspection_storm_trigger_in"}

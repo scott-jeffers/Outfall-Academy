@@ -104,7 +104,8 @@ def test_pages_courses_lessons_and_quiz(tmp_path):
     # placeholders are listed but get no lessons
     catalog = (out / "courses" / "index.html").read_text()
     assert 'data-status="stub"' in catalog
-    stub_dir = out / "courses" / "cesswi-prep"
+    stub_id = next(mid for mid, m in Library(REPO).modules().items() if m.meta["review"]["status"] == "stub")
+    stub_dir = out / "courses" / stub_id
     assert "in development" in (stub_dir / "index.html").read_text()
     assert [p.name for p in stub_dir.iterdir()] == ["index.html"]
 
