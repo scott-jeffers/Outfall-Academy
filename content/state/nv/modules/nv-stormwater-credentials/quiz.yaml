@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: nv-noi
+    type: single
+    prompt: When must a new Nevada construction site file its NOI and filing fee?
+    choices: ["At least 14 days before the permitted activity starts", "The day work starts", "Within 30 days after work starts", "Only if the site is over 5 acres"]
+    answer: 0
+    explanation: Part 2.3.2 requires the NOI and filing fee no later than 14 days before the start of the permitted activity.
+    source: {id: nv-construction-permit, section: "Part 2.3.2", pages: "6"}
+  - id: nv-storm
+    type: single
+    prompt: What storm size triggers an inspection within 24 hours under NVR100000?
+    choices: ["0.5 inch or more", "0.25 inch or more", "1 inch or more", "Any measurable rain"]
+    answer: 0
+    explanation: Part 5.2.2 requires an inspection every 7 days and within 24 hours of the end of a storm of 0.5 inch or greater.
+    source: {id: nv-construction-permit, section: "Part 5.2.2", pages: "22"}
+  - id: nv-fix
+    type: single
+    prompt: How quickly must a Nevada operator put modifications to inadequate controls in place?
+    choices: ["Within 7 days of the inspection or before the next storm, whichever is sooner", "Within 24 hours", "Within 30 days", "Before the NOT"]
+    answer: 0
+    explanation: Part 5.2.1 requires modifications within 7 days following the inspection or before the next storm event, whichever is sooner.
+    source: {id: nv-construction-permit, section: "Part 5.2.1", pages: "22"}
+  - id: nv-qualified
+    type: single
+    prompt: Who may inspect a Nevada construction site under NVR100000?
+    choices: ["Qualified personnel who know erosion and sediment control, staff or consultants", "Only NDEP staff", "Only a Nevada-licensed engineer", "Anyone on the crew"]
+    answer: 0
+    explanation: Part 5.1.1 requires qualified personnel, defined by knowledge of erosion and sediment control and the skills to assess the site.
+    source: {id: nv-construction-permit, section: "Part 5.1.1", pages: "22"}
+  - id: nv-ms4-freq
+    type: single
+    prompt: Under NVS040000, how often must a city inspect a 2-acre site that is not near a turbidity- or TSS-impaired water?
+    choices: ["Within 1 month of the start, then quarterly, plus a final inspection before occupancy", "Weekly", "Once a year", "Only after complaints"]
+    answer: 0
+    explanation: Part 3.4.1.6.2.2 sets inspection within one month of the start, quarterly after that, and an inspection at completion before occupancy.
+    source: {id: nv-ms4-permit, section: "Part 3.4.1.6.2.2", pages: "19-20"}
+  - id: nv-ms4-train
+    type: multiple
+    prompt: Under NVS040000 Part 3.4.1.7, which statements are true? Select all that apply.
+    choices: ["New construction program staff are trained within 60 days of hire", "Training repeats at least annually", "Training extends to third-party inspectors and plan reviewers", "Only staff with a state license need training"]
+    answer: [0, 1, 2]
+    explanation: Part 3.4.1.7 requires training within 60 days of hire and annually, extended to third-party inspectors and plan reviewers, with records kept.
+    source: {id: nv-ms4-permit, section: "Part 3.4.1.7", pages: "20"}
+  - id: nv-ms4-report
+    type: single
+    prompt: When is a Nevada small MS4 annual report due?
+    choices: ["December 1 of each year", "July 1 of each year", "March 31 of each year", "Only at permit renewal"]
+    answer: 0
+    explanation: Part 5.2.1 requires the annual report by December 1 of each year on NDEP's electronic form.
+    source: {id: nv-ms4-permit, section: "Part 5.2.1", pages: "34"}

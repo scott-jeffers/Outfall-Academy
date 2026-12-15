@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: wv-lead
+    type: single
+    prompt: A 5-acre West Virginia project needs no public notice. How far ahead must the application be filed?
+    choices: ["60 days before construction", "14 days before construction", "The day work starts", "100 days before construction"]
+    answer: 0
+    explanation: Part II.A.1.c requires large projects (3 acres or more) to apply 60 days ahead; 100 days applies only when public notice is required.
+    source: {id: wv-construction-permit, section: "Part II.A.1.c", pages: "9-10"}
+  - id: wv-preinspect
+    type: single
+    prompt: What must happen before earth disturbance begins on a West Virginia site?
+    choices: ["A Qualified Person inspects the newly installed erosion and sediment controls", "The MS4 posts a public notice", "A rain gauge is calibrated by DEP", "Nothing beyond the application"]
+    answer: 0
+    explanation: Part II.G requires a Qualified Person to inspect newly installed controls, with defects fixed within 24 hours, before disturbance starts in that area.
+    source: {id: wv-construction-permit, section: "Part II.G", pages: "13"}
+  - id: wv-tier
+    type: single
+    prompt: How often must part of a site that drains to a Tier 2 water be inspected?
+    choices: ["Every 4 days and within 24 hours of 0.25 inch of rain or snowmelt runoff", "Every 14 days", "Monthly", "Only after rain"]
+    answer: 0
+    explanation: Part III.B.2.a requires inspections every four days plus the storm trigger for discharges to Tier 2, Tier 3 or 303(d)-listed waters.
+    source: {id: wv-construction-permit, section: "Part III.B.2.a", pages: "25"}
+  - id: wv-fix
+    type: single
+    prompt: How long does a West Virginia permittee have to complete maintenance and corrective action found in an inspection?
+    choices: ["24 hours", "7 days", "14 days", "Before the next storm"]
+    answer: 0
+    explanation: Part III.B.2.g requires necessary maintenance and corrective action within 24 hours.
+    source: {id: wv-construction-permit, section: "Part III.B.2.g", pages: "28"}
+  - id: wv-training
+    type: single
+    prompt: How often must on-site construction personnel be trained under a West Virginia SWPPP?
+    choices: ["Quarterly while construction is under way", "Once at hire", "Annually", "Never"]
+    answer: 0
+    explanation: Part II.H.3.b.7 requires quarterly training while construction activities occur, with attendees and topics recorded in the SWPPP.
+    source: {id: wv-construction-permit, section: "Part II.H.3.b.7", pages: "19"}
+  - id: wv-ms4-insp
+    type: multiple
+    prompt: Under WV0116025, which projects must the MS4 inspect at least monthly as high-priority? Select all that apply.
+    choices: ["Projects disturbing more than 5 acres", "Projects draining to a water with a TMDL", "Other projects the MS4 defines as elevated risk", "Every single-family home"]
+    answer: [0, 1, 2]
+    explanation: Part III.D.2.c.i defines high-priority sites as over 5 acres, draining to a TMDL water, and others the MS4 chooses, all inspected at least monthly.
+    source: {id: wv-ms4-permit, section: "Part III.D.2.c.i", pages: "18"}
+  - id: wv-ms4-report
+    type: single
+    prompt: When is a West Virginia MS4 annual report due?
+    choices: ["October 1 each year, for the year ending June 30", "April 1 each year", "December 31 each year", "Only at renewal"]
+    answer: 0
+    explanation: Part IV.B.1 requires the annual report by October 1, covering July 1 to June 30, through the Electronic Submittal System.
+    source: {id: wv-ms4-permit, section: "Part IV.B.1", pages: "29"}

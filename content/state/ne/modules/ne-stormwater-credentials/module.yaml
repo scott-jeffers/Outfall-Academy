@@ -1,22 +1,18 @@
 id: ne-stormwater-credentials
-title: Nebraska stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Nebraska, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Nebraska stormwater permits, credentials and deadlines
+summary: How Nebraska's construction stormwater general permit (NER210000) works, who may inspect and write the SWPPP, and how construction sites coordinate with Nebraska's permitted MS4s.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Nebraska, and for which roles.
-- Identify the credentials Nebraska accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NOI, inspection, stabilization, corrective action and termination rules under NER210000.
+  - Name where Nebraska's construction permit differs from EPA's 2022 CGP.
+  - State Nebraska's expectations for SWPPP preparers and inspectors.
+  - Explain how construction sites coordinate with Nebraska's permitted MS4s.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: NER210000 reached its expiration date on November 30, 2026; its Part V.G continues it administratively until reissued. The state's page still lists it as of 2026-12-15; check for the reissued permit. The Nebraska small MS4 permit text was not available to this draft, so lesson 3 covers only how construction sites and MS4s interact (from NER210000 and NDEE's MS4 list); add MS4 permit requirements when a source is found.

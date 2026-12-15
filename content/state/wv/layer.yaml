@@ -1,7 +1,8 @@
 id: state/wv
 name: West Virginia
 kind: state
-description: West Virginia permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  West Virginia permits and credentials: the construction stormwater general permit WV0115924
+  (2024-2029), with its Qualified Person, application lead times and tier-based inspections, and
+  the 2025 small MS4 general permit WV0116025.
+requires: [core]

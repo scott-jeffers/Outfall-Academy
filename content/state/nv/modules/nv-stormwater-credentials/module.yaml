@@ -1,22 +1,18 @@
 id: nv-stormwater-credentials
-title: Nevada stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Nevada, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Nevada stormwater permits, credentials and deadlines
+summary: How Nevada's construction stormwater general permit (NVR100000) works, who may inspect, and what the 2026 small MS4 permit (NVS040000) asks of city construction programs.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Nevada, and for which roles.
-- Identify the credentials Nevada accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe NOI, inspection, stabilization, corrective action and termination rules under NVR100000.
+  - Name where Nevada's construction permit differs from EPA's 2022 CGP.
+  - State who may inspect a Nevada construction site.
+  - Explain the construction inspection frequencies and staff training rules in the 2026 small MS4 permit.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: NVR100000 (2015) expired January 4, 2020 and is administratively continued (Part 2.6.1; NDEP page says a renewal is being drafted). Check for the reissued CGP. NVS040000 took effect August 3, 2026; existing permittees follow the 2010 permit until the end of permit year 1 (Part 2.4.2.1). Fee amounts are on NDEP's fee schedule and are not quoted here.

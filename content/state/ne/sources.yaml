@@ -1,26 +1,17 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Nebraska layer. NER210000 is cited by its "Page N of 24" numbers.
 sources:
 - id: ne-construction-permit
-  title: Construction Stormwater General Permit NER210000
-  publisher: State of Nebraska
-  kind: permit
-  url: https://dee.nebraska.gov/node/1195
-  retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ne-construction-site-inspectors-rule
-  title: NER210000, definitions
-  publisher: State of Nebraska
+  title: "General NPDES Permit Number NER210000 for Storm Water Discharges from Construction Sites to Waters of the State of Nebraska (revised)"
+  short: Nebraska construction general permit NER210000
+  publisher: Nebraska Department of Environment and Energy (NDEE; now the Department of Water, Energy, and Environment)
   kind: permit
   url: https://dee.nebraska.gov/sites/default/files/publications/NER210000%20CSW%20General%20Permit%20-%20Revised.pdf
+  edition: "Effective December 1, 2021; expiration date November 30, 2026"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: ne-post-construction-rule
-  title: NDEE list of MS4s in Nebraska
-  publisher: State of Nebraska
-  kind: web_page
+  title: "Appendix F: Municipal Separate Storm Sewer Systems (MS4s) in the State of Nebraska (Industrial Storm Water General Permit)"
+  short: NDEE list of permitted MS4s
+  publisher: Nebraska Department of Environment and Energy (NDEE)
+  kind: guidance
   url: https://dee.nebraska.gov/sites/default/files/publications/Appendix%20F%20-%20MS4s%20in%20the%20State%20of%20Nebraska.pdf
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.

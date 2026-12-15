@@ -1,22 +1,18 @@
 id: ms-stormwater-credentials
-title: Mississippi stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Mississippi, for which roles, and how to
-  get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Mississippi stormwater permits, credentials and deadlines
+summary: How Mississippi's large construction general permit (MSR10) works, its stormwater team training rule, and what the 2026 draft small MS4 permit would ask of city construction programs.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Mississippi, and for which roles.
-- Identify the credentials Mississippi accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, inspection, repair, stabilization and termination rules under MSR10.
+  - Name where Mississippi's construction permit differs from EPA's 2022 CGP.
+  - Explain who must be trained on a Mississippi stormwater team and how it is documented.
+  - Describe the construction program and training duties in the 2026 draft MS4 permit.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: MSR10 expires January 31, 2027; check for its reissuance. Projects of 1 to under 5 acres use the small construction general permit (administratively continued past April 30, 2024), which this draft does not cover in detail. The MS4 lesson uses the 2026 DRAFT permit (MDEQ page still showed it as proposed on 2026-12-15); update when the final is issued.

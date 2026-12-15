@@ -1,7 +1,8 @@
 id: state/vt
 name: Vermont
 kind: state
-description: Vermont permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Vermont permits and credentials: the 2025 construction general permit 3-9020 with its low and
+  moderate risk tiers, On-Site Plan Coordinator, winter rules and turbidity sampling, and the 2023
+  small MS4 general permit 3-9014.
+requires: [core]
