@@ -157,6 +157,23 @@ def cmd_stubs(args) -> int:
     return 0
 
 
+REVIEW_BAR = ('<div style="background:#13294B;color:#D7ECFF;font:600 15px/1.4 system-ui,sans-serif;padding:10px 20px">'
+              '<a href="{root}index.html" style="color:#fff">Outfall Academy</a> / '
+              '<a href="{root}clients/index.html" style="color:#fff">Client review sites</a> / {name}. '
+              'This is the reviewer\'s preview of a client program, as it will be exported to their LMS.</div>')
+
+
+def _add_review_bar(site: Path, data: dict) -> None:
+    """Client review sites are LMS exports; on the public preview they get a bar that says where you are and links back."""
+    import html as _html
+    name = _html.escape((data.get("branding") or {}).get("title") or data["client"]["name"])
+    for f in site.rglob("*.html"):
+        depth = len(f.relative_to(site).parts) + 1  # clients/<id>/... back to the site root
+        bar = REVIEW_BAR.format(root="../" * depth, name=name)
+        text = f.read_text(encoding="utf-8")
+        f.write_text(text.replace("<body>", "<body>" + bar, 1), encoding="utf-8")
+
+
 def cmd_pages(args) -> int:
     from .academy import clients_index_html, load_site_config, write_academy
     from .export import build
@@ -182,6 +199,7 @@ def cmd_pages(args) -> int:
         stage = out / ".build" / program.client["id"]
         build(data, program, stage, ["html"])
         shutil.copytree(stage / "site", out / "clients" / program.client["id"])
+        _add_review_bar(out / "clients" / program.client["id"], data)
         programs.append(data)
     if (out / ".build").exists():
         shutil.rmtree(out / ".build")
