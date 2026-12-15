@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: vt-construction-permit
+  title: Construction General Permit 3-9020 (2020)
+  publisher: State of Vermont
+  kind: permit
+  url: https://anr.vermont.gov/dec/sites/anr/files/documents/3-9020_Stormwater_ConstructionGeneralPermit_2020-02-19.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: vt-post-construction-rule
+  title: Vermont DEC, annual inspection report instructions
+  publisher: State of Vermont
+  kind: web_page
+  url: https://anrweb.vt.gov/anr/anrdocs/anronline/dec/stormwater/swannualinspectionforminstructions.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

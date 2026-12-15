@@ -1,0 +1,7 @@
+id: state/ak
+name: Alaska
+kind: state
+description: Alaska permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

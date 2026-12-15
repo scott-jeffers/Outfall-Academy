@@ -1,0 +1,22 @@
+id: md-stormwater-credentials
+title: Maryland stormwater credentials
+summary: 'Who must hold a stormwater credential or training in Maryland, for which roles, and how to get
+  it. Placeholder: lessons are still to be written.'
+audiences:
+- municipal_staff
+- contractor
+- inspector
+- field_crew
+objectives:
+- Name who must hold a stormwater credential or training in Maryland, and for which roles.
+- Identify the credentials Maryland accepts and where to get them.
+lessons:
+- who-needs-a-credential
+- responsible-person-on-site
+- post-construction-inspectors
+version: 0.0.0
+review:
+  status: stub
+  reviewed_by: null
+  last_reviewed: null
+  notes: Placeholder generated from Stormwater Atlas data; not written yet.

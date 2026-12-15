@@ -1,0 +1,51 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: va-construction-permit
+  title: Virginia Erosion and Stormwater Management Act and 9VAC25-875
+  publisher: State of Virginia
+  kind: statute
+  url: https://deq.virginia.gov/our-programs/training-certification/responsible-land-disturber
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: va-responsible-person-on-site-rule
+  title: Code of Virginia § 62.1-44.15:34
+  publisher: State of Virginia
+  kind: statute
+  url: https://law.lis.virginia.gov/vacode/62.1-44.15:34/
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: va-agency-program-staff-rule
+  title: 9VAC25-875-410
+  publisher: State of Virginia
+  kind: regulation
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter875/section410/
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: va-post-construction-rule
+  title: 9VAC25-875-535
+  publisher: State of Virginia
+  kind: regulation
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter875/section535/
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: va-deq-esc-swm-program
+  title: 'Erosion and Stormwater Management program certifications (administrator, plan reviewer, inspector):
+    program page'
+  short: Erosion and Stormwater Management program certifications (administrator, plan reviewer, inspector)
+  publisher: Virginia DEQ
+  kind: course
+  url: https://law.lis.virginia.gov/admincode/title9/agency25/chapter875/section410/
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: va-rld-program
+  title: 'Responsible Land Disturber (RLD) certificate: program page'
+  short: Responsible Land Disturber (RLD) certificate
+  publisher: Virginia DEQ
+  kind: course
+  url: https://deq.virginia.gov/our-programs/training-certification/responsible-land-disturber
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

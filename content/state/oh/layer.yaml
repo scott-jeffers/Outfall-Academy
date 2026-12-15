@@ -1,0 +1,7 @@
+id: state/oh
+name: Ohio
+kind: state
+description: Ohio permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

@@ -1,0 +1,7 @@
+id: state/ri
+name: Rhode Island
+kind: state
+description: Rhode Island permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

@@ -1,0 +1,7 @@
+id: state/sd
+name: South Dakota
+kind: state
+description: South Dakota permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

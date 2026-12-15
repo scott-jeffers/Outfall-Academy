@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: mn-construction-permit
+  title: Minnesota Construction Stormwater Permit, Section 21
+  publisher: State of Minnesota
+  kind: permit
+  url: https://stormwater.pca.state.mn.us/MN_CSW_Permit_Section_21_Training_Requirements
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: mn-post-construction-inspectors-rule
+  title: Minnesota MS4 general permit (2020)
+  publisher: State of Minnesota
+  kind: permit
+  url: https://www.pca.state.mn.us/sites/default/files/wq-strm4-94.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: mn-ms4701-program
+  title: 'MS4701 Inspection and Maintenance of Permanent Stormwater Treatment Practices: program page'
+  short: MS4701 Inspection and Maintenance of Permanent Stormwater Treatment Practices
+  publisher: University of Minnesota Erosion and Stormwater Management Certification Program
+  kind: course
+  url: https://erosion.umn.edu/node/756
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

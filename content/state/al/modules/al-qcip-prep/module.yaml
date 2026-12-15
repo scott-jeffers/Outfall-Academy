@@ -1,0 +1,23 @@
+id: al-qcip-prep
+title: 'Qualified Credentialed Inspector Program (QCIP): exam prep'
+summary: 'Preparation for Qualified Credentialed Inspector Program (QCIP), issued by ADEM-recognized training
+  providers. Placeholder: the exam outline, study plan and practice questions are still to be written.'
+audiences:
+- inspector
+- contractor
+prepares_for:
+- al-qcip
+objectives:
+- Explain who issues Qualified Credentialed Inspector Program (QCIP), who needs it and how to qualify.
+- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+lessons:
+- about-the-credential
+- exam-content-outline
+- study-plan-and-practice
+version: 0.0.0
+review:
+  status: stub
+  reviewed_by: null
+  last_reviewed: null
+  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
+    is issued by its own program.

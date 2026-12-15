@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: nj-construction-permit
+  title: NJPDES Construction Activity Stormwater General Permit 5G3 (effective March 1, 2022)
+  publisher: State of New Jersey
+  kind: permit
+  url: https://dep.nj.gov/stormwater/industrial-stormwater/general-permits/construction-activities-5g3/
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: nj-construction-site-inspectors-rule
+  title: 5G3 (2022), Part IV
+  publisher: State of New Jersey
+  kind: permit
+  url: https://dep.nj.gov/wp-content/uploads/stormwater/5g3_final_permit.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: nj-post-construction-rule
+  title: N.J.A.C. 7:8-5.8
+  publisher: State of New Jersey
+  kind: regulation
+  url: https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-8-5-8
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.

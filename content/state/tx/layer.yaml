@@ -1,0 +1,7 @@
+id: state/tx
+name: Texas
+kind: state
+description: Texas permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

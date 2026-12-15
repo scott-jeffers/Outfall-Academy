@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: oh-construction-permit
+  title: Ohio EPA Construction General Permit OHC000006 (effective April 23, 2023)
+  publisher: State of Ohio
+  kind: permit
+  url: https://epa.ohio.gov/divisions-and-offices/surface-water/permitting/storm-water-discharges-from-small-and-large-construction-activities--general-permit
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: oh-construction-site-inspectors-rule
+  title: OHC000006, definitions
+  publisher: State of Ohio
+  kind: web_page
+  url: https://edocpub.epa.ohio.gov/publicportal/ViewDocument.aspx?docid=2282635
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: oh-post-construction-rule
+  title: Ohio Admin. Code 3745-39-04 (January 23, 2025)
+  publisher: State of Ohio
+  kind: regulation
+  url: https://codes.ohio.gov/assets/laws/administrative-code/authenticated/3745/0/39/3745-39-04_20250123.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.

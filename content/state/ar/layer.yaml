@@ -1,0 +1,7 @@
+id: state/ar
+name: Arkansas
+kind: state
+description: Arkansas permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

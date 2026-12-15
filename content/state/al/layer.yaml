@@ -1,0 +1,7 @@
+id: state/al
+name: Alabama
+kind: state
+description: Alabama permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

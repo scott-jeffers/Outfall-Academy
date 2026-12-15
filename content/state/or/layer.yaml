@@ -1,0 +1,7 @@
+id: state/or
+name: Oregon
+kind: state
+description: Oregon permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

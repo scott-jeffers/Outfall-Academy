@@ -1,0 +1,7 @@
+id: state/ok
+name: Oklahoma
+kind: state
+description: Oklahoma permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

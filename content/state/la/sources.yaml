@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: la-construction-permit
+  title: LPDES General Permit LAR100000
+  publisher: State of Louisiana
+  kind: permit
+  url: https://www.deq.louisiana.gov/assets/docs/Permits/LAR100000.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: la-post-construction-rule
+  title: LAR040000
+  publisher: State of Louisiana
+  kind: permit
+  url: https://deq.louisiana.gov/assets/docs/Permits/LAR040000.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

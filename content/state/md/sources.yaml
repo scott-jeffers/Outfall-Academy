@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: md-construction-permit
+  title: Maryland Environment Article 4-104 and COMAR 26.17.01
+  publisher: State of Maryland
+  kind: regulation
+  url: https://mde.maryland.gov/programs/water/StormwaterManagementProgram/Pages/Responsible-Personnel-FAQ.aspx
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: md-post-construction-rule
+  title: COMAR 26.17.02.11
+  publisher: State of Maryland
+  kind: regulation
+  url: https://dsd.maryland.gov/regulations/Pages/26.17.02.11.aspx
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: md-rpc-program
+  title: 'Responsible Personnel Certification (green card): program page'
+  short: Responsible Personnel Certification (green card)
+  publisher: Maryland Department of the Environment
+  kind: course
+  url: https://mde.maryland.gov/programs/water/StormwaterManagementProgram/Pages/Responsible-Personnel-FAQ.aspx
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

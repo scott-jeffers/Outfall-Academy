@@ -1,0 +1,7 @@
+id: state/nd
+name: North Dakota
+kind: state
+description: North Dakota permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

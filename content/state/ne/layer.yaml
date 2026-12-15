@@ -1,0 +1,7 @@
+id: state/ne
+name: Nebraska
+kind: state
+description: Nebraska permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

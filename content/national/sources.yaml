@@ -1,0 +1,58 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: arcsa-inspector-program
+  title: 'ARCSA Inspector Specialist (rainwater harvesting systems): program page'
+  short: ARCSA Inspector Specialist (rainwater harvesting systems)
+  publisher: American Rainwater Catchment Systems Association
+  kind: web_page
+  url: https://www.arcsa.org/
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: cesswi-program
+  title: 'Certified Erosion, Sediment and Storm Water Inspector (CESSWI): program page'
+  short: Certified Erosion, Sediment and Storm Water Inspector (CESSWI)
+  publisher: EnviroCert International
+  kind: web_page
+  url: https://www.envirocertintl.org/
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: cisec-program
+  title: 'Certified Inspector of Sediment and Erosion Control (CISEC): program page'
+  short: Certified Inspector of Sediment and Erosion Control (CISEC)
+  publisher: International Erosion Control Association (IECA)
+  kind: web_page
+  url: https://ehub.ieca.org/CISEC
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: cpesc-program
+  title: 'Certified Professional in Erosion and Sediment Control (CPESC): program page'
+  short: Certified Professional in Erosion and Sediment Control (CPESC)
+  publisher: EnviroCert International
+  kind: web_page
+  url: https://www.envirocertintl.org/
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: cpswq-program
+  title: 'Certified Professional in Stormwater Quality (CPSWQ): program page'
+  short: Certified Professional in Stormwater Quality (CPSWQ)
+  publisher: EnviroCert International
+  kind: web_page
+  url: https://www.envirocertintl.org/
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: epa-cgp-inspector-program
+  title: 'EPA Construction General Permit Inspector Training: program page'
+  short: EPA Construction General Permit Inspector Training
+  publisher: U.S. EPA
+  kind: course
+  url: https://www.epa.gov/npdes/construction-inspection-training-course
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: ngicp-program
+  title: 'National Green Infrastructure Certification Program (NGICP): program page'
+  short: National Green Infrastructure Certification Program (NGICP)
+  publisher: EnviroCert International (founded by WEF and DC Water)
+  kind: web_page
+  url: https://envirocert.org/ngicp-requirements-fees-processes-duplicate/
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

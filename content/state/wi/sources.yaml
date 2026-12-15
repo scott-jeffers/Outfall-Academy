@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: wi-construction-permit
+  title: Construction Site Storm Water Runoff General Permit WI-S067831-6 (2021)
+  publisher: State of Wisconsin
+  kind: permit
+  url: https://dnr.wisconsin.gov/topic/stormwater/construction
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: wi-construction-site-inspectors-rule
+  title: WI-S067831-6, recordkeeping
+  publisher: State of Wisconsin
+  kind: web_page
+  url: https://dnr.wisconsin.gov/sites/default/files/topic/Stormwater/FINAL_CSGP_WI-S067831-6_for_reissuance_September_2021_signed.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: wi-post-construction-rule
+  title: WPDES MS4 general permit WI-S050075-2 (copy hosted by Mosinee)
+  publisher: State of Wisconsin
+  kind: permit
+  url: https://mosinee.wi.us/_files/ugd/3fe12a_a12a4dc850a64fa2aa0b86d171f622a2.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

@@ -1,0 +1,24 @@
+id: mt-stormwater-credentials
+title: Montana stormwater credentials
+summary: 'Who must hold a stormwater credential or training in Montana, for which roles, and how to get
+  it. Placeholder: lessons are still to be written.'
+audiences:
+- municipal_staff
+- inspector
+- contractor
+- engineer
+- field_crew
+objectives:
+- Name who must hold a stormwater credential or training in Montana, and for which roles.
+- Identify the credentials Montana accepts and where to get them.
+lessons:
+- who-needs-a-credential
+- construction-site-inspectors
+- swppp-preparers
+- post-construction-inspectors
+version: 0.0.0
+review:
+  status: stub
+  reviewed_by: null
+  last_reviewed: null
+  notes: Placeholder generated from Stormwater Atlas data; not written yet.

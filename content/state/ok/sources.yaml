@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ok-construction-permit
+  title: OKR10 Construction Stormwater General Permit
+  publisher: State of Oklahoma
+  kind: permit
+  url: https://oklahoma.gov/deq/divisions/water-quality/wastewater-stormwater/stormwater/construction-stormwater.html
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ok-construction-site-inspectors-rule
+  title: OKR10, qualified person definition
+  publisher: State of Oklahoma
+  kind: permit
+  url: https://applications.deq.ok.gov/permitspublic/storedpermits/8539.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ok-post-construction-rule
+  title: OKR04 small MS4 general permit (effective June 1, 2021; stated expiration May 31, 2026)
+  publisher: State of Oklahoma
+  kind: permit
+  url: https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/OKR04-Final-Permit-6.1.21.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: wy-construction-permit
+  title: WYPDES Large Construction General Permit WYR10 (modified December 29, 2021)
+  publisher: State of Wyoming
+  kind: permit
+  url: https://deq.wyoming.gov/water-quality/wypdes/discharge-permitting/storm-water-permitting/large-and-small-construction-general-permit
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: wy-construction-site-inspectors-rule
+  title: Large CGP (with fact sheet), qualified person definition
+  publisher: State of Wyoming
+  kind: permit
+  url: https://drive.google.com/uc?export=download&id=1_LikmHX_sewN-7WTUDycys5PQOTMSJtB
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: wy-post-construction-rule
+  title: WYPDES small MS4 general permit (2008, posted on DEQ's Google Drive)
+  publisher: State of Wyoming
+  kind: permit
+  url: https://drive.google.com/file/d/1BnsqzQ_SVwm7YqjmqzZYvRCh-x99ztZh/view
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.

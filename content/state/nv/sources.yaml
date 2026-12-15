@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: nv-construction-permit
+  title: Construction Stormwater General Permit NVR100000
+  publisher: State of Nevada
+  kind: permit
+  url: https://ndep.nv.gov/water/water-pollution-control/permitting/stormwater-discharge-permits/construction-sites-greater-than-1-acre
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: nv-construction-site-inspectors-rule
+  title: NVR100000 (2015)
+  publisher: State of Nevada
+  kind: permit
+  url: https://www.ndep.nv.gov/uploads/documents/Construction_SW_GPermit_2015_.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: nv-post-construction-inspectors-rule
+  title: NVS040000 small MS4 general permit (posted as a draft; effective date October 1, 2026)
+  publisher: State of Nevada
+  kind: permit
+  url: https://ndep.nv.gov/uploads/documents/NVS040000_Draft_Permit.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

@@ -1,0 +1,42 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ny-construction-permit
+  title: SPDES General Permit GP-0-25-001
+  publisher: State of New York
+  kind: permit
+  url: https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-activity-permit
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ny-construction-site-inspectors-rule
+  title: GP-0-25-001, Appendix A (copy hosted by the Town of Clarence)
+  publisher: State of New York
+  kind: permit
+  url: https://www4.erie.gov/clarence/sites/www4.erie.gov.clarence/files/2025-05/02-general-permit-for-construction-activity-gp-0-25-001.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ny-post-construction-inspectors-rule
+  title: SPDES MS4 general permit GP-0-24-001 (effective January 3, 2024)
+  publisher: State of New York
+  kind: permit
+  url: https://dec.ny.gov/sites/default/files/2023-12/Permit_Final%20MS4%20GP-0-24-001_13Dec2023_Signed.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ny-esc-certificate-program
+  title: 'New York State Erosion and Sediment Control Certificate Program: program page'
+  short: New York State Erosion and Sediment Control Certificate Program
+  publisher: NYSDEC-endorsed providers
+  kind: course
+  url: https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-activity-permit
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: ny-trained-contractor-program
+  title: 'Trained Contractor 4-hour course: program page'
+  short: Trained Contractor 4-hour course
+  publisher: Soil and Water Conservation Districts and other NYSDEC-endorsed entities
+  kind: course
+  url: https://dec.ny.gov/environmental-protection/water/water-quality/stormwater/construction-activity-permit
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

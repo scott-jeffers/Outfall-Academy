@@ -1,0 +1,7 @@
+id: state/ks
+name: Kansas
+kind: state
+description: Kansas permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

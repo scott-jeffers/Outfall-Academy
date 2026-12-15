@@ -1,0 +1,7 @@
+id: state/ms
+name: Mississippi
+kind: state
+description: Mississippi permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

@@ -1,0 +1,7 @@
+id: state/ky
+name: Kentucky
+kind: state
+description: Kentucky permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

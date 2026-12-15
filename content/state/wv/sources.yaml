@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: wv-construction-permit
+  title: Construction Stormwater General Permit WV0115924 (2024)
+  publisher: State of West Virginia
+  kind: permit
+  url: https://dep.wv.gov/wwe/programs/stormwater/csw/
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: wv-construction-site-inspectors-rule
+  title: WV0115924 (2024), definition of Qualified Person
+  publisher: State of West Virginia
+  kind: permit
+  url: https://apps.dep.wv.gov/Documents/DWWM/Stormwater/Reissued%20permit%20WV0115924.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

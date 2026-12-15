@@ -1,0 +1,7 @@
+id: state/ga
+name: Georgia
+kind: state
+description: Georgia permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

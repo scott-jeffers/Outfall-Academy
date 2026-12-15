@@ -1,0 +1,35 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: mt-construction-permit
+  title: MTR100000 General Permit for Storm Water Discharges Associated with Construction Activity (effective
+    January 1, 2023)
+  publisher: State of Montana
+  kind: permit
+  url: https://deq.mt.gov/water/assistance
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: mt-construction-site-inspectors-rule
+  title: MTR100000 (2023), Part 4
+  publisher: State of Montana
+  kind: web_page
+  url: https://deq.mt.gov/files/Water/WQInfo/Documents/2021%20Public%20Notices/PN-MT_21-31/FINAL/2023-FPER-MTR100000-S%20Sign.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: mt-post-construction-inspectors-rule
+  title: MTR040000 small MS4 general permit (effective April 1, 2022)
+  publisher: State of Montana
+  kind: permit
+  url: https://deq.mt.gov/files/Water/WQInfo/Documents/2021%20Public%20Notices/PN-MT-21-25/2022_FPER_MTR040000.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-04); confirm the current version and fill in publisher,
+    edition and dates.
+- id: mt-swppp-program
+  title: 'SWPPP Preparer and SWPPP Administrator certification (DEQ-approved courses): program page'
+  short: SWPPP Preparer and SWPPP Administrator certification (DEQ-approved courses)
+  publisher: DEQ-approved training providers
+  kind: course
+  url: https://deq.mt.gov/water/assistance
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

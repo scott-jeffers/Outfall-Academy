@@ -1,0 +1,34 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ca-construction-permit
+  title: Construction Stormwater General Permit, Order 2022-0057-DWQ
+  publisher: State of California
+  kind: permit
+  url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/docs/2022-0057-dwq-with-attachments/cgp2022_order.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ca-post-construction-rule
+  title: Phase II Small MS4 General Permit, Order 2013-0001-DWQ (conformed)
+  publisher: State of California
+  kind: permit
+  url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/docs/phase_ii_municipal/conformed-order-wq-2013-0001-DWQ.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ca-qsd-program
+  title: 'Qualified SWPPP Developer (QSD): program page'
+  short: Qualified SWPPP Developer (QSD)
+  publisher: CASQA Trainers of Record
+  kind: course
+  url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/cgp-faq.html
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: ca-qsp-program
+  title: 'Qualified SWPPP Practitioner (QSP): program page'
+  short: Qualified SWPPP Practitioner (QSP)
+  publisher: CASQA Trainers of Record
+  kind: course
+  url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/cgp-faq.html
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

@@ -1,0 +1,7 @@
+id: state/fl
+name: Florida
+kind: state
+description: Florida permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

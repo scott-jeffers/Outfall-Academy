@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ct-construction-permit
+  title: General Permit for the Discharge of Stormwater and Dewatering Wastewaters from Construction Activities
+  publisher: State of Connecticut
+  kind: permit
+  url: https://portal.ct.gov/DEEP/Water-Regulating-and-Discharges/Stormwater/Construction-Stormwater-GP
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ct-construction-site-inspectors-rule
+  title: Construction GP, Section 2 definitions
+  publisher: State of Connecticut
+  kind: permit
+  url: https://portal.ct.gov/-/media/deep/permits_and_licenses/water_discharge_general_permits/stormconstgppdf.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ct-post-construction-rule
+  title: CT small MS4 general permit (copy hosted by UConn NEMO)
+  publisher: State of Connecticut
+  kind: permit
+  url: https://nemo.media.uconn.edu/wp-content/uploads/sites/1924/2022/01/MS4permit.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

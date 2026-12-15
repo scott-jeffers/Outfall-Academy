@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: sd-construction-permit
+  title: SDR10 Construction General Permit (2023)
+  publisher: State of South Dakota
+  kind: permit
+  url: https://danr.sd.gov/OfficeOfWater/SurfaceWaterQuality/stormwater/StormWaterConstruction.aspx
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: sd-construction-site-inspectors-rule
+  title: SDR10 (2023), Part 4.1
+  publisher: State of South Dakota
+  kind: permit
+  url: https://danr.sd.gov/officeofwater/surfacewaterquality/docs/DANR_ConstructionGeneralPermit2023.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: sd-post-construction-rule
+  title: South Dakota small MS4 general permit (2003)
+  publisher: State of South Dakota
+  kind: permit
+  url: https://danr.sd.gov/officeofwater/surfacewaterquality/docs/DANR_SmallMS4Permit.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

@@ -1,0 +1,26 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ri-construction-permit
+  title: RIPDES Construction General Permit
+  publisher: State of Rhode Island
+  kind: permit
+  url: https://dem.ri.gov/programs/water/permits/ripdes/stormwater/construction.php
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ri-swppp-preparers-rule
+  title: RIPDES CGP (effective September 26, 2025)
+  publisher: State of Rhode Island
+  kind: permit
+  url: https://dem.ri.gov/media/85076/download
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ri-post-construction-inspectors-rule
+  title: RIPDES small MS4 general permit RIR040000 (2003; administratively continued)
+  publisher: State of Rhode Island
+  kind: regulation
+  url: https://dem.ri.gov/pubs/regs/regs/water/ms4final.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.

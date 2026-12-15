@@ -1,0 +1,42 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: sc-construction-permit
+  title: NPDES General Permit SCR100000 (2021)
+  publisher: State of South Carolina
+  kind: permit
+  url: https://des.sc.gov/programs/bureau-water/stormwater/stormwater-construction-activities
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: sc-construction-site-inspectors-rule
+  title: SCR100000 (2021), Part 4.2.E
+  publisher: State of South Carolina
+  kind: permit
+  url: https://www.des.sc.gov/sites/des/files/media/document/BOW_NPDESStormwaterDischargesGP_01292021_0.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: sc-post-construction-rule
+  title: SC small MS4 general permit SCR030000
+  publisher: State of South Carolina
+  kind: permit
+  url: https://www.des.sc.gov/sites/des/files/Documents/BOW/Stormwater/Small_MS4_Permit.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: sc-cepsci-program
+  title: 'Certified Erosion Prevention and Sediment Control Inspector (CEPSCI): program page'
+  short: Certified Erosion Prevention and Sediment Control Inspector (CEPSCI)
+  publisher: Clemson University Cooperative Extension
+  kind: course
+  url: https://www.clemson.edu/extension/cepsci/
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+- id: sc-pc-bmp-program
+  title: 'Post-Construction BMP Inspector: program page'
+  short: Post-Construction BMP Inspector
+  publisher: Clemson University Cooperative Extension
+  kind: course
+  url: https://www.clemson.edu/extension/water/programs/bmp/index.html
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

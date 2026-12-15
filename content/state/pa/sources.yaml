@@ -1,0 +1,34 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: pa-construction-permit
+  title: PAG-02 General Permit and Chapter 102
+  publisher: State of Pennsylvania
+  kind: permit
+  url: https://www.pa.gov/agencies/dep/programs-and-services/water/clean-water/stormwater-management/construction-stormwater/eands-resources.html
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: pa-construction-site-inspectors-rule
+  title: DEP Alternative Qualifications List (revised April 15, 2026)
+  publisher: State of Pennsylvania
+  kind: web_page
+  url: https://files.dep.state.pa.us/water/BPNPSM/StormwaterManagement/ConstructionStormwater/Alternative_Qualifications_List.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: pa-post-construction-rule
+  title: 25 Pa. Code 102.8
+  publisher: State of Pennsylvania
+  kind: regulation
+  url: https://www.law.cornell.edu/regulations/pennsylvania/25-Pa-Code-SS-102-8
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: pa-qvsi-program
+  title: 'Qualified Visual Site Inspector Training: program page'
+  short: Qualified Visual Site Inspector Training
+  publisher: Pennsylvania DEP Clean Water Academy
+  kind: course
+  url: https://files.dep.state.pa.us/water/BPNPSM/StormwaterManagement/ConstructionStormwater/Alternative_Qualifications_List.pdf
+  retrieved: '2026-12-15'
+  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.

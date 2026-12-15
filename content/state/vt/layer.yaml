@@ -1,0 +1,7 @@
+id: state/vt
+name: Vermont
+kind: state
+description: Vermont permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
+  data.
+requires:
+- core

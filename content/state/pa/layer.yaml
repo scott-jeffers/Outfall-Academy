@@ -1,0 +1,7 @@
+id: state/pa
+name: Pennsylvania
+kind: state
+description: Pennsylvania permits and stormwater credentials. Generated as placeholders from Stormwater
+  Atlas data.
+requires:
+- core

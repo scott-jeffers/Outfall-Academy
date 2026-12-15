@@ -1,0 +1,18 @@
+# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+sources:
+- id: ma-construction-permit
+  title: EPA 2022 Construction General Permit (as modified)
+  publisher: State of Massachusetts
+  kind: permit
+  url: https://www.epa.gov/system/files/documents/2025-04/2022-cgp-permit-as-modified.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
+- id: ma-post-construction-rule
+  title: 2016 Massachusetts small MS4 general permit (as modified)
+  publisher: State of Massachusetts
+  kind: permit
+  url: https://www.epa.gov/system/files/documents/2025-11/final-2016-ma-sms4-gp-mod.pdf
+  retrieved: '2026-12-15'
+  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
+    edition and dates.
