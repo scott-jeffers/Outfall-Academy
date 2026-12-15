@@ -1,22 +1,18 @@
 id: nm-stormwater-credentials
-title: New Mexico stormwater credentials
-summary: 'Who must hold a stormwater credential or training in New Mexico, for which roles, and how to
-  get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: New Mexico stormwater permits, credentials and deadlines
+summary: Why New Mexico construction sites use EPA's CGP, what NMED adds in Part 9.6.1 (no coverage for Outstanding National Resource Waters, dewatering checks, qualified SWPPP preparers), and where New Mexico's MS4 permits stand.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in New Mexico, and for which roles.
-- Identify the credentials New Mexico accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Explain that EPA, not the state, issues construction and MS4 permits in New Mexico.
+  - Describe the New Mexico conditions in Part 9.6.1 of EPA's CGP.
+  - Name who may inspect sites and who should prepare a New Mexico SWPPP.
+  - Describe the Middle Rio Grande MS4 permit and EPA's 2026 statewide proposal.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: EPA proposed NMR04B000 in March 2026 (comments closed in 2026). Check whether it is final and rewrite lesson 3 from the final text. Lesson 3 does not claim administrative continuation of NMR04A000 or NMR040000; the 2026 notice calls both expired.

@@ -1,7 +1,8 @@
 id: state/nm
 name: New Mexico
 kind: state
-description: New Mexico permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  New Mexico permits and credentials: EPA's 2022 Construction General Permit with NMED conditions in
+  Part 9.6.1 (NMR100000), EPA's Middle Rio Grande MS4 permit, and EPA's 2026 proposal for a statewide
+  MS4 permit.
+requires: [core]

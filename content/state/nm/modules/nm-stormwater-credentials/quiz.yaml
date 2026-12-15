@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: nm-who
+    type: single
+    prompt: Who issues construction stormwater permit coverage in New Mexico (outside Indian country)?
+    choices: ["U.S. EPA, under its 2022 Construction General Permit", "NMED under a state general permit", "Each county", "The Office of the State Engineer"]
+    answer: 0
+    explanation: New Mexico is covered by EPA's CGP, with state conditions in Part 9.6.1 (NMR100000).
+    source: {id: epa-cgp-2022, section: "Part 9.6.1", pages: "70"}
+  - id: nm-onrw
+    type: single
+    prompt: A routine project would discharge to an Outstanding National Resource Water in New Mexico. How does it get coverage?
+    choices: ["It needs an EPA individual permit; the CGP is not available", "It files a normal CGP NOI", "It needs no permit", "It files with the county"]
+    answer: 0
+    explanation: Part 9.6.1 makes these discharges ineligible for the CGP, except emergency work, and sends them to an individual permit.
+    source: {id: epa-cgp-2022, section: "Part 9.6.1", pages: "70-71"}
+  - id: nm-dewater
+    type: single
+    prompt: Recent tests of dewatering water exceed New Mexico water quality standards. What does Part 9.6.1 say?
+    choices: ["It cannot be discharged to surface waters under the CGP", "Discharge it after a weekly inspection", "Discharge it at night", "Dilute it and discharge"]
+    answer: 0
+    explanation: If test data exceed standards, the water cannot be discharged under the general permit; the operator may seek an individual permit or another disposal method.
+    source: {id: epa-cgp-2022, section: "Part 9.6.1", pages: "73"}
+  - id: nm-model
+    type: single
+    prompt: What must a New Mexico site larger than 5 acres use to select its BMPs?
+    choices: ["A soil loss prediction model such as RUSLE or SEDCAD", "A rain gauge only", "A contractor's preference", "The EPA small lot template"]
+    answer: 0
+    explanation: Part 9.6.1 requires BMP selection for sites over 5 acres to be based on a soil loss model or an equivalent accepted tool.
+    source: {id: epa-cgp-2022, section: "Part 9.6.1", pages: "73"}
+  - id: nm-preparer
+    type: multiple
+    prompt: What does Part 9.6.1 say about who prepares a New Mexico SWPPP? Select all that apply.
+    choices: ["A qualified erosion control specialist, such as a CPESC", "The preparer's qualifications are documented in the SWPPP", "The preparer must be familiar with soil loss models", "Anyone on site may write it"]
+    answer: [0, 1, 2]
+    explanation: SWPPPs must be prepared by qualified specialists familiar with soil loss models, with their qualifications written into the SWPPP.
+    source: {id: epa-cgp-2022, section: "Part 9.6.1", pages: "73-74"}
+  - id: nm-mrg-inspect
+    type: single
+    prompt: Under the Middle Rio Grande MS4 permit, how many construction projects of 1 acre or more must the MS4 inspect each year?
+    choices: ["All of them (100 percent)", "10 percent", "Only those with complaints", "None; EPA inspects them"]
+    answer: 0
+    explanation: Part I.D.5.a.(iii) requires annual inspections of 100 percent of projects disturbing one or more acres.
+    source: {id: nm-mrg-ms4-permit, section: "Part I.D.5.a.(iii)", pages: "26 of Part I"}
+  - id: nm-mrg-report
+    type: single
+    prompt: When is a Middle Rio Grande MS4 annual report due?
+    choices: ["December 1", "March 31", "July 1", "Every five years"]
+    answer: 0
+    explanation: Part III.B makes the report, covering July 1 to June 30, due no later than December 1.
+    source: {id: nm-mrg-ms4-permit, section: "Part III.B", pages: "7 of Part III"}

@@ -1,22 +1,18 @@
 id: nh-stormwater-credentials
-title: New Hampshire stormwater credentials
-summary: 'Who must hold a stormwater credential or training in New Hampshire, for which roles, and how
-  to get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: New Hampshire stormwater permits, credentials and deadlines
+summary: Why New Hampshire construction sites use EPA's CGP, what NHDES adds in Part 9.1.1 (Alteration of Terrain, dewatering, turbidity monitoring), who must be a trained inspector, and what the 2017 small MS4 permit asks of towns.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in New Hampshire, and for which roles.
-- Identify the credentials New Hampshire accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Explain that EPA, not the state, issues construction and MS4 permits in New Hampshire.
+  - Describe the New Hampshire conditions in Part 9.1.1 of EPA's CGP, including the turbidity monitoring rules.
+  - State the inspector training rule that applies to New Hampshire sites.
+  - Describe the construction, post-construction, maintenance and reporting duties of New Hampshire small MS4s.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: EPA's CGP expires February 16, 2027 and the 2017 NH MS4 permit is administratively continued; update when either is reissued. Alteration of Terrain thresholds are taken from CGP Part 9.1.1; check them against current Env-Wq 1500.
