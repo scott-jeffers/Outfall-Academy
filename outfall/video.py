@@ -33,7 +33,7 @@ from .art import rainy
 from .model import REPO_ROOT, Library, Module, read_yaml, rel
 
 # Bump when the look, timing or voice settings change, so every video is rendered again.
-RENDERER_VERSION = "2"   # 2: poster is the title card
+RENDERER_VERSION = "2"   # 2: poster is the title card (the hash also covers the spoken text)
 FPS = 30
 WIDTH, HEIGHT = 1920, 1080
 TITLE_SECONDS = 2.4      # silent title card
@@ -53,6 +53,9 @@ SAY = {
     "BMPs": "B M Ps", "TMDL": "T M D L", "SCM": "S C M", "SCMs": "S C Ms", "CESSWI": "SESS-wee",
     "CPESC": "C P E S C", "CPSWQ": "C P S W Q", "CISEC": "SIGH-sek", "NGICP": "N G I C P",
     "TDEC": "T deck", "SWMM": "swim", "SWMM5": "swim 5", "AI": "A I", "DC": "D C", "TSS": "T S S", "ASSE": "A S S E",
+    "ECI": "E C I", "IECA": "I E C A", "GED": "G E D", "GPS": "G P S", "ID": "I D", "IT": "I T",
+    "NRCS": "N R C S", "USDA": "U S D A", "NTU": "N T U", "RUSLE": "R U S L E", "LS": "L S",
+    "TR": "T R", "TMDLs": "T M D Ls", "OSHA": "OH-shuh", "CADDIS": "caddis", "Phase II": "Phase 2",
 }
 _SAY_RE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, SAY), key=len, reverse=True)) + r")\b")
 
@@ -147,6 +150,9 @@ def video_hash(s: Script, images: dict[str, dict], root: Path = REPO_ROOT) -> st
     h.update(RENDERER_VERSION.encode())
     h.update(s.path.read_bytes())
     h.update(f"{_course_label(s.module)}|{s.lesson.title}|{s.lesson_index}|{len(s.module.lessons)}".encode())
+    for sc in s.data["scenes"]:  # so a change to SAY re-renders only the videos it affects
+        for line in sc["say"]:
+            h.update(spoken(line).encode())
     for sc in s.data["scenes"]:
         if sc.get("image") and sc["image"] in images:
             h.update((root / "images" / images[sc["image"]]["file"]).read_bytes())
