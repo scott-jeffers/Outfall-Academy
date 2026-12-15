@@ -32,6 +32,10 @@ separate storm sewer systems. For municipal systems the statute asks for two thi
 > **Why it matters on the job:** almost everything a municipal stormwater program does, from
 > answering a dumping complaint to reviewing a site plan, traces back to one of these two duties.
 
+Fig. 1 traces the path from the Clean Water Act to the permits for cities, construction sites and industry.
+
+!!! figure "clean-water-act-to-permits"
+
 ### Permits you will hear about
 
 | Permit | Who holds it | What it covers |

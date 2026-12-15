@@ -30,6 +30,10 @@ Lab or field-kit indicators help tell what kind of water you have:
 | Potassium, ammonia-to-potassium ratio | Sewage versus wash water |
 | Bacteria (E. coli) | Sewage or animal waste |
 
+Fig. 1 shows the flow chart method, which sorts a dry-weather flow into one of four types.
+
+!!! figure "idde-flow-chart-method"
+
 ### Work upstream
 
 1. **Storm drain network investigation**: open manholes in sequence upstream from the outfall
@@ -41,6 +45,10 @@ Lab or field-kit indicators help tell what kind of water you have:
 
 For intermittent flows, a sandbag or caulk dam at a junction or an optical brightener pad left for
 a couple of days can show whether flow passed while nobody was watching.
+
+Fig. 2 shows a crew working up the network, manhole by manhole, until the discharge is isolated.
+
+!!! figure "idde-tracing-up-the-network"
 
 ### Fix and document
 

@@ -18,6 +18,10 @@ The permit must require a public education program that distributes educational 
 does equivalent outreach about **the impacts of stormwater discharges on water bodies** and **the
 steps the public can take to reduce pollutants** in runoff (122.34(b)(1)(i)).
 
+Fig. 1 shows how runoff from a street reaches local waters without going through a treatment plant.
+
+!!! figure "runoff-to-creek"
+
 ### Education and outreach: EPA's recommendations
 
 The rule's guidance paragraph (122.34(b)(1)(ii)) adds that:

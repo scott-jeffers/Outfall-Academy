@@ -13,6 +13,10 @@ sources:
 - Keep stockpiles away from inlets and ditches, covered or ringed by controls.
 - Keep containers closed, labeled, and in secondary containment; keep a spill kit nearby.
 
+Fig. 1 shows the inside of an Oregon Department of Transportation salt shed before it is filled for winter.
+
+!!! figure "salt-shed-interior-oregon"
+
 ### Vehicles and equipment
 
 - Wash vehicles only at a designated wash bay that drains to the sanitary sewer or a recycling
@@ -30,6 +34,10 @@ sources:
 
 - Sweep and clean inlets on a schedule; dispose of the material properly.
 - When cleaning ditches or working in channels, use sediment controls and stabilize when done.
+
+Fig. 2 shows a street sweeper working along the curb of a residential street in Summit, New Jersey.
+
+!!! figure "street-sweeper-summit"
 
 ### Records
 

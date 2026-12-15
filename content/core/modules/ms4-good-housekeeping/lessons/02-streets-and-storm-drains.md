@@ -54,6 +54,10 @@ per mile overall in a Maryland program (p. 4).
 > month and the truck dumped 18 tons, that's 36,000 pounds ÷ 120 miles = **300 pounds per curb-mile**.
 > Track it by route, and the routes that climb are where to sweep more often.
 
+Fig. 1 shows a street sweeper at work in Ann Arbor, Michigan.
+
+!!! figure "street-sweeper-ann-arbor"
+
 ### Storm drain cleaning
 
 **Why.** Pipes and inlets that aren't cleaned collect debris and pollutants that cause clogging,
@@ -86,3 +90,7 @@ line and **$170 per catch basin**, with drain cleaning at 10 to 20 percent of al
 > **Where states differ:** Tennessee lists streets, roads and highways and municipal parking lots
 > among the operations its O&M program must cover (Part 4.2.6.2, p. 46), but that part doesn't set a
 > sweeping or cleaning frequency. Check your own permit before you set a cycle.
+
+Fig. 2 sums up EPA's storm drain cleaning fact sheet.
+
+!!! figure "storm-drain-cleaning"

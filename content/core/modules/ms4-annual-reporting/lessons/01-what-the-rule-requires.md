@@ -71,3 +71,7 @@ submitted **electronically** under 40 CFR part 127 (122.34(d)(3)).
 > to track progress on your goals for the annual report (EPA measurable goals guidance, p. 10). Set
 > it up with a row for each permit requirement on day one of the reporting period, and fill it in
 > as the work happens.
+
+Fig. 1 puts the four duties in order: evaluate, keep records, report and sign.
+
+!!! figure "ms4-annual-report-cycle"

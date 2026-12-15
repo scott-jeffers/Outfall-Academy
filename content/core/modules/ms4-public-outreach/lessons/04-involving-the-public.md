@@ -62,3 +62,9 @@ oversight (p. 2). **Volunteer safety is paramount**, especially for school and y
 > on the MS4's website or through its public records process (p. 19), and a formal public notice of
 > the whole program is due before the second annual report (p. 19). The report counts public
 > reports received through the hotline or other system (p. 20). Check your own permit for its list.
+
+Fig. 1 shows volunteers stenciling storm drains at NASA Goddard in Maryland, and Fig. 2 the litter a volunteer group photographed along Bread and Cheese Creek in Maryland a month before its spring cleanup.
+
+!!! figure "storm-drain-stenciling-nasa-goddard"
+
+!!! figure "roadside-litter-bread-and-cheese-creek"

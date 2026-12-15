@@ -21,6 +21,12 @@ stormwater, and is *not* a combined sewer or part of a wastewater treatment plan
 The word **separate** is the key: the system carries stormwater apart from sanitary sewage.
 Anything other than stormwater that enters it is, with listed exceptions, an **illicit discharge**.
 
+Fig. 1 shows a curb, gutter and inlet in O'Fallon, Illinois, and Fig. 2 an open storm drain channel behind houses in Summit, New Jersey. Both are part of the storm sewer system.
+
+!!! figure "curb-gutter-inlet"
+
+!!! figure "storm-drain-behind-houses"
+
 ### Phase I and Phase II
 
 | | Phase I | Phase II ("small MS4") |
@@ -38,3 +44,7 @@ permits; about 100 other cities and counties are covered by the state's small MS
 An MS4 permit does not list every action. It requires the permittee to *develop, implement and
 enforce* a stormwater management program, set measurable goals, keep records and report each
 year. The training you are taking is one of the ways your program shows it is doing that.
+
+Fig. 3 shows how a small MS4's program runs through one permit term.
+
+!!! figure "ms4-permit-cycle"

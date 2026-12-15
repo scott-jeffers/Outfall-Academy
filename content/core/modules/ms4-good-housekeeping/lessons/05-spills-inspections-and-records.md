@@ -47,6 +47,10 @@ stocked, and update the plan whenever procedures or sites change (p. 2).
 > happen, by the fuel island or the drum storage, with the phone numbers on it. The fact sheet
 > says the response plan can take the form of a sign, so put it where it's needed.
 
+Fig. 1 groups what a spill plan covers by when crews need it: before, during and after a spill.
+
+!!! figure "spill-response-plan"
+
 ### Yearly facility inspections
 
 EPA's facilities fact sheet says staff should evaluate each site regularly to show the plan is

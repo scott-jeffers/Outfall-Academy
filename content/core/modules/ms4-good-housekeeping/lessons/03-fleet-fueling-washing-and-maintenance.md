@@ -67,6 +67,10 @@ The rule of thumb is **contain, treat or reuse** (p. 2):
 A commercial car wash can be cheaper than building a wash rack, though many can't fit buses or
 fire trucks (p. 3).
 
+Fig. 1 shows where fleet wash water should go, from EPA's vehicle washing fact sheet.
+
+!!! figure "vehicle-wash-water"
+
 ### Maintenance shops
 
 Shop wastes include solvents, antifreeze, brake fluid, battery acid, motor oil, fuel and grease

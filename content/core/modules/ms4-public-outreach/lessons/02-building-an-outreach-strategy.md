@@ -17,6 +17,10 @@ EPA's fact sheet on outreach strategies says that addressing a specific pollutio
 household chemicals, lawn care, pet waste or car washing, through outreach helps raise awareness
 and **change behavior** (p. 1). Its steps follow.
 
+Fig. 1 shows the steps from EPA's fact sheet, which the sections below follow.
+
+!!! figure "outreach-strategy-steps"
+
 ### 1. Set goals and objectives
 
 Let the key water quality threats drive the goals. If algal blooms are the problem, a goal might

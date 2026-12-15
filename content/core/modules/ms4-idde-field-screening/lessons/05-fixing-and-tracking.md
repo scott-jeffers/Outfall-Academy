@@ -23,6 +23,10 @@ The manual sorts sources into four kinds, and each points to who pays:
 | **Infrastructure failure** | A collapsed sanitary line leaking into the storm drain | The utility or agency that maintains the pipes |
 | **Transitory** discharge | A spill, leak or overflow | Usually the property owner where it started |
 
+Fig. 1 recaps the designations from the screening stage and what each one leads to.
+
+!!! figure "outfall-designations"
+
 ### How fast
 
 The manual's rule of thumb, which your ordinance should spell out:

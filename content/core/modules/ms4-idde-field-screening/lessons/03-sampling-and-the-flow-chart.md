@@ -18,6 +18,10 @@ turbidity. Usually **three to five** are enough. A good indicator differs sharpl
 types, varies little within one, doesn't change on the way to the outfall, and is easy and safe to
 measure.
 
+Fig. 1 sums up the indicators to rate and note at each outfall.
+
+!!! figure "outfall-screening-indicators"
+
 ### Collecting samples
 
 Use a written protocol, every time. The manual's eight elements are:
@@ -75,3 +79,7 @@ or car wash connection.
 > **Rainy's field tip:** I'm the only thing that should come out of a storm drain, and only when
 > it's raining. Dry-weather flow is somebody else's water, and step 1 of the flow chart is how you
 > start finding out whose.
+
+Fig. 2 lays out the flow chart and its four flow types.
+
+!!! figure "idde-flow-chart-method"

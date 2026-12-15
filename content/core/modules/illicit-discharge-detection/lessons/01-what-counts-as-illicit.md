@@ -26,6 +26,10 @@ pipe on a dry day.
 - **Indirect** discharges enter through inlets or across the ground: washwater from a car lot,
   dumped oil, a leaking dumpster, an overflowing grease trap.
 
+Fig. 1 shows a rainbow oil sheen on stormwater along a street in Ewing Township, New Jersey. Dumped oil is one of the indirect discharges listed above.
+
+!!! figure "oil-sheen-stormwater-ewing"
+
 ### How often they flow
 
 | Flow type | Pattern | Typical sources | How you find it |
@@ -42,3 +46,7 @@ almost always found because someone saw them and called, which is why public rep
 
 Sewage in a storm drain brings bacteria and ammonia to a creek with no treatment at all. A single
 cross-connection can carry more pollutant load in dry weather than many acres of runoff do in a storm.
+
+Fig. 2 shows why: in a separate storm sewer system, the street inlet leads to local waters, not to the treatment plant.
+
+!!! figure "runoff-to-creek"

@@ -64,3 +64,7 @@ to find them all.
 
 > **Rainy's field tip:** mark each outfall with paint and photograph it from the same spot every
 > visit. Next year, you'll know at a glance whether that stain is new.
+
+Fig. 1 shows a storm sewer outfall on a river bank in Saskatoon, Canada, the kind of pipe a crew records on a stream walk.
+
+!!! figure "outfall-saskatoon"

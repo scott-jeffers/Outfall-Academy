@@ -62,3 +62,7 @@ list **changes to the program** made during the period (122.34(d)(3)(iv)).
 >   pollutants to the MEP and won't cause or contribute to water quality violations.
 >
 > Your state's permit will have its own rules for changing the program.
+
+Fig. 1 shows where evaluation and program changes fit in a permit term.
+
+!!! figure "ms4-permit-cycle"
