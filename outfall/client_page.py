@@ -83,19 +83,27 @@ def load_page(program: Program) -> dict | None:
     sources = {s["id"]: s for s in page.get("sources") or []}
     sources.update(program.sources)
     used: list[str] = []
+    notes: list[dict] = []  # one numbered note per distinct source + section + page, in page order
+    note_no: dict[tuple, int] = {}
 
     def resolve(cites):
         out = []
         for c in cites:
             src = sources[c["id"]]
-            label = src.get("short") or src["title"]
-            if c.get("section"):
-                label += f" {c['section']}"
-            if c.get("pages"):
-                label += f", p. {c['pages']}"
+            where = ", ".join(x for x in [str(c["section"]) if c.get("section") else "",
+                                          f"p. {c['pages']}" if c.get("pages") else ""] if x)
+            label = (src.get("short") or src["title"]) + (f" {where}" if where else "")
             if c["id"] not in used:
                 used.append(c["id"])
-            out.append({"id": c["id"], "label": label})
+            key = (c["id"], str(c.get("section") or ""), str(c.get("pages") or ""))
+            if key not in note_no:
+                note_no[key] = len(notes) + 1
+                first = not any(n["id"] == c["id"] for n in notes)
+                # The first note for a source gives its full title and publisher; later ones use the short name.
+                notes.append({"n": note_no[key], "id": c["id"], "where": where,
+                              "title": src["title"] if first else (src.get("short") or src["title"]),
+                              "url": src["url"], "publisher": src["publisher"] if first else ""})
+            out.append({"id": c["id"], "label": label, "n": note_no[key]})
         return out
 
     def walk(node):
@@ -110,6 +118,7 @@ def load_page(program: Program) -> dict | None:
         if (data.get(block) or {}).get("svg"):
             text = (path.parent / data[block]["svg"]).read_text(encoding="utf-8")
             data[block]["svg"] = re.sub(r"<\?xml[^>]*\?>", "", text).strip()
+    data["notes"] = notes
     data["palette"] = {**DEFAULT_PALETTE, **(page.get("palette") or {})}
     data["sources"] = [{"id": sid, "title": sources[sid]["title"], "publisher": sources[sid]["publisher"],
                         "url": sources[sid]["url"], "edition": sources[sid].get("edition"),
@@ -125,7 +134,13 @@ def opt(fmt: str, value) -> str:
 
 
 def _cites(cites: list[dict]) -> str:
-    return " ".join(f'<a class="cite" href="#source-{e(c["id"])}">{e(c["label"])}</a>' for c in cites)
+    """Small numbered markers, one per source, that link to the numbered list at the foot of the page."""
+    if not cites:
+        return ""
+    links = ",".join(f'<a href="#note-{c["n"]}" title="{e(c["label"])}" aria-label="Source {c["n"]}: {e(c["label"])}">{c["n"]}</a>'
+                     for c in cites)
+    return f'<sup class="cn">{links}</sup>'
+
 
 
 def _minutes(total: int) -> str:
@@ -191,7 +206,7 @@ def client_home_html(data: dict) -> str:
     # Hero
     rainy_box = ""
     if hero.get("rainy"):
-        rainy_box = (f'<div class="rainy-says">{rainy(46, "happy")}<p><b>Rainy says:</b> {e(hero["rainy"]["text"])} '
+        rainy_box = (f'<div class="rainy-says">{rainy(46, "happy")}<p><b>Rainy says:</b> {e(hero["rainy"]["text"])}'
                      f'{_cites(hero["rainy"]["cites"])}</p></div>')
     hero_html = f"""<div class="hero-card">
 {opt('<p class="eyebrow">{}</p>', hero.get('eyebrow'))}
@@ -204,7 +219,7 @@ def client_home_html(data: dict) -> str:
     side = ""
     if page.get("map"):
         mp = page["map"]
-        cap = f'<p class="small">{e(mp["caption"]["text"])} {_cites(mp["caption"]["cites"])}</p>' if mp.get("caption") else ""
+        cap = f'<p class="small">{e(mp["caption"]["text"])}{_cites(mp["caption"]["cites"])}</p>' if mp.get("caption") else ""
         side = (f'<figure class="map-card"><figcaption><b>{e(mp["title"])}</b>'
                 f'{opt("<span>{}</span>", mp.get("note"))}</figcaption>{mp["svg"]}{cap}</figure>')
     facts = ""
@@ -214,7 +229,7 @@ def client_home_html(data: dict) -> str:
             cls = " earth" if f.get("tone") == "earth" else ""
             unit = f' <span>{e(f["unit"])}</span>' if f.get("unit") else ""
             cells.append(f'<div class="fact{cls}"><p class="fact-v">{e(f["value"])}{unit}</p>'
-                         f'<p>{e(f["label"])}</p>{_cites(f["cites"])}</div>')
+                         f'<p>{e(f["label"])}{_cites(f["cites"])}</p></div>')
         facts = f'<div class="facts">{"".join(cells)}</div>'
 
     # Tracks
@@ -235,7 +250,7 @@ def client_home_html(data: dict) -> str:
         g = page["ground"]
         cards = "".join(
             f'<div class="g-card{" aquifer" if c.get("tone") == "aquifer" else ""}"><h3 style="color:{tone.get(c.get("tone"), "#13294B")}">{e(c["title"])}</h3>'
-            f'<p>{e(c["text"])}</p><p class="cites">{_cites(c["cites"])}</p></div>' for c in g.get("cards") or [])
+            f'<p>{e(c["text"])}{_cites(c["cites"])}</p></div>' for c in g.get("cards") or [])
         ground_html = f"""<section id="ground" class="wrap sec"><div class="panel">
 <div class="sec-head"><h2>{e(g['heading'])}</h2>{opt('<p>{}</p>', g.get('intro'))}</div>
 {f'<div class="drawing">{g["svg"]}</div>' if g.get('svg') else ''}
@@ -250,10 +265,10 @@ def client_home_html(data: dict) -> str:
             t = ev.get("tone")
             style = f' style="background:{tone[t]};color:{tone_on.get(t, "#13294B")}"' if t in tone_on else ""
             evs.append(f'<li><span class="dot"{style}>{e(ev["year"])}</span><b>{e(ev["title"])}</b>'
-                       f'<p>{e(ev["text"])}</p><p class="cites">{_cites(ev["cites"])}</p></li>')
+                       f'<p>{e(ev["text"])}{_cites(ev["cites"])}</p></li>')
         tip = ""
         if h.get("tip"):
-            tip = (f'<div class="tip">{rainy(50, "curious")}<p><b>Rainy\'s field tip:</b> {e(h["tip"]["text"])} '
+            tip = (f'<div class="tip">{rainy(50, "curious")}<p><b>Rainy\'s field tip:</b> {e(h["tip"]["text"])}'
                    f'{_cites(h["tip"]["cites"])}</p></div>')
         history_html = f"""<section id="history" class="wrap sec">
 <div class="sec-head"><h2>{e(h['heading'])}</h2>{opt('<p>{}</p>', h.get('intro'))}</div>
@@ -264,25 +279,26 @@ def client_home_html(data: dict) -> str:
     if page.get("jurisdiction"):
         j = page["jurisdiction"]
         applies = "".join(f"<li>{e(x)}</li>" for x in j.get("applies") or [])
-        note = f'<p class="small">{e(j["note"]["text"])} {_cites(j["note"]["cites"])}</p>' if j.get("note") else ""
+        note = f'<p class="small">{e(j["note"]["text"])}{_cites(j["note"]["cites"])}</p>' if j.get("note") else ""
         check = ""
         if j.get("check_first"):
             cf = j["check_first"]
             places = "".join(f"<li>{e(x)}</li>" for x in cf["places"])
             check = (f'<div class="check"><h3>{e(cf["heading"])}</h3>{opt("<p>{}</p>", cf.get("text"))}'
-                     f'<ul class="places">{places}</ul><p class="cites">{_cites(cf["cites"])}</p></div>')
+                     f'<ul class="places">{places}</ul><p class="small">Sources{_cites(cf["cites"])}</p></div>')
         jur_html = f"""<section id="jurisdiction" class="wrap sec"><div class="jur">
-<div class="applies"><h2>{e(j['heading'])}</h2><p>{e(j['text'])} {_cites(j['cites'])}</p>
+<div class="applies"><h2>{e(j['heading'])}</h2><p>{e(j['text'])}{_cites(j['cites'])}</p>
 {f'<ul class="pills">{applies}</ul>' if applies else ''}{note}</div>{check}</div></section>"""
 
-    # Sources
+    # Sources: the numbered notes the markers point to
     src_html = ""
-    if page.get("sources"):
+    if page.get("notes"):
         rows = "".join(
-            f'<li id="source-{e(s["id"])}"><a href="{e(s["url"])}">{e(s["title"])}</a>. {e(s["publisher"])}'
-            f'{opt(". {}", s.get("edition"))}{opt(". Retrieved {}", s.get("retrieved"))}.</li>'
-            for s in page["sources"])
-        src_html = f'<section id="sources" class="wrap sec"><h2 class="h-small">Sources for this page</h2><ol class="sources">{rows}</ol></section>'
+            f'<li id="note-{n["n"]}"><span class="n" aria-hidden="true">{n["n"]}</span><div><a href="{e(n["url"])}">{e(n["title"])}</a>'
+            f'{", " + e(n["where"]) if n["where"] else ""}{"<span class=src-meta>" + e(n["publisher"]) + "</span>" if n["publisher"] else ""}</div></li>'
+            for n in page["notes"])
+        src_html = (f'<section id="sources" class="wrap sec"><h2 class="h-small">Sources for this page</h2>'
+                    f'<p class="small muted">Each small number on this page points to its source here.</p><ol class="notes">{rows}</ol></section>')
 
     body = f"""<section class="wrap hero">{hero_html}{side}</section>
 <div class="wrap">{facts}</div>
