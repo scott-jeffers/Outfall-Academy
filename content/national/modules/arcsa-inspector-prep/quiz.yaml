@@ -1,0 +1,149 @@
+passing_score: 80
+questions:
+  - id: who-certifies
+    type: single
+    prompt: Who issues the Series 21000 rainwater catchment inspector certification that ARCSA's Inspector Class prepares you for?
+    choices: [ARCSA, ASSE International, EPA, IAPMO]
+    answer: 1
+    explanation: ASSE International issues the Series 21000 certifications. ARCSA is an approved trainer whose workshop is the prerequisite.
+    source: {id: arcsa-inspector-program}
+  - id: exam-format
+    type: single
+    prompt: What does ASSE require of the written Series 21000 exam?
+    choices:
+      - At least 50 questions and 70% to pass
+      - At least 100 questions and 75% to pass
+      - At least 150 questions and 80% to pass
+      - An oral exam only
+    answer: 1
+    explanation: The written exam has at least 100 questions and a passing grade of at least 75%.
+    source: {id: arcsa-inspector-program}
+  - id: cert-period
+    type: single
+    prompt: How long does an ASSE Series 21000 certification last?
+    choices: [1 year, 2 years, 3 years, 5 years]
+    answer: 2
+    explanation: Certification is for 3 years. Recertification usually means a 4-hour refresher and a short exam.
+    source: {id: arcsa-inspector-program}
+  - id: dc-cistern
+    type: single
+    prompt: Under DOEE's self-inspection program, who may inspect and maintain a rainwater harvesting cistern in DC?
+    choices:
+      - The owner, after reading the manual
+      - A qualified professional; maintenance by an ARCSA-certified Inspector Specialist
+      - Anyone, as long as photos are submitted
+      - Only DOEE staff
+    answer: 1
+    explanation: DOEE's Table 1 requires professional inspection and maintenance for cisterns, and its maintenance section names an ARCSA-certified Inspector Specialist. Owners may self-inspect rain barrels.
+    source: {id: doee-sisr-manual, section: "Table 1; Rainwater harvesting", pages: "7, 16"}
+  - id: yield
+    type: single
+    prompt: Using TWDB's 0.62 gallons per square foot per inch and 85% efficiency, about how much water does a 2,000-square-foot roof collect from 1 inch of rain?
+    choices: ["About 620 gallons", "About 1,050 gallons", "About 1,240 gallons", "About 2,000 gallons"]
+    answer: 1
+    explanation: 1 x 2,000 x 0.62 x 0.85 = 1,054 gallons. Without the efficiency factor it would be 1,240.
+    source: {id: twdb-rwh-manual, section: "Chapter 4; worked example", pages: "29, 38"}
+  - id: first-flush
+    type: single
+    prompt: By TWDB's rule of thumb, what is the minimum first-flush diversion for a 2,500-square-foot roof?
+    choices: [2.5 gallons, 10 gallons, 25 gallons, 250 gallons]
+    answer: 2
+    explanation: Divert at least 10 gallons per 1,000 square feet. 2,500 / 1,000 x 10 = 25 gallons.
+    source: {id: twdb-rwh-manual, section: "First-flush diverters", pages: "8"}
+  - id: catchment-area
+    type: single
+    prompt: How should catchment area be measured for a sloped roof?
+    choices:
+      - The sloped surface area of the shingles
+      - The horizontal footprint of the roof
+      - The floor area of the building's interior
+      - The length of the gutters times 10
+    answer: 1
+    explanation: TWDB says to use the horizontal equivalent, the roof footprint.
+    source: {id: twdb-rwh-manual, section: "First-flush diverters; Figure 4-1", pages: "8, 29"}
+  - id: passive
+    type: multiple
+    prompt: Which describe passive systems such as rain barrels, according to EPA's 2013 review?
+    choices:
+      - Usually 50 to 100 gallons
+      - Opaque containers are recommended to limit algae
+      - Always include pumps and controllers
+      - Commonly used for outdoor uses like garden irrigation
+    answer: [0, 1, 3]
+    explanation: Rain barrels are small, outdoor-use systems; sunlight feeds algae, so opaque containers are recommended. Pumps and controllers are features of active systems.
+    source: {id: epa-rainwater-harvesting-2013, section: "2.1.1 Technical", pages: "2"}
+  - id: drawdown
+    type: single
+    prompt: Why must a stormwater cistern be drawn down between storms?
+    choices:
+      - To keep the water cold
+      - So it has room to capture the next storm; a full tank just overflows
+      - Because stored rainwater is always illegal to keep
+      - To meet the first-flush rule
+    answer: 1
+    explanation: EPA says a cistern manages stormwater only with consistent demand that draws it down, leaving volume for the next storm.
+    source: {id: epa-rainwater-harvesting-2013, section: "Stormwater runoff volume reduction", pages: "10"}
+  - id: owner-tasks
+    type: multiple
+    prompt: In the maintenance table EPA reprints from Virginia's specification, which tasks belong to the owner?
+    choices:
+      - Clean first-flush diverters four times a year
+      - Keep gutters and downspouts clear twice a year
+      - Check the backflow preventer every third year
+      - Inspect the tank for sediment every third year
+    answer: [0, 1]
+    explanation: Owners handle screens, first-flush diverters, gutters, lids and overflows. The backflow preventer and tank sediment are third-party inspector tasks every third year.
+    source: {id: epa-rainwater-harvesting-2013, section: "Table 1", pages: "6"}
+  - id: dc-report
+    type: multiple
+    prompt: Which items appear on DOEE's rainwater harvesting maintenance inspection report?
+    choices:
+      - Sediment accumulation in the tank
+      - Inadequate tank drawdown
+      - Erosion at the overflow outlet
+      - Roof shingle color
+    answer: [0, 1, 2]
+    explanation: The report covers tank and system condition, inflow and storage (including sediment, drawdown and reuse) and overflow (including outlet erosion).
+    source: {id: doee-swmg-appendix-l, section: "Figure L.2", pages: "L-3"}
+  - id: photos
+    type: single
+    prompt: How many date-stamped photos does DOEE ask for with a self-inspection report?
+    choices: [None, At least one, At least two, At least ten]
+    answer: 2
+    explanation: At least two date-stamped photos, one wide view and one or more close-ups of what was inspected or serviced.
+    source: {id: doee-sisr-manual, section: "Complete inspection report", pages: "15"}
+  - id: tank-weight
+    type: single
+    prompt: TWDB notes a full 1,500-gallon tank weighs about how much?
+    choices: ["1,500 pounds", "4,000 pounds", "12,400 pounds", "30,000 pounds"]
+    answer: 2
+    explanation: Water weighs just over 8 pounds per gallon, so a full 1,500-gallon tank is about 12,400 pounds. It needs a stable, level pad.
+    source: {id: twdb-rwh-manual, section: "Storage tanks", pages: "11"}
+  - id: mosquito
+    type: true_false
+    prompt: TWDB says tanks must be covered and their vents screened to discourage mosquito breeding.
+    answer: true
+    explanation: TWDB requires covered tanks with screened vents, and potable tanks accessible for cleaning.
+    source: {id: twdb-rwh-manual, section: "Storage tanks", pages: "11"}
+  - id: backup
+    type: single
+    prompt: How does EPA describe the connection between an active system and its backup municipal or well supply?
+    choices:
+      - A direct pipe with no protection
+      - Backflow prevention or an air gap
+      - A garden hose
+      - A second cistern
+    answer: 1
+    explanation: EPA says backup supplies are connected through backflow prevention or air gap feeds, protecting the public supply.
+    source: {id: epa-rainwater-harvesting-2013, section: "2.1.1 Technical", pages: "3"}
+  - id: chlorine
+    type: single
+    prompt: What chlorine contact time and residual does TWDB give as typical for disinfecting rainwater?
+    choices:
+      - 30 seconds at 0.5 ppm
+      - 2 to 5 minutes at 2 ppm free chlorine
+      - 1 hour at 10 ppm
+      - Chlorine isn't used for rainwater
+    answer: 1
+    explanation: TWDB gives a practical contact time of 2 to 5 minutes with a free chlorine residual of 2 ppm, depending on pH, temperature and bacteria.
+    source: {id: twdb-rwh-manual, section: "Chlorination", pages: "19"}

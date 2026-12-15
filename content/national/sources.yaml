@@ -3,11 +3,12 @@ sources:
 - id: arcsa-inspector-program
   title: 'ARCSA Inspector Specialist (rainwater harvesting systems): program page'
   short: ARCSA Inspector Specialist (rainwater harvesting systems)
-  publisher: American Rainwater Catchment Systems Association
+  publisher: American Rainwater Catchment Systems Association (ARCSA International)
   kind: web_page
-  url: https://www.arcsa.org/
+  url: https://arcsainternational.org/arcsa-education/certifications
+  license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: "ARCSA's certification page (arcsa.org now redirects to arcsainternational.org). Confirmed 2026-12-15. The personnel credential is ASSE International's Series 21000 certification; ARCSA's workshop is the prerequisite training. This page cites ARCSA/ASPE/ANSI 63-2013 and 78-2015; ARCSA's classes page cites 63-2020 and 78-2023."
 - id: cesswi-program
   title: 'Certified Erosion, Sediment and Storm Water Inspector (CESSWI): program page'
   short: Certified Erosion, Sediment and Storm Water Inspector (CESSWI)
@@ -429,3 +430,51 @@ sources:
   license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
   notes: Re-activation needs approval from Ecopliant's renewals department first. No public renewal or continuing-education schedule was found on 2026-12-15.
+- id: arcsa-classes
+  title: "ARCSA classes and workshops"
+  short: "ARCSA classes and workshops"
+  publisher: American Rainwater Catchment Systems Association (ARCSA International)
+  kind: course
+  url: https://arcsainternational.org/arcsa-education/classes-and-workshops
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Inspector Class description (8 hours, reading list, standards, experience attestation, time limits and exam attempts).
+- id: doee-sisr-manual
+  title: "Self-Inspection / Self-Reporting Guidance Manual for Stormwater Management Best Practices Facilities"
+  short: "DOEE self-inspection manual"
+  publisher: District of Columbia Department of Energy and Environment (DOEE)
+  kind: guidance
+  edition: "September 2018"
+  url: https://doee.dc.gov/sites/default/files/dc/sites/ddoe/service_content/attachments/Stormwater%20Management%20Facility%20Self-Inspection%20and%20Self-Reporting%20Guidance%20Manual.pdf
+  license: Government publication; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Page numbers are the manual's printed page numbers (PDF page minus 3).
+- id: doee-swmg-appendix-l
+  title: "Stormwater Management Guidebook, Appendix L: Maintenance Inspection Checklists"
+  short: "DOEE guidebook, Appendix L"
+  publisher: District of Columbia Department of Energy and Environment (DOEE)
+  kind: guidance
+  url: https://doee.dc.gov/sites/default/files/dc/sites/ddoe/publication/attachments/Appendix%20L%20%20Maintenance%20Inspection%20Checklists.pdf
+  license: Government publication; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Figure L.2 is the rainwater harvesting maintenance inspection report (page L-3). Guidebook edition not stated on the appendix.
+- id: twdb-rwh-manual
+  title: "The Texas Manual on Rainwater Harvesting, Third Edition"
+  short: "TWDB rainwater harvesting manual"
+  publisher: Texas Water Development Board
+  kind: manual
+  edition: "Third edition, 2005"
+  url: https://www.twdb.texas.gov/publications/brochures/conservation/doc/RainwaterHarvestingManual_3rdedition.pdf
+  license: State agency publication; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: "Page numbers are the manual's printed page numbers (PDF page minus 5). Its worked example on page 38 says 1.91 in. in the text and uses 1.97 in. in the equation; don't reuse it."
+- id: epa-rainwater-harvesting-2013
+  title: "Rainwater Harvesting: Conservation, Credit, Codes, and Cost. Literature Review and Case Studies"
+  short: "EPA rainwater harvesting review (2013)"
+  publisher: U.S. EPA
+  kind: guidance
+  edition: "EPA-841-R-13-002, January 2013"
+  url: https://www.epa.gov/sites/production/files/2015-11/documents/rainharvesting.pdf
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: "Page numbers are the report's printed page numbers (PDF page minus 5). Table 1 (page 6) is adapted from Virginia DCR Stormwater Design Specification No. 6. Code history is as of 2013."
