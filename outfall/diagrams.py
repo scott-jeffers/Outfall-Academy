@@ -1140,6 +1140,603 @@ def outreach_steps() -> str:
                 "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA fact sheet, Developing Outreach Strategies for Residents and Businesses (2023), pp. 1-3")
 
 
+# --------------------------------------------------------------------------------------------
+# 20. Concrete washout
+
+
+def concrete_washout() -> str:
+    id_ = "concrete-washout"
+    b = [ARROW_DEFS, _title("Concrete and paint washout",
+                            "Catch the wash water; never let it reach a drain or soak into the ground")]
+    b.append(f'<rect x="40" y="130" width="680" height="480" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    gy = 400
+    b.append(f'<path d="M40 {gy} H720 V610 H40 Z" fill="#C9A27A" stroke="{INK}" stroke-width="2.5"/>')
+    # lined pit
+    b.append(f'<path d="M150 {gy} L180 {gy + 110} H400 L430 {gy} Z" fill="#2F3A46" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M160 {gy + 6} L186 {gy + 102} H394 L420 {gy + 6}" fill="none" stroke="#5E6B78" stroke-width="5"/>')
+    b.append(f'<path d="M188 {gy + 40} H392 L394 {gy + 100} H186 Z" fill="#A9B1B8"/>')
+    b.append(f'<path d="M120 {gy} h340" stroke="{INK}" stroke-width="4"/>')
+    b.append(_lines(290, gy + 140, ["Leak-proof, lined pit (or container),", "sized so it can't overflow, even in rain"], 15, 800, INK, "middle"))
+    # truck chute
+    b.append(f'<g transform="translate(70,{gy - 150})"><rect x="0" y="40" width="170" height="80" rx="10" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+             f'<ellipse cx="90" cy="34" rx="70" ry="40" fill="#E9EDF1" stroke="{INK}" stroke-width="3"/>'
+             f'<circle cx="34" cy="126" r="16" fill="{INK}"/><circle cx="140" cy="126" r="16" fill="{INK}"/></g>')
+    b.append(f'<path d="M230 {gy - 90} L300 {gy + 20}" stroke="#7C8794" stroke-width="12" stroke-linecap="round"/>')
+    b.append(_arrow(f"M302 {gy + 24} V{gy + 50}", "#7C8794", 5))
+    # inlet and stream crossed out, far away
+    b.append(f'<rect x="520" y="{gy - 10}" width="60" height="12" fill="{INK}"/>')
+    b.append(f'<path d="M620 {gy} Q660 {gy + 30} 720 {gy + 20} V{gy + 60} Q660 {gy + 70} 620 {gy + 40} Z" fill="{WATER}" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<path d="M510 {gy - 40} l80 50 M590 {gy - 40} l-80 50" stroke="{CORAL}" stroke-width="5" stroke-linecap="round"/>')
+    b.append(_lines(520, gy - 64, ["Inlets, ditches,", "streams"], 15, 800))
+    b.append(f'<path d="M440 {gy - 120} H600" stroke="{INK}" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>')
+    b.append(_t(520, gy - 130, "As far away as possible", 15, 800, INK, "middle"))
+    b.append(rainy_g(640, 210, 1.0, "curious"))
+    # rules
+    rx = 750
+    rules = [("Contain the wash water", ["Leak-proof container or lined pit", "that can't overflow"]),
+             ("Never into drains or water", ["Not into inlets, drainage features", "or receiving waters"]),
+             ("Never onto the ground", ["No dumping and no letting it", "soak in"]),
+             ("Dispose of it properly", ["Follow state, tribal or local rules;", "hardened concrete goes out with", "other construction waste"]),
+             ("Use one designated spot", ["Far from waters, drainage features", "and inlets; wash out only there"])]
+    y = 150
+    for i, (h, lines) in enumerate(rules):
+        b.append(_num(rx + 16, y + 4, i + 1))
+        b.append(_t(rx + 44, y + 10, h, 17, 800))
+        b.append(_lines(rx + 44, y + 32, lines, 14, 500, MUTED))
+        y += 34 + len(lines) * 19 + 12
+    b.append(_lines(40, 648, ["Applies to washing tools and containers used for concrete, stucco, paint, form release oils and curing compounds."], 16, 500, MUTED))
+    return _doc(id_, "Concrete and paint washout",
+                "A concrete truck's chute drains into a leak-proof, lined washout pit dug into the ground. A storm drain inlet "
+                "and a stream are crossed out, with an arrow showing the washout should be as far from them as possible. Rules: "
+                "direct wash water into a leak-proof container or lined pit sized so it can't overflow; never let liquid "
+                "washout enter inlets, drainage features or waters; never dump it on the ground or let it infiltrate; dispose "
+                "of it under state, tribal or local rules, with hardened concrete handled like other construction waste; and "
+                "use a designated washout area far from waters, drainage features and inlets.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA 2022 CGP Part 2.3.4, p. 23")
+
+
+# --------------------------------------------------------------------------------------------
+# 21. Construction dewatering
+
+
+def dewatering() -> str:
+    id_ = "construction-dewatering"
+    b = [ARROW_DEFS, _title("Pumping water out of an excavation",
+                            "Dewatering water must be treated before it leaves the site (EPA 2022 CGP)")]
+    b.append(f'<rect x="40" y="130" width="700" height="440" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    gy = 330
+    # ground with trench at left, vegetated flat area center-right
+    b.append(f'<path d="M40 {gy} H110 V470 H250 V{gy} H740 V570 H40 Z" fill="#C9A27A" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<rect x="112" y="420" width="136" height="48" fill="{BROWN_WATER}"/>')
+    b.append(_t(180, 500, "Trench", 15, 800, INK, "middle"))
+    # pump and hose
+    b.append(f'<rect x="268" y="{gy - 40}" width="50" height="40" rx="6" fill="{SUN}" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(293, gy - 50, "Pump", 14, 800, INK, "middle"))
+    b.append(f'<path d="M150 440 V{gy - 20} H268" fill="none" stroke="{INK}" stroke-width="7"/>')
+    b.append(f'<path d="M318 {gy - 20} H400" fill="none" stroke="{INK}" stroke-width="7"/>')
+    # filter bag on stone pad over grass
+    b.append(f'<rect x="380" y="{gy - 8}" width="200" height="8" fill="#A4ADB6" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(f'<path d="M400 {gy - 8} Q400 {gy - 60} 480 {gy - 60} Q560 {gy - 60} 560 {gy - 8} Z" fill="#8E7B5E" stroke="{INK}" stroke-width="3"/>')
+    b.append(_lines(480, gy - 84, ["Filter bag on a stable,", "flat surface"], 14, 800, INK, "middle"))
+    # grass upland
+    for i in range(14):
+        xx = 590 + i * 10
+        b.append(f'<path d="M{xx} {gy} q-2 -14 -6 -20 M{xx} {gy} q2 -14 6 -18" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round"/>')
+    b.append(_arrow(f"M570 {gy - 6} H700", WATER, 5).replace('url(#ah)', 'url(#ahw)'))
+    b.append(_lines(640, gy + 30, ["Clear water spreads", "over vegetated upland", "before it discharges"], 14, 800, INK, "middle"))
+    b.append(rainy_g(160, 220, 1.0, "curious"))
+    # check box: what the discharge must not show
+    b.append(f'<rect x="300" y="420" width="420" height="130" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(320, 450, "The discharge must not have:", 17, 800))
+    b.append(_lines(330, 478, ["✖  Visual turbidity: a plume, cloudy or opaque water", "✖  Floating solids or foam", "✖  A sheen or oily deposits in the receiving water"], 15, 600, INK))
+    # rules
+    rx = 770
+    rules = [("Treat it first", ["Through a sediment trap, basin or", "pumped filter bag"]),
+             ("Oil? Add a separator", ["Oil-water separator or cartridge", "filter if oil is expected"]),
+             ("Discharge onto stable ground", ["Grass, clean stone or geotextile;", "no filter bags on steep slopes;", "dissipate velocity"]),
+             ("Never treat in a stream", ["Receiving waters can't be part", "of the treatment area"]),
+             ("Look after the media", ["Haul off or recycle backwash; clean", "filters at the rated pressure drop"]),
+             ("Inspect during discharge", ["Once a day on days you discharge", "(Part 4.3.2)"])]
+    y = 150
+    for i, (h, lines) in enumerate(rules):
+        b.append(_num(rx + 16, y + 4, i + 1))
+        b.append(_t(rx + 44, y + 10, h, 17, 800))
+        b.append(_lines(rx + 44, y + 30, lines, 13.5, 500, MUTED))
+        y += 32 + len(lines) * 18 + 4
+    b.append(_lines(40, 640, ["Dewatering means draining collected stormwater or groundwater from foundations, vaults, trenches and similar spots."], 16, 500, MUTED))
+    return _doc(id_, "Pumping water out of an excavation",
+                "A pump draws muddy water from a trench through a hose into a filter bag set on a stable, flat stone pad. "
+                "Filtered water spreads across vegetated upland before discharging. A box lists what the discharge must not "
+                "have: visual turbidity, floating solids or foam, or a sheen or oily deposits. Rules: route dewatering water "
+                "through a sediment trap, basin or filter bag; add an oil-water separator or cartridge filter if oil is "
+                "expected; discharge onto stable surfaces, not on steep slopes, with velocity dissipation; never use receiving "
+                "waters for treatment; haul away or recycle backwash and clean filter media at the rated pressure differential; "
+                "inspect once per day of discharge.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA 2022 CGP Parts 2.4 and 4.3.2, pp. 24-25, 32")
+
+
+# --------------------------------------------------------------------------------------------
+# 22. What goes in a SWPPP
+
+
+def swppp_contents() -> str:
+    id_ = "swppp-contents"
+    b = [ARROW_DEFS, _title("What goes in a SWPPP (EPA 2022 CGP)",
+                            "The stormwater pollution prevention plan's minimum contents, Part 7.2")]
+    items = [("7.2.1", "Site operators", "Every operator and the areas each controls"),
+             ("7.2.2", "Stormwater team", "Names, roles, who inspects, proof of training"),
+             ("7.2.3", "Construction activities", "Type of work, site size, acres disturbed"),
+             ("7.2.4", "Site map", "Boundaries, work areas, slopes, stockpiles"),
+             ("7.2.5", "Non-stormwater discharges", "Every allowed one that may occur"),
+             ("7.2.6", "Stormwater controls", "Each control for Parts 2.2-2.4, with design specs"),
+             ("7.2.7", "Inspection and fixes", "Schedule, upkeep and corrective action"),
+             ("7.2.8", "Turbidity monitoring", "If dewatering into sensitive waters"),
+             ("7.2.9", "Other requirements", "Endangered species, historic sites, UIC wells"),
+             ("7.2.10", "Certification", "Signed and dated by your signatory"),
+             ("7.2.11", "After authorization", "Add your NOI, NPDES ID letter and the permit")]
+    cols, cw, ch = 3, 366, 112
+    for i, (part, h, d) in enumerate(items):
+        c, r = i % cols, i // cols
+        x, y = 40 + c * (cw + 16), 130 + r * (ch + 12)
+        col = ["#DDF3E8", "#FFF6DC", "#E3F4FC", "#FFE3DC"][r % 4]
+        b.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="14" fill="{col}" stroke="{INK}" stroke-width="2.5"/>')
+        b.append(_t(x + 18, y + 30, f"Part {part}", 14, 800, MUTED))
+        b.append(_t(x + 18, y + 58, h, 21, 800, INK))
+        b.append(_t(x + 18, y + 88, d, 14.5, 500, INK))
+    # last cell: note + Rainy
+    x, y = 40 + 2 * (cw + 16), 130 + 3 * (ch + 12)
+    b.append(rainy_g(x + 40, y + 70, 0.9, "happy"))
+    b.append(_lines(x + 80, y + 36, ["Keep it current and on site,", "or post where it is; update it", "within 7 days when things change."], 15, 700, INK))
+    return _doc(id_, "What goes in a SWPPP (EPA 2022 CGP)",
+                "Eleven cards list the minimum SWPPP contents in Part 7.2 of EPA's 2022 Construction General Permit: site "
+                "operators; the stormwater team with roles and training; the nature of construction activities; the site map; "
+                "allowed non-stormwater discharges; descriptions of each stormwater control with design specifications; "
+                "inspection, maintenance and corrective action procedures; turbidity benchmark monitoring if applicable; "
+                "compliance with other requirements such as endangered species, historic properties and underground injection "
+                "control; certification; and documents added after authorization. A note says to keep the SWPPP current and "
+                "available and to update it within 7 days of changes.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA 2022 CGP Parts 7.2-7.4, pp. 41-48")
+
+
+# --------------------------------------------------------------------------------------------
+# 23. IDDE flow chart method
+
+
+def idde_flow_chart() -> str:
+    id_ = "idde-flow-chart-method"
+    b = [ARROW_DEFS, _title("The flow chart method: what is this dry-weather flow?",
+                            "Four or five cheap, safe tests sort a sample into one of four flow types")]
+    def box(x, y, w, h, lines, fill=PAPER, size=17):
+        out = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{fill}" stroke="{INK}" stroke-width="3"/>'
+        n = len(lines)
+        top = y + h / 2 - (n - 1) * size * 0.65 + size * 0.35
+        out += _lines(x + w / 2, top, lines, size, 800, INK, "middle")
+        return out
+    def diamond(cx, cy, lines):
+        w, h = 140, 92
+        out = f'<path d="M{cx} {cy - h} L{cx + w} {cy} L{cx} {cy + h} L{cx - w} {cy} Z" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+        n = len(lines)
+        out += _lines(cx, cy - (n - 1) * 10 + 6, lines, 15.5, 800, INK, "middle")
+        return out
+    b.append(box(40, 360, 120, 64, ["Dry-weather", "sample"], "#E3F4FC", 16))
+    b.append(_arrow("M160 392 H206"))
+    b.append(diamond(350, 392, ["Step 1", "Surfactants > 0.25 mg/L", "or boron > 0.35 mg/L?"]))
+    b.append(_arrow("M350 300 V230 H520"))
+    b.append(_t(362, 280, "Yes: detergents", 15, 800, INK))
+    b.append(diamond(670, 230, ["Step 2", "Ammonia / potassium", "ratio > 1.0?"]))
+    b.append(_arrow("M810 230 H850 V176 H880"))
+    b.append(_t(826, 166, "Yes", 15, 800))
+    b.append(box(880, 140, 280, 72, ["Possible sewage"], "#FFE3DC", 20))
+    b.append(_arrow("M810 230 H850 V290 H880"))
+    b.append(_t(826, 312, "No", 15, 800))
+    b.append(box(880, 256, 280, 72, ["Possible wash water"], "#FFF6DC", 20))
+    b.append(_arrow("M350 484 V560 H520"))
+    b.append(_t(362, 528, "No detergents", 15, 800, INK))
+    b.append(diamond(670, 560, ["Step 3", "Fluoride", "> 0.25 mg/L?"]))
+    b.append(_arrow("M810 560 H850 V500 H880"))
+    b.append(_t(826, 490, "Yes", 15, 800))
+    b.append(box(880, 464, 280, 72, ["Likely tap or", "irrigation water"], "#E3F4FC", 18))
+    b.append(_arrow("M810 560 H850 V620 H880"))
+    b.append(_t(826, 642, "No", 15, 800))
+    b.append(box(880, 586, 280, 72, ["Likely natural water", "(groundwater, spring)"], "#DDF3E8", 18))
+    b.append(rainy_g(110, 230, 1.1, "curious"))
+    b.append(_lines(40, 690, ["Cutoffs come from Alabama research: adjust them locally. The text uses fluoride over 0.60 mg/L for tap water",
+                              "and 0.13-0.60 for possible irrigation water."], 15, 500, MUTED))
+    return _doc(id_, "The flow chart method: what is this dry-weather flow?",
+                "A decision flow chart. Step 1: if surfactants exceed 0.25 mg/L or boron exceeds 0.35 mg/L, the flow has "
+                "detergents; go to step 2. Step 2: an ammonia to potassium ratio above 1.0 means possible sewage; otherwise "
+                "possible wash water. If there are no detergents, step 3: fluoride above 0.25 mg/L means likely tap or "
+                "irrigation water; otherwise likely natural water such as groundwater or a spring. A note says the cutoffs come "
+                "from Alabama research and should be adjusted locally, and that the manual's text uses 0.60 mg/L fluoride for "
+                "tap water and 0.13 to 0.60 for possible irrigation water.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: CWP IDDE Guidance Manual (2004), Sec. 12.4 and Figure 47, pp. 130-131")
+
+
+def _side_list(rx, y, items, head=17, body=14, gap=10, fill=SUN):
+    out = []
+    for i, (h, lines) in enumerate(items):
+        out.append(_num(rx + 16, y + 4, i + 1, fill))
+        out.append(_t(rx + 44, y + 10, h, head, 800))
+        out.append(_lines(rx + 44, y + 32, lines, body, 500, MUTED))
+        y += 32 + len(lines) * (body + 5) + gap
+    return "".join(out)
+
+
+# --------------------------------------------------------------------------------------------
+# 24. Wet pond
+
+
+def wet_pond() -> str:
+    id_ = "wet-pond"
+    b = [ARROW_DEFS, _title("How a wet pond works",
+                            "A permanent pool lets sediment settle and plants take up nutrients (plan view)")]
+    b.append(f'<rect x="40" y="130" width="720" height="500" rx="18" fill="#CFE8C9" stroke="{INK}" stroke-width="2.5"/>')
+    # inflow pipe
+    b.append(f'<path d="M40 380 H110" stroke="{INK}" stroke-width="18"/><path d="M40 380 H110" stroke="#AEB8C2" stroke-width="11"/>')
+    b.append(_t(54, 352, "Inflow", 15, 800))
+    # forebay
+    b.append(f'<ellipse cx="170" cy="380" rx="70" ry="80" fill="#8FC9C4" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M240 330 Q252 380 240 430" stroke="#8D7A5E" stroke-width="12" stroke-linecap="round"/>')
+    b.append(_lines(170, 488, ["Forebay: about 10%", "of the pool volume"], 14, 800, INK, "middle"))
+    # main pool with bench
+    b.append(f'<path d="M260 220 Q520 170 640 260 Q700 380 640 500 Q520 590 260 540 Q220 380 260 220 Z" fill="#7FD0C8" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M290 250 Q520 210 615 280 Q665 380 615 480 Q520 550 290 510 Q258 380 290 250 Z" fill="{WATER}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="6 5"/>')
+    for (x, y) in ((300, 236), (420, 212), (560, 232), (650, 330), (648, 440), (560, 538), (420, 552), (290, 528)):
+        b.append(f'<path d="M{x} {y} q-3 -12 -8 -16 M{x} {y} q1 -14 3 -18 M{x} {y} q4 -10 9 -14" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round"/>')
+    b.append(_lines(450, 370, ["Permanent pool", "(sized for the water", "quality volume)"], 16, 800, PAPER, "middle"))
+    b.append(_t(450, 196, "Aquatic bench with wetland plants", 14, 800, INK, "middle"))
+    b.append(_arrow("M250 380 Q300 330 380 330", PAPER, 4))
+    b.append(_t(450, 470, "Length at least 1.5 x width", 14, 800, PAPER, "middle"))
+    # riser and outfall
+    b.append(f'<rect x="652" y="364" width="36" height="36" rx="4" fill="{CONCRETE}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M688 382 H760" stroke="{INK}" stroke-width="16"/><path d="M688 382 H760" stroke="#AEB8C2" stroke-width="9"/>')
+    b.append(_lines(690, 420, ["Riser and", "outlet"], 14, 800))
+    b.append(f'<path d="M700 230 l40 -30" stroke="#8D99A6" stroke-width="14" stroke-linecap="round"/>')
+    b.append(_lines(626, 176, ["Emergency", "spillway"], 14, 800))
+    # buffer label
+    b.append(_t(70, 610, "Vegetated buffer around the pond", 15, 800, INK))
+    b.append(rainy_g(110, 220, 1.0, "happy"))
+    rx = 790
+    items = [("Settle coarse grit in a forebay", ["Crews clean the forebay instead", "of dredging the whole pond"]),
+             ("Make water stay longer", ["Length-to-width 1.5:1 or more;", "berms lengthen the flow path"]),
+             ("Plant the edges", ["An aquatic bench and buffer", "steady banks and take up nutrients"]),
+             ("Use a non-clogging outlet", ["Reverse-slope pipe or weir with a", "trash rack; orifices over 3 in."]),
+             ("Plan for big storms and upkeep", ["Emergency spillway, stable outfall,", "access, and a drain for dredging"])]
+    b.append(_side_list(rx, 150, items))
+    b.append(_lines(40, 666, ["Usually not for arid climates or dense urban areas; in humid regions they generally need 10-20 acres draining to them."], 15, 500, MUTED))
+    return _doc(id_, "How a wet pond works",
+                "Plan view of a wet pond. Runoff enters a forebay holding about 10 percent of the permanent pool volume, then "
+                "flows into the main permanent pool, ringed by an aquatic bench with wetland plants and a vegetated buffer. The "
+                "pool is at least 1.5 times as long as it is wide. A riser and outlet pipe and an emergency spillway sit at the "
+                "far end. Five design points: a forebay so crews clean it instead of dredging the pond; a long flow path; "
+                "planted edges; a non-clogging outlet such as a reverse-slope pipe or weir with a trash rack and orifices over "
+                "3 inches; an emergency spillway, stable outfall, access and a drain.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Wet Ponds fact sheet (2021), pp. 1-3")
+
+
+# --------------------------------------------------------------------------------------------
+# 25. Grassed swales
+
+
+def grassed_swale() -> str:
+    id_ = "grassed-swale"
+    b = [ARROW_DEFS, _title("Grassed swales: a ditch designed to treat",
+                            "Wide, flat and grassy, so runoff slows down, drops sediment and soaks in")]
+    # cross-section top
+    b.append(_t(40, 152, "Cross-section", 18, 800, MUTED))
+    b.append(f'<path d="M40 180 H170 L330 300 H470 L630 180 H760 V400 H40 Z" fill="#C9A27A" stroke="{INK}" stroke-width="3"/>')
+    for i in range(30):
+        x = 50 + i * 24
+        y = 180 if x < 170 or x > 630 else (180 + (x - 170) * 0.75 if x < 330 else (300 if x < 470 else 300 - (x - 470) * 0.75))
+        b.append(f'<path d="M{x} {y:.0f} q-2 -12 -6 -16 M{x} {y:.0f} q2 -12 6 -14" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round"/>')
+    b.append(f'<path d="M290 270 H510 L496 260 H304 Z" fill="{WATER}" opacity="0.7"/>')
+    b.append(f'<path d="M190 214 h64 v48" fill="none" stroke="{CORAL}" stroke-width="3"/>')
+    b.append(_lines(150, 206, ["Side slopes", "flatter than 3:1"], 14, 800, INK, "end"))
+    b.append(f'<path d="M40 380 H760" stroke="{WATER}" stroke-width="3" stroke-dasharray="10 6"/>')
+    b.append(_t(60, 372, "Seasonal high groundwater", 14, 800, INK))
+    b.append(f'<path d="M400 304 V376" stroke="{CORAL}" stroke-width="3" marker-end="url(#ah)"/>')
+    b.append(_t(410, 344, "2 ft or more (dry swales, grassed channels)", 13, 800, INK))
+    # profile bottom
+    b.append(_t(40, 448, "Profile along the swale", 18, 800, MUTED))
+    b.append(f'<path d="M40 470 L760 540 V620 H40 Z" fill="#C9A27A" stroke="{INK}" stroke-width="3"/>')
+    for x in (260, 480, 700):
+        yy = 470 + (x - 40) * 70 / 720
+        b.append(f'<path d="M{x} {yy:.0f} v-26 h12 v{26 + 1.2:.0f}" fill="#A4ADB6" stroke="{INK}" stroke-width="2"/>')
+        b.append(f'<path d="M{x - 90} {yy - 8:.0f} L{x} {yy - 24:.0f} V{yy:.0f} L{x - 90} {yy - 8:.0f} Z" fill="{WATER}" opacity="0.6"/>')
+    b.append(_t(470, 600, "Check dams slow flow where the slope is steeper", 14, 800, INK, "middle"))
+    b.append(_t(60, 500, "Ideal slope 1-2%", 14, 800, INK))
+    rx = 790
+    items = [("Small drainage areas", ["Generally under 1 acre; bigger", "areas need dry or wet swales"]),
+             ("Flat, wide channel", ["Trapezoidal or parabolic, side", "slopes flatter than 3:1"]),
+             ("Gentle slope", ["1-2% is typical; add check", "dams on steeper ground"]),
+             ("Know the variation", ["Dry swale: soil bed, maybe an", "underdrain, drains in 24-48 hr.", "Wet swale: holds water"]),
+             ("Keep hot spots out", ["No runoff from gas stations or", "industrial areas"])]
+    b.append(_side_list(rx, 150, items))
+    b.append(rainy_g(1110, 680, 0.9, "happy"))
+    return _doc(id_, "Grassed swales: a ditch designed to treat",
+                "Two drawings. A cross-section shows a wide grassy trapezoidal channel with side slopes flatter than 3 to 1 and "
+                "its bottom at least 2 feet above the seasonal high groundwater, as for dry swales and grassed channels. A "
+                "profile shows the swale's gentle 1 to 2 percent slope with check dams ponding water where the slope is "
+                "steeper. Notes: drainage areas generally under 1 acre; trapezoidal or parabolic shape; dry swales use a soil "
+                "bed and may have an underdrain and drain in 24 to 48 hours, wet swales hold water; no hot spot runoff.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Grassed Swales fact sheet (2021), pp. 1-3")
+
+
+# --------------------------------------------------------------------------------------------
+# 26. Sand filter
+
+
+def sand_filter() -> str:
+    id_ = "sand-filter"
+    b = [ARROW_DEFS, _title("How a sand filter works",
+                            "Two chambers: let the coarse grit settle, then strain out the fines")]
+    b.append(f'<rect x="40" y="130" width="740" height="470" rx="18" fill="#E2D2BC" stroke="{INK}" stroke-width="2.5"/>')
+    # inflow
+    b.append(f'<path d="M40 250 H90" stroke="{INK}" stroke-width="18"/><path d="M40 250 H90" stroke="#AEB8C2" stroke-width="11"/>')
+    b.append(_t(46, 190, "Inflow", 15, 800))
+    # chambers
+    b.append(f'<rect x="90" y="200" width="260" height="330" fill="{CONCRETE}" stroke="{INK}" stroke-width="4"/>')
+    b.append(f'<rect x="350" y="200" width="380" height="330" fill="{CONCRETE}" stroke="{INK}" stroke-width="4"/>')
+    b.append(f'<rect x="94" y="300" width="252" height="226" fill="{BROWN_WATER}" opacity="0.75"/>')
+    b.append(f'<path d="M94 470 Q220 440 346 470 V526 H94 Z" fill="{SOIL_DARK}"/>')
+    b.append(_lines(220, 250, ["Settling chamber", "(at least 25% of", "the water quality volume)"], 15, 800, INK, "middle"))
+    b.append(f'<path d="M346 300 h8" stroke="{INK}" stroke-width="3"/>')
+    b.append(_arrow("M300 310 Q360 290 420 330", WATER, 5).replace('url(#ah)', 'url(#ahw)'))
+    # filter layers
+    b.append(f'<rect x="354" y="330" width="372" height="22" fill="#8FD3FF" opacity="0.7"/>')
+    b.append(f'<rect x="354" y="352" width="372" height="110" fill="#E8D7A8" stroke="{INK}" stroke-width="1.5"/>')
+    for i in range(60):
+        b.append(f'<circle cx="{360 + (i * 41) % 360}" cy="{360 + (i * 29) % 96}" r="2" fill="#B89B5E"/>')
+    b.append(f'<rect x="354" y="462" width="372" height="64" fill="#9AA4AE" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(f'<rect x="374" y="482" width="332" height="18" rx="9" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+    for i in range(10):
+        b.append(f'<circle cx="{392 + i * 32}" cy="491" r="3" fill="{INK}"/>')
+    b.append(_t(540, 408, "Sand (or organic) filter bed", 16, 800, INK, "middle"))
+    b.append(_t(540, 518, "Gravel with perforated underdrain", 14, 800, INK, "middle"))
+    b.append(_t(540, 250, "Filter chamber", 15, 800, INK, "middle"))
+    b.append(f'<path d="M726 491 H780" stroke="{INK}" stroke-width="16"/><path d="M726 491 H780" stroke="#AEB8C2" stroke-width="9"/>')
+    b.append(_lines(736, 446, ["Filtered", "outflow"], 13, 800))
+    b.append(f'<path d="M40 590 H780" stroke="{WATER}" stroke-width="3" stroke-dasharray="10 6"/>')
+    b.append(_t(410, 582, "2 ft or more above seasonal high groundwater", 13, 800, INK, "middle"))
+    b.append(rainy_g(700, 172, 0.85, "curious"))
+    rx = 800
+    items = [("Small sites", ["Surface filters up to 10 acres,", "organic 5, underground and", "perimeter 2"]),
+             ("Needs a drop", ["Usually 4-8 ft of head; pocket", "filters can work with 2 ft"]),
+             ("Fits tight urban sites", ["Little surface space; lined", "versions suit hot spots"]),
+             ("Clean the settling chamber", ["When sediment fills half of it"]),
+             ("Replace the media", ["When water sits on the bed in", "dry weather"])]
+    b.append(_side_list(rx, 150, items))
+    b.append(_lines(40, 648, ["Underground filters are confined spaces: follow OSHA's rules for entry."], 15, 500, MUTED))
+    return _doc(id_, "How a sand filter works",
+                "Cross-section of a two-chamber sand filter. Runoff enters a settling chamber sized for at least 25 percent of "
+                "the water quality volume, where coarse sediment settles. Water then flows into a filter chamber, through a "
+                "sand or organic filter bed, and into a gravel layer with a perforated underdrain that carries filtered water "
+                "out. The bottom is at least 2 feet above the seasonal high groundwater. Notes: drainage areas up to 10 acres "
+                "for surface filters, 5 for organic and 2 for underground and perimeter filters; 4 to 8 feet of head; suits "
+                "dense urban sites; clean the settling chamber when half full; replace media when water pools in dry weather; "
+                "underground filters are confined spaces.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Sand and Organic Filters fact sheet (2021), pp. 1-3")
+
+
+# --------------------------------------------------------------------------------------------
+# 27. Green roof
+
+
+def green_roof() -> str:
+    id_ = "green-roof-layers"
+    b = [ARROW_DEFS, _title("Green roof layers",
+                            "Plants and growing media soak up rain on the roof (not to scale)")]
+    b.append(_rain(120, 640, 130, 180, 18))
+    x0, x1 = 60, 680
+    layers = [("Vegetation", 200, 46, None),
+              ("Engineered growing medium", 246, 90, "#7A5A3C"),
+              ("Filter mat", 336, 14, "#E9E2D0"),
+              ("Drainage layer", 350, 44, "#9AA4AE"),
+              ("Moisture barrier", 394, 14, "#2F3A46"),
+              ("Roof deck", 408, 40, CONCRETE)]
+    for h, y, hh, col in layers:
+        if col:
+            b.append(f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="{hh}" fill="{col}" stroke="{INK}" stroke-width="2"/>')
+    for i in range(26):
+        x = x0 + 14 + i * 24
+        b.append(f'<path d="M{x} 246 q-6 -20 -14 -28 M{x} 246 q0 -26 4 -36 M{x} 246 q8 -18 16 -24" fill="none" stroke="{GREEN}" stroke-width="4" stroke-linecap="round"/>')
+    for i in range(14):
+        x = x0 + 20 + i * 44
+        b.append(f'<path d="M{x} 360 h20 v20 h-20 z" fill="none" stroke="{INK}" stroke-width="1.5"/>')
+    ys = [214, 290, 340, 372, 404, 436]
+    rx = 720
+    for (h, y, hh, col), ly in zip(layers, ys):
+        b.append(f'<path d="M{x1} {y + hh / 2} H{rx - 10}" stroke="{INK}" stroke-width="1.5"/>')
+        b.append(_t(rx, ly + (hh / 2 if False else 0) + 5, h, 17, 800))
+    b.append(f'<path d="M{x1 - 30} 448 v40 h40" fill="none" stroke="{INK}" stroke-width="10"/>')
+    b.append(_t(x1 + 20, 500, "Excess water drains off", 14, 700))
+    # types
+    types = [("Extensive", "6 in. or less of growing medium", ["Sedums, grasses, wildflowers; low", "upkeep; usually no public access"], "#DDF3E8"),
+             ("Semi-intensive", "A mix of depths", ["At least 25% of the roof is deeper", "or shallower than 6 in."], "#FFF6DC"),
+             ("Intensive", "More than 6 in. of medium", ["Shrubs and small trees; can be a", "park; more cost and upkeep"], "#FFE3DC")]
+    for i, (h, l1, l2, col) in enumerate(types):
+        x = 40 + i * 380
+        b.append(f'<rect x="{x}" y="516" width="360" height="124" rx="14" fill="{col}" stroke="{INK}" stroke-width="2.5"/>')
+        b.append(_t(x + 18, 552, h, 20, 800, INK, family=DISPLAY))
+        b.append(_t(x + 18, 582, l1, 14.5, 700))
+        b.append(_lines(x + 18, 604, l2, 13.5, 500, MUTED))
+    b.append(_lines(40, 672, ["Check the roof can carry the saturated load, typically 10-40 lb per sq ft (design-specific), and leak-test before planting."], 15, 500, MUTED))
+    b.append(rainy_g(1110, 180, 1.0, "happy"))
+    return _doc(id_, "Green roof layers",
+                "Cross-section of a green roof under rain. From top to bottom: vegetation, an engineered growing medium, a "
+                "filter mat, a drainage layer, a moisture barrier and the roof deck; excess water drains off. Three cards "
+                "compare types: extensive roofs have 6 inches or less of growing medium, low-maintenance plants and usually no "
+                "public access; semi-intensive roofs mix depths with at least 25 percent of the roof deeper or shallower than 6 "
+                "inches; intensive roofs have more than 6 inches and can support shrubs, small trees and public use at higher "
+                "cost. A note says to check the roof can carry the saturated load, typically 10 to 40 pounds per square foot, "
+                "and to leak-test before planting.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Green Roofs fact sheet (2021), pp. 2-3")
+
+
+# --------------------------------------------------------------------------------------------
+# 28. From the Clean Water Act to your permit
+
+
+def cwa_to_permit() -> str:
+    id_ = "clean-water-act-to-permits"
+    b = [ARROW_DEFS, _title("From the Clean Water Act to your stormwater permit",
+                            "How federal law becomes the permit a city, contractor or facility follows")]
+    # top: CWA box
+    b.append(f'<rect x="40" y="126" width="1120" height="142" rx="18" fill="#E3F4FC" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(64, 162, "Clean Water Act section 402(p), added in 1987", 22, 800, INK, family=DISPLAY))
+    b.append(_t(64, 192, "Brings stormwater into the NPDES permit program. MS4 permits must:", 16, 600))
+    b.append(_num(84, 216, 1, SUN) + _t(112, 222, "Effectively prohibit non-stormwater discharges into storm sewers", 16, 800))
+    b.append(_num(84, 246, 2, SUN) + _t(112, 252, "Reduce pollutants to the maximum extent practicable", 16, 800))
+    b.append(_arrow("M600 270 V290"))
+    # middle: NPDES issuer
+    b.append(f'<rect x="300" y="294" width="600" height="80" rx="16" fill="#FFF6DC" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(600, 326, "NPDES permits, issued by EPA or an authorized state", 18, 800, INK, "middle"))
+    b.append(_t(600, 354, "Rules in 40 CFR 122.26 (most states run their own program)", 15, 500, MUTED, "middle"))
+    for x in (200, 600, 1000):
+        b.append(_arrow(f"M600 376 Q600 396 {x} 412 V424"))
+    # bottom: three permits
+    cols = [("MS4 permit", "Held by the city or county",
+             ["Phase I (1990): cities and certain", "counties of 100,000 or more;", "usually individual permits", "",
+              "Phase II (1999): small MS4s in", "urbanized areas, plus systems the", "permitting authority designates"], "#DDF3E8"),
+            ("Construction permit", "Held by site operators",
+             ["Construction disturbing 1 acre", "or more, including smaller lots", "in a larger common plan", "",
+              "Usually a general permit (CGP)", "with a SWPPP"], "#FFE3DC"),
+            ("Industrial permit", "Held by facilities",
+             ["Stormwater from the industrial", "activities listed in the rule", "", "Usually a multi-sector or state", "general permit"], "#F1E8FF")]
+    for i, (h, who, lines, col) in enumerate(cols):
+        x = 40 + i * 380
+        b.append(f'<rect x="{x}" y="428" width="360" height="230" rx="16" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_t(x + 20, 462, h, 21, 800, INK, family=DISPLAY))
+        b.append(_t(x + 20, 488, who, 15, 700, MUTED))
+        yy = 518
+        for ln in lines:
+            if ln:
+                b.append(_t(x + 20, yy, ln, 15, 600)); yy += 21
+            else:
+                yy += 10
+    b.append(rainy_g(1110, 340, 1.0, "happy"))
+    return _doc(id_, "From the Clean Water Act to your stormwater permit",
+                "A three-level chart. Top: Clean Water Act section 402(p), added in 1987, brings stormwater into the NPDES "
+                "permit program and requires MS4 permits to effectively prohibit non-stormwater discharges into storm sewers "
+                "and reduce pollutants to the maximum extent practicable. Middle: NPDES permits are issued by EPA or an "
+                "authorized state under 40 CFR 122.26. Bottom: three kinds of stormwater permits. MS4 permits, held by cities "
+                "and counties: Phase I since 1990 for cities and certain counties of 100,000 or more, Phase II since 1999 for "
+                "small MS4s in urbanized areas and designated systems. Construction permits, held by site operators, for "
+                "disturbance of 1 acre or more including smaller parts of a larger plan, usually a general permit with a SWPPP. "
+                "Industrial permits, held by facilities, for listed industrial activities.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: CWA 402(p) (33 U.S.C. 1342(p)); 40 CFR 122.26; EPA MS4 program page")
+
+
+# --------------------------------------------------------------------------------------------
+# 29. MS4 annual reporting
+
+
+def ms4_annual_report() -> str:
+    id_ = "ms4-annual-report-cycle"
+    b = [ARROW_DEFS, _title("The MS4 annual report, step by step",
+                            "What the federal small MS4 rule (40 CFR 122.34(d) and 122.22) asks for")]
+    steps = [("Evaluate", "#DDF3E8", ["Permit compliance", "How well each part of", "the program works", "Progress on the permit's", "measurable requirements"]),
+             ("Keep records", "#FFF6DC", ["At least 3 years", "Send them when asked", "Open to the public in", "business hours, including", "the written program"]),
+             ("Report", "#E3F4FC", ["Every year in the first", "permit term, then years 2", "and 4 of later terms,", "unless your permit asks", "for more"]),
+             ("Sign and submit", "#FFE3DC", ["Principal executive or", "ranking elected official,", "or a duly authorized", "representative; file", "electronically"])]
+    for i, (h, col, lines) in enumerate(steps):
+        x = 40 + i * 284
+        b.append(f'<rect x="{x}" y="130" width="264" height="250" rx="18" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_num(x + 30, 166, i + 1))
+        b.append(_t(x + 58, 174, h, 22, 800, INK, family=DISPLAY))
+        b.append(_lines(x + 24, 216, lines, 16, 600))
+        if i < 3:
+            b.append(_arrow(f"M{x + 266} 255 h16", INK, 4))
+    # report contents
+    b.append(f'<rect x="40" y="404" width="700" height="250" rx="18" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(64, 440, "Every report must include", 21, 800, INK, family=DISPLAY))
+    items = ["Status of compliance with the permit's terms and conditions",
+             "Results of information collected and analyzed, including monitoring",
+             "A summary of the stormwater activities planned for the next cycle",
+             "Any changes made to the stormwater management program",
+             "Notice if you rely on another entity for some obligations"]
+    for i, it in enumerate(items):
+        b.append(_num(80, 476 + i * 36, i + 1, AQUA) + _t(110, 482 + i * 36, it, 16, 600))
+    # authorized rep box
+    b.append(f'<rect x="770" y="404" width="390" height="250" rx="18" fill="#FFE3DC" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(792, 440, "A duly authorized rep needs:", 18, 800))
+    b.append(_lines(792, 474, ["✔ Written authorization from", "   the official", "✔ A named individual or position", "   responsible for the activity", "✔ That authorization on file with", "   the permitting authority"], 15, 600))
+    b.append(_lines(792, 616, ["Signer certifies the report is true,", "accurate and complete."], 14, 700, MUTED))
+    b.append(_lines(40, 686, ["Electronic filing under 40 CFR part 127 applies from December 21, 2025 (or an EPA-approved alternative date). State permits often ask for more."], 14.5, 500, MUTED))
+    return _doc(id_, "The MS4 annual report, step by step",
+                "Four steps from the federal small MS4 rule. Evaluate permit compliance, the effectiveness of program parts and "
+                "progress on measurable requirements. Keep records at least 3 years, provide them on request and make them "
+                "available to the public. Report every year in the first permit term, then in years 2 and 4 of later terms "
+                "unless the permit requires more. Sign and submit electronically, by a principal executive officer or ranking "
+                "elected official or a duly authorized representative. Every report includes compliance status, results of "
+                "information collected, planned activities, program changes and notice of reliance on another entity. A duly "
+                "authorized representative needs written authorization, a named individual or position, and the authorization "
+                "submitted to the permitting authority.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: 40 CFR 122.34(d); 40 CFR 122.22(b)-(d)")
+
+
+# --------------------------------------------------------------------------------------------
+# 30. SWMM model objects and routing
+
+
+def swmm_objects() -> str:
+    id_ = "swmm-model-objects"
+    b = [ARROW_DEFS, _title("How SWMM sees a drainage system",
+                            "Rain falls on subcatchments, runs off to nodes, and is routed through links")]
+    b.append(f'<rect x="40" y="126" width="700" height="446" rx="18" fill="#F4F8FB" stroke="{INK}" stroke-width="2.5"/>')
+    # rain gage
+    b.append(f'<rect x="70" y="150" width="40" height="56" rx="6" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M78 160 h24 l-6 16 h-12 z" fill="#8FD3FF" stroke="{INK}" stroke-width="2"/>')
+    b.append(_t(120, 176, "Rain gage", 15, 800))
+    b.append(_rain(130, 420, 190, 230, 10))
+    # subcatchments
+    subs = [(90, 250, 220, 150, "S1"), (330, 250, 190, 150, "S2")]
+    for x, y, w, h, n in subs:
+        b.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#CFE8C9" stroke="{INK}" stroke-width="2.5" stroke-dasharray="10 6"/>')
+        b.append(f'<rect x="{x + 16}" y="{y + 16}" width="{w * 0.45:.0f}" height="{h * 0.4:.0f}" fill="#B9C2CC" stroke="{INK}" stroke-width="1.5"/>')
+        b.append(_t(x + w - 14, y + 28, n, 16, 800, INK, "end"))
+    # nodes & links
+    nodes = [(260, 450, "J1"), (470, 450, "J2"), (600, 360, None)]
+    b.append(_arrow("M200 400 L252 440", WATER, 3).replace('url(#ah)', 'url(#ahw)'))
+    b.append(_arrow("M425 400 L462 440", WATER, 3).replace('url(#ah)', 'url(#ahw)'))
+    b.append(f'<path d="M260 450 H470 L560 450" stroke="{INK}" stroke-width="8"/>')
+    b.append(f'<rect x="560" y="420" width="90" height="60" rx="6" fill="#8FD3FF" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(605, 500, "Storage unit", 13.5, 800, INK, "middle"))
+    b.append(f'<path d="M650 450 H700" stroke="{INK}" stroke-width="6"/>')
+    b.append(f'<path d="M700 434 L722 450 L700 466 Z" fill="{CORAL}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(712, 486, "Outfall", 13.5, 800, INK, "middle"))
+    for x, y, n in nodes[:2]:
+        b.append(f'<circle cx="{x}" cy="{y}" r="13" fill="{SUN}" stroke="{INK}" stroke-width="3"/>' + _t(x, y + 36, n, 14, 800, INK, "middle"))
+    b.append(_t(365, 440, "Conduit (link)", 13.5, 800, INK, "middle"))
+    b.append(_lines(70, 524, ["Subcatchments = land draining to one point, with pervious and impervious parts  ·", "Junctions = nodes (manholes, pipe joins)  ·  Conduits = links (pipes, channels)  ·",
+                              "orifices, weirs, outlets and pumps are links too"], 13.5, 600, MUTED))
+    b.append(rainy_g(660, 210, 0.95, "curious"))
+    # routing table
+    rx = 770
+    b.append(_t(rx, 156, "Three ways to route flow", 20, 800, INK))
+    rows = [("Steady flow", "#E3F4FC", ["No real routing: inflow is passed", "straight through. Branching", "networks only; for quick, long-", "term screening."]),
+            ("Kinematic wave", "#FFF6DC", ["Water surface slope = pipe slope.", "No backwater, flow reversal or", "pressurized flow. Steps of about", "1-5 minutes."]),
+            ("Dynamic wave", "#FFE3DC", ["Full Saint Venant equations:", "backwater, reversal, surcharge,", "loops. Steps of about 30 s or", "less."])]
+    y = 176
+    for h, col, lines in rows:
+        b.append(f'<rect x="{rx}" y="{y}" width="390" height="124" rx="14" fill="{col}" stroke="{INK}" stroke-width="2.5"/>')
+        b.append(_t(rx + 18, y + 30, h, 18, 800))
+        b.append(_lines(rx + 18, y + 56, lines, 14, 500, INK))
+        y += 136
+    b.append(_lines(40, 600, ["Every routing method uses Manning's equation to relate flow to depth. Hydrology inputs (area, width, slope,",
+                              "imperviousness, infiltration) live on subcatchments; hydraulic inputs (inverts, shapes, roughness) live on nodes and links."], 15, 500, MUTED))
+    return _doc(id_, "How SWMM sees a drainage system",
+                "A schematic of SWMM objects. A rain gage supplies rainfall to two subcatchments, land areas with pervious and "
+                "impervious parts that each drain to one point. Runoff enters junction nodes, flows through a conduit link to a "
+                "storage unit and on to an outfall. A note lists links: conduits, orifices, weirs, outlets and pumps. A table "
+                "compares routing methods: steady flow passes inflow straight through and suits branching networks and quick "
+                "long-term screening; kinematic wave assumes the water surface slope equals the pipe slope, cannot handle "
+                "backwater, flow reversal or pressurized flow, and uses steps of about 1 to 5 minutes; dynamic wave solves the "
+                "full Saint Venant equations, handles backwater, reversal, surcharge and loops, and needs steps of about 30 "
+                "seconds or less.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA SWMM 5.1 User's Manual, Sec. 3.2 and 3.4.5, pp. 46-50, 75-77")
+
+
 DIAGRAMS = {
     "runoff-to-creek": runoff_to_creek,
     "six-minimum-control-measures": six_mcms,
@@ -1160,6 +1757,17 @@ DIAGRAMS = {
     "permeable-pavement-layers": permeable_pavement,
     "vehicle-wash-water": vehicle_washing,
     "outreach-strategy-steps": outreach_steps,
+    "concrete-washout": concrete_washout,
+    "construction-dewatering": dewatering,
+    "swppp-contents": swppp_contents,
+    "idde-flow-chart-method": idde_flow_chart,
+    "wet-pond": wet_pond,
+    "grassed-swale": grassed_swale,
+    "sand-filter": sand_filter,
+    "green-roof-layers": green_roof,
+    "clean-water-act-to-permits": cwa_to_permit,
+    "ms4-annual-report-cycle": ms4_annual_report,
+    "swmm-model-objects": swmm_objects,
 }
 
 

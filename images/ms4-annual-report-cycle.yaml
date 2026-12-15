@@ -1,0 +1,24 @@
+id: ms4-annual-report-cycle
+title: "The MS4 annual report, step by step"
+kind: diagram
+file: ms4-annual-report-cycle.svg
+alt: >-
+  Four numbered cards: evaluate, keep records, report, sign and submit. Below, a list of the five things
+  every small MS4 report must include, and a box on what a duly authorized representative needs before
+  signing.
+caption: >-
+  The federal small MS4 rule asks permittees to evaluate their program, keep records for at least three
+  years, report on a set schedule and have the right person sign. State permits often ask for more.
+topics: [ms4-program]
+modules: [ms4-annual-reporting]
+cites:
+  - id: cfr-40-122-34
+    section: "122.34(d)"
+    note: evaluation, 3-year records and public availability, reporting each year of the first term then years 2 and 4, report contents, electronic reporting from December 21, 2025
+  - id: cfr-40-122-22
+    section: "122.22(b)-(d)"
+    note: signatories, duly authorized representative requirements, certification statement
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

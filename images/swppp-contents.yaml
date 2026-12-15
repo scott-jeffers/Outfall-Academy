@@ -1,0 +1,26 @@
+id: swppp-contents
+title: "What goes in a SWPPP under EPA's 2022 CGP"
+kind: diagram
+file: swppp-contents.svg
+alt: >-
+  Eleven colored cards, each labeled with a CGP part number from 7.2.1 to 7.2.11, name the minimum
+  SWPPP contents with a one-line summary. A note beside Rainy says to keep the SWPPP current and
+  available and update it within 7 days of changes.
+caption: >-
+  The minimum contents of a stormwater pollution prevention plan under Part 7.2 of EPA's 2022
+  Construction General Permit, plus the rules for keeping it available (7.3) and updating it (7.4).
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+cites:
+  - id: epa-cgp-2022-text
+    section: "Parts 7.2-7.4"
+    pages: "41-48"
+    note: SWPPP contents 7.2.1-7.2.11, on-site availability (7.3), modifications within 7 days (7.4.1)
+  - id: epa-cgp-2022-text
+    section: "Part 3.3"
+    pages: "26"
+    note: turbidity benchmark monitoring applies to dewatering discharges to sensitive waters
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

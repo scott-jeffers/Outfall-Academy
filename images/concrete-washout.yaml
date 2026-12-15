@@ -1,0 +1,23 @@
+id: concrete-washout
+title: "Concrete and paint washout"
+kind: diagram
+file: concrete-washout.svg
+alt: >-
+  A concrete truck's chute empties into a leak-proof, lined washout pit dug into the ground. A storm
+  drain inlet and a stream are crossed out, with an arrow saying the washout should be as far from
+  them as possible. Five numbered rules sit beside it.
+caption: >-
+  Under EPA's 2022 CGP, wash water from concrete, stucco, paint, form release oils and curing
+  compounds goes into a leak-proof container or lined pit that can't overflow. It never goes into
+  drains, waters or the ground, and it is disposed of under local rules.
+topics: [construction]
+modules: [construction-site-stormwater-inspection, epa-cgp-inspector-prep, cesswi-prep, cpesc-prep]
+cites:
+  - id: epa-cgp-2022-text
+    section: "Part 2.3.4"
+    pages: "23"
+    note: leak-proof container or lined pit, no overflow, liquid waste not into drainage, inlets or waters or onto the ground, disposal rules, hardened concrete, location and designated areas
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

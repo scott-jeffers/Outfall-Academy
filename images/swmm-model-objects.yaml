@@ -1,0 +1,27 @@
+id: swmm-model-objects
+title: "How SWMM sees a drainage system"
+kind: diagram
+file: swmm-model-objects.svg
+alt: >-
+  Schematic of SWMM objects: a rain gage over two subcatchments, runoff arrows to junction nodes, a
+  conduit link to a storage unit and an outfall. Beside it, three cards compare steady flow, kinematic
+  wave and dynamic wave routing.
+caption: >-
+  SWMM models a drainage system as subcatchments that make runoff, nodes where water collects and links
+  that carry it. The routing method you pick decides whether backwater, flow reversal and surcharge are
+  modeled.
+topics: [post-construction]
+modules: [swmm5-modeling]
+cites:
+  - id: swmm-users-manual-5-1
+    section: "3.2"
+    pages: "46-50"
+    note: rain gages, subcatchments with pervious and impervious areas, junctions, outfalls, storage units, conduits, pumps, orifices, weirs, outlets
+  - id: swmm-users-manual-5-1
+    section: "3.4.5"
+    pages: "75-77"
+    note: steady flow, kinematic wave and dynamic wave routing; Manning's equation; time steps of 1-5 minutes vs 30 seconds or less
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
