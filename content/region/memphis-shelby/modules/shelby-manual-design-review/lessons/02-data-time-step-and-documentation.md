@@ -49,3 +49,7 @@ the water quality analysis.
 
 > **Review checklist habit:** tick each of the six items, and send back submittals that show
 > results without the inputs that produced them.
+
+Fig. 1 shows where these documents fit in a project's path through review, from the preliminary plan to the Inspection and Maintenance Agreement.
+
+!!! figure "shelby-plan-review-flow"

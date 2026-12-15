@@ -56,6 +56,16 @@ def page_problems(page: dict, program: Program, page_path: Path) -> list[str]:
         for c in cites:
             if c.get("id") not in known:
                 errors.append(f"{where}: {loc} cites unknown source '{c.get('id')}'")
+    from .figures import images_by_id
+    images = None
+    for loc in ("ground", "history"):
+        for i, ph in enumerate((page.get(loc) or {}).get("photos") or []):
+            images = images if images is not None else images_by_id()
+            rec = images.get(ph["image"])
+            if not rec:
+                errors.append(f"{where}: {loc}.photos[{i}] names unknown image '{ph['image']}'")
+            elif rec["kind"] != "photo" or rec.get("review", {}).get("status") == "stub":
+                errors.append(f"{where}: {loc}.photos[{i}] '{ph['image']}' must be a finished photo")
     for loc, block in (("map", page.get("map")), ("ground", page.get("ground"))):
         svg = (block or {}).get("svg")
         if not svg:
@@ -118,6 +128,14 @@ def load_page(program: Program) -> dict | None:
         if (data.get(block) or {}).get("svg"):
             text = (path.parent / data[block]["svg"]).read_text(encoding="utf-8")
             data[block]["svg"] = re.sub(r"<\?xml[^>]*\?>", "", text).strip()
+    if any((data.get(b) or {}).get("photos") for b in ("ground", "history")):
+        from .figures import images_by_id
+        images = images_by_id()
+        for b in ("ground", "history"):
+            for ph in (data.get(b) or {}).get("photos") or []:
+                rec = images[ph["image"]]
+                ph.update({"file": rec["file"], "alt": rec["alt"], "credit": rec["credit"],
+                           "caption": ph.get("caption") or rec["title"]})
     data["notes"] = notes
     data["palette"] = {**DEFAULT_PALETTE, **(page.get("palette") or {})}
     data["sources"] = [{"id": sid, "title": sources[sid]["title"], "publisher": sources[sid]["publisher"],
@@ -141,6 +159,24 @@ def _cites(cites: list[dict]) -> str:
                      for c in cites)
     return f'<sup class="cn">{links}</sup>'
 
+
+
+def photo_files(page: dict | None) -> list[str]:
+    """Image files the client page shows, for the export to copy into the site's images/ folder."""
+    return [ph["file"] for b in ("ground", "history") for ph in ((page or {}).get(b) or {}).get("photos") or []]
+
+
+def _photos(items: list[dict]) -> str:
+    """A row of captioned photos. Each links to the full image; the credit links to its license page."""
+    if not items:
+        return ""
+    from .figures import PUBLIC_SITE
+    cards = "".join(
+        f'<figure class="c-photo"><a href="images/{e(ph["file"])}"><img src="images/{e(ph["file"])}" alt="{e(ph["alt"])}" loading="lazy"></a>'
+        f'<figcaption><span>{e(ph["caption"])}</span><span class="c-credit">{e(ph["credit"])}. '
+        f'<a href="{PUBLIC_SITE}images/{e(ph["image"])}/index.html">Source and license</a></span></figcaption></figure>'
+        for ph in items)
+    return f'<div class="c-photos">{cards}</div>'
 
 
 def _minutes(total: int) -> str:
@@ -250,7 +286,7 @@ def client_home_html(data: dict) -> str:
         ground_html = f"""<section id="ground" class="wrap sec"><div class="panel">
 <div class="sec-head"><h2>{e(g['heading'])}</h2>{opt('<p>{}</p>', g.get('intro'))}</div>
 {f'<div class="drawing">{g["svg"]}</div>' if g.get('svg') else ''}
-<div class="g-cards">{cards}</div></div></section>"""
+<div class="g-cards">{cards}</div>{_photos(g.get("photos"))}</div></section>"""
 
     # Why it matters here
     history_html = ""
@@ -268,7 +304,7 @@ def client_home_html(data: dict) -> str:
                    f'{_cites(h["tip"]["cites"])}</p></div>')
         history_html = f"""<section id="history" class="wrap sec">
 <div class="sec-head"><h2>{e(h['heading'])}</h2>{opt('<p>{}</p>', h.get('intro'))}</div>
-<ol class="timeline">{''.join(evs)}</ol>{tip}</section>"""
+<ol class="timeline">{''.join(evs)}</ol>{_photos(h.get("photos"))}{tip}</section>"""
 
     # Where the rules apply
     jur_html = ""

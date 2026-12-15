@@ -25,6 +25,10 @@ inspected, and that duty is set down in an **Inspection and Maintenance Agreemen
   professional surveyor registered in Tennessee**, to the City or County.
 - **Annual submission of inspection reports** to the City or County.
 
+Fig. 1 shows the agreement and the yearly owner reports that keep the SCMs working.
+
+!!! figure "shelby-maintenance-agreement"
+
 ### What it must do
 
 - Be submitted for review **with the planned development and the major or minor site plan

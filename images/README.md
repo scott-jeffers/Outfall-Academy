@@ -50,3 +50,18 @@ Put a figure block in the lesson's markdown where the image should appear:
 - The build adds an Enlarge button and a full-screen viewer, shows the course's figures under "In pictures"
   on the course page, lists the lesson under "Used in" on the image's page, and copies the image files into
   client sites and SCORM/cmi5 packages.
+
+## Photos on a client page
+
+A client's `page.yaml` can show up to four library photos under "Know your ground" or the history
+timeline:
+
+```yaml
+history:
+  photos:
+    - image: memphis-flood-gauge-2011
+      caption: The river gauge at Beale Street, May 14, 2011   # optional; defaults to the image title
+```
+
+Only finished photos are allowed (no diagrams or stubs). The build copies the files into the client
+site's `images/` folder, and each credit links to the image's page on outfallacademy.org.

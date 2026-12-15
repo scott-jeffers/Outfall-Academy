@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
-from .client_page import client_home_html, track_page_html
+from .client_page import client_home_html, photo_files, track_page_html
 from .figures import images_by_id
 from .gift import module_gift
 from .images import IMAGES_DIR
@@ -156,6 +156,9 @@ def build(data: dict, program, out: Path, formats: list[str]) -> list[Path]:
         shutil.copy(ASSETS / "client.css", site / "client.css")
         shutil.copytree(ASSETS / "fonts", site / "fonts", dirs_exist_ok=True)
         _write(site / "index.html", client_home_html(data))
+        for f in photo_files(data.get("page")):
+            (site / "images").mkdir(exist_ok=True)
+            shutil.copy(IMAGES_DIR / f, site / "images" / f)
         for i, t in enumerate(data["tracks"]):
             _write(site / "tracks" / t["id"] / "index.html", track_page_html(data, i))
         for mid, mod in data["modules"].items():
