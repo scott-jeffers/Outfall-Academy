@@ -1,0 +1,40 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: good-housekeeping-practices
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Materials and storage
+    image: salt-shed-interior-oregon
+    cite: {id: epa-bmp-municipal-employee-training}
+    say:
+      - In this lesson, we look at good housekeeping practices. Store bulk salt under a roof, on an impervious pad, like this Oregon transportation department salt shed. Keep stockpiles away from inlets, and keep containers closed, labeled, and in secondary containment, with a spill kit nearby.
+  - heading: Vehicles and equipment
+    points:
+      - "Wash only at a designated wash bay"
+      - "Fix leaks; use drip pans"
+      - "Fuel in designated areas"
+    cite: {id: epa-bmp-municipal-employee-training}
+    say:
+      - Wash vehicles only at a designated wash bay that drains to the sanitary sewer or a recycling system, never to a storm drain. Fix leaks promptly, and use drip pans. Fuel in designated areas, with spill kits at hand.
+  - heading: Landscaping
+    points:
+      - "Apply only as labeled, never before rain"
+      - "Sweep granules back onto the turf"
+      - "Keep clippings out of streets"
+    cite: {id: epa-bmp-municipal-employee-training}
+    say:
+      - Apply fertilizer and pesticides only as labeled, never before forecast rain, and never on pavement. Sweep granules back onto the turf, and keep clippings and leaves away from streets and inlets.
+  - heading: Streets and drainage
+    image: street-sweeper-summit
+    cite: {id: epa-bmp-municipal-employee-training}
+    say:
+      - Sweep and clean inlets on a schedule, and dispose of the material properly. Here's a street sweeper working along a curb in Summit, New Jersey.
+  - heading: Records
+    points:
+      - "Training rosters"
+      - "Facility checklists"
+      - "Maintenance performed"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(6)"}
+    say:
+      - Programs track employee training, inspections of their own facilities, and the maintenance they do. A training roster or facility checklist you sign is part of the permit compliance file.
