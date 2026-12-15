@@ -19,11 +19,12 @@ sources:
 - id: cisec-program
   title: 'Certified Inspector of Sediment and Erosion Control (CISEC): program page'
   short: Certified Inspector of Sediment and Erosion Control (CISEC)
-  publisher: International Erosion Control Association (IECA)
+  publisher: International Erosion Control Association (IECA), for Ecopliant Environmental, Inc.
   kind: web_page
   url: https://ehub.ieca.org/CISEC
+  license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: IECA eHub landing page for CISEC (US and Canada). Confirmed 2026-12-15. The credential is administered by Ecopliant Environmental, Inc.; IECA hosts the training and exam registration.
 - id: cpesc-program
   title: 'Certified Professional in Erosion and Sediment Control (CPESC): program page'
   short: Certified Professional in Erosion and Sediment Control (CPESC)
@@ -376,3 +377,55 @@ sources:
   license: State agency publication; facts restated in our own words
   retrieved: '2026-12-15'
   notes: "The guide's Rv line has a typo (1.05); use Rv = 0.05 + 0.009 I. Its Table 1 load columns appear swapped; don't reuse them."
+- id: ieca-cisec-usa-portal
+  title: "CISEC USA Training and Exam Portal"
+  short: "IECA eHub, CISEC USA portal"
+  publisher: International Erosion Control Association (IECA), for Ecopliant Environmental, Inc.
+  kind: web_page
+  url: https://ehub.ieca.org/CISECUSA
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Lists the four US training modules, the training package price and the exam options with their section names.
+- id: ieca-cisec-training-package
+  title: "CISEC USA Online Training: All Four Modules Package"
+  short: "CISEC USA training package"
+  publisher: International Erosion Control Association (IECA), for Ecopliant Environmental, Inc.
+  kind: course
+  url: https://ehub.ieca.org/products/cisec-usa-online-training-all-four-modules-package
+  license: All rights reserved; topic lists restated in our own words
+  retrieved: '2026-12-15'
+  notes: Module descriptions and topic lists for Modules 1 to 4. Calls the exam "3 1/2-hour"; the full exam page says up to 4.0 hours.
+- id: ecopliant-cisec-full-exam
+  title: "United States: CISEC Full Exam"
+  short: "CISEC full exam page"
+  publisher: Ecopliant Environmental, Inc. (via IECA eHub)
+  kind: web_page
+  url: https://ehub.ieca.org/products/united-states-certified-inspector-of-sediment-and-erosion-control-cisec-full-exam
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Background, qualifications, application review time, exam format, passing score, results timing and ProctorU fee.
+- id: ecopliant-cisec-it1
+  title: "United States: CISEC In-Training (IT), Part 1"
+  short: "CISEC-IT Part 1 page"
+  publisher: Ecopliant Environmental, Inc. (via IECA eHub)
+  kind: web_page
+  url: https://ehub.ieca.org/products/united-states-certified-inspector-of-sediment-and-erosion-control-cisec-in-training-it-part-1
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: ecopliant-cisec-it2
+  title: "United States: CISEC In-Training (IT), Part 2"
+  short: "CISEC-IT Part 2 page"
+  publisher: Ecopliant Environmental, Inc. (via IECA eHub)
+  kind: web_page
+  url: https://ehub.ieca.org/products/united-states-certified-inspector-of-sediment-and-erosion-control-cisec-in-training-it-part-2
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: ecopliant-cisec-reactivation
+  title: "United States: CISEC Re-Activation"
+  short: "CISEC re-activation page"
+  publisher: Ecopliant Environmental, Inc. (via IECA eHub)
+  kind: web_page
+  url: https://ehub.ieca.org/products/united-states-certified-inspector-of-sediment-and-erosion-control-cisec-re-activation
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+  notes: Re-activation needs approval from Ecopliant's renewals department first. No public renewal or continuing-education schedule was found on 2026-12-15.
