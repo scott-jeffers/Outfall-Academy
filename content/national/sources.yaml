@@ -54,8 +54,9 @@ sources:
   publisher: EnviroCert International (founded by WEF and DC Water)
   kind: web_page
   url: https://envirocert.org/ngicp-requirements-fees-processes-duplicate/
+  license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: Confirmed 2026-12-15 as ECI's current NGICP requirements, fees and process page.
 - id: epa-cgp-2022-text
   title: "2022 Construction General Permit, Parts 1-9 (as modified)"
   short: "EPA 2022 CGP (permit text)"
@@ -224,3 +225,56 @@ sources:
   url: https://extension.psu.edu/calculating-the-price-of-pure-live-seed
   license: All rights reserved; facts restated in our own words
   retrieved: '2026-12-15'
+- id: envirocert-ngicp-overview
+  title: "NGICP Overview & Benefits"
+  short: "EnviroCert, NGICP overview"
+  publisher: EnviroCert International, Inc.
+  kind: web_page
+  url: https://envirocert.org/ngicp/
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: envirocert-ngicp-checklist
+  title: "NGICP Certification Process Checklist"
+  short: "NGICP process checklist (2026)"
+  publisher: EnviroCert International, Inc.
+  kind: guidance
+  edition: "2026"
+  url: https://envirocert.org/wp-content/uploads/NGICP-Certification-Process-Checklist_2026.pdf
+  license: All rights reserved; facts restated in our own words
+  retrieved: '2026-12-15'
+- id: envirocert-ngicp-jta
+  title: "NGICP Domain Analysis Report (Job Task Analysis)"
+  short: "NGICP Job Task Analysis (2016)"
+  publisher: Alpine Testing Solutions, Inc. and the Water Environment Federation, posted by EnviroCert International
+  kind: guidance
+  edition: "2016-03-28, with blueprint survey results"
+  url: https://envirocert.org/wp-content/uploads/NGICP-Job-Task-Analysis.pdf
+  license: "Marked proprietary; ECI posts it publicly. Cite and paraphrase only."
+  retrieved: '2026-12-15'
+  notes: Blueprint weights are in Appendix G ("All complete" column, n=120). The PDF has no page numbers past the report body; cite the appendix.
+- id: usc-33-1362
+  title: "33 U.S.C. 1362, Definitions (Clean Water Act section 502)"
+  short: "33 U.S.C. 1362"
+  publisher: U.S. Congress (via Cornell LII)
+  kind: statute
+  url: https://www.law.cornell.edu/uscode/text/33/1362
+  license: Public domain
+  retrieved: '2026-12-15'
+- id: osha-1926-subpart-p
+  title: "29 CFR 1926 Subpart P, Excavations (1926.650-1926.652)"
+  short: "OSHA 1926 Subpart P"
+  publisher: U.S. Occupational Safety and Health Administration (via eCFR)
+  kind: regulation
+  url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-P
+  license: Public domain (federal regulation)
+  retrieved: '2026-12-15'
+- id: epa-bmp-menu-post-construction
+  title: "National Menu of Best Management Practices for Stormwater: Post-Construction"
+  short: "EPA BMP menu, post-construction"
+  publisher: U.S. EPA
+  kind: guidance
+  edition: "Fact sheets dated December 2021"
+  url: https://www.epa.gov/npdes/national-menu-best-management-practices-bmps-stormwater-post-construction
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: Cite the fact sheet by name in the section field, e.g. "Bioretention (Rain Gardens)".

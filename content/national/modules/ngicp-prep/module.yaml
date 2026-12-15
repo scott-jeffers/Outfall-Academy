@@ -1,25 +1,41 @@
 id: ngicp-prep
-title: 'National Green Infrastructure Certification Program (NGICP): exam prep'
-summary: 'Preparation for National Green Infrastructure Certification Program (NGICP), issued by EnviroCert
-  International (founded by WEF and DC Water). Placeholder: the exam outline, study plan and practice
-  questions are still to be written.'
-audiences:
-- inspector
-- field_crew
-prepares_for:
-- ngicp
+title: "NGICP: exam prep for the National Green Infrastructure Certification Program"
+summary: >
+  Preparation for the NGICP, run by EnviroCert International: the training categories, fees and
+  renewal; the exam blueprint; watershed fundamentals; GI practices and their parts; building GI
+  without compaction or sediment; plants, equipment and excavation safety; and recognizing,
+  diagnosing and documenting GI problems, with field math throughout.
+audiences: [field_crew, inspector, contractor, municipal_staff]
+prerequisites: [post-construction-scm-inspection]
+prepares_for: [ngicp]
 objectives:
-- Explain who issues National Green Infrastructure Certification Program (NGICP), who needs it and how
-  to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
+  - Explain who runs the NGICP, what training each experience level needs, what it costs and how it renews.
+  - Plan study time using the NGICP exam blueprint.
+  - Explain how green infrastructure stores, infiltrates and evapotranspires stormwater, and why it matters.
+  - Name the common GI practices and the parts of a bioretention cell.
+  - Build GI that works by protecting infiltration areas, checking grades and checking materials.
+  - Work safely around excavations and establish plants in the right zones.
+  - Recognize, diagnose and document common GI failures, and calculate drawdown and material quantities.
 lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - about-the-credential
+  - exam-content-outline
+  - watershed-fundamentals
+  - gi-practices
+  - building-gi
+  - plants-and-safety
+  - performance-and-troubleshooting
+  - study-plan-and-practice
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: >
+    Written 2026-12-15 from ECI's NGICP requirements and overview pages, process checklist and
+    2016 domain analysis (Job Task Analysis) report, ECI's Sept 2026 fee schedule, 33 U.S.C.
+    1362(27), EPA's post-construction BMP fact sheets, OSHA 29 CFR 1926 Subparts E and P, the EPA
+    2022 CGP, and the Stormwater Atlas model manual (CC BY 4.0, a draft). ECI material is
+    paraphrased, never copied. Worked-example inputs are invented and labeled. A reviewer holding
+    NGICP should check it against the current NGICP Manual. Exam length, time limit and pass mark
+    are not published on ECI's pages.
