@@ -1,0 +1,44 @@
+# Narrated overview of lesson 6. Every line restates the lesson; each scene cites where it comes from.
+lesson: stabilization-soils-and-plants
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Stabilization methods
+    image: hydroseeding-levee
+    cite: {id: epa-bmp-menu-construction, section: "Permanent Seeding; Mulching; Geotextiles, Matting and Netting"}
+    say:
+      - This lesson covers four blueprint domains, from stabilization to seed math. Permanent seeding is low cost, but it doesn't stabilize soil right away, so protect it in the meantime. Mulch gives immediate, inexpensive cover, and works best with seeding.
+      - On steep slopes, highly erodible soils and near waterways, anchor the mulch with netting, tackifier or hydromulch. Matting and blankets are more stable still.
+  - heading: Deadlines and final stabilization
+    image: stabilization-deadlines
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.14", pages: "16-17"}
+    say:
+      - Under the CGP, stabilization starts immediately once work in an area stops for 14 or more days, and is finished within 14 days, or 7 days where more than 5 acres are disturbed at once.
+      - Final stabilization means permanent vegetation over at least 70 percent of the natural cover, or a permanent non-vegetative cover.
+  - heading: Topsoil and fertilizer
+    points:
+      - Preserve topsoil, and loosen compacted soil
+      - Fertilizer at label rates, never on frozen ground
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.2.8, 2.2.9, 2.3.5", pages: "14-15, 23"}
+    say:
+      - Under the CGP, preserve native topsoil, and rehabilitate compacted soil before seeding.
+      - Apply fertilizer at the manufacturer's rate, timed to the growing season, never before heavy rain, and never on frozen ground or in drainage features.
+  - heading: Amendments and plants
+    points:
+      - "Acid soil: lime to pH 6.0 to 6.5"
+      - Choose native, low-maintenance species
+    cite: {id: epa-bmp-menu-construction, section: "Permanent Seeding"}
+    say:
+      - EPA's seeding fact sheet says that if the soil is too acidic, raise the pH to 6.0 to 6.5 with lime, or choose plants suited to acid soil. If vegetation fails, test the soil.
+      - Choose plants for the climate, soils and topography, and favor native, low-maintenance species that need less water and fertilizer.
+  - heading: Pure live seed
+    points:
+      - "% PLS = % purity × % germination ÷ 100"
+      - "Bulk seed = PLS rate ÷ (% PLS ÷ 100)"
+      - "90 × 80 ÷ 100 = 72 percent, so 27.8 pounds per acre"
+    cite: {id: txdot-pure-live-seed}
+    say:
+      - Seeding rates are often written in pounds of pure live seed. A seed tag gives the purity and the germination. Percent pure live seed is purity times germination, divided by 100.
+      - Bulk seed needed is the specified rate divided by the pure live seed fraction.
+      - For example, with 90 percent purity and 80 percent germination, the seed is 72 percent pure live seed. A plan calling for 20 pounds per acre needs about 27.8 pounds of bulk seed per acre.

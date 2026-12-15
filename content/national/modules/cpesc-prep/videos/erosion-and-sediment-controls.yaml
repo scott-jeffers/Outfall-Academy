@@ -1,0 +1,44 @@
+# Narrated overview of lesson 7. Every line restates the lesson; each scene cites where it comes from.
+lesson: erosion-and-sediment-controls
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Match the control to the drainage area
+    points:
+      - "Sheet flow from small areas: silt fence"
+      - "Up to about 5 acres: sediment trap"
+      - "More than 5 acres: sediment basin"
+    cite: {id: stormwater-atlas-model-manual, section: "15.1-15.6"}
+    say:
+      - Erosion and sediment control is 14 to 17 percent of the CPESC exam. The Stormwater Atlas model manual, a draft, proposes sizing controls by how much area drains to one point. For sheet flow from small areas, use silt fence or another perimeter control, never across concentrated flow.
+      - For up to about 5 acres, use a sediment trap.
+      - For more than 5 acres, use a sediment basin. Thresholds differ by state, so follow your state's manual.
+  - heading: Sediment basins
+    points:
+      - Outside receiving waters and buffers
+      - "Store the 2-year, 24-hour storm, or 3,600 cubic feet per acre"
+      - Draw water from the surface
+      - Keep at least half the design capacity
+    cite: {id: epa-cgp-2022-text, section: "Part 2.2.12", pages: "15-16"}
+    say:
+      - When a basin is used, EPA's 2022 CGP requires it to sit outside receiving waters and natural buffers.
+      - It must store the runoff from the 2-year, 24-hour storm, or 3,600 cubic feet per acre drained. For 8 acres, that's 28,800 cubic feet.
+      - Outlets should withdraw water from the surface, with a skimmer for example, unless that's infeasible.
+      - And sediment must be removed to keep at least half the design capacity.
+  - heading: Advanced treatment
+    points:
+      - Chemicals turn fine particles into floc
+      - Cationic polymers are particularly toxic
+      - Jar test, then use conventional controls before and after
+    cite: {id: epa-bmp-menu-construction, section: "Treatment Chemicals for Particulate Removal from Construction Stormwater"}
+    say:
+      - When conventional controls can't meet turbidity limits, treatment chemicals can coagulate or flocculate fine particles into floc that settles.
+      - Cationic, or positively charged, polymers are particularly toxic to aquatic life, and some permitting authorities require prior approval to use them.
+      - Use jar tests with site soil and water to choose the chemical and the dose. And under the CGP, use conventional controls before and after chemical treatment.
+  - heading: Maintenance thresholds
+    image: silt-fence-installation
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.1.4, 2.2.3, 2.2.10, 2.2.12", pages: "11-16"}
+    say:
+      - A CPESC sets maintenance thresholds. Under the CGP, remove sediment from perimeter controls before it reaches half their height, and keep basins at half their design capacity or better.
+      - Routine maintenance starts immediately and finishes by the close of the next business day. If the same fix is needed three or more times, treat it as corrective action, or document why it's still routine. For a designer, a control that keeps failing the same way is worth revisiting.
