@@ -1,7 +1,8 @@
 id: state/de
 name: Delaware
 kind: state
-description: Delaware permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Delaware permits and credentials: the DNREC construction general permit (2026) layered on the
+  Sediment and Stormwater Regulations (7 Del. Admin. Code 5101), the Contractor Training Program
+  for responsible personnel on every site, Certified Construction Reviewers, and delegated agencies.
+requires: [core]

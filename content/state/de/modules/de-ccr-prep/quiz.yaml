@@ -1,0 +1,41 @@
+passing_score: 80
+questions:
+  - id: ccr-prereq
+    type: single
+    prompt: What must you complete before registering for Delaware's CCR course?
+    choices: ["A P.E. license", "The online Contractor Training Program", "CPESC", "Nothing"]
+    answer: 1
+    explanation: DNREC made Contractor Training Program certification a prerequisite for CCR certification and recertification.
+    source: {id: de-ccr-program}
+  - id: ccr-valid
+    type: single
+    prompt: How long is a Delaware CCR certification valid?
+    choices: ["One year", "Three years", "Five years", "For life"]
+    answer: 2
+    explanation: 5101-6.3.4 makes CCR certification valid for five years, renewable for five more.
+    source: {id: de-sediment-stormwater-regs, section: "5101-6.3.4"}
+  - id: ccr-final-step
+    type: single
+    prompt: After passing the online CCR course and exam, what final step completes initial certification?
+    choices: ["An in-person field trip", "A notarized affidavit", "A second exam", "Nothing"]
+    answer: 0
+    explanation: DNREC directs candidates to complete an in-person field trip to finalize certification.
+    source: {id: de-ccr-program}
+  - id: ccr-referral
+    type: single
+    prompt: The owner ignores a CCR report. How fast must the CCR give DNREC verbal notice?
+    choices: ["Within 24 hours", "Within 2 calendar days", "Within 5 calendar days", "At the next weekly review"]
+    answer: 1
+    explanation: 5101-6.3.1.5 requires verbal notice within two calendar days and written notice within five.
+    source: {id: de-sediment-stormwater-regs, section: "5101-6.3.1.5"}
+  - id: ccr-recert
+    type: single
+    prompt: What does the CCR recertification course require?
+    choices:
+      - "Attending both half-day sessions in full and passing an exam"
+      - "Reading a manual only"
+      - "Paying a fee only"
+      - "A new field trip"
+    answer: 0
+    explanation: DNREC's recertification runs as two half-day MS Teams sessions; trainees attend both and pass an exam.
+    source: {id: de-ccr-program}

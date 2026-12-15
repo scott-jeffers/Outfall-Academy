@@ -1,0 +1,37 @@
+passing_score: 80
+questions:
+  - id: ctp-who
+    type: single
+    prompt: Who must hold Delaware's Contractor Training Program certificate?
+    choices: ["The foreperson or superintendent in charge of land disturbance", "Every equipment operator", "Only engineers", "Only DNREC staff"]
+    answer: 0
+    explanation: 5101-6.2.2 requires the training of the foreperson or superintendent in charge of clearing and land disturbance.
+    source: {id: de-sediment-stormwater-regs, section: "5101-6.2.2"}
+  - id: ctp-format
+    type: single
+    prompt: How is the Contractor Training Program delivered?
+    choices: ["A two-day classroom course", "On-demand online modules on the Delaware Learning Center", "A field exam only", "Mailed workbook"]
+    answer: 1
+    explanation: DNREC offers the CTP as on-demand interactive online modules.
+    source: {id: de-ctp-program}
+  - id: ctp-validity
+    type: single
+    prompt: How long does a Contractor Training Program certificate stay valid?
+    choices: ["One year", "Three years", "Until DNREC announces retraining because the course content changed", "Five years"]
+    answer: 2
+    explanation: 5101-6.2.3 keeps the certificate valid until DNREC notifies holders that additional training is required.
+    source: {id: de-sediment-stormwater-regs, section: "5101-6.2.3"}
+  - id: ctp-oversight
+    type: single
+    prompt: How often must responsible personnel oversee a Delaware site during active land disturbance?
+    choices: ["Daily", "Weekly", "Monthly", "Only after storms"]
+    answer: 0
+    explanation: 5101-6.2.6 requires daily oversight during active land disturbance.
+    source: {id: de-sediment-stormwater-regs, section: "5101-6.2.6"}
+  - id: ctp-before
+    type: single
+    prompt: When must the owner certify that responsible personnel have completed the training?
+    choices: ["Before land disturbance begins", "Within 30 days of starting", "At the notice of termination", "Never"]
+    answer: 0
+    explanation: 5101-6.1.4 requires the certification before a land disturbing activity starts.
+    source: {id: de-sediment-stormwater-regs, section: "5101-6.1.4"}

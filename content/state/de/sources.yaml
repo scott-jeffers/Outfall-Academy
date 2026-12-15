@@ -1,34 +1,46 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the Delaware layer. Regulations are cited by subsection; the CGP fact sheet by PDF page.
 sources:
 - id: de-construction-permit
-  title: Delaware Sediment and Stormwater Regulations
-  publisher: State of Delaware
-  kind: regulation
-  url: https://dnrec.delaware.gov/watershed-stewardship/sediment-stormwater/training
+  title: "Delaware 2026 NPDES Construction General Permit Fact Sheet (DE 0051268)"
+  short: Delaware 2026 CGP fact sheet
+  publisher: Delaware Department of Natural Resources and Environmental Control (DNREC)
+  kind: permit
+  url: https://documents.dnrec.delaware.gov/Admin/Public-Notices/WSS20260021/Delaware-2026-NPDES-CGP-Fact-Sheet.pdf
+  edition: "2026 CGP, effective March 11, 2026, five-year term"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: de-sediment-stormwater-regs
+  title: "7 Del. Admin. Code 5101, Sediment and Stormwater Regulations (sections 1.0, 2.0, 4.0 and 6.0)"
+  short: 7 Del. Admin. Code 5101
+  publisher: State of Delaware (via Cornell LII)
+  kind: regulation
+  url: https://www.law.cornell.edu/regulations/delaware/7-Del-Admin-Code-SS-5101-6.0
+  retrieved: '2026-12-15'
+  notes: Sections 1.0, 2.0 and 4.0 are at the same path with -1.0, -2.0 and -4.0.
 - id: de-post-construction-rule
-  title: 7 Del. Admin. Code 5101-7.0
-  publisher: State of Delaware
+  title: "7 Del. Admin. Code 5101-7.0, Post Construction Maintenance of Stormwater Management Systems"
+  short: 7 Del. Admin. Code 5101-7.0
+  publisher: State of Delaware (via Cornell LII)
   kind: regulation
   url: https://www.law.cornell.edu/regulations/delaware/7-Del-Admin-Code-SS-5101-7.0
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+- id: de-delegation-rule
+  title: "7 Del. Admin. Code 5101-9.0, Delegation of Program Elements"
+  short: 7 Del. Admin. Code 5101-9.0
+  publisher: State of Delaware (via Cornell LII)
+  kind: regulation
+  url: https://www.law.cornell.edu/regulations/delaware/7-Del-Admin-Code-SS-5101-9.0
+  retrieved: '2026-12-15'
 - id: de-ccr-program
-  title: 'Certified Construction Reviewer (CCR): program page'
-  short: Certified Construction Reviewer (CCR)
-  publisher: Delaware DNREC
-  kind: course
-  url: https://dnrec.delaware.gov/watershed-stewardship/sediment-stormwater/training
+  title: "Sediment and Stormwater Program training (Contractor Training Program and Certified Construction Reviewer)"
+  short: DNREC sediment and stormwater training page
+  publisher: Delaware Department of Natural Resources and Environmental Control (DNREC)
+  kind: web_page
+  url: https://dnrec.delaware.gov/watershed-stewardship/sediment-stormwater/training/
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
 - id: de-ctp-program
-  title: 'Contractor Training Program (formerly Blue Card): program page'
-  short: Contractor Training Program (formerly Blue Card)
-  publisher: Delaware DNREC
+  title: "Contractor Training Program (formerly Blue Card)"
+  short: DNREC Contractor Training Program
+  publisher: Delaware Department of Natural Resources and Environmental Control (DNREC)
   kind: course
-  url: https://dnrec.delaware.gov/watershed-stewardship/sediment-stormwater/training
+  url: https://dnrec.delaware.gov/watershed-stewardship/sediment-stormwater/training/
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
