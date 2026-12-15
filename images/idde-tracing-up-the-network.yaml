@@ -1,0 +1,25 @@
+id: idde-tracing-up-the-network
+title: "Tracing an illicit discharge up the storm drain"
+kind: diagram
+file: idde-tracing-up-the-network.svg
+alt: >-
+  Plan view of a storm drain network draining to an outfall at a creek. Manholes 1, 2 and 3 along
+  the trunk show signs of the discharge and manhole 4 is clean, so the discharge is boxed between
+  manholes 3 and 4, where a house's wash water pipe is wrongly connected. A side panel lists three
+  ways to work the network.
+caption: >-
+  Crews check manholes, moving up the trunk from the outfall, until the discharge is isolated
+  between two manholes. Splitting the network at junctions suits larger outfalls and complex systems,
+  and working down from the headwaters suits very large areas. Then dye, smoke or video testing
+  finds the exact connection.
+topics: [idde]
+modules: [ms4-idde-field-screening, illicit-discharge-detection]
+cites:
+  - id: cwp-idde-2004
+    section: "Chapter 13, 13.1 and Table 53"
+    pages: "147-149"
+    note: isolate the discharge between two manholes; move up, split or move down; 36-inch and one-square-mile guidance; map or dye tracing; dye, smoke and video on-site methods
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

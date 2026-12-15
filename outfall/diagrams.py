@@ -683,6 +683,252 @@ def salt_storage() -> str:
                 "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA MS4 fact sheet, Deicing Material Application and Storage (2021)")
 
 
+# --------------------------------------------------------------------------------------------
+# 12. IDDE: tracing a discharge up the storm drain network
+
+
+def idde_tracing() -> str:
+    id_ = "idde-tracing-up-the-network"
+    b = [ARROW_DEFS, _title("Tracing an illicit discharge up the storm drain",
+                            "Check manholes until the flow is isolated between two of them")]
+    b.append(f'<rect x="40" y="130" width="660" height="470" rx="18" fill="#EEF5EC" stroke="{INK}" stroke-width="2.5"/>')
+    # creek on the left edge
+    b.append(f'<path d="M40 148 Q40 130 58 130 H96 Q80 260 100 380 Q120 480 92 600 H58 Q40 600 40 582 Z" fill="{WATER}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(50, 620 - 30, "Creek", 14, 800, PAPER))
+    y = 420
+    # trunk and branches
+    b.append(f'<path d="M108 {y} H660" stroke="#7C8794" stroke-width="14" stroke-linecap="round"/>')
+    b.append(f'<path d="M330 {y} V200 M660 {y} V560" stroke="#7C8794" stroke-width="9" stroke-linecap="round"/>')
+    b.append(f'<path d="M96 {y - 14} h16 v28 h-16 z" fill="{INK}"/>')
+    b.append(_t(118, y + 46, "Outfall", 17, 800))
+    # house with the bad connection
+    b.append(_house(470, 200, PAPER, CORAL, 0.8))
+    b.append(f'<path d="M512 288 V{y - 14}" stroke="{BROWN_WATER}" stroke-width="7" stroke-dasharray="8 6"/>')
+    b.append(_lines(560, 230, ["Wrong pipe:", "wash water into", "the storm drain"], 15, 700, INK))
+    # manholes: dirty downstream of the connection, clean upstream
+    mhs = [(210, y, True, 1), (330, y, True, 2), (450, y, True, 3), (570, y, False, 4), (330, 200, False, None), (660, 560, False, None), (660, y, False, None)]
+    for x, yy, dirty, n in mhs:
+        col = BROWN_WATER if dirty else "#8FD3FF"
+        b.append(f'<circle cx="{x}" cy="{yy}" r="20" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        if n:
+            b.append(_num(x, yy - 50, n))
+    # flow arrows toward outfall
+    for x in (300, 420, 540):
+        b.append(_arrow(f"M{x} {y + 34} h-50", WATER, 4).replace('url(#ah)', 'url(#ahw)'))
+    # isolated segment
+    b.append(f'<rect x="440" y="{y - 40}" width="140" height="80" rx="14" fill="none" stroke="{CORAL}" stroke-width="4" stroke-dasharray="12 8"/>')
+    b.append(_lines(400, 500, ["Discharge isolated between", "manholes 3 and 4"], 16, 800, CORAL))
+    # legend
+    b.append(f'<circle cx="150" cy="540" r="12" fill="{BROWN_WATER}" stroke="{INK}" stroke-width="2.5"/>' + _t(170, 546, "Indicators present", 15, 700))
+    b.append(f'<circle cx="150" cy="572" r="12" fill="#8FD3FF" stroke="{INK}" stroke-width="2.5"/>' + _t(170, 578, "Clean", 15, 700))
+    b.append(_t(150, 510, "Move up the trunk: 1, 2, 3, 4", 16, 800, MUTED))
+    # approaches panel
+    rx = 730
+    b.append(_t(rx, 160, "Three ways to work the network", 21, 800))
+    rows = [("Move up the trunk", ["Small outfall (under 36 in.), simple", "network. No advance prep: start", "as soon as you find the flow."]),
+            ("Split into segments", ["Large outfall (over 36 in.), complex", "network, or traffic problems. Pick", "junction manholes from the map first."]),
+            ("Move down from the top", ["Very large area (over one square", "mile) with many suspected problems.", "Needs advance prep."])]
+    yy = 186
+    for i, (h, lines) in enumerate(rows):
+        b.append(f'<rect x="{rx}" y="{yy}" width="430" height="122" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+        b.append(_num(rx + 4, yy + 4, i + 1, AQUA))
+        b.append(_t(rx + 34, yy + 32, h, 19, 800))
+        b.append(_lines(rx + 34, yy + 58, lines, 15.5, 500, MUTED))
+        yy += 136
+    b.append(_lines(40, 640, ["All three need an accurate storm drain map; without one, dye can show which manholes connect.",
+                              "Once the flow is isolated to one pipe segment, dye, smoke or video testing finds the exact connection."], 17, 500, MUTED))
+    return _doc(id_, "Tracing an illicit discharge up the storm drain",
+                "Plan view of a storm drain network draining to an outfall at a creek. Crews check manholes moving up the "
+                "trunk from the outfall: manholes 1, 2 and 3 show indicators of the discharge and manhole 4 is clean, so the "
+                "discharge is isolated between manholes 3 and 4, where a house's wash water pipe is wrongly connected. A panel "
+                "lists three ways to work the network: move up the trunk for small outfalls under 36 inches and simple networks, "
+                "with no advance preparation; split the network into segments for outfalls over 36 inches, complex networks or "
+                "traffic problems; move down from the headwaters for very large areas over one square mile with many suspected "
+                "problems.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: CWP IDDE Guidance Manual (2004), Ch. 13, pp. 147-149")
+
+
+# --------------------------------------------------------------------------------------------
+# 13. Spill response plan
+
+
+def spill_response() -> str:
+    id_ = "spill-response-plan"
+    b = [ARROW_DEFS, _title("What a spill response plan covers",
+                            "EPA's list for municipal facilities, sorted by when you need it")]
+    cols = [("Before a spill", "#DDF3E8", ["Map where spills can happen:", "loading, storage, processing", "and waste areas", "", "Name who carries out the plan", "", "Keep spill supplies where staff", "can reach them, and in vehicles", "", "Line up a contractor for", "larger spills", "", "Train staff on the plan"]),
+            ("During a spill", "#FFF6DC", ["Follow the safety steps for", "each kind of material", "", "Notify the right authorities:", "police, fire, hospitals, or the", "wastewater treatment plant", "", "Contain, divert, isolate and", "clean up the spill", "", "Use the listed safety and", "cleanup equipment"]),
+            ("After a spill", "#FFE3DC", ["Dispose of contaminated", "materials properly", "", "Document the spill and", "the response", "", "On private property, recover", "cleanup costs from the", "responsible party", "", "Update the plan when", "procedures or sites change"])]
+    for i, (h, col, lines) in enumerate(cols):
+        x = 40 + i * 380
+        b.append(f'<rect x="{x}" y="130" width="360" height="490" rx="20" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_num(x + 34, 170, i + 1))
+        b.append(_t(x + 64, 178, h, 24, 800, INK, family=DISPLAY))
+        yy = 222
+        for ln in lines:
+            if ln:
+                b.append(_t(x + 28, yy, ln, 17.5, 600))
+                yy += 25
+            else:
+                yy += 14
+        if i < 2:
+            b.append(_arrow(f"M{x + 352} 600 h34", INK, 4))
+    b.append(rainy_g(1130, 680, 0.95, "curious"))
+    b.append(_lines(40, 655, ["Keep the plan short and clear, check that staff understand it, and use inspection checklists and",
+                              "response forms as records."], 17, 500, MUTED))
+    return _doc(id_, "What a spill response plan covers",
+                "Three columns. Before a spill: identify spill areas such as loading, storage, processing and waste areas; name "
+                "who carries out the plan; keep spill supplies in accessible places and in staff vehicles; identify a contractor "
+                "for larger spills; train staff. During a spill: follow safety measures for each kind of material; notify "
+                "police, fire departments, hospitals or the treatment plant as appropriate; contain, divert, isolate and clean "
+                "up the spill; use the listed equipment. After a spill: dispose of contaminated materials; document the spill "
+                "and response; on private property recover cleanup costs from the responsible party; update the plan when "
+                "procedures or sites change.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA MS4 fact sheet, Spill Response and Prevention (2021), pp. 1-2")
+
+
+# --------------------------------------------------------------------------------------------
+# 14. Storm drain system cleaning
+
+
+def storm_drain_cleaning() -> str:
+    id_ = "storm-drain-cleaning"
+    b = [ARROW_DEFS, _title("Cleaning the storm drain system",
+                            "Debris left in pipes and catch basins clogs them and washes out in the next storm")]
+    # cross-section of a catch basin with sediment and a vacuum truck
+    b.append(f'<rect x="40" y="130" width="560" height="490" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    gy = 330
+    b.append(f'<path d="M40 {gy} H230 V620 H40 Z M330 {gy} H600 V620 H330 Z" fill="{SOIL}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<rect x="40" y="{gy - 14}" width="560" height="14" fill="#7C8794" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="230" y="{gy}" width="100" height="{620 - gy}" fill="#AEB8C2" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M232 500 Q280 470 328 500 V578 H232 Z" fill="{SOIL_DARK}"/>')
+    b.append(f'<path d="M330 450 H600" stroke="{INK}" stroke-width="30"/><path d="M330 450 H600" stroke="#AEB8C2" stroke-width="22"/>')
+    b.append(f'<path d="M420 458 q40 -10 80 0 v2 h-80 z" fill="{SOIL_DARK}"/>')
+    for (x, y) in ((250, 488), (300, 480), (270, 470)):
+        b.append(f'<rect x="{x}" y="{y}" width="14" height="8" rx="2" fill="{CORAL}" stroke="{INK}" stroke-width="1.5" transform="rotate(-20 {x} {y})"/>')
+    b.append(_lines(350, 500, ["Sediment, trash and", "leaves build up"], 16, 700))
+    # truck
+    b.append(f'<g transform="translate(70,214)"><rect x="0" y="20" width="150" height="70" rx="8" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+             f'<rect x="150" y="40" width="54" height="50" rx="6" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+             f'<rect x="20" y="0" width="110" height="26" rx="10" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>'
+             f'<circle cx="30" cy="94" r="12" fill="{INK}"/><circle cx="120" cy="94" r="12" fill="{INK}"/><circle cx="182" cy="94" r="12" fill="{INK}"/></g>')
+    b.append(f'<path d="M200 230 Q270 200 280 300 V480" fill="none" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>')
+    b.append(_t(110, 200, "Vactor truck", 17, 800))
+    b.append(rainy_g(530, 220, 1.0, "curious"))
+    # steps
+    rx = 630
+    steps = [("Map and prioritize first", ["Inventory drains; clean problem spots and", "busy or leafy areas more often"]),
+             ("Clean dry first", ["Remove debris by hand, vacuum or shovel"]),
+             ("Then wet", ["Jet and flush; vactor trucks for", "larger systems"]),
+             ("Catch the rinse water", ["Contain and dispose of it; it may count", "as hazardous waste"]),
+             ("Store and dispose of debris", ["Protect piles from wind, rain and runoff;", "follow waste rules"]),
+             ("Write it down", ["Crew, place, date, equipment, structures", "cleaned and amount removed"])]
+    y = 140
+    for i, (h, lines) in enumerate(steps):
+        b.append(_num(rx + 18, y + 6, i + 1))
+        b.append(_t(rx + 48, y + 12, h, 19, 800))
+        b.append(_lines(rx + 48, y + 36, lines, 15.5, 500, MUTED))
+        y += 80
+    b.append(_lines(40, 655, ["Example: Brighton, Colorado's guidelines call for cleaning the system every 5 years,", "about 20 percent of it each year."], 16, 500, MUTED))
+    return _doc(id_, "Cleaning the storm drain system",
+                "Cross-section of a catch basin and pipe holding sediment, trash and leaves, with a vacuum truck hose lowered into "
+                "it. Six steps: map and inventory the system and prioritize problem areas; clean dry first by hand, vacuum or "
+                "shovel; then clean wet by jetting and flushing, using vactor trucks for larger systems; contain and properly "
+                "dispose of rinse water, which may qualify as hazardous waste; protect stored debris from wind, rain and runoff "
+                "and dispose of it under waste rules; record the crew, location, date, equipment, structures cleaned and amount "
+                "removed.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA MS4 fact sheet, Storm Drain System Cleaning (2021), pp. 1-2")
+
+
+# --------------------------------------------------------------------------------------------
+# 15. Bioretention cross-section
+
+
+def bioretention_section() -> str:
+    id_ = "bioretention-cross-section"
+    b = [ARROW_DEFS, _title("Inside a bioretention cell",
+                            "The parts to know, with typical depths for street planters (not to scale)")]
+    b.append(f'<rect x="40" y="130" width="720" height="500" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    top, crest, surf = 262, 300, 340
+    x0, x1 = 210, 640
+    # surrounding soil
+    b.append(f'<path d="M40 {top} H{x0} V600 H{x1} V{top} H760 V612 Q760 630 742 630 H58 Q40 630 40 612 Z" fill="#E2D2BC" stroke="{INK}" stroke-width="3"/>')
+    # street and curb with curb cut
+    b.append(f'<rect x="40" y="{top - 16}" width="150" height="16" fill="#7C8794" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="186" y="{top - 26}" width="24" height="26" fill="{CONCRETE}" stroke="{INK}" stroke-width="2"/>')
+    b.append(_t(60, top - 30, "Street", 16, 800))
+    b.append(_arrow(f"M80 {top - 50} Q160 {top - 60} 226 {surf - 46}", WATER, 5).replace('url(#ah)', 'url(#ahw)'))
+    # layers inside the cell
+    layers = [(surf, 14, "#7A4A2A"), (surf + 14, 190, "#5E4632"), (surf + 204, 16, "#D8C9A8"), (surf + 220, 40, "#9AA4AE")]
+    for yy, h, col in layers:
+        b.append(f'<rect x="{x0}" y="{yy}" width="{x1 - x0}" height="{h}" fill="{col}" stroke="{INK}" stroke-width="2"/>')
+    for i in range(18):
+        cx = x0 + 14 + i * 24
+        b.append(f'<circle cx="{cx}" cy="{surf + 240}" r="8" fill="#C4CCD4" stroke="{INK}" stroke-width="1.2"/>')
+    # underdrain
+    b.append(f'<rect x="{x0 + 20}" y="{surf + 232}" width="{x1 - x0 - 40}" height="18" rx="9" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+    for i in range(12):
+        b.append(f'<circle cx="{x0 + 50 + i * 30}" cy="{surf + 241}" r="3" fill="{INK}"/>')
+    # ponding water
+    b.append(f'<rect x="{x0}" y="{crest}" width="{x1 - x0 - 40}" height="{surf - crest}" fill="{WATER}" opacity="0.55"/>')
+    # stone forebay at the inlet
+    for i in range(5):
+        b.append(f'<circle cx="{x0 + 14 + i * 14}" cy="{surf - 6}" r="8" fill="#A4ADB6" stroke="{INK}" stroke-width="1.5"/>')
+    # plants
+    for cx in (330, 420, 510):
+        b.append(f'<path d="M{cx} {surf} q-14 -40 -30 -56 M{cx} {surf} q0 -46 4 -66 M{cx} {surf} q14 -40 30 -52" fill="none" stroke="{GREEN}" stroke-width="5" stroke-linecap="round"/>')
+        b.append(f'<path d="M{cx} {surf + 14} q-8 40 -20 70 M{cx} {surf + 14} q4 50 2 90 M{cx} {surf + 14} q10 40 24 64" fill="none" stroke="#D9C2A0" stroke-width="3" stroke-linecap="round"/>')
+    # overflow riser to storm sewer
+    b.append(f'<rect x="{x1 - 40}" y="{crest}" width="30" height="{surf + 260 - crest}" fill="{CONCRETE}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M{x1 - 40} {surf + 241} H{x1 - 10}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<path d="M{x1 - 10} {surf + 250} H760" stroke="{INK}" stroke-width="22"/><path d="M{x1 - 10} {surf + 250} H760" stroke="{CONCRETE}" stroke-width="15"/>')
+    b.append(_t(752, surf + 282, "To storm sewer", 15, 700, INK, "end"))
+    # dimension brackets (left side inside the cell)
+    def dim(x, y_a, y_b, label, sub=""):
+        out = f'<path d="M{x} {y_a} V{y_b} M{x - 8} {y_a} h16 M{x - 8} {y_b} h16" stroke="{CORAL}" stroke-width="3"/>'
+        out += _t(x - 14, (y_a + y_b) / 2 + 6, label, 15, 800, INK, "end")
+        if sub:
+            out += _t(x - 14, (y_a + y_b) / 2 + 24, sub, 13, 600, INK, "end")
+        return out
+    b.append(dim(196, top, crest, "Freeboard 2-6 in."))
+    b.append(dim(196, crest, surf, "Ponding 6-12 in.", "18 in. max"))
+    b.append(dim(196, surf + 14, surf + 204, "Soil media 2-4 ft"))
+    b.append(dim(196, surf + 204, surf + 220, "Choker 3 in.+", ""))
+    b.append(_t(x0 + 50, top + 22, "Overflow level", 14, 800, INK))
+    b.append(f'<path d="M{x0} {crest} H{x1 - 40}" stroke="{INK}" stroke-width="2" stroke-dasharray="6 6"/>')
+    # parts list
+    rx = 790
+    parts = [("Inflow and pretreatment", "Curb cut; stone forebay slows flow and catches grit"),
+             ("Ponding area", "Stores runoff on the surface before it soaks in"),
+             ("Mulch", "Holds water, traps pollutants, blocks weeds"),
+             ("Plants", "Slow runoff, help infiltration, take up nutrients"),
+             ("Bioretention soil media", "Filters runoff; most solids and metals stop in the top 2-8 in."),
+             ("Choker layer", "Sand and gravel that keeps media out of the stone"),
+             ("Stone layer and underdrain", "Perforated pipe for soils that drain poorly"),
+             ("Overflow", "Lets big storms bypass safely")]
+    y = 150
+    for i, (h, d) in enumerate(parts):
+        b.append(_num(rx + 14, y + 4, i + 1, AQUA))
+        b.append(_t(rx + 42, y + 10, h, 16.5, 800))
+        words, line, out = d.split(), "", []
+        for w in words:
+            if len(line) + len(w) > 42:
+                out.append(line); line = w
+            else:
+                line = (line + " " + w).strip()
+        out.append(line)
+        b.append(_lines(rx + 42, y + 30, out, 13.5, 500, MUTED))
+        y += 24 + len(out) * 18 + 16
+    b.append(_lines(40, 662, ["Depths are EPA's typical ranges for street planters and boxes;", "your local manual sets the actual values."], 16, 500, MUTED))
+    return _doc(id_, "Inside a bioretention cell",
+                "Cross-section of a bioretention cell beside a street. Runoff enters through a curb cut over a stone forebay and "
+                "ponds on the surface above mulch and plants. Below are bioretention soil media, a thin choker layer, and a stone "
+                "layer with a perforated underdrain. An overflow riser sets the maximum ponding level and connects to a pipe to "
+                "the storm sewer. Typical depths for street planters: freeboard 2 to 6 inches, ponding 6 to 12 inches (18 "
+                "maximum), soil media 2 to 4 feet, choker at least 3 inches.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA Bioretention Design Handbook (2023), pp. 2-2 to 2-4, 5-3")
+
+
 DIAGRAMS = {
     "runoff-to-creek": runoff_to_creek,
     "six-minimum-control-measures": six_mcms,
@@ -695,6 +941,10 @@ DIAGRAMS = {
     "inlet-protection": inlet_protection,
     "erosion-vs-sediment-control": erosion_vs_sediment,
     "salt-storage": salt_storage,
+    "idde-tracing-up-the-network": idde_tracing,
+    "spill-response-plan": spill_response,
+    "storm-drain-cleaning": storm_drain_cleaning,
+    "bioretention-cross-section": bioretention_section,
 }
 
 
