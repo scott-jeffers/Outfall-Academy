@@ -1,0 +1,44 @@
+# Narrated overview of lesson 8. Every line restates the lesson; each scene cites where it comes from.
+lesson: pollution-prevention-specifications
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The largest CPESC domain
+    points:
+      - Design specifications
+      - Routine maintenance specifications
+      - An installation schedule
+    cite: {id: envirocert-cpesc-jta, section: "Exam blueprint, SAOP 3 and 10", pages: "1-44 to 1-46"}
+    say:
+      - Specifying pollution prevention is the largest CPESC domain, at 16 to 20 percent. A specification is useful when someone else can build and maintain the practice from it. EPA's CGP asks for design specifications for each control,
+      - routine maintenance specifications,
+      - and an installation schedule.
+  - heading: Track-out and stockpiles
+    image: construction-exit-track-out
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.2.4 and 2.2.5", pages: "13-14"}
+    say:
+      - For track-out, keep vehicles to designated exits, stabilize every exit onto a paved road, and remove tracked sediment by the end of the same business day. Never hose or sweep it into an inlet.
+      - Keep stockpiles out of buffers and drainage paths, put a sediment barrier on the downgradient side, and cover or stabilize piles unused for 14 days or more.
+  - heading: Materials, chemicals and spills
+    points:
+      - "Containers of 55 gallons or more: 50 feet from waters and inlets"
+      - Drip pans and dry cleanup at fueling areas
+      - "Reportable spills: call the National Response Center"
+    cite: {id: epa-cgp-2022-text, section: "Part 2.3", pages: "20-23"}
+    say:
+      - Cover materials that could wash off. Chemical containers of 55 gallons or more must be sealed, and stored at least 50 feet from waters, drainage features and inlets, with cover or secondary containment.
+      - At fueling and maintenance areas, keep spill supplies on hand, put drip pans under leaky vehicles, and clean up dry, with no hosing down.
+      - For a spill at or above a reportable quantity, call the National Response Center as soon as you know, and send a description within 7 days.
+  - heading: Concrete washout
+    image: concrete-washout
+    cite: {id: epa-bmp-menu-construction, section: "Concrete Washout"}
+    say:
+      - Concrete washwater is caustic, with a pH near 12, and carries metals. Specify leak-proof containers or lined pits, at least 50 feet from storm drains, ditches and waterbodies.
+      - Inspect them daily and after heavy rain. When a washout is more than 75 percent full, remove the water before it overflows.
+  - heading: Dewatering
+    image: construction-dewatering
+    cite: {id: epa-cgp-2022-text, section: "Part 2.4", pages: "23-25"}
+    say:
+      - Route pumped water through a sediment control, like a trap, basin or filter bag, with no visible floating solids, foam or oil sheen.
+      - Where feasible, discharge to well-vegetated upland areas, onto stable surfaces, with velocity dissipation. On the exam, a good answer names where, how it's contained, when it's checked, and who responds to a spill.

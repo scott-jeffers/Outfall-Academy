@@ -1,0 +1,44 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: exam-content-outline
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: A design and planning exam
+    points:
+      - Calculate soil loss, amendments and seed
+      - Specify practices, their installation and upkeep
+    cite: {id: envirocert-cpesc-jta, section: "Exam blueprint", pages: "1-44 to 1-47"}
+    say:
+      - In this lesson, we look at what the CPESC exam covers. Unlike the CESSWI, it's a design and planning exam. The blueprint asks you to calculate soil loss, soil amendments and seed quantities.
+      - And it asks you to specify practices, including how they're installed and maintained.
+  - heading: The three biggest domains
+    points:
+      - "Pollution prevention specifications: 16 to 20 percent"
+      - "Erosion and sediment control: 14 to 17 percent"
+      - "Predicting soil loss: 10 to 13 percent"
+    cite: {id: envirocert-cpesc-jta, section: "Exam blueprint", pages: "1-44 to 1-47"}
+    say:
+      - The biggest domain is pollution prevention specifications, at 16 to 20 percent.
+      - Next is erosion and sediment control, at 14 to 17 percent.
+      - Then predicting soil loss, at 10 to 13 percent. Together, those three make up about 40 to 50 percent of the exam.
+  - heading: The rest of the blueprint
+    points:
+      - "Runoff management: 9 to 12 percent"
+      - "Site planning, and soil stabilization: 8 to 10 percent each"
+      - "Site assessment: 6 to 8 percent"
+      - "Fertility, plants, observation, education, products: 2 to 6 percent"
+    cite: {id: envirocert-cpesc-jta, section: "Exam blueprint", pages: "1-44 to 1-47"}
+    say:
+      - Runoff management is 9 to 12 percent.
+      - Site planning and management, and soil stabilization, are 8 to 10 percent each.
+      - Site assessment and resource inventory is 6 to 8 percent.
+      - Soil fertility, plant selection, observation, education, and erosion control products each make up 2 to 6 percent. Research and program administration are listed at 0 percent.
+  - heading: Bring a ruler and calculator
+    points:
+      - Expect to work numbers by hand
+      - Practice the worked examples in lessons 4 to 6
+    cite: {id: envirocert-cpesc-requirements, note: exam-day list}
+    say:
+      - ECI's exam-day list includes a clear ruler and a calculator. Expect to work numbers by hand.
+      - Practice the worked examples in lessons 4 to 6 until they're routine.

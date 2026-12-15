@@ -1,0 +1,46 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: runoff-management
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: What the permit asks
+    points:
+      - Design for the site's rainfall, run-on and runoff
+      - Direct stormwater to vegetated areas
+      - Control peak flow and volume at discharge points
+    cite: {id: epa-cgp-2022-text, section: "Parts 2.1.1, 2.2.2, 2.2.11", pages: "10-15"}
+    say:
+      - Runoff management is 9 to 12 percent of the CPESC exam. EPA's 2022 CGP asks for controls designed for the site's rainfall, and its run-on and runoff, controlling volume, velocity and peak flow. Run-on is water from off the site. Diverting it around disturbed ground means less water for sediment controls to treat.
+      - Direct stormwater to vegetated areas to increase infiltration and filtering, unless the geology or the site makes that inadvisable.
+      - And control peak flow and total volume to limit channel erosion and scour near discharge points.
+  - heading: The rational method
+    points:
+      - "Q = Cf × C × i × A"
+      - "C = 0.90 for pavement and roofs"
+      - "i: intensity at the time of concentration"
+      - "Cf × C never above 1.0"
+    cite: {id: stormwater-atlas-model-manual, section: "4.2-4.6"}
+    say:
+      - The Stormwater Atlas model manual, a draft, summarizes the methods most state manuals use. The rational method gives peak flow as Q equals Cf times C times i times A, for drainage areas up to about 200 acres.
+      - C is the runoff coefficient. The draft uses 0.90 for pavement and roofs.
+      - i is the rainfall intensity for a duration equal to the time of concentration, the travel time along the longest path.
+      - Cf is a frequency factor for big storms, and Cf times C is never above 1. For example, a 2-acre paved lot with an intensity of 5 inches an hour gives 9 cubic feet per second.
+  - heading: Volume and water quality
+    points:
+      - "Curve number 98 for connected impervious area"
+      - "WQv = P × Rv × A ÷ 12"
+      - "Rv = 0.05 + 0.009 × percent impervious"
+    cite: {id: stormwater-atlas-model-manual, section: "4.2-4.6"}
+    say:
+      - For runoff volume, NRCS curve numbers use 98 for directly connected impervious area.
+      - The water-quality volume is P times Rv times A, divided by 12, in acre-feet.
+      - Rv is 0.05 plus 0.009 times the percent impervious. For 10 acres that are half impervious, with an inch of rain, that's about 0.42 acre-feet.
+  - heading: Controlling velocity in channels
+    points:
+      - Span bank to bank, center lower than the edges
+      - Downstream crest level with the upstream toe
+    cite: {id: epa-bmp-menu-construction, section: "Check Dams"}
+    say:
+      - Concentrated flow is where erosion accelerates. EPA's check dam fact sheet says to span the channel bank to bank, with the center lower than the edges.
+      - In a series, space the dams so the crest of the downstream dam is level with the toe of the one upstream. On the exam, know what each input means, and what raises or lowers the answer.

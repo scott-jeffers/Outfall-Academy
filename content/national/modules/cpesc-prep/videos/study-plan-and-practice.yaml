@@ -1,0 +1,34 @@
+# Narrated overview of lesson 9. Every line restates the lesson; each scene cites where it comes from.
+lesson: study-plan-and-practice
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: A six-week plan
+    points:
+      - "Weeks 1 and 2: rules, site planning and soil loss"
+      - "Weeks 3 and 4: runoff, seeding and soils"
+      - "Week 5: the two biggest domains"
+      - "Week 6: ECI's questions and the quiz"
+    cite: {id: envirocert-cpesc-requirements, note: "review course, General Principles Review Manual, study guide table of contents"}
+    say:
+      - The CPESC covers more ground than the CESSWI, and much of it is calculation, so plan on about six weeks. In weeks 1 and 2, cover rules, site planning and soil loss, and work EPA's R-factor examples.
+      - In weeks 3 and 4, rework the runoff examples with your local rainfall, and do pure live seed problems from real seed tags.
+      - In week 5, study the two biggest domains, and write specifications for a basin, a silt fence run and a concrete washout.
+      - In week 6, work ECI's example questions and this module's quiz, and review anything you missed.
+  - heading: Education, and local numbers
+    points:
+      - "Education: 3 to 5 percent"
+      - Crews and inspectors have to understand the plan
+    cite: {id: envirocert-cpesc-jta, section: "Exam blueprint, SAOP 12-14", pages: "1-46 to 1-47"}
+    say:
+      - The blueprint lists education at 3 to 5 percent.
+      - ECI frames it as giving others what they need for a plan to succeed. In practice, the crews who install the controls, and the inspectors who check them, have to understand the plan.
+  - heading: Know your local numbers
+    points:
+      - Basin thresholds, storage per acre, silt fence limits
+      - Look up your state before the exam
+    cite: {id: stormwater-atlas-esc-checks, note: state-level design values}
+    say:
+      - Practice problems use generic values, but your state's manual sets the numbers you'll design to. Stormwater Atlas compares state values like basin thresholds, storage per acre and silt fence limits.
+      - Look up your state before the exam, and before your next plan.

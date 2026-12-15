@@ -1,0 +1,48 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: predicting-soil-loss
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: "A = R × K × LS × C × P"
+    points:
+      - "A: average annual sheet and rill erosion, tons per acre"
+      - "R: rainfall erosivity. K: soil erodibility"
+      - "LS: slope length and steepness"
+      - "C: cover and management. P: support practices"
+    cite: {id: cfr-7-610-12, section: "(a)-(c)"}
+    say:
+      - Predicting soil loss is 10 to 13 percent of the CPESC exam. Federal regulation gives the Revised Universal Soil Loss Equation, RUSLE, as A equals R times K times LS times C times P. A is the average annual soil loss from sheet and rill erosion, in tons per acre.
+      - R is rainfall erosivity, the energy and intensity of storms. K is soil erodibility.
+      - LS is slope length and steepness.
+      - C is cover and management, and P is support practices. Remember that A covers sheet and rill erosion only, not gullies, and it's an average, not a single storm.
+  - heading: The designer's lever
+    points:
+      - R and K come with the site
+      - Grading changes LS
+      - Cover and practices are what the plan controls
+    cite: {id: ars-rusle2-overview, note: land use as the factor most easily changed}
+    say:
+      - USDA's Agricultural Research Service calls land use the most important factor, because it's the one you can most easily change. R and K come with the site.
+      - Grading changes LS.
+      - Cover and practices, C and P, are what the erosion control plan controls.
+  - heading: R for a construction window
+    points:
+      - Find the share of the year's erosivity in the window
+      - Multiply by the site's annual R
+      - "Small sites with R under 5 may get a waiver"
+    cite: {id: epa-erosivity-waiver-factsheet, section: "How do I compute the R factor for my project?"}
+    say:
+      - Construction rarely lasts a full year, and rain energy isn't spread evenly. EPA's fact sheet shows how to find R for just the construction window. Use the erosivity index table to find the share of the year's erosivity that falls between the start and end dates.
+      - Then multiply that share by the site's annual R from the isoerodent map.
+      - A permitting authority may waive permit requirements for a small construction site, 5 acres or less, whose R for the window is less than 5. That's the rainfall erosivity waiver.
+  - heading: A worked example
+    points:
+      - "Bare slope: 150 × 0.30 × 2.0 × 1.0 × 1.0 = 90 tons per acre"
+      - "30 percent window: R = 45, so 27 tons per acre"
+      - "Add cover, C = 0.10: 2.7 tons per acre"
+    cite: {id: envirocert-cpesc-jta, section: "Exam blueprint, SAOP 4", pages: "1-45"}
+    say:
+      - Here's a practice example with invented values. A bare slope with an annual R of 150, K of 0.30, LS of 2, and C and P of 1 loses 90 tons per acre per year.
+      - If construction runs through a window holding 30 percent of the year's erosivity, R for the window is 45, and the loss is 27 tons per acre.
+      - Add a cover practice that brings C down to 0.10, and the loss drops to 2.7 tons per acre. Because the equation is a product, cutting any one factor by 90 percent cuts the loss by 90 percent.
