@@ -1,23 +1,17 @@
 id: ca-stormwater-credentials
-title: California stormwater credentials
-summary: 'Who must hold a stormwater credential or training in California, for which roles, and how to
-  get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- contractor
-- engineer
-- inspector
-- field_crew
+title: California stormwater permits, credentials and deadlines
+summary: How California's Construction General Permit and Small MS4 permit work, who must be a QSD or QSP, the inspection and reporting calendar, and where California goes further than EPA's CGP.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in California, and for which roles.
-- Identify the credentials California accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- swppp-preparers
-- post-construction-inspectors
-version: 0.0.0
+  - Describe California's Construction General Permit, its risk levels and the inspections it requires.
+  - Name where California's construction permit goes further than EPA's 2022 CGP.
+  - State which roles must be a QSD or QSP, for construction sites and for Small MS4 staff.
+  - Plan around California's key permit dates and reporting deadlines.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.

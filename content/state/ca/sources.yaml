@@ -1,34 +1,55 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the California layer. Page numbers are each document's own printed page numbers.
 sources:
 - id: ca-construction-permit
-  title: Construction Stormwater General Permit, Order 2022-0057-DWQ
-  publisher: State of California
+  title: "NPDES General Permit for Stormwater Discharges Associated with Construction and Land Disturbance Activities, Order WQ 2022-0057-DWQ (NPDES No. CAS000002)"
+  short: CA CGP (Order 2022-0057-DWQ)
+  publisher: California State Water Resources Control Board
+  edition: "Adopted 2022-09-08"
+  effective: 2023-09-01
+  expires: 2028-08-31
   kind: permit
   url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/docs/2022-0057-dwq-with-attachments/cgp2022_order.pdf
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Order only; attachments are separate files. Printed page = PDF page minus 4.
+- id: ca-cgp-attachment-b
+  title: "Order WQ 2022-0057-DWQ, Attachment B: Glossary"
+  short: CA CGP Attachment B
+  publisher: California State Water Resources Control Board
+  kind: permit
+  url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/docs/2022-0057-dwq-with-attachments/cgp2022_att_b.pdf
+  retrieved: '2026-12-15'
+- id: ca-cgp-attachment-d
+  title: "Order WQ 2022-0057-DWQ, Attachment D: Traditional Construction Risk Level Requirements"
+  short: CA CGP Attachment D
+  publisher: California State Water Resources Control Board
+  kind: permit
+  url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/docs/2022-0057-dwq-with-attachments/cgp2022_att_d.pdf
+  retrieved: '2026-12-15'
 - id: ca-post-construction-rule
-  title: Phase II Small MS4 General Permit, Order 2013-0001-DWQ (conformed)
-  publisher: State of California
+  title: "NPDES General Permit for Waste Discharge Requirements for Storm Water Discharges from Small MS4s, Order WQ 2013-0001-DWQ as amended (NPDES No. CAS000004), conformed copy"
+  short: CA Phase II Small MS4 GP (2013-0001-DWQ)
+  publisher: California State Water Resources Control Board
+  edition: "As amended through Order WQ 2019-0009-EXEC (2019-04-24)"
+  effective: 2013-07-01
   kind: permit
   url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/docs/phase_ii_municipal/conformed-order-wq-2013-0001-DWQ.pdf
+  license: Public record; quote with attribution
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
-- id: ca-qsd-program
-  title: 'Qualified SWPPP Developer (QSD): program page'
-  short: Qualified SWPPP Developer (QSD)
-  publisher: CASQA Trainers of Record
-  kind: course
-  url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/cgp-faq.html
+  notes: Page numbers are the order's own footer page numbers. A draft reissued permit was out for comment in July 2026.
+- id: ca-phase-ii-page
+  title: "Phase II Small MS4 Program"
+  short: State Water Board Phase II page
+  publisher: California State Water Resources Control Board
+  kind: web_page
+  url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/phase_ii_municipal.shtml
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
-- id: ca-qsp-program
-  title: 'Qualified SWPPP Practitioner (QSP): program page'
-  short: Qualified SWPPP Practitioner (QSP)
-  publisher: CASQA Trainers of Record
-  kind: course
-  url: https://www.waterboards.ca.gov/water_issues/programs/stormwater/construction/cgp-faq.html
+  notes: Posted the draft reissued Small MS4 permit and public notices (July 2 and July 8, 2026).
+- id: casqa-qsd-qsp-overview
+  title: "QSD and QSP Overview: qualification and renewal steps"
+  short: CASQA QSD/QSP overview
+  publisher: California Stormwater Quality Association (CASQA)
+  kind: web_page
+  url: https://www.casqa.org/training/cgp-training/qsd-qsp-overview
   retrieved: '2026-12-15'
-  notes: URL from Stormwater Atlas training data; confirm it is the issuer's current page.
+  notes: Exam fees, exam length and passing score, renewal fee and continuing education documentation.

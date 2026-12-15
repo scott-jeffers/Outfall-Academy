@@ -1,7 +1,8 @@
 id: state/ca
 name: California
 kind: state
-description: California permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  California permits and credentials: the statewide Construction General Permit (Order
+  2022-0057-DWQ), the Phase II Small MS4 General Permit (Order 2013-0001-DWQ, being reissued),
+  and the QSD and QSP qualifications.
+requires: [core]

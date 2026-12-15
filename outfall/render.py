@@ -12,7 +12,9 @@ import markdown
 from .model import REPO_ROOT, Module, Program
 
 ASSETS = Path(__file__).resolve().parent / "assets"
-MD_EXTENSIONS = ["tables", "fenced_code", "sane_lists", "attr_list", "def_list"]
+# "admonition" gives lessons a state-difference box: `!!! state "How X differs from EPA's CGP"`
+# followed by an indented body. Blockquotes are Rainy's speech bubbles (field tips).
+MD_EXTENSIONS = ["tables", "fenced_code", "sane_lists", "attr_list", "def_list", "admonition"]
 
 
 def md(text: str) -> str:

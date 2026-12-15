@@ -255,6 +255,11 @@ html.text-lg .prose { font-size: 22px; }
 .prose blockquote::before { content: ""; position: absolute; left: -84px; bottom: -4px; width: 64px; height: 85px; background: var(--rainy-curious) no-repeat center bottom / contain; }
 .prose blockquote p { margin: 0; }
 .prose blockquote p + p { margin-top: 10px; }
+/* State-difference box: where a state's rule departs from EPA's CGP or the national baseline */
+.prose .admonition { margin: 24px 0 0; padding: 18px 22px 20px; background: var(--sun-wash); border: 2px solid var(--ink); border-left: 10px solid var(--sun); border-radius: 6px 20px 20px 6px; }
+.prose .admonition > .admonition-title { font-family: var(--display); font-size: 15px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); margin: 0; }
+.prose .admonition > p:not(.admonition-title), .prose .admonition ul, .prose .admonition table { margin-top: 10px; }
+.prose .admonition table { background: var(--paper); }
 .prose code { font-size: 0.85em; background: var(--sky-wash); padding: 1px 6px; border-radius: 6px; }
 .sources-rail { flex: 1 1 260px; font-size: 15px; line-height: 1.5; }
 .sources-rail h2 { font-family: var(--display); font-size: 17px; font-weight: 800; }
