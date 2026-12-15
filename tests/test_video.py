@@ -98,6 +98,16 @@ def test_lesson_page_shows_the_player_only_for_a_current_render(tmp_path):
     other = (out / "courses" / "epa-cgp-inspector-prep" / "about-the-credential" / "index.html").read_text()
     assert "lesson-video" not in other
     assert sorted(p.name for p in (out / "media" / "videos").iterdir()) == [f"{name}.jpg", f"{name}.mp4", f"{name}.vtt"]
+    library = (out / "videos" / "index.html").read_text()
+    assert f'id="{name}"' in library and "1 videos" not in library and "Video library" in library
+    assert "videos/index.html" in (out / "index.html").read_text()   # footer link
+    import json
+    found = [x for x in json.loads((out / "data" / "search.json").read_text()) if x["k"] == "Video"]
+    assert [x["h"] for x in found] == [f"videos/index.html#{name}"]
+
+    bare = tmp_path / "site3"
+    write_academy(bare, lib, load_site_config())
+    assert not (bare / "videos").exists() and "videos/index.html" not in (bare / "index.html").read_text()
 
     hosted = tmp_path / "site2"
     write_academy(hosted, lib, dict(load_site_config(), video_base="https://media.example.org/v"), media=media)

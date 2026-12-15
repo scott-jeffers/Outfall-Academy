@@ -23,7 +23,7 @@ from .images import thumb_src
 from .model import REPO_ROOT, Library, Module, read_yaml, resolve_program
 from .render import ASSETS, module_data
 from .scaffold import STATE_NAMES
-from .video import card_html, copy_media, lesson_video, scripts_by_lesson
+from .video import card_html, copy_media, lesson_video, library_html, scripts_by_lesson
 
 e = html.escape
 SITE_CONFIG = REPO_ROOT / "site.yaml"
@@ -277,6 +277,8 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
     partner = f"A free program of {e(cfg['partner'])} for the stormwater community." if cfg.get("partner") else \
         "Free training for the stormwater community."
     images_link = f'<a href="{up}images/index.html">Image library</a>' if cfg.get("image_library") == "public" else ""
+    if cfg.get("_videos"):
+        images_link += f'<a href="{up}videos/index.html">Video library</a>'
     footer = f"""<footer class="site-foot">{art.landscape()}<div class="foot-band"><div class="wrap">
 <div style="flex:1 1 360px;max-width:34em"><strong>{e(cfg['name'])}</strong>
 <p style="margin-top:8px">{partner} Credential and state requirement data from
@@ -1216,6 +1218,8 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
         v = lesson_video(sc, vimages, media, cfg.get("video_base"))
         if v:
             videos[key] = v
+    library: list[dict] = []
+    cfg["_videos"] = bool(videos)
 
     assets = out / "assets"
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
@@ -1238,11 +1242,17 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
                 vid = videos.get((c.mod.id, l["id"]))
                 if vid and vid["script"].lesson.layer != l["layer"]:
                     vid = None   # an overlay replaced this lesson; the video no longer matches it
+                if vid and not v.slug:
+                    library.append({"video": vid, "course_id": c.id, "course_title": c.mod.title.split(":")[0],
+                                    "topic": topic_of(c.mod), "lesson_title": l["title"], "n": i + 1,
+                                    "lesson_href": f"courses/{c.id}/{l['id']}/index.html"})
                 _write(vdir / l["id"] / "index.html", lesson_html(cfg, c, v, i, sources, vid))
             if v.data["quiz"]:
                 _write(vdir / "quiz" / "index.html", quiz_html(cfg, c, v))
     if videos:
         copy_media(list(videos.values()), media, out)
+    if library:
+        _write(out / "videos" / "index.html", library_html(cfg, library, page))
     _write(out / "credentials" / "index.html", credentials_index_html(cfg, creds, atlas, roles, by_id))
     _write(out / "credentials" / "all" / "index.html", credentials_all_html(cfg, creds, by_id))
     for cid, c in creds.items():
@@ -1277,7 +1287,8 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
     counts["images"] = write_images(out, cfg, sources, lib.modules(), page, crumbs, lib.root, _figure_uses(courses))
     _write(out / "data" / "courses.json", learn.course_index(courses))
     _write(out / "data" / "search.json", learn.search_index(courses, creds, atlas,
-                                                            list(images_by_id(lib.root).values()) if cfg.get("image_library") == "public" else []))
+                                                            list(images_by_id(lib.root).values()) if cfg.get("image_library") == "public" else [],
+                                                            library))
     _write(out / "data" / "quizzes.json", json.dumps(quiz_keys(courses), separators=(",", ":"), sort_keys=True))
     not_found = page(cfg, "Page not found", '<div class="wrap page reading"><h1 class="title squiggle">Page not found</h1>'
                      '<p class="lede" style="margin-top:14px">That page has moved or does not exist. Search for it, or start from one of these.</p>'

@@ -33,7 +33,7 @@ from .art import rainy
 from .model import REPO_ROOT, Library, Module, read_yaml, rel
 
 # Bump when the look, timing or voice settings change, so every video is rendered again.
-RENDERER_VERSION = "1"
+RENDERER_VERSION = "2"   # 2: poster is the title card
 FPS = 30
 WIDTH, HEIGHT = 1920, 1080
 TITLE_SECONDS = 2.4      # silent title card
@@ -52,7 +52,7 @@ SAY = {
     "MS4": "M S 4", "MS4s": "M S 4s", "NPDES": "N P D E S", "IDDE": "I D D E", "BMP": "B M P",
     "BMPs": "B M Ps", "TMDL": "T M D L", "SCM": "S C M", "SCMs": "S C Ms", "CESSWI": "SESS-wee",
     "CPESC": "C P E S C", "CPSWQ": "C P S W Q", "CISEC": "SIGH-sek", "NGICP": "N G I C P",
-    "TDEC": "T deck", "SWMM": "swim", "SWMM5": "swim 5", "AI": "A I", "DC": "D C",
+    "TDEC": "T deck", "SWMM": "swim", "SWMM5": "swim 5", "AI": "A I", "DC": "D C", "TSS": "T S S",
 }
 _SAY_RE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, SAY), key=len, reverse=True)) + r")\b")
 
@@ -400,8 +400,7 @@ def render(s: Script, images: dict, sources: dict, topic: str, out_dir: Path, mo
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-shortest",
                 "-movflags", "+faststart", str(out_dir / f"{name}.mp4"))
         (out_dir / f"{name}.vtt").write_text(vtt(cues), encoding="utf-8")
-        first_scene = Path(slides[1]["png"]) if len(slides) > 1 else title_png
-        _ffmpeg("-i", str(first_scene), "-vf", "scale=1280:-2",
+        _ffmpeg("-i", str(title_png), "-vf", "scale=1280:-2",
                 "-q:v", "4", str(out_dir / f"{name}.jpg"))
     return out_dir / f"{name}.mp4"
 
@@ -458,3 +457,98 @@ def copy_media(videos: list[dict], media: Path, out: Path):
             src = media / f"{v['name']}{ext}"
             if src.exists():
                 shutil.copy(src, dest / src.name)
+
+
+# ---------------------------------------------------------------- the video library
+
+PLAY_ICON = ('<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#FFC845" stroke="#13294B" '
+             'stroke-width="3"/><path d="M19 15 34 24 19 33z" fill="#13294B"/></svg>')
+
+
+def library_html(cfg: dict, entries: list[dict], page) -> str:
+    """/videos/: every lesson video, grouped by course. Each plays in place and links to its lesson.
+    entries: {"video", "course_id", "course_title", "topic", "lesson_title", "lesson_href", "n"}"""
+    up = "../"
+    groups: dict[str, list[dict]] = {}
+    for x in entries:
+        groups.setdefault(x["course_id"], []).append(x)
+    opts, sections = [], []
+    total_min = 0
+    for cid, xs in sorted(groups.items(), key=lambda kv: kv[1][0]["course_title"].lower()):
+        xs.sort(key=lambda x: x["n"])
+        title = xs[0]["course_title"]
+        opts.append(f'<option value="{_e(cid)}">{_e(title)} ({len(xs)})</option>')
+        cards = []
+        for x in xs:
+            v = x["video"]
+            local = f"{up}media/videos/"
+            src = (v["base"] or local) + f'{v["name"]}.mp4'
+            mins = max(1, round(v["duration"] / 60))
+            total_min += v["duration"] / 60
+            words = " ".join([x["lesson_title"], title] + [" ".join(sc["say"]) for sc in v["script"].data["scenes"]]).lower()
+            cards.append(
+                f'<li class="vid-card" id="{_e(v["name"])}" data-words="{_e(words)}">'
+                f'<button type="button" class="vid-poster" data-play data-src="{_e(src)}" data-vtt="{local}{_e(v["name"])}.vtt" '
+                f'aria-label="Play: {_e(x["lesson_title"])}"><img src="{local}{_e(v["name"])}.jpg" alt="" loading="lazy">'
+                f'<span class="vid-play">{PLAY_ICON}</span><span class="vid-len">{mins} min</span></button>'
+                f'<div class="vid-body"><span class="muted small">Lesson {x["n"]}</span>'
+                f'<span class="c-title">{_e(x["lesson_title"])}</span>'
+                f'<a class="small" href="{up}{x["lesson_href"]}">Open the lesson, transcript and sources</a></div></li>')
+        sections.append(f'<section class="vid-course t-{_e(xs[0]["topic"])}" data-course="{_e(cid)}">'
+                        f'<h2 class="h3"><a href="{up}courses/{_e(cid)}/index.html">{_e(title)}</a></h2>'
+                        f'<ul class="vid-grid">{"".join(cards)}</ul></section>')
+    body = f"""<div class="wrap page vid-lib">
+<div class="img-head"><h1 class="title squiggle">Video library</h1>
+<p class="lede">Short narrated overviews of lessons, with captions. Each one restates its lesson and cites the
+same sources. Open the lesson for the full text, the transcript and the source list.</p>
+<p class="small muted" style="margin-top:8px">{len(entries)} video{"" if len(entries) == 1 else "s"}, about {max(1, round(total_min))} minute{"" if max(1, round(total_min)) == 1 else "s"} in all.
+Voice: Kokoro-82M, an open-source text-to-speech model.</p></div>
+<div class="img-tools">
+<label class="img-search"><span class="sr-only">Search videos</span><input type="search" data-vid-q placeholder="Search, e.g. silt fence" autocomplete="off"></label>
+<label class="img-course"><span class="sr-only">Show videos for a course</span><select data-vid-course><option value="">All courses</option>{"".join(opts)}</select></label>
+</div>
+<p class="small muted" data-vid-count aria-live="polite"></p>
+{"".join(sections)}
+<p class="small muted img-empty" data-vid-empty hidden>No videos match. Clear the search or pick another course.</p>
+</div>
+<script>
+(function () {{
+  var cards = [].slice.call(document.querySelectorAll(".vid-card"));
+  var secs = [].slice.call(document.querySelectorAll(".vid-course"));
+  var qs = document.querySelector("[data-vid-q]"), cs = document.querySelector("[data-vid-course]");
+  var count = document.querySelector("[data-vid-count]"), empty = document.querySelector("[data-vid-empty]");
+  var p = new URLSearchParams(location.search);
+  if (p.get("course")) {{ cs.value = p.get("course"); }}
+  function apply() {{
+    var words = qs.value.toLowerCase().split(/\\s+/).filter(Boolean), course = cs.value, n = 0;
+    secs.forEach(function (s) {{
+      var shown = 0;
+      [].forEach.call(s.querySelectorAll(".vid-card"), function (li) {{
+        var ok = (!course || s.dataset.course === course) && words.every(function (w) {{ return li.dataset.words.indexOf(w) >= 0; }});
+        li.hidden = !ok; if (ok) shown++;
+      }});
+      s.hidden = shown === 0; n += shown;
+    }});
+    count.textContent = n + (n === 1 ? " video" : " videos");
+    empty.hidden = n > 0;
+  }}
+  qs.addEventListener("input", apply);
+  cs.addEventListener("change", function () {{
+    var u = new URL(location.href);
+    if (cs.value) u.searchParams.set("course", cs.value); else u.searchParams.delete("course");
+    history.replaceState(null, "", u); apply();
+  }});
+  document.addEventListener("click", function (ev) {{
+    var b = ev.target.closest("[data-play]"); if (!b) return;
+    var v = document.createElement("video");
+    v.controls = true; v.playsInline = true; v.preload = "auto"; v.src = b.dataset.src;
+    var t = document.createElement("track");
+    t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt; t.default = true;
+    v.appendChild(t);
+    var img = b.querySelector("img"); if (img) v.poster = img.src;
+    b.replaceWith(v); v.play();
+  }});
+  apply();
+}})();
+</script>"""
+    return page(cfg, "Video library", body, up, "courses", description="Narrated lesson overviews from Outfall Academy, with captions and sources.")

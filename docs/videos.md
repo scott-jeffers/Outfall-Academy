@@ -67,6 +67,12 @@ The voice is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0
 "Heart" voice, run on the CPU through `kokoro-js`. It is the same model, voice and loudness
 clean-up as the YugeWeather forecast voice. A two-minute video takes about a minute on four cores.
 
+## Video library
+
+`outfall pages --media` also writes `/videos/`, a library of every current lesson video grouped by
+course, with search and a course filter. Each poster turns into the player in place, and links to
+its lesson for the transcript and sources. The footer links to it, and site search lists each video.
+
 ## Publishing
 
 On every push to `main` that touches scripts, lessons, images or the renderer, the **Course videos**

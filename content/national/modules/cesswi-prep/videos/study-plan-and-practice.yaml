@@ -1,0 +1,36 @@
+# Narrated overview of lesson 6. Every line restates the lesson; each scene cites where it comes from.
+lesson: study-plan-and-practice
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: A four-week plan
+    points:
+      - "Week 1: regulatory foundations and site inspection"
+      - "Week 2: management practices"
+      - "Week 3: documentation, permits and plans"
+      - "Week 4: EPA's course, ECI's questions and the quiz"
+    cite: {id: envirocert-cesswi-requirements, note: "review course, General Principles Review Manual"}
+    say:
+      - Here's a four-week plan. In week 1, study regulatory foundations and construction site inspection, and read the ECI manual's chapters on rules and permits.
+      - In week 2, study management practices, the biggest domain. Walk a real site and name every practice and its condition.
+      - In week 3, write three practice reports from site photos, then study permits, plans and monitoring.
+      - In week 4, take EPA's free construction inspection course, work ECI's example questions, and take this module's quiz.
+  - heading: Why erosion starts
+    points:
+      - Raindrops break soil loose
+      - Sheets of runoff, then rills, then gullies
+      - Climate, slope, soil and cover drive it
+    cite: {id: epa-swppp-guide, section: "Erosion and sediment basics, Figure 3", pages: "PDF page 7"}
+    say:
+      - Soils and climate barely count on the exam, but they explain why practices fail. Erosion starts with raindrops breaking soil loose.
+      - Runoff carries it off in thin sheets. As the flow concentrates, it cuts small rills, and then deeper gullies.
+      - Four factors drive erosion. Climate, slope length and steepness, the soil itself, and vegetative cover. Keeping soil covered stops the process at the first step.
+  - heading: Know your local numbers
+    points:
+      - "Routine inspection: all 17 states with a value use 7 days"
+      - "Basin threshold: 3 to 10 acres"
+    cite: {id: stormwater-atlas-esc-checks, note: state-level inspection and basin values}
+    say:
+      - CESSWI is a national credential, but sites follow state and local rules. In the state manuals compared by Stormwater Atlas, all 17 that set a routine inspection interval use 7 days.
+      - The sediment basin threshold, though, ranges from 3 to 10 acres. Learn the rules where you work.

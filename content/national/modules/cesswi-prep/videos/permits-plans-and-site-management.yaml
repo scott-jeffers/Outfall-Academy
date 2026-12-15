@@ -1,0 +1,38 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: permits-plans-and-site-management
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Permits
+    points:
+      - Issued by EPA, or an authorized state
+      - Write the SWPPP, then file a Notice of Intent
+      - File a Notice of Termination at the end
+    cite: {id: epa-cgp-2022-text, section: "Parts 1.4, 1.5 and 8", pages: "7-10, 40-51"}
+    say:
+      - This lesson follows a site from before the first shovel to closeout. Construction permits are issued by EPA, or by a state, tribe or territory that EPA has authorized. In most states, the state issues the permit.
+      - Under a general permit like EPA's CGP, the operator writes the SWPPP first, then files a Notice of Intent. A new site files at least 14 calendar days before construction starts.
+      - Once construction is done and the site reaches final stabilization, the operator files a Notice of Termination, with photographs that show the stabilization.
+  - heading: The SWPPP
+    image: swppp-contents
+    cite: {id: epa-cgp-2022-text, section: "Part 7", pages: "40-51"}
+    say:
+      - The SWPPP lists the stormwater team, the controls, the site map, schedules, and the inspection and corrective action procedures. It must be kept current and available.
+      - An erosion and sediment control plan is often required by the local government, and may be part of the SWPPP. A post-construction plan covers the practices that stay after construction ends.
+  - heading: The life of a site
+    points:
+      - "Preconstruction: permit, SWPPP, controls and sign"
+      - "Active construction: inspections and records"
+      - "Final: stabilized, temporary controls removed"
+    cite: {id: envirocert-cesswi-jta, section: "Exam blueprint: Inspection Elements for Construction", pages: "41-42"}
+    say:
+      - Before construction, check for the permit, a SWPPP on site, controls installed before clearing, and a sign at the entrance that's readable from the nearest public road.
+      - During construction, do routine and storm inspections, check that reports and logs are current, and compare the site with the plan.
+      - At the final inspection, look for final stabilization, temporary controls removed with the ground under them stabilized, and permanent practices clean and working.
+  - heading: Monitoring and sampling
+    image: construction-dewatering
+    cite: {id: epa-cgp-2022-text, section: "Part 3.3", pages: "26-29"}
+    say:
+      - Read the permit and SWPPP to see whether sampling applies. Under the CGP, a site that discharges dewatering water to a sediment-impaired or high-quality water must sample turbidity once a day while discharging.
+      - If the weekly average exceeds 50 NTU, corrective action is required. Where sampling applies, plan ahead for bottles, a calibrated meter, safe access, and a record of each sample.
