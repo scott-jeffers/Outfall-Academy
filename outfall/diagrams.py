@@ -1737,6 +1737,410 @@ def swmm_objects() -> str:
                 "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA SWMM 5.1 User's Manual, Sec. 3.2 and 3.4.5, pp. 46-50, 75-77")
 
 
+# --------------------------------------------------------------------------------------------
+# 31. Bioretention maintenance walk-through
+
+
+def bioretention_maintenance() -> str:
+    id_ = "bioretention-maintenance-walkthrough"
+    b = [ARROW_DEFS, _title("Walking a bioretention cell: what to check",
+                            "Six stops, from the inlet to the overflow")]
+    b.append(f'<rect x="40" y="130" width="610" height="490" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    g = 330
+    b.append(f'<path d="M40 {g} H220 L270 420 H560 L600 {g} H650 V602 Q650 620 632 620 H58 Q40 620 40 602 Z" fill="#E2D2BC" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<rect x="270" y="420" width="290" height="130" fill="#5E4632" stroke="{INK}" stroke-width="2"/>')
+    b.append(_t(415, 500, "Soil media", 15, 800, PAPER, "middle"))
+    b.append(f'<path d="M263 408 H565 L560 420 H270 Z" fill="#7A4A2A" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<path d="M248 380 H578 L565 408 H263 Z" fill="{WATER}" opacity="0.5"/>')
+    # street, curb cut, forebay
+    b.append(f'<rect x="40" y="{g - 16}" width="160" height="16" fill="#7C8794" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="198" y="{g - 24}" width="22" height="24" fill="{CONCRETE}" stroke="{INK}" stroke-width="2"/>')
+    b.append(_t(60, g - 26, "Street", 15, 800))
+    b.append(_arrow(f"M90 {g - 40} Q170 {g - 50} 232 {g + 10}", WATER, 5).replace('url(#ah)', 'url(#ahw)'))
+    for i, (cx, cy) in enumerate([(232, 352), (246, 372), (258, 392), (238, 384)]):
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="9" fill="#A4ADB6" stroke="{INK}" stroke-width="1.5"/>')
+    # plants
+    for cx in (330, 400, 470):
+        b.append(f'<path d="M{cx} 408 q-14 -40 -30 -56 M{cx} 408 q0 -46 4 -66 M{cx} 408 q14 -40 30 -52" fill="none" stroke="{GREEN}" stroke-width="5" stroke-linecap="round"/>')
+    # trash and a weed
+    b.append(f'<rect x="500" y="392" width="12" height="20" rx="3" fill="{CORAL}" stroke="{INK}" stroke-width="1.5" transform="rotate(-60 506 402)"/>')
+    b.append(f'<path d="M290 408 l-6 -22 M290 408 l8 -18 M290 408 l1 -26" stroke="#8A9A3A" stroke-width="3" stroke-linecap="round"/>')
+    # overflow riser and pipe
+    b.append(f'<rect x="530" y="368" width="24" height="180" fill="{CONCRETE}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M554 536 H650" stroke="{INK}" stroke-width="20"/><path d="M554 536 H650" stroke="{CONCRETE}" stroke-width="13"/>')
+    b.append(_t(640, 572, "To storm sewer", 14, 700, INK, "end"))
+    marks = [(210, 280, 1), (300, 450, 2), (400, 318, 3), (420, 448, 4), (520, 356, 5), (586, 300, 6)]
+    for x, y, n in marks:
+        b.append(_num(x, y, n, SUN))
+    b.append(rainy_g(120, 210, 1.0, "curious"))
+    items = [("Inlet and forebay", ["After the season's first rain, then monthly in the rainy", "season. Clear grit and leaves; dig out sediment at 6 in.", "deep or 50% full"]),
+             ("Ponding surface", ["Water still there after 48 hours? Replace the top few", "inches of media. Check quarterly for erosion and settling"]),
+             ("Plants", ["Prune 1-2 times a year. Replace dead plants once a year", "(up to 10% can die in year one). Water new plantings"]),
+             ("Mulch", ["Replace by hand in spring every 2-3 years. Too much", "floats into the overflow and takes up storage"]),
+             ("Trash and weeds", ["Monthly: pick up trash, spot-weed, pull invasives,", "check plant health"]),
+             ("Outlet and overflow", ["Same schedule as the inlet. Fix erosion; clear mulch,", "sediment and plants that block the overflow"])]
+    b.append(_side_list(676, 146, items, 17, 13.5, 8))
+    b.append(_lines(40, 660, ["Inspect every six months, and at least once a year during or right after a storm of 0.5 in. or more.",
+                              "Your local manual or maintenance agreement sets the actual schedule."], 15.5, 500, MUTED))
+    return _doc(id_, "Walking a bioretention cell: what to check",
+                "Cross-section of a bioretention cell beside a street with six numbered stops. 1, inlet and forebay: check after "
+                "the season's first rain and then monthly in the rainy season, clear grit and leaves, and remove sediment at 6 "
+                "inches deep or 50 percent full. 2, ponding surface: if water stands more than 48 hours, replace the top few "
+                "inches of media; check quarterly for erosion and settling. 3, plants: prune once or twice a year, replace dead "
+                "plants yearly, water new plantings. 4, mulch: replace by hand in spring every two to three years and do not "
+                "overapply. 5, trash and weeds: monthly. 6, outlet and overflow: fix erosion and clear anything blocking it. "
+                "Inspect every six months and at least yearly during or right after a storm of half an inch or more.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: EPA Bioretention fact sheet (2021) p. 4; EPA Bioretention Design Handbook (2023) pp. 14-4 to 14-7")
+
+
+# --------------------------------------------------------------------------------------------
+# 32. Healthy vs failing bioretention plants and mulch
+
+
+def _cell_scene(x, y, healthy: bool) -> str:
+    out = []
+    w = 500
+    out.append(f'<path d="M{x} {y + 60} H{x + 60} L{x + 110} {y + 140} H{x + 390} L{x + 440} {y + 60} H{x + w} V{y + 200} H{x} Z" fill="#E2D2BC" stroke="{INK}" stroke-width="2.5"/>')
+    out.append(f'<rect x="{x + 110}" y="{y + 140}" width="280" height="60" fill="#5E4632" stroke="{INK}" stroke-width="2"/>')
+    riser = x + 360
+    if healthy:
+        out.append(f'<path d="M{x + 103} {y + 130} H{x + 397} L{x + 390} {y + 140} H{x + 110} Z" fill="#7A4A2A" stroke="{INK}" stroke-width="1.5"/>')
+        for cx in range(x + 130, x + 350, 26):
+            out.append(f'<path d="M{cx} {y + 132} q-10 -30 -22 -42 M{cx} {y + 132} q0 -36 3 -52 M{cx} {y + 132} q10 -30 22 -40" fill="none" stroke="{GREEN}" stroke-width="4.5" stroke-linecap="round"/>')
+        for cx in (x + 80, x + 420):
+            out.append(f'<circle cx="{cx}" cy="{y + 50}" r="18" fill="{LEAF}" stroke="{INK}" stroke-width="2.5"/>')
+    else:
+        out.append(f'<path d="M{x + 92} {y + 112} H{x + 408} L{x + 390} {y + 140} H{x + 110} Z" fill="#7A4A2A" stroke="{INK}" stroke-width="1.5"/>')
+        out.append(f'<rect x="{x + 110}" y="{y + 134}" width="280" height="7" fill="#B9A58A"/>')
+        out.append(f'<path d="M{x + 84} {y + 100} H{x + 416} L{x + 408} {y + 112} H{x + 92} Z" fill="{BROWN_WATER}" opacity="0.7"/>')
+        for cx in (x + 150, x + 260):
+            out.append(f'<path d="M{cx} {y + 112} q-8 -18 -20 -22 M{cx} {y + 112} q2 -20 -4 -30" fill="none" stroke="#A47B4A" stroke-width="4" stroke-linecap="round"/>')
+        for cx in (x + 200, x + 216, x + 300):
+            out.append(f'<path d="M{cx} {y + 112} V{y + 40}" stroke="{GREEN}" stroke-width="3"/><rect x="{cx - 4}" y="{y + 40}" width="8" height="24" rx="4" fill="#7A4A2A"/>')
+        for i in range(6):
+            out.append(f'<rect x="{riser - 16 + (i % 3) * 9}" y="{y + 86 - (i // 3) * 7}" width="10" height="5" fill="#9C6B3E" transform="rotate({i * 25} {riser} {y + 90})"/>')
+        out.append(f'<path d="M{x + 240} {y + 112} l-6 -20 M{x + 240} {y + 112} l7 -16 M{x + 332} {y + 112} l-4 -60 M{x + 332} {y + 112} q20 -30 30 -70" stroke="#8A9A3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>')
+    out.append(f'<rect x="{riser}" y="{y + 70}" width="20" height="130" fill="{CONCRETE}" stroke="{INK}" stroke-width="2"/>')
+    return "".join(out)
+
+
+def bioretention_plant_health() -> str:
+    id_ = "bioretention-plant-health"
+    b = [_title("Healthy or failing? Reading a bioretention cell",
+                "What plants, mulch and water tell an inspector")]
+    panels = [(40, "#DDF3E8", "Healthy", True,
+               ["Dense plant cover. With 75% or more cover,", "mulch can be skipped",
+                "Otherwise 1-2 in. of wood mulch, kept", "clear of the overflow",
+                "Water drains within the local drawdown time",
+                "Wet-and-dry plants on the bottom,", "upland plants at the edges",
+                "Overflow and outlet open"]),
+              (620, "#FFE3DC", "Failing", False,
+               ["Water standing more than 48 hours:", "clogged media",
+                "Cattails moving in: too wet, not draining",
+                "Mulch floating into the overflow, or piled", "so deep it cuts storage",
+                "Sediment crust on the surface",
+                "Dead plants, weeds, invasives; growth", "blocking the overflow"])]
+    for x, col, head, ok, lines in panels:
+        b.append(f'<rect x="{x}" y="126" width="540" height="520" rx="18" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_t(x + 24, 164, head, 24, 800, INK, family=DISPLAY))
+        b.append(_cell_scene(x + 20, 170, ok))
+        mark, mcol = ("✔", GREEN) if ok else ("✘", CORAL)
+        y = 410
+        starts = {0, 2, 4, 5, 7} if ok else {0, 2, 3, 5, 6}
+        for i, ln in enumerate(lines):
+            if i in starts:
+                if i:
+                    y += 8
+                b.append(_t(x + 28, y, mark, 18, 800, mcol))
+            b.append(_t(x + 54, y, ln, 16, 600))
+            y += 23
+    b.append(rainy_g(1108, 156, 0.6, "curious"))
+    b.append(_lines(40, 684, ["Careful: many plants look dead while dormant in the dry season. Don't pull them; replace only dead or diseased",
+                              "plants that are beyond treatment. Your local manual sets drawdown times and plant lists."], 15, 500, MUTED))
+    return _doc(id_, "Healthy or failing? Reading a bioretention cell",
+                "Two cross-sections compared. Healthy: dense plants, a thin mulch layer, no standing water, an open overflow. "
+                "Signs listed: dense plant cover (with 75 percent or more cover mulch can be skipped), otherwise 1 to 2 inches "
+                "of wood mulch kept clear of the overflow, water drains within the local drawdown time, wet-and-dry tolerant "
+                "plants on the bottom and upland plants at the edges, overflow open. Failing: standing brown water, a sediment "
+                "crust, thick mulch with chips floating to the overflow, cattails, dead plants and weeds. Signs listed: water "
+                "standing more than 48 hours, cattails meaning the cell is too wet, mulch floating or piled too deep, sediment "
+                "crust, dead plants, weeds, invasives and growth blocking the overflow. Note: dormant plants can look dead.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: EPA Bioretention fact sheet (2021) pp. 3-4; EPA Bioretention Design Handbook (2023) pp. 5-7, 9-14, 9-15, 14-5 to 14-7")
+
+
+# --------------------------------------------------------------------------------------------
+# 33. Rainwater harvesting cistern system
+
+
+def cistern_system() -> str:
+    id_ = "rainwater-cistern-system"
+    b = [ARROW_DEFS, _title("Parts of a rainwater harvesting system",
+                            "From roof to tap, with the pieces an inspector checks")]
+    b.append(f'<rect x="40" y="126" width="720" height="500" rx="18" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<rect x="40" y="560" width="720" height="66" fill="#CFE8C9" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_rain(80, 360, 140, 190, 12))
+    # house
+    b.append(f'<path d="M60 300 L200 206 L340 300 Z" fill="{CORAL}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    b.append(f'<rect x="76" y="300" width="248" height="260" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<rect x="110" y="360" width="60" height="50" fill="{SKY}" stroke="{INK}" stroke-width="2.5"/><rect x="220" y="470" width="50" height="90" fill="{INK}"/>')
+    # gutter + leaf screen
+    b.append(f'<rect x="334" y="292" width="40" height="16" rx="4" fill="{CONCRETE}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M336 292 h36" stroke="{INK}" stroke-width="2" stroke-dasharray="3 3"/>')
+    # downspout to first flush
+    b.append(f'<path d="M362 308 V340 H420 V360" fill="none" stroke="{INK}" stroke-width="12"/><path d="M362 308 V340 H420 V360" fill="none" stroke="{CONCRETE}" stroke-width="7"/>')
+    # first flush standpipe
+    b.append(f'<rect x="404" y="360" width="32" height="170" rx="6" fill="#D9F1F0" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<rect x="404" y="430" width="32" height="100" fill="{BROWN_WATER}" opacity="0.8"/>')
+    b.append(f'<circle cx="420" cy="420" r="11" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<path d="M420 530 v14" stroke="{INK}" stroke-width="3"/><path d="M420 548 l-4 8 M424 548 l4 8" stroke="{BROWN_WATER}" stroke-width="2.5"/>')
+    # pipe to tank
+    b.append(f'<path d="M436 372 H530 V318" fill="none" stroke="{INK}" stroke-width="12"/><path d="M436 372 H530 V318" fill="none" stroke="{CONCRETE}" stroke-width="7"/>')
+    # tank
+    b.append(f'<rect x="490" y="290" width="160" height="262" rx="14" fill="#6E8396" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<rect x="496" y="360" width="148" height="186" rx="8" fill="#8FD3FF" opacity="0.55"/>')
+    b.append(f'<path d="M496 360 H644" stroke="{INK}" stroke-width="2" stroke-dasharray="6 5"/>')
+    b.append(f'<rect x="480" y="552" width="180" height="12" fill="{CONCRETE}" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="610" y="276" width="24" height="16" fill="{CONCRETE}" stroke="{INK}" stroke-width="2"/><path d="M610 276 h24" stroke="{INK}" stroke-width="2" stroke-dasharray="2 2"/>')
+    # floating filter
+    b.append(f'<ellipse cx="580" cy="362" rx="18" ry="8" fill="{SUN}" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<path d="M580 370 V386 Q580 420 615 470 L642 520" fill="none" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<circle cx="580" cy="390" r="7" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+    # pump out of tank
+    b.append(f'<path d="M650 520 H668" stroke="{INK}" stroke-width="8"/>')
+    b.append(f'<rect x="664" y="500" width="36" height="40" rx="8" fill="{SUN}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(682, 526, "P", 16, 800, INK, "middle"))
+    b.append(f'<path d="M682 500 V440" stroke="{INK}" stroke-width="6"/>')
+    b.append(_arrow("M682 444 V420", INK, 4))
+    b.append(_lines(682, 390, ["Non-potable", "use"], 13.5, 800, INK, "middle"))
+    # overflow
+    b.append(f'<path d="M650 312 H740 V585" fill="none" stroke="{INK}" stroke-width="9"/><path d="M650 312 H740 V585" fill="none" stroke="{CONCRETE}" stroke-width="5"/>')
+    b.append(_arrow("M740 588 Q748 604 758 606", WATER, 4).replace('url(#ah)', 'url(#ahw)'))
+    # makeup water with air gap
+    b.append(f'<path d="M560 150 V250" stroke="{INK}" stroke-width="9"/><path d="M560 150 V250" stroke="{CORAL}" stroke-width="5"/>')
+    b.append(f'<path d="M560 284 V300" stroke="{INK}" stroke-width="2" stroke-dasharray="3 3"/>')
+    b.append(_t(574, 272, "Air gap", 13.5, 800))
+    b.append(_t(574, 158, "Backup supply", 13.5, 800))
+    marks = [(354, 270, 1), (388, 420, 2), (520, 470, 3), (548, 336, 4), (712, 470, 5), (706, 296, 6), (540, 200, 7)]
+    for x, y, n in marks:
+        b.append(_num(x, y, n, SUN))
+    b.append(rainy_g(150, 470, 0.9, "happy"))
+    items = [("Gutter leaf screen", ["About ¼-in. mesh keeps leaves out; clean it often"]),
+             ("First-flush diverter", ["Sends the dirtiest first runoff away. A rule of", "thumb: at least 10 gal per 1,000 sq ft of roof"]),
+             ("Storage tank", ["Opaque to stop algae, covered, vents screened", "against mosquitoes; on a stable, level pad"]),
+             ("Floating filter intake", ["Draws water 10-16 in. below the surface,", "where it is cleaner"]),
+             ("Pump and check valve", ["The check valve keeps pressurized water from", "flowing back into the tank"]),
+             ("Overflow", ["Route it away from the pad and foundations,", "never into a septic drainfield"]),
+             ("Backup water", ["Air gap on the refill pipe, or an RPZ backflow", "preventer where allowed (tested periodically)"])]
+    b.append(_side_list(786, 140, items, 16.5, 13.5, 6))
+    b.append(_lines(40, 662, ["Owner checks (Virginia spec, via EPA): gutters twice a year; screens and first flush four times a year; tank lids, vents",
+                              "and overflow yearly. A qualified inspector checks sediment, structure and the backflow preventer every third year."], 14.5, 500, MUTED))
+    return _doc(id_, "Parts of a rainwater harvesting system",
+                "A house roof drains to a gutter with a leaf screen, then a downspout into a first-flush diverter standpipe that "
+                "holds the dirtiest first runoff, then into an opaque storage tank on a level pad with a screened vent. A "
+                "floating filter draws water from just below the surface to a pump with a check valve that supplies "
+                "non-potable uses. An overflow pipe discharges away from the pad. A backup supply pipe ends above the tank with "
+                "an air gap. Notes: about quarter-inch leaf mesh; divert at least 10 gallons per 1,000 square feet as a rule of "
+                "thumb; intake 10 to 16 inches below the surface; route overflow away from foundations and septic drainfields; "
+                "use an air gap or an RPZ backflow preventer where allowed. Maintenance frequencies for owners and inspectors.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: TWDB Texas Manual on Rainwater Harvesting (2005) pp. 7-11, 17; EPA Rainwater Harvesting (2013) pp. 3-4, 6")
+
+
+# --------------------------------------------------------------------------------------------
+# 34. Common stormwater pollutants
+
+
+def _pollutant_icon(i, x, y) -> str:
+    c = f'<circle cx="{x}" cy="{y}" r="34" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>'
+    if i == 0:
+        g = f'<path d="M{x - 22} {y + 14} Q{x - 6} {y - 18} {x + 4} {y - 4} Q{x + 14} {y - 16} {x + 24} {y + 14} Z" fill="{SOIL}" stroke="{INK}" stroke-width="2"/>'
+    elif i == 1:
+        g = f'<path d="M{x} {y - 22} C{x + 16} {y} {x + 14} {y + 18} {x} {y + 18} C{x - 14} {y + 18} {x - 16} {y} {x} {y - 22} Z" fill="{INK}"/>'
+    elif i == 2:
+        g = (f'<path d="M{x} {y + 20} V{y - 4}" stroke="{GREEN}" stroke-width="4"/>'
+             + "".join(f'<circle cx="{x + dx}" cy="{y - 10 + dy}" r="8" fill="{SUN}" stroke="{INK}" stroke-width="1.5"/>' for dx, dy in ((-9, 0), (9, 0), (0, -9), (0, 9)))
+             + f'<circle cx="{x}" cy="{y - 10}" r="5" fill="{CORAL}"/>')
+    elif i == 3:
+        g = "".join(f'<circle cx="{x + dx}" cy="{y + dy}" r="{r}" fill="{CORAL}" stroke="{INK}" stroke-width="1.5"/>' for dx, dy, r in ((-10, -6, 7), (8, -10, 5), (10, 10, 8), (-8, 14, 5)))
+    elif i == 4:
+        g = "".join(f'<rect x="{x + dx}" y="{y + dy}" width="12" height="12" fill="{PAPER}" stroke="{MUTED}" stroke-width="2" transform="rotate(20 {x + dx + 6} {y + dy + 6})"/>' for dx, dy in ((-18, -4), (0, -16), (4, 4), (-10, 12)))
+    elif i == 5:
+        g = (f'<path d="M{x - 24} {y + 6} L{x} {y - 16} L{x + 24} {y + 6} Z" fill="#7C8794" stroke="{INK}" stroke-width="2"/>'
+             + f'<rect x="{x - 14}" y="{y + 6}" width="28" height="12" fill="{CONCRETE}" stroke="{INK}" stroke-width="2"/>')
+    else:
+        g = (f'<rect x="{x - 5}" y="{y - 22}" width="10" height="32" rx="5" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
+             + f'<circle cx="{x}" cy="{y + 14}" r="9" fill="{CORAL}" stroke="{INK}" stroke-width="2"/><rect x="{x - 2}" y="{y - 10}" width="4" height="20" fill="{CORAL}"/>')
+    return c + g
+
+
+def stormwater_pollutants() -> str:
+    id_ = "common-stormwater-pollutants"
+    b = [_title("What urban runoff carries",
+                "Pavement and roofs send more runoff, faster, and it picks up pollutants on the way")]
+    cards = [("Sediment", ["Soil and grit washed", "off the land"], "#F3E6D6"),
+             ("Oil, grease and", ["toxic chemicals", "From motor vehicles"], "#E8ECF1"),
+             ("Pesticides and", ["nutrients", "From lawns and gardens"], "#DDF3E8"),
+             ("Viruses, bacteria", ["and nutrients", "From pet waste and", "failing septic systems"], "#FFE3DC"),
+             ("Road salts", ["Spread on roads", "in winter"], "#E3F4FC"),
+             ("Heavy metals", ["From roof shingles,", "motor vehicles and", "other sources"], "#F1E8FF"),
+             ("Thermal pollution", ["Heat from streets,", "rooftops and other", "hard surfaces"], "#FFF6DC")]
+    for i, (h, lines, col) in enumerate(cards):
+        r, c = divmod(i, 4)
+        x = 40 + c * 284
+        y = 130 + r * 262
+        b.append(f'<rect x="{x}" y="{y}" width="268" height="244" rx="18" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+        b.append(_pollutant_icon(i, x + 60, y + 60))
+        b.append(_t(x + 20, y + 130, h, 20, 800, INK))
+        sub = lines if h.endswith("and") or h.endswith("bacteria") else lines
+        first_bold = h.endswith(" and") or h.endswith("bacteria")
+        yy = y + 156
+        for j, ln in enumerate(lines):
+            if j == 0 and first_bold:
+                b.append(_t(x + 20, yy, ln, 20, 800, INK)); yy += 32
+            else:
+                b.append(_t(x + 20, yy, ln, 16, 600, MUTED)); yy += 22
+    x, y = 40 + 3 * 284, 130 + 262
+    b.append(f'<rect x="{x}" y="{y}" width="268" height="244" rx="18" fill="{PAPER}" stroke="{INK}" stroke-width="3" stroke-dasharray="8 6"/>')
+    b.append(rainy_g(x + 210, y + 60, 0.75, "worried"))
+    b.append(_t(x + 20, y + 40, "Why it matters", 18, 800))
+    b.append(_lines(x + 20, y + 100, ["These pollutants can harm", "fish and wildlife, kill native", "plants, foul drinking water", "and make places to play", "unsafe and unpleasant"], 15, 600))
+    return _doc(id_, "What urban runoff carries",
+                "Seven cards of pollutants in urban runoff, each with a small icon: sediment; oil, grease and toxic chemicals "
+                "from motor vehicles; pesticides and nutrients from lawns and gardens; viruses, bacteria and nutrients from pet "
+                "waste and failing septic systems; road salts; heavy metals from roof shingles, motor vehicles and other "
+                "sources; and thermal pollution from streets, rooftops and other hard surfaces. An eighth card says these "
+                "pollutants can harm fish and wildlife, kill native vegetation, foul drinking water and make recreation areas "
+                "unsafe and unpleasant.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA, Nonpoint Source: Urban Areas (web page)")
+
+
+# --------------------------------------------------------------------------------------------
+# 35. Grab vs composite sampling
+
+
+def grab_vs_composite() -> str:
+    id_ = "grab-vs-composite-sampling"
+    b = [ARROW_DEFS, _title("Grab sample or composite sample?",
+                            "Two ways to sample a storm discharge, and how to get either one to the lab")]
+    b.append(f'<rect x="40" y="122" width="1120" height="56" rx="14" fill="#FFF6DC" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(60, 157, "A storm counts when:", 17, 800))
+    b.append(_t(252, 157, "more than 0.1 in. of rain, and at least 72 hours since the last storm over 0.1 in. (your permit may differ)", 15.5, 600))
+    # grab panel
+    b.append(f'<rect x="40" y="196" width="550" height="370" rx="18" fill="#E3F4FC" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(64, 232, "Grab sample", 22, 800, INK, family=DISPLAY))
+    b.append(f'<path d="M70 330 H240" stroke="{INK}" stroke-width="30"/><path d="M70 330 H240" stroke="{CONCRETE}" stroke-width="24"/>')
+    b.append(f'<path d="M240 322 Q270 330 285 380" stroke="{WATER}" stroke-width="12" fill="none" stroke-linecap="round"/>')
+    b.append(f'<rect x="270" y="372" width="36" height="56" rx="6" fill="{PAPER}" stroke="{INK}" stroke-width="3"/><rect x="276" y="364" width="24" height="10" fill="{INK}"/>')
+    b.append(f'<rect x="272" y="396" width="32" height="30" fill="{WATER}" opacity="0.5"/>')
+    b.append(_lines(330, 270, ["One container, filled", "directly from the flow", "in one go"], 16, 700))
+    b.append(_lines(64, 470, ["• Industrial permit applications: take it in the first 30 minutes",
+                              "  of discharge, or as soon as practicable",
+                              "• Report pH, temperature, cyanide, total phenols, residual chlorine,",
+                              "  oil and grease and fecal bacteria from grab samples only",
+                              "• Oil and grease: fill the glass bottle straight from the flow"], 14.5, 600))
+    # composite panel
+    b.append(f'<rect x="610" y="196" width="550" height="370" rx="18" fill="#DDF3E8" stroke="{INK}" stroke-width="3"/>')
+    b.append(_t(634, 232, "Flow-weighted composite", 22, 800, INK, family=DISPLAY))
+    ox, oy = 640, 420
+    b.append(f'<path d="M{ox} {oy} H{ox + 300} M{ox} {oy} V{oy - 150}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<path d="M{ox} {oy} C{ox + 40} {oy - 10} {ox + 60} {oy - 140} {ox + 100} {oy - 140} C{ox + 150} {oy - 140} {ox + 200} {oy - 40} {ox + 300} {oy - 16}" fill="none" stroke="{WATER}" stroke-width="4"/>')
+    for t, h in ((30, 40), (60, 100), (90, 134), (120, 132), (150, 104), (180, 76), (210, 52), (240, 36), (270, 24)):
+        b.append(f'<circle cx="{ox + t}" cy="{oy - h}" r="5.5" fill="{SUN}" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(_t(ox + 150, oy + 22, "Time (first 3 hours or the whole discharge)", 13, 700, MUTED, "middle"))
+    b.append(_t(ox - 8, oy - 158, "Flow", 13, 700, MUTED))
+    b.append(f'<rect x="990" y="300" width="56" height="80" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="3"/><rect x="996" y="330" width="44" height="46" fill="{WATER}" opacity="0.5"/>')
+    b.append(_arrow("M948 340 H984", INK, 3))
+    b.append(_lines(1060, 330, ["One", "combined", "sample"], 14, 700))
+    b.append(_lines(634, 470, ["• A continuous sampler, or at least 3 aliquots each hour,",
+                               "  at least 15 minutes apart, sized to flow",
+                               "• Covers the first 3 hours or the whole discharge",
+                               "• The lab runs one analysis on the combined sample",
+                               "• Automatic samplers help, but cost more"], 14.5, 600))
+    # handling chain
+    steps = [("Label the bottle", "Site, outfall, time, sampler,", "test, preservative"),
+             ("Keep it cold", "On ice, about 39 °F (4 °C);", "preserve at 6 °C or colder"),
+             ("Chain of custody", "Form travels with the", "sample, signed at each hand-off"),
+             ("Lab, on time", "Within each test's holding", "time; pH within 15 minutes")]
+    for i, (h, l1, l2) in enumerate(steps):
+        x = 40 + i * 284
+        b.append(f'<rect x="{x}" y="590" width="262" height="100" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+        b.append(_num(x + 26, 618, i + 1, AQUA) + _t(x + 54, 625, h, 17, 800))
+        b.append(_lines(x + 18, 656, [l1, l2], 13.5, 600, MUTED))
+        if i < 3:
+            b.append(_arrow(f"M{x + 264} 640 h16", INK, 3))
+    return _doc(id_, "Grab sample or composite sample?",
+                "A banner says a storm counts for sampling when it brings more than 0.1 inch of rain at least 72 hours after the "
+                "last storm over 0.1 inch, unless the permit says otherwise. Left, grab sample: one container filled directly "
+                "from the flow; for industrial permit applications take it in the first 30 minutes of discharge or as soon as "
+                "practicable; pH, temperature, cyanide, total phenols, residual chlorine, oil and grease and fecal bacteria are "
+                "reported from grab samples only; fill oil and grease bottles directly. Right, flow-weighted composite: a "
+                "hydrograph with sample points combined into one sample; a continuous sampler or at least three aliquots an "
+                "hour at least 15 minutes apart, covering the first three hours or the whole discharge, with one lab analysis. "
+                "Bottom: label the bottle, keep it cold, use a chain-of-custody form, and get it to the lab within holding "
+                "times, with pH tested within 15 minutes.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Sources: 40 CFR 122.21(g)(7)(ii); EPA Industrial Stormwater Monitoring and Sampling Guide (2021) pp. 22-32")
+
+
+# --------------------------------------------------------------------------------------------
+# 36. Inspection report anatomy (EPA CGP)
+
+
+def inspection_report() -> str:
+    id_ = "inspection-report-anatomy"
+    b = [ARROW_DEFS, _title("Anatomy of a construction inspection report",
+                            "What EPA's 2022 CGP asks you to write down, and what happens next")]
+    # report sheet
+    b.append(f'<rect x="52" y="138" width="460" height="560" rx="10" fill="#EEF2F6" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="40" y="128" width="460" height="560" rx="10" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    b.append(f'<rect x="210" y="116" width="120" height="26" rx="6" fill="{CONCRETE}" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(_t(64, 178, "Inspection report", 21, 800, INK, family=DISPLAY))
+    b.append(_t(64, 202, "Done within 24 hours of the inspection", 14.5, 700, CORAL))
+    rows = [("Date", ["The inspection date"]),
+            ("Who inspected", ["Names and titles"]),
+            ("Findings", ["What you saw, including problems that", "need maintenance or corrective action"]),
+            ("Rain or snow trigger", ["Gauge or weather reading if a 0.25 in.", "storm (or 3.25 in. of snow) set it off"]),
+            ("Unsafe areas", ["Which parts you could not inspect, and why"])]
+    y = 238
+    for i, (h, lines) in enumerate(rows):
+        b.append(_num(80, y + 4, i + 1, SUN))
+        b.append(_t(108, y + 11, h, 17, 800))
+        b.append(_lines(108, y + 33, lines, 14, 500, MUTED))
+        y += 38 + len(lines) * 19 + 6
+    b.append(f'<path d="M64 {y + 4} H476" stroke="{INK}" stroke-width="1.5" stroke-dasharray="5 5"/>')
+    b.append(_lines(64, y + 30, ["• Signed by the operator's signatory", "• Kept on site or easy to reach", "• Kept 3 years after coverage ends"], 15, 700))
+    # flow
+    def box(x, y, w, h, col, head, lines, hs=17, ls=13.5):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{col}" stroke="{INK}" stroke-width="2.5"/>'
+                + _t(x + 16, y + 28, head, hs, 800) + _lines(x + 16, y + 52, lines, ls, 500, INK))
+    b.append(box(700, 128, 300, 52, "#FFF6DC", "A problem is found", []))
+    b.append(_arrow("M780 182 Q700 200 690 222", INK, 3))
+    b.append(_arrow("M920 182 Q1000 200 1010 222", INK, 3))
+    b.append(box(540, 226, 300, 168, "#E3F4FC", "Routine maintenance",
+                 ["Minor repair or upkeep", "Start right away; finish by the", "close of the next business day", "(up to 7 days if you document why)", "Note it in the inspection report"]))
+    b.append(box(860, 226, 300, 230, "#FFE3DC", "Corrective action",
+                 ["Triggered when:", "• a significant repair or new", "  control is needed", "• the same fix is needed 3+ times",
+                  "• a control is missing or wrong", "• water quality standards aren't met", "• a prohibited discharge happens"]))
+    b.append(box(860, 470, 300, 118, "#FFE3DC", "Deadlines",
+                 ["Act immediately; finish by next", "business day, or within 7 calendar", "days for a new control or big repair"]))
+    b.append(_arrow("M1010 458 V466", INK, 3))
+    b.append(_arrow("M1010 590 V596", INK, 3))
+    b.append(box(540, 600, 620, 108, "#DDF3E8", "Corrective action log and SWPPP",
+                 ["Log the condition within 24 h of finding it, and what you did within 24 h of finishing.",
+                  "Each entry is signed; keep the log 3 years. Update the SWPPP within 7 days of the work,",
+                  "and the site map when controls change."], 17, 13.5))
+    b.append(rainy_g(690, 490, 0.95, "curious"))
+    return _doc(id_, "Anatomy of a construction inspection report",
+                "Left, a report sheet completed within 24 hours of an inspection, with five required items: the date, names and "
+                "titles of inspectors, a summary of findings including problems needing maintenance or corrective action, the "
+                "rain gauge or weather reading if a 0.25-inch storm or 3.25 inches of snow triggered the inspection, and any "
+                "unsafe areas and why. It is signed, kept on site and kept three years after coverage ends. Right, a flow chart. "
+                "Routine maintenance starts right away and is finished by the close of the next business day, or up to seven "
+                "days if documented. Corrective action is triggered by a significant repair or new control, the same fix "
+                "three or more times, a missing or wrong control, water quality standards not met, or a prohibited discharge; "
+                "act immediately and finish by the next business day, or within seven calendar days for a new control or "
+                "significant repair. Both lead to the corrective action log and SWPPP updates.",
+                "".join(b), "Outfall Academy · CC BY-NC 4.0 · Source: EPA 2022 CGP Parts 2.1.4, 4.6.4, 4.7, 5.1, 5.2, 5.4 (pp. 11-12, 35-38)")
+
+
 DIAGRAMS = {
     "runoff-to-creek": runoff_to_creek,
     "six-minimum-control-measures": six_mcms,
@@ -1768,6 +2172,12 @@ DIAGRAMS = {
     "clean-water-act-to-permits": cwa_to_permit,
     "ms4-annual-report-cycle": ms4_annual_report,
     "swmm-model-objects": swmm_objects,
+    "bioretention-maintenance-walkthrough": bioretention_maintenance,
+    "bioretention-plant-health": bioretention_plant_health,
+    "rainwater-cistern-system": cistern_system,
+    "common-stormwater-pollutants": stormwater_pollutants,
+    "grab-vs-composite-sampling": grab_vs_composite,
+    "inspection-report-anatomy": inspection_report,
 }
 
 

@@ -1,0 +1,26 @@
+id: bioretention-plant-health
+title: "Healthy or failing? Reading a bioretention cell"
+kind: diagram
+file: bioretention-plant-health.svg
+alt: >-
+  Two bioretention cross-sections side by side. Healthy: dense plants, thin mulch, open overflow.
+  Failing: standing brown water, sediment crust, thick floating mulch, cattails, dead plants and weeds.
+  A checklist of signs sits under each.
+caption: >-
+  What plants, mulch and water tell an inspector. Watch for standing water, cattails, floating or
+  piled-up mulch and sediment crusts, but don't mistake dormant plants for dead ones.
+topics: [post-construction]
+modules: [ngicp-prep, post-construction-scm-inspection]
+cites:
+  - id: epa-bmp-menu-post-construction
+    section: Bioretention (Rain Gardens)
+    pages: "3-4"
+    note: wet-and-dry tolerant plants on the bottom, upland species at the edges; ponding over 48 hours means replacing the top of the media; trash, weeds, invasives, mulch in the overflow
+  - id: epa-bioretention-handbook-2023
+    section: "5.3, 9.5 and 14.2"
+    pages: "5-7, 9-14, 9-15, 14-5 to 14-7"
+    note: over-mulching cuts storage; mulch optional at 75% plant cover, else 1-2 in.; light mulch floats to outlets; sediment clogging and inlet erosion; cattails mean too wet; overgrowth blocking overflows; dormant plants can look dead
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft

@@ -478,3 +478,31 @@ sources:
   license: Public domain (17 U.S.C. 105)
   retrieved: '2026-12-15'
   notes: "Page numbers are the report's printed page numbers (PDF page minus 5). Table 1 (page 6) is adapted from Virginia DCR Stormwater Design Specification No. 6. Code history is as of 2013."
+- id: epa-nps-urban-areas
+  title: "Nonpoint Source: Urban Areas"
+  short: "EPA, NPS urban areas"
+  publisher: U.S. EPA
+  kind: web_page
+  url: https://www.epa.gov/nps/nonpoint-source-urban-areas
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: Introduction lists the pollutants in urban runoff and their sources.
+- id: cfr-40-122-21
+  title: "40 CFR 122.21, Application for a permit"
+  short: "40 CFR 122.21"
+  publisher: U.S. EPA (eCFR)
+  kind: regulation
+  url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-122/subpart-B/section-122.21
+  license: Public domain (federal regulation)
+  retrieved: '2026-12-15'
+  notes: "(g)(7)(ii) sets storm event, grab (first 30 minutes) and flow-weighted composite sampling rules for stormwater permit applications."
+- id: epa-industrial-sampling-guide-2021
+  title: "Industrial Stormwater Monitoring and Sampling Guide"
+  short: "EPA industrial sampling guide (2021)"
+  publisher: U.S. EPA
+  kind: guidance
+  edition: "EPA 832-B-09-003, April 2021"
+  url: https://www.epa.gov/sites/default/files/2015-11/documents/msgp_monitoring_guide.pdf
+  license: Public domain (17 U.S.C. 105)
+  retrieved: '2026-12-15'
+  notes: Page numbers are the guide's printed page numbers. Written for the 2021 MSGP; Section 3 is general.

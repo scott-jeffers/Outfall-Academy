@@ -1,0 +1,25 @@
+id: grab-vs-composite-sampling
+title: "Grab sample or composite sample?"
+kind: diagram
+file: grab-vs-composite-sampling.svg
+alt: >-
+  A banner with the qualifying storm rule, then two panels: a grab sample bottle filled from a pipe, and
+  a hydrograph with sample points combined into one flow-weighted composite. Four steps below: label,
+  keep cold, chain of custody, lab on time.
+caption: >-
+  Grab samples catch one moment; flow-weighted composites average a storm. Either way, labeling, cooling
+  and chain of custody keep the result defensible. Your permit sets which you need.
+topics: [runoff-basics]
+modules: [cpswq-prep]
+cites:
+  - id: cfr-40-122-21
+    section: "122.21(g)(7)(ii)"
+    note: storm over 0.1 in. at least 72 hours after the last; flow-weighted composite by continuous sampler or 3+ aliquots an hour at least 15 minutes apart over the first 3 hours or whole discharge; grab in first 30 minutes for industrial applicants; parameters not reported from composites
+  - id: epa-industrial-sampling-guide-2021
+    section: "2.E, 2.G, 3.A-3.D"
+    pages: "22-32"
+    note: MSGP measurable storm; labels; grab sample filled directly, oil and grease into glass; automatic samplers; cool to about 4 C, preserve at 6 C or colder; chain of custody; pH within 15 minutes
+license: CC-BY-NC-4.0
+credit: "Diagram: Outfall Academy, CC BY-NC 4.0"
+review:
+  status: draft
