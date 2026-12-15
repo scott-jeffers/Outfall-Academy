@@ -1,0 +1,159 @@
+passing_score: 80
+questions:
+  - id: issuer
+    type: single
+    prompt: Who grants the CPESC certification?
+    choices: [U.S. EPA, EnviroCert International, USDA Natural Resources Conservation Service, Each state environmental agency]
+    answer: 1
+    explanation: CPESC is a professional certification administered by EnviroCert International, Inc. (ECI).
+    source: {id: envirocert-cpesc-requirements}
+  - id: experience
+    type: single
+    prompt: What is the minimum total of professional experience and education credit for full CPESC certification?
+    choices: [2 years, 4 years, 7 years, 10 years]
+    answer: 2
+    explanation: ECI requires 7 years of combined experience and education credit, plus a high school diploma or GED. In-Training status needs 2 years of experience.
+    source: {id: envirocert-cpesc-requirements, note: "eligibility table"}
+  - id: bachelors-credit
+    type: single
+    prompt: How much education credit does ECI give toward CPESC for a bachelor's degree in a science, planning or construction management field?
+    choices: [1 year, 2 years, 4 years, 5 years]
+    answer: 2
+    explanation: A qualifying bachelor's degree counts for 4 years; an unrelated bachelor's counts for 2.
+    source: {id: envirocert-cpesc-requirements, note: "eligibility table"}
+  - id: renewal
+    type: single
+    prompt: What does a CPESC need each year to renew?
+    choices:
+      - Retake the exam
+      - Renew through ECI and complete 8 professional development hours
+      - Submit two stamped erosion control plans
+      - Nothing; it never expires
+    answer: 1
+    explanation: CPESC renews annually through ECI's portal, with 8 PDHs per certification year (4 for CPESC-IT).
+    source: {id: envirocert-cpesc-requirements, note: "Step 4, annual renewal and PDH requirements"}
+  - id: biggest-domain
+    type: single
+    prompt: Which domain carries the largest share of the CPESC exam blueprint?
+    choices: [Plant species selection, Site assessment and resource inventory, Specification of pollution prevention measures, Education]
+    answer: 2
+    explanation: Pollution prevention specifications are weighted at 16-20 percent, followed by erosion and sediment control at 14-17 percent.
+    source: {id: envirocert-cpesc-jta, section: "Exam blueprint", pages: "1-44 to 1-47"}
+  - id: rusle-a
+    type: single
+    prompt: In the RUSLE equation A = R × K × LS × C × P, what does A estimate?
+    choices:
+      - Peak runoff rate in cubic feet per second
+      - Average annual soil loss from sheet and rill erosion, in tons per acre
+      - Total sediment delivered to the nearest stream, including gully erosion
+      - Sediment storage needed in a basin, in cubic feet
+    answer: 1
+    explanation: 7 CFR 610.12 defines A as the estimated average annual soil loss in tons per acre caused by sheet and rill erosion.
+    source: {id: cfr-7-610-12, section: "(c)(1)"}
+  - id: rusle-lever
+    type: single
+    prompt: On a construction site, which RUSLE factor can the erosion control plan most easily change?
+    choices:
+      - "R, rainfall erosivity"
+      - "K, soil erodibility"
+      - "C, cover and management"
+    answer: 2
+    explanation: USDA-ARS calls land use (cover-management and support practices) the most important factor because it is the one most easily changed. Rainfall and soil come with the site.
+    source: {id: ars-rusle2-overview, note: "Land use"}
+  - id: rusle-calc
+    type: single
+    prompt: A slope has R = 100, K = 0.25, LS = 1.6, C = 0.2 and P = 1.0. What is the predicted average annual soil loss?
+    choices: [0.8 tons/acre, 8 tons/acre, 40 tons/acre, 80 tons/acre]
+    answer: 1
+    explanation: "100 × 0.25 × 1.6 × 0.2 × 1.0 = 8 tons per acre per year. The values are invented for practice."
+    source: {id: cfr-7-610-12, section: "(a)"}
+  - id: r-window
+    type: single
+    prompt: A site's annual R is 80, and 5 percent of the annual erosivity falls between its start and end dates. What is R for the construction period, and could it qualify for the rainfall erosivity waiver where the permitting authority offers it?
+    choices:
+      - "4, and yes, because it is less than 5"
+      - "4, but no, the waiver needs R below 1"
+      - "80, and no"
+      - "16, and no"
+    answer: 0
+    explanation: "Multiply the share of annual erosivity by the annual R: 0.05 × 80 = 4. A small site with R below 5 may qualify where the permitting authority allows the waiver. Values are invented for practice."
+    source: {id: epa-erosivity-waiver-factsheet, section: "How do I compute the R factor for my project?"}
+  - id: rational
+    type: single
+    prompt: Using Q = C × i × A, what is the peak flow from 3 acres with C = 0.5 and an intensity of 4 in/h?
+    choices: [1.5 cfs, 6 cfs, 12 cfs, 24 cfs]
+    answer: 1
+    explanation: "0.5 × 4 × 3 = 6 cfs (no frequency factor for a storm smaller than 25-year in the model manual's draft). Values are invented for practice."
+    source: {id: stormwater-atlas-model-manual, section: "4.5"}
+  - id: pls
+    type: single
+    prompt: A seed tag shows 80% purity and 75% germination. The plan specifies 30 lb of pure live seed (PLS) per acre. How much bulk seed is needed per acre?
+    choices: [22.5 lb, 30 lb, 40 lb, 50 lb]
+    answer: 3
+    explanation: "%PLS = 80 × 75 / 100 = 60%. Bulk rate = 30 / 0.60 = 50 lb per acre."
+    source: {id: psu-pure-live-seed}
+  - id: basin-storage
+    type: single
+    prompt: Under EPA's 2022 CGP, a sediment basin draining 6 acres sized by the per-acre option needs how much storage?
+    choices: ["10,800 cubic feet", "21,600 cubic feet", "36,000 cubic feet", "3,600 cubic feet"]
+    answer: 1
+    explanation: "The CGP allows 3,600 cubic feet per acre drained (or the 2-year, 24-hour storm runoff): 6 × 3,600 = 21,600 cubic feet."
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.12", pages: "15"}
+  - id: basin-outlet
+    type: true_false
+    prompt: Under EPA's 2022 CGP, sediment basin outlets should withdraw water from the surface unless that is infeasible.
+    answer: true
+    explanation: Part 2.2.12 requires outlet structures that withdraw water from the surface, such as a skimmer, unless infeasible, with the reasons documented in the SWPPP.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.12", pages: "15"}
+  - id: treatment-chemicals
+    type: multiple
+    prompt: Which are EPA 2022 CGP requirements when treatment chemicals such as polymers are used?
+    choices:
+      - Use conventional erosion and sediment controls before and after chemical treatment
+      - Store chemicals in leak-proof containers under cover with secondary containment, or equivalent
+      - Discharge treated water directly to the receiving water to avoid clogging basins
+      - Give everyone who handles the chemicals product-specific training, including on dosing
+    answer: [0, 1, 3]
+    explanation: Part 2.2.13 requires conventional controls around treatment with treated water sent to a sediment control before discharge, safe storage, and product-specific training.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.13", pages: "16"}
+  - id: cationic
+    type: single
+    prompt: Why do some permitting authorities require prior approval before cationic polymers are used for sediment control?
+    choices:
+      - They are more expensive than anionic polymers
+      - They are particularly toxic to aquatic organisms
+      - They only work in water with a pH above 12
+      - They cannot be jar tested
+    answer: 1
+    explanation: EPA's fact sheet notes that cationic (positively charged) polymers are particularly toxic to aquatic life, so some authorities restrict them or require prior approval. Jar tests with site soil and water help choose a chemical and its dose.
+    source: {id: epa-bmp-menu-construction, section: "Treatment Chemicals for Particulate Removal from Construction Stormwater"}
+  - id: washout
+    type: multiple
+    prompt: Which belong in a concrete washout specification, based on EPA's CGP and concrete washout fact sheet?
+    choices:
+      - A leak-proof container or lined pit sized so it can't overflow
+      - Placement at least 50 feet from storm drains, open ditches and waterbodies
+      - Daily inspection and after heavy rain
+      - Discharge of washwater to the nearest inlet once solids settle
+      - Removing water once it is more than 75 percent full
+    answer: [0, 1, 2, 4]
+    explanation: Washwater is caustic (pH near 12) and must never go to drains or onto the ground. Contain it, keep it away from drains and waters, inspect it, and empty it before it overflows.
+    source: {id: epa-bmp-menu-construction, section: "Concrete Washout"}
+  - id: stabilization-deadline
+    type: single
+    prompt: Under EPA's 2022 CGP, a site with 8 acres disturbed at once stops work in one area for three weeks. Once stabilization begins, how long does it have to finish?
+    choices: [24 hours, 7 calendar days, 14 calendar days, 30 calendar days]
+    answer: 1
+    explanation: Where more than 5 acres are disturbed at one time, stabilization must be completed within 7 calendar days of starting it. Sites disturbing 5 acres or less at once get 14 days.
+    source: {id: epa-cgp-2022-text, section: "Part 2.2.14, Table 2", pages: "17-18"}
+  - id: dewatering
+    type: multiple
+    prompt: Which are CGP requirements for construction dewatering discharges?
+    choices:
+      - Route the water through a sediment control such as a filter bag, trap or basin
+      - No visible floating solids, foam or oil sheen
+      - Use the receiving water as part of the treatment area
+      - Discharge onto stable, erosion-resistant surfaces
+    answer: [0, 1, 3]
+    explanation: Part 2.4 requires treatment for sediment, no floating solids, foam or sheen, and stable discharge points. Receiving waters may not be used as part of treatment.
+    source: {id: epa-cgp-2022-text, section: "Part 2.4", pages: "24-25"}
