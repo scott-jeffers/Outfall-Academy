@@ -1,0 +1,49 @@
+passing_score: 80
+questions:
+  - id: cepsci-format
+    type: single
+    prompt: Since August 2026, what does day two of a statewide CEPSCI class include?
+    choices:
+      - "Nothing; the class is one day"
+      - "A simulated site inspection in the morning and an open-book exam in the afternoon"
+      - "A closed-book exam only"
+      - "A field audit of the student's own project"
+    answer: 1
+    explanation: Clemson's announcement describes a simulated site inspection followed by the certification exam, which is now open book.
+    source: {id: sc-cepsci-initial}
+  - id: cepsci-attempts
+    type: single
+    prompt: How many attempts at the qualifying exam does a CEPSCI attendee get before retaking the class?
+    choices: ["One", "Two", "Three", "Unlimited"]
+    answer: 1
+    explanation: The FAQ gives two attempts, then the class must be retaken before a third attempt.
+    source: {id: sc-cepsci-faq}
+  - id: cepsci-reciprocity
+    type: single
+    prompt: An inspector certified in Georgia moves to South Carolina. What does Clemson's FAQ say?
+    choices:
+      - "The Georgia card is accepted as is"
+      - "There is no reciprocity; they take the South Carolina initial certification"
+      - "They only need the recertification class"
+      - "They need a P.E. license instead"
+    answer: 1
+    explanation: The FAQ says South Carolina does not recognize out-of-state inspector certifications.
+    source: {id: sc-cepsci-faq}
+  - id: cepsci-misuse
+    type: single
+    prompt: An inspector finds a BMP installed the wrong way. How quickly must the permittee correct it?
+    choices: ["Within 24 hours", "Within 48 hours", "Within 7 days", "Before final stabilization"]
+    answer: 1
+    explanation: Part 4.3.A requires correcting a BMP used inappropriately or incorrectly within 48 hours of identification.
+    source: {id: sc-construction-permit, section: "Part 4.3.A", pages: "55"}
+  - id: cepsci-silt
+    type: single
+    prompt: When must sediment be removed from behind a silt fence under South Carolina's CGP?
+    choices:
+      - "When it reaches one-third of the above-ground height, or lower if the manufacturer says so"
+      - "When it reaches half the height"
+      - "Only at final stabilization"
+      - "Once a month"
+    answer: 0
+    explanation: Part 4.3.A sets removal at one-third of the above-ground height, or a lower height per the manufacturer.
+    source: {id: sc-construction-permit, section: "Part 4.3.A", pages: "55"}

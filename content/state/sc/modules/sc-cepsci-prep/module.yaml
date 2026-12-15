@@ -1,25 +1,18 @@
 id: sc-cepsci-prep
-title: 'Certified Erosion Prevention and Sediment Control Inspector (CEPSCI): exam prep'
-summary: 'Preparation for Certified Erosion Prevention and Sediment Control Inspector (CEPSCI), issued
-  by Clemson University Cooperative Extension. Placeholder: the exam outline, study plan and practice
-  questions are still to be written.'
-audiences:
-- inspector
-- contractor
-prepares_for:
-- sc-cepsci
+title: "South Carolina CEPSCI: prep"
+summary: Get ready for Clemson's two-day Certified Erosion Prevention and Sediment Control Inspector class and open-book exam, and for the weekly inspection job it qualifies you for under South Carolina's CGP.
+audiences: [inspector, contractor, field_crew, municipal_staff]
+prepares_for: [sc-cepsci]
+prerequisites: [sc-stormwater-credentials]
 objectives:
-- Explain who issues Certified Erosion Prevention and Sediment Control Inspector (CEPSCI), who needs it
-  and how to qualify.
-- 'Placeholder: add one objective per exam domain once the outline is confirmed.'
-lessons:
-- about-the-credential
-- exam-content-outline
-- study-plan-and-practice
-version: 0.0.0
+  - Know the CEPSCI class format, exam, fees, passing scores and retake rules.
+  - Describe what a CEPSCI inspector checks, records and signs under SCR100000.
+  - Plan registration, the exam and the recertification cycle.
+lessons: [about-the-credential, the-inspection-job, study-plan-and-practice]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data. Outfall Academy prepares learners; the credential
-    is issued by its own program.
+  notes: Outfall Academy prepares learners; Clemson University Cooperative Extension runs CEPSCI and reports results to SCDES.

@@ -1,7 +1,8 @@
 id: state/sc
 name: South Carolina
 kind: state
-description: South Carolina permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  South Carolina permits and credentials: the SCDES construction general permit SCR100000 (2026),
+  its inspector rule that makes Clemson's CEPSCI the approved inspector course, the continued small
+  MS4 permit SCR030000, and Clemson's Post-Construction BMP Inspector course.
+requires: [core]
