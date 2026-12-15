@@ -7,6 +7,12 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
+  // Serve only on api.outfallacademy.org, where the zone's bot and flood protection apply.
+  // PR preview URLs stay on.
+  "workers_dev": false,
+  "preview_urls": true,
+  // Stop any single request that burns more than 1 s of CPU.
+  "limits": { "cpu_ms": 1000 },
   "routes": [{ "pattern": "api.outfallacademy.org", "custom_domain": true }],
   "d1_databases": [
     {
