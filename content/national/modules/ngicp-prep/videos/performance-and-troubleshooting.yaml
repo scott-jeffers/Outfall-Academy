@@ -1,0 +1,55 @@
+# Narrated overview of lesson 7. Every line restates the lesson; each scene cites where it comes from.
+lesson: performance-and-troubleshooting
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: What working looks like
+    points:
+      - "Drawdown within the design time"
+      - "Water gets in without bypassing"
+      - "Clear outlets, no erosion below"
+      - "Healthy plant cover"
+    cite: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens), Table 1; Infiltration Trench"}
+    say:
+      - In this lesson, we look at spotting and diagnosing problems. A practice is working when water gets in, gets treated, and gets out on time.
+      - Ponded water should drain within the design time. EPA's bioretention fact sheet uses 24 to 48 hours. Water should reach the practice where the plan shows, outlets should be clear, and plant cover should be healthy.
+  - heading: Diagnose common failures
+    points:
+      - "Long ponding: clogged surface or media"
+      - "Water going around: blocked inlet"
+      - "Dead plants: wrong zone, drought, salt"
+    cite: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens), Table 1"}
+    say:
+      - Water still ponded long after rain points to a clogged surface, compacted media, or a clogged underdrain. Replace the top few inches of media if ponding lasts more than 48 hours.
+      - Water going around the practice means a blocked inlet, or one built at the wrong elevation. Dead plants point to the wrong species for the zone, drought, or salt.
+  - heading: Permeable pavement and green roofs
+    points:
+      - "Ponding: vacuum sweep, never sand for ice"
+      - "Green roof leaks: a qualified tester"
+    cite: {id: epa-bmp-menu-post-construction, section: "Permeable Pavements; Green Roofs"}
+    say:
+      - Ponding on permeable pavement usually means fine sediment clogging the surface. Vacuum sweep it, keep sediment sources away, and never use sand for ice. A green roof leak needs a qualified professional to test for it.
+  - heading: Maintenance triggers
+    image: bioretention-maintenance-walkthrough
+    cite: {id: stormwater-atlas-model-manual, section: "9.5-9.6"}
+    say:
+      - The draft model manual removes sediment when it fills half a forebay, and restores infiltration when drawdown takes longer than the maximum. Inspect at least once a year, and after major storms. This picture puts the checks in walking order, from the inlet to the overflow.
+  - heading: Good documentation
+    points:
+      - "Practice, location, date and recent rain"
+      - "What you saw against the plan"
+      - "Photos from the same spots"
+      - "Action needed and who owns it"
+    cite: {id: envirocert-ngicp-jta, section: "Appendix G, section 4"}
+    say:
+      - Write each record so the next person can act without visiting the site. Record the practice and location, the date and recent rain, what you saw against the plan, photos from the same spots each time, and the action needed and who owns it.
+  - heading: "Field math: drawdown"
+    points:
+      - "9 in to 6 in in 12 h = 0.25 in/h"
+      - "6 in ÷ 0.25 in/h = 24 h more"
+      - "Total 36 h: inside a 48-hour design"
+    cite: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens), Table 1"}
+    say:
+      - Here's a practice problem with invented values. Water stands 9 inches deep after a storm, and 6 inches deep twelve hours later. That's a quarter inch an hour, so the last 6 inches take 24 more hours. 36 hours in total, inside a 48-hour design.
+      - Rainy's field tip. Take your drawdown photo from the same spot, with something for scale, like the overflow riser. Two photos a day apart tell a better story than any description.

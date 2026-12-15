@@ -1,0 +1,48 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: gi-practices
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The common practices
+    points:
+      - "Bioretention: a planted depression"
+      - "Permeable pavement: stone base stores water"
+      - "Green roof, grassed swale, infiltration trench"
+    cite: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens); Permeable Pavements; Green Roofs; Grassed Swales; Infiltration Trench"}
+    say:
+      - In this lesson, we look at the practices themselves. Bioretention is a planted depression. Water ponds, filters through engineered soil, then soaks in or leaves through an underdrain. It's typically 5 to 10 percent of the area it drains.
+      - Permeable pavement lets water pass through the surface into a stone base that stores it while it soaks in. It suits parking lots, driveways, and local streets, but not high-speed roads or spill-prone areas.
+      - A green roof uses plants and a thin growing medium. A grassed swale slows water so sediment settles. And an infiltration trench stores runoff in stone while it soaks in, but never in karst.
+  - heading: Permeable pavement layers
+    image: permeable-pavement-layers
+    cite: {id: epa-bmp-menu-post-construction, section: "Permeable Pavements"}
+    say:
+      - Here are the layers of permeable pavement, with typical values from EPA.
+  - heading: Green roof layers
+    image: green-roof-layers
+    cite: {id: epa-bmp-menu-post-construction, section: "Green Roofs"}
+    say:
+      - And here are the layers of a green roof. The roof has to carry the saturated weight, often 10 to 40 pounds per square foot.
+  - heading: Inside a bioretention cell
+    image: bioretention-cross-section
+    cite: {id: stormwater-atlas-model-manual, section: "6.0-6.4"}
+    say:
+      - Learn bioretention from top to bottom. Ponding up to 12 inches. Then 2 to 3 inches of aged hardwood mulch, at least 18 inches of engineered media, a thin choker course of small stone, and washed stone around a perforated underdrain.
+      - Two rules worth remembering from the draft model manual. No geotextile between the media and the stone. And use an underdrain where the soil infiltrates less than half an inch per hour. This picture shows EPA's typical depths, which differ a little. The plans always govern.
+  - heading: Siting limits
+    points:
+      - "Groundwater: at least 2 ft below bioretention"
+      - "No infiltration from hotspots without pretreatment"
+    cite: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens); Infiltration Trench"}
+    say:
+      - EPA suggests at least 2 feet between the bottom of bioretention and the seasonal high water table, and 4 feet for infiltration trenches. Don't infiltrate runoff from hotspots like gas stations without approved pretreatment.
+  - heading: Setbacks and life cycle
+    points:
+      - "10 ft from foundations, 100 ft from wells"
+      - "Recorded maintenance agreement"
+      - "Inspect at least once a year"
+    cite: {id: stormwater-atlas-model-manual, section: "9.4-9.5"}
+    say:
+      - The draft model manual proposes keeping infiltrating practices at least 10 feet from building foundations, and 100 feet from water-supply wells.
+      - Every practice is planned, built, established, maintained, and eventually renewed. The draft proposes a recorded maintenance agreement that runs with the land, and inspection at least once a year. Media depth, drawdown, and setbacks vary by state, so build to the approved plan.

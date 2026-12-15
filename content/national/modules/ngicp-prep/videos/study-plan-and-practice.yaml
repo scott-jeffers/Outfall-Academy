@@ -1,0 +1,31 @@
+# Narrated overview of lesson 8. Every line restates the lesson; each scene cites where it comes from.
+lesson: study-plan-and-practice
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: A four-week plan
+    points:
+      - "Week 1: GI's three verbs"
+      - "Week 2: the practices and their parts"
+      - "Week 3: building, plants and safety"
+      - "Week 4: troubleshooting, quiz, field math"
+    cite: {id: envirocert-ngicp-jta, section: "Appendix G"}
+    say:
+      - In this lesson, we lay out a four-week study plan, used around the required training. In week 1, learn the fundamentals, and explain the three verbs, store, infiltrate, and evapotranspire, to someone else.
+      - In week 2, read EPA's fact sheets, and draw a bioretention cross section from memory. Week 3 is building, plants, and safety, half the exam, so walk a real site and name every part and hazard. Week 4 is troubleshooting, the quiz, and the field math.
+  - heading: Numbers vary, reasons don't
+    points:
+      - "Specifications vary by state"
+      - "Know what a number is for, and why"
+    cite: {id: stormwater-atlas-model-manual, section: "Appendix H"}
+    say:
+      - Specifications for media, stone, and drawdown still vary by state. When a question turns on a number, know what the specification is for and why, not just the value.
+  - heading: Practice and training
+    points:
+      - "This module's quiz is original"
+      - "Required training includes a field or video part"
+    cite: {id: ngicp-program}
+    say:
+      - This module's quiz is original. The required training includes a field or video part, which the quiz can't replace.
+      - Rainy's field tip. The best study aid is a real rain garden after a storm. Go look at where the water goes.

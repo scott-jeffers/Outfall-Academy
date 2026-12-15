@@ -1,0 +1,51 @@
+# Narrated overview of lesson 6. Every line restates the lesson; each scene cites where it comes from.
+lesson: plants-and-safety
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Right plant, right zone
+    points:
+      - "Bottom: often flooded, up to about 48 hours"
+      - "Side slopes: sometimes wet"
+      - "Rim: rarely wet"
+    cite: {id: stormwater-atlas-model-manual, section: "Appendix H (plants)"}
+    say:
+      - In this lesson, we look at plants, equipment, and safety. The draft model manual plants bioretention and swales in three zones. The bottom is often flooded, so plant for wet feet and for drought between storms. The side slopes are sometimes wet. And the rim is rarely wet.
+      - It proposes native or regionally adapted species, salt-tolerant plants where de-icing salt is used, no invasive species, and at least 80 percent cover within two growing seasons.
+  - heading: Dense, mixed plantings
+    image: bioretention-portland
+    cite: {id: stormwater-atlas-model-manual, section: "Appendix H (plants)"}
+    say:
+      - Here are dense, mixed plantings in a Portland, Oregon rain garden.
+  - heading: Establishment and care
+    points:
+      - "Water every 2 to 3 days for 1 to 2 months"
+      - "Up to 10 percent can die in the first year"
+      - "Trash, weeds, plant health: monthly"
+    cite: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens), Table 1"}
+    say:
+      - EPA gives a typical schedule. Water every 2 to 3 days for the first 1 to 2 months, then only in drought. Replace dead plants yearly, since up to 10 percent can die in the first year. Check trash, weeds, and plant health monthly.
+  - heading: Struggling or just dormant?
+    image: bioretention-plant-health
+    cite: {id: epa-bmp-menu-post-construction, section: "Bioretention (Rain Gardens), Table 1"}
+    say:
+      - This picture shows how to tell a struggling cell from a healthy one, including dormant plants that only look dead.
+  - heading: Excavation safety
+    points:
+      - "5 ft or deeper: cave-in protection"
+      - "4 ft or deeper: a way out within 25 ft"
+      - "Spoil at least 2 ft back from the edge"
+      - "Daily inspection by a competent person"
+    cite: {id: osha-1926-subpart-p, section: "1926.651(c)(2), (j)(2), (k)(1); 1926.652(a)(1)"}
+    say:
+      - Green infrastructure work means trenches and excavations. OSHA requires cave-in protection for any excavation 5 feet or deeper, unless it's entirely in stable rock.
+      - Trenches 4 feet or deeper need a ladder, stairway, or ramp within 25 feet of travel. Keep spoil and equipment at least 2 feet back from the edge. And a competent person inspects daily before work, and after every rainstorm.
+  - heading: Protective equipment
+    points:
+      - "Head protection where objects can fall"
+      - "Eye and face protection"
+    cite: {id: osha-1926-subpart-e, section: "1926.95, 1926.100-1926.102"}
+    say:
+      - OSHA requires head protection where objects can fall, and eye and face protection around flying particles or chemicals.
+      - Rainy's field tip. A rain garden excavation can turn into a trench fast. If it's getting deep and the walls are steep, stop and get the competent person before anyone climbs in.
