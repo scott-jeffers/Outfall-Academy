@@ -1,0 +1,63 @@
+passing_score: 80
+questions:
+  - id: wa-who-inspects
+    type: single
+    prompt: Who must conduct site inspections on a site covered by Washington's Construction Stormwater General Permit?
+    choices:
+      - "Any member of the site crew"
+      - "A Certified Erosion and Sediment Control Lead (CESCL)"
+      - "An Ecology inspector"
+      - "The project engineer of record only"
+    answer: 1
+    explanation: S4.B requires all permittees to have site inspections conducted by a CESCL.
+    source: {id: wa-construction-permit, section: "S4.B", pages: "12"}
+  - id: wa-frequency
+    type: single
+    prompt: How often must the CESCL inspect an active Washington construction site?
+    choices:
+      - "Every 14 days"
+      - "At least once every calendar week and within 24 hours of any discharge"
+      - "Only after storms of 0.5 inches"
+      - "Monthly"
+    answer: 1
+    explanation: S4.B.3 sets weekly inspections plus one within 24 hours of any discharge; inactive stabilized sites may go monthly.
+    source: {id: wa-construction-permit, section: "S4.B.3", pages: "13"}
+  - id: wa-benchmark
+    type: single
+    prompt: What is the turbidity benchmark for Washington construction discharges?
+    choices: ["5 NTU", "25 NTU", "50 NTU", "250 NTU"]
+    answer: 1
+    explanation: S4.C.5 sets a 25 NTU turbidity benchmark (33 cm transparency).
+    source: {id: wa-construction-permit, section: "S4.C.5", pages: "16"}
+  - id: wa-high-turbidity
+    type: single
+    prompt: A sample reads 280 NTU. What must the permittee do within 24 hours?
+    choices:
+      - "Nothing until the next weekly sample"
+      - "Notify Ecology"
+      - "Stop all work for 30 days"
+      - "File a notice of termination"
+    answer: 1
+    explanation: S5.A requires notifying Ecology within 24 hours when turbidity reaches 250 NTU or more.
+    source: {id: wa-construction-permit, section: "S5.A", pages: "20"}
+  - id: wa-wet-season
+    type: single
+    prompt: West of the Cascades in the wet season, how long may soil stay exposed and unworked?
+    choices: ["2 days", "7 days", "14 days", "30 days"]
+    answer: 0
+    explanation: S9.D.5.d allows 2 days from October 1 to April 30 west of the Cascade crest.
+    source: {id: wa-construction-permit, section: "S9.D.5.d", pages: "32-33"}
+  - id: wa-cpesc
+    type: single
+    prompt: Under BMP C160, what other credential meets the CESCL requirement?
+    choices: ["CPESC", "OSHA 10", "A commercial driver's license", "LEED AP"]
+    answer: 0
+    explanation: BMP C160 accepts a Certified Professional in Erosion and Sediment Control in place of the CESCL course certificate.
+    source: {id: wa-swmmww-2024, section: "Volume II, BMP C160", pages: "371"}
+  - id: wa-ms4-80
+    type: single
+    prompt: Under the Western Washington Phase II permit, what share of required construction-related inspections must be completed each year?
+    choices: ["50%", "80%", "95%", "100%"]
+    answer: 1
+    explanation: S5.C.6.c.vi measures compliance as at least 80% of required inspections annually.
+    source: {id: wa-post-construction-inspectors-rule, section: "S5.C.6.c.vi", pages: "30"}
