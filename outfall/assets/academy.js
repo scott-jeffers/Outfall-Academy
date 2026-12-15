@@ -136,6 +136,7 @@
     var items = [];
     lists.forEach(function (l) { items = items.concat($all("li[data-roles]", l)); });
     var count = document.querySelector("[data-course-count]");
+    var total = items.filter(function (li) { return li.getAttribute("data-status") !== "stub"; }).length;
     var local = document.getElementById("state-local");
     var stateName = function (code) {
       var o = document.querySelector('[data-state-field] option[value="' + code + '"]');
@@ -176,8 +177,8 @@
         else if (code && !shownHere) { text.textContent = "No courses written for " + stateName(code) + " yet. Its outlines are under In development."; toggle.textContent = "Show all states"; toggle.hidden = false; }
         else if (code) { text.textContent = "Showing courses for " + stateName(code) + "."; toggle.textContent = "Show all states"; toggle.hidden = false; }
       }
-      if (count) count.textContent = ready + (ready === 1 ? " course" : " courses") + " ready to take"
-        + (filt.role !== "all" || filt.q ? " with these filters" : "");
+      if (count) count.textContent = "Showing " + ready + " of " + total + " courses"
+        + (filt.role !== "all" || filt.q ? " that match these filters" : "");
     };
     $all("[data-role-filter]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -421,7 +422,7 @@
   if (mine) {
     renderMine();
     var clear = document.querySelector("[data-clear-progress]");
-    if (clear) clear.addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } location.reload(); });
+    if (clear) clear.addEventListener("click", function () { if (!window.confirm("Clear the lesson and quiz progress saved in this browser?")) return; try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } location.reload(); });
   }
 
   // Other state fields (home page finder) start on the saved state

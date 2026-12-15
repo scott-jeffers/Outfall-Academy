@@ -84,6 +84,10 @@ def certificate_html(up: str) -> str:
 <a class="btn" data-cert-verify href="#">Open the verify page</a>
 <a class="btn" href="{up}account/index.html">My learning</a></div>
 <p class="lede" data-cert-message role="status"></p>
+<div data-cert-empty hidden><h1 class="title squiggle">Certificate</h1>
+<p class="lede" style="margin-top:14px">Open a certificate from My learning, or check one by its code.</p>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn primary" href="{up}verify/index.html">Verify a certificate</a>
+<a class="btn" href="{up}account/index.html">My learning</a></p></div>
 <article class="certificate" data-certificate hidden aria-label="Certificate of completion">
 <div class="cert-top">{art.logo(44)}<span class="cert-brand">Outfall Academy</span></div>
 <p class="cert-kind">Certificate of completion</p>

@@ -173,7 +173,7 @@
   if (certEl) {
     var msg = $("[data-cert-message]");
     var code = params.get("code") || "";
-    if (!code) msg.textContent = "No certificate code was given.";
+    if (!code) { var empty = $("[data-cert-empty]"); if (empty) empty.hidden = false; else msg.textContent = "No certificate code was given."; }
     else getCert(code).then(function (c) {
       if (!c.valid) { msg.textContent = "This certificate has been withdrawn."; return; }
       $("[data-c-name]", certEl).textContent = c.name;

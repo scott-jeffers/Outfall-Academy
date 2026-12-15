@@ -157,10 +157,8 @@ def cmd_stubs(args) -> int:
     return 0
 
 
-REVIEW_BAR = ('<div style="background:#13294B;color:#D7ECFF;font:600 15px/1.4 system-ui,sans-serif;padding:10px 20px">'
-              '<a href="{root}index.html" style="color:#fff">Outfall Academy</a> / '
-              '<a href="{root}clients/index.html" style="color:#fff">Client review sites</a> / {name}. '
-              'This is the reviewer\'s preview of a client program, as it will be exported to their LMS.</div>')
+REVIEW_BAR = ('<div style="background:#13294B;color:#D7ECFF;font:600 14px/1.4 system-ui,sans-serif;padding:8px 20px">'
+              'Reviewer preview of {name}. <a href="{root}clients/index.html" style="color:#fff">All client review sites</a></div>')
 
 
 def _add_review_bar(site: Path, data: dict) -> None:
@@ -169,9 +167,15 @@ def _add_review_bar(site: Path, data: dict) -> None:
     name = _html.escape((data.get("branding") or {}).get("title") or data["client"]["name"])
     for f in site.rglob("*.html"):
         depth = len(f.relative_to(site).parts) + 1  # clients/<id>/... back to the site root
-        bar = REVIEW_BAR.format(root="../" * depth, name=name)
+        root = "../" * depth
         text = f.read_text(encoding="utf-8")
-        f.write_text(text.replace("<body>", "<body>" + bar, 1), encoding="utf-8")
+        draft = '<p class="draft" role="note"><b>Draft preview.</b>'
+        if draft in text:  # one line, not two: fold the reviewer note into the draft banner
+            text = text.replace(draft, f'<p class="draft" role="note"><b>Reviewer preview of {name}</b> '
+                                       f'(<a href="{root}clients/index.html">all client review sites</a>).', 1)
+        else:
+            text = text.replace("<body>", "<body>" + REVIEW_BAR.format(root=root, name=name), 1)
+        f.write_text(text, encoding="utf-8")
 
 
 def cmd_pages(args) -> int:

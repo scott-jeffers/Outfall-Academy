@@ -78,7 +78,7 @@ def test_pages_site(tmp_path):
     assert '<base href="/">' in (out / "404.html").read_text()
     # client review sites still build
     client_index = (out / "clients" / "shelby-county-tn" / "index.html").read_text()
-    assert "Draft preview" in client_index
+    assert "waiting for expert review" in client_index and "Reviewer preview" in client_index
     assert "shelby-county-tn/index.html" in (out / "clients" / "index.html").read_text()
     # old preview addresses redirect
     assert "courses/index.html" in (out / "catalog" / "index.html").read_text()

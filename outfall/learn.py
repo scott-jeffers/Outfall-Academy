@@ -106,14 +106,17 @@ Check <a href="{up}credentials/index.html">what your state requires</a>; the nat
     exam_html = "".join(_step(c, up, None, lib) for c in exams)
     body = f"""<div class="wrap page path-page">
 {crumbs(up, [("paths/index.html", "Paths")], label)}
+<div class="row"><div class="main-col">
 <div class="path-head">{art.icon(ROLE_ICONS[role], 72)}<div><h1 class="title">{e(label)}</h1>
-<p class="lede" style="margin-top:10px">{e(ROLE_BLURBS[role])}</p>
-<p class="path-progress" data-path-progress></p></div></div>
+<p class="lede" style="margin-top:10px">{e(ROLE_BLURBS[role])}</p></div></div>
 <section class="path-part" aria-labelledby="pc-h"><h2 id="pc-h" class="h3">First: the national courses, in order</h2>
 <ol class="path-steps">{core_html}</ol></section>
 {state_section}
 {'<section class="path-part" aria-labelledby="px-h"><h2 id="px-h" class="h3">Then, if you want a credential: pick one exam</h2><p class="muted" style="margin-top:6px">Check <a href="' + up + 'credentials/index.html">what your state requires</a> before you choose.</p><ul class="path-steps opt">' + exam_html + '</ul></section>' if exams else ''}
 <nav class="path-other" aria-label="Other paths"><b>Other paths:</b> {' '.join(f'<a href="{path_href(r, up)}">{e(l)}</a>' for r, l, _a in ROLES if r != role)}</nav>
+</div><aside class="side-col"><div class="panel path-summary"><h2>Your path</h2>
+<p style="margin-top:6px">{n} national courses, about {round(sum(_minutes(c) for c in core) / 60, 1):g} hours, then the courses for your state{" and an exam if you want a credential" if exams else ""}.</p>
+<p class="path-progress" data-path-progress></p></div></aside></div>
 </div>"""
     return page(cfg, f"{label} path", body, up, "paths", f"An ordered training path for {label.lower()}s.")
 
@@ -136,9 +139,9 @@ def paths_index(cfg, courses: list[Course], lib) -> str:
 <h1 class="title squiggle">Paths</h1>
 <p class="lede" style="margin-top:14px">Pick the work you do and follow the courses in order: the national rules first,
 then your state's, then an exam if you want a credential. Your progress shows on each step.</p>
-<ul class="path-grid">{''.join(cards)}</ul>
-<p class="small muted" style="margin-top:24px">Not sure? Every path starts with
-<a href="{up}courses/stormwater-regulatory-foundations/index.html">Stormwater regulatory foundations</a>.</p>
+<ul class="path-grid">{''.join(cards)}
+<li class="path-note"><p><b>Not sure which path?</b> Every path starts with
+<a href="{up}courses/stormwater-regulatory-foundations/index.html">Stormwater regulatory foundations</a>.</p></li></ul>
 </div>"""
     return page(cfg, "Paths", body, up, "paths", "Training paths for stormwater inspectors, plan reviewers, MS4 managers, field crews and contractors.")
 
@@ -192,10 +195,10 @@ def search_page(cfg) -> str:
 <h1 class="title squiggle">Search</h1>
 <form class="search-form" role="search" data-site-search action="index.html" method="get">
 <label for="q" class="sr-only">Search courses, lessons, credentials and states</label>
-<input type="search" id="q" name="q" autocomplete="off" placeholder="Try silt fence, CESSWI or Tennessee" autofocus>
+<input type="search" id="q" name="q" autocomplete="off" placeholder="Try silt fence or CESSWI" autofocus>
 <button class="btn primary" type="submit">Search</button></form>
 <p class="small muted" style="margin-top:10px" data-search-status aria-live="polite">Searches every course, lesson, credential and state.</p>
 <ol class="search-results" data-search-results></ol>
 <noscript><p>Search needs JavaScript. Browse <a href="{up}courses/index.html">all courses</a> instead.</p></noscript>
 </div>"""
-    return page(cfg, "Search", body, up, "", "Search Outfall Academy.")
+    return page(cfg, "Search", body, up, "search", "Search Outfall Academy.")
