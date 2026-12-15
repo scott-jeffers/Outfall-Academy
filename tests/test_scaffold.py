@@ -1,4 +1,5 @@
 """Placeholder (stub) content generated from Stormwater Atlas data."""
+import re
 import shutil
 
 import pytest
@@ -38,14 +39,36 @@ def _copy_repo(tmp_path):
     return root
 
 
+def _national_stub(root):
+    """Return the id of a national stub module, turning a written one back into a stub if needed.
+
+    Once every national course is written there are no stubs left in that layer, so the test
+    makes its own: status "stub" plus placeholder text in a lesson, the way the scaffold writes it.
+    """
+    lib = Library(root)
+    national = {mid: m for mid, m in lib.modules().items() if m.layer == "national"}
+    for mid, m in national.items():
+        if m.meta["review"]["status"] == "stub":
+            return mid
+    mid = sorted(national)[0]
+    mod_dir = root / "content/national/modules" / mid
+    meta = mod_dir / "module.yaml"
+    text = meta.read_text().replace("status: draft", "status: stub", 1)
+    # Scaffolded stubs have no prerequisites; drop them so only the stub rule is under test.
+    text = re.sub(r"(?m)^prerequisites:.*$", "prerequisites: []", text)
+    meta.write_text(text)
+    lesson = sorted((mod_dir / "lessons").glob("*.md"))[0]
+    lesson.write_text(lesson.read_text() + f"\n{PLACEHOLDER_MARK}: written by a test -->\n")
+    return mid
+
+
 def test_stub_module_cannot_go_into_a_client_program(tmp_path):
     root = _copy_repo(tmp_path)
     mf = root / "clients/shelby-county-tn/manifest.yaml"
     text = mf.read_text()
     text = text.replace("layers: [core, ", "layers: [core, national, ", 1)
     assert "national" in text, "manifest layer list format changed; update this test"
-    stub_id = next(mid for mid, m in Library(root).modules().items()
-                   if m.layer == "national" and m.meta["review"]["status"] == "stub")
+    stub_id = _national_stub(root)
     text = text.replace("    modules:\n", f"    modules:\n      - {stub_id}\n", 1)
     mf.write_text(text)
     with pytest.raises(ContentError, match="placeholder"):
@@ -54,8 +77,7 @@ def test_stub_module_cannot_go_into_a_client_program(tmp_path):
 
 def test_placeholder_text_blocks_a_draft_module(tmp_path):
     root = _copy_repo(tmp_path)
-    stub_id = next(mid for mid, m in Library(root).modules().items()
-                   if m.layer == "national" and m.meta["review"]["status"] == "stub")
+    stub_id = _national_stub(root)
     mod = root / f"content/national/modules/{stub_id}/module.yaml"
     mod.write_text(mod.read_text().replace("status: stub", "status: draft"))
     report = validate_repo(root)

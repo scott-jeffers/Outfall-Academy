@@ -1,0 +1,29 @@
+id: ms4-annual-reporting
+title: "MS4 deep dive: evaluation, records and the annual report"
+summary: >
+  For MS4 program managers and the staff who pull the report together: what the federal rule
+  requires you to evaluate, keep and report; how to write measurable goals you can actually
+  report on; how to judge whether the program works; and who signs and certifies the report.
+audiences: [program_manager, municipal_staff]
+prerequisites: [stormwater-regulatory-foundations]
+objectives:
+  - State the federal evaluation, recordkeeping and reporting requirements for small MS4s, including the five things every report must include.
+  - Write measurable goals with an activity, a schedule and a quantifiable target, and track them through the year.
+  - Use administrative and environmental indicators to evaluate whether the program is working, and record changes to it.
+  - Identify who may sign the annual report, how to authorize a representative, and what the certification means.
+lessons:
+  - what-the-rule-requires
+  - measurable-goals
+  - evaluating-the-program
+  - signing-and-submitting
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: >
+    Written 2026-12-15 from 40 CFR 122.34(a) and (d), 40 CFR 122.22, EPA's Measurable Goals
+    Guidance for Phase II Small MS4s (c. 2002, predates the 2016 remand rule), and Tennessee's
+    2022 small MS4 general permit (TNS000000) Parts 4.4, 4.6.2, 5, 6 and 7 as the state example.
+    A reviewer who has prepared and signed an MS4 annual report should check it.

@@ -1,0 +1,145 @@
+passing_score: 80
+questions:
+  - id: minimum-elements
+    type: multiple
+    prompt: Under 40 CFR 122.34(b)(3), which must every small MS4 IDDE program include?
+    choices:
+      - A storm sewer map showing all outfalls and their receiving waters
+      - An ordinance or other mechanism prohibiting non-stormwater discharges, with enforcement
+      - A plan to detect and address non-stormwater discharges, including illegal dumping
+      - Monthly lab sampling at every outfall
+    answer: [0, 1, 2]
+    explanation: The rule requires the map, the prohibition and enforcement, the detection plan and public education. It doesn't require monthly sampling at every outfall.
+    source: {id: cfr-40-122-34, section: "122.34(b)(3)(i)"}
+  - id: allowable-flows
+    type: single
+    prompt: Under the federal rule, when must an MS4 address air conditioning condensate as an illicit discharge?
+    choices:
+      - Always
+      - Only if the MS4 identifies it as a significant contributor of pollutants
+      - Never, because it is clean
+      - Only in Phase I cities
+    answer: 1
+    explanation: Condensate is on the list of flows addressed only if the MS4 finds them to be a significant source of pollutants.
+    source: {id: cfr-40-122-34, section: "122.34(b)(3)(ii)"}
+  - id: ori-timing
+    type: single
+    prompt: How long after the last runoff-producing rain should an outfall reconnaissance inventory start?
+    choices: [6 hours, 24 hours, At least 48 hours, At least 2 weeks]
+    answer: 2
+    explanation: The manual says to wait at least 48 hours after runoff-producing rain, so flow you see is unlikely to be stormwater.
+    source: {id: cwp-idde-2004, section: "11.1", pages: "91"}
+  - id: crew
+    type: single
+    prompt: What is the minimum crew size the IDDE manual recommends for an outfall inventory?
+    choices: [One person, Two people, Four people, Six people]
+    answer: 1
+    explanation: At least two people per crew for safety and logistics; three is better.
+    source: {id: cwp-idde-2004, section: "11.1, Staffing", pages: "94"}
+  - id: skip-outfall
+    type: single
+    prompt: Which of these should a crew skip rather than record as an outfall?
+    choices:
+      - A small PVC pipe from a commercial lot
+      - A submerged storm drain pipe
+      - A road cross-culvert where you can see daylight at the other end
+      - A pipe blocked with sediment
+    answer: 2
+    explanation: Cross-drainage culverts you can see through are skipped. Submerged, blocked and small pipes are all recorded.
+    source: {id: cwp-idde-2004, section: "Table 32", pages: "96"}
+  - id: flow-chart-step1
+    type: single
+    prompt: In the flow chart method, which result flags sewage or wash water contamination at step 1?
+    choices:
+      - A pH above 8
+      - Surfactants above 0.25 mg/L or boron above 0.35 mg/L
+      - Fluoride above 0.25 mg/L
+      - Temperature above 70°F
+    answer: 1
+    explanation: Step 1 uses detergent indicators, surfactants above 0.25 mg/L or boron above 0.35 mg/L.
+    source: {id: cwp-idde-2004, section: "12.4, Flow Chart Method", pages: "130-131"}
+  - id: ratio
+    type: single
+    prompt: A detergent-positive sample has 2.4 mg/L ammonia and 1.6 mg/L potassium. What does the flow chart suggest?
+    choices: [Likely wash water, Likely sewage, Likely tap water, Likely groundwater]
+    answer: 1
+    explanation: The ammonia-to-potassium ratio is 2.4 / 1.6 = 1.5, which is above 1.0, so sewage is likely.
+    source: {id: cwp-idde-2004, section: "12.4, Step 2", pages: "131"}
+  - id: fluoride
+    type: single
+    prompt: A sample has no detergents. What does the flow chart use next to tell tap water from natural water?
+    choices: [Ammonia, Fluoride, Potassium, Turbidity]
+    answer: 1
+    explanation: Fluoride separates treated tap or irrigation water from groundwater and springs.
+    source: {id: cwp-idde-2004, section: "12.4, Step 3", pages: "131"}
+  - id: hold-protocol
+    type: multiple
+    prompt: Which belong in a written IDDE sampling protocol, according to the manual?
+    choices:
+      - Storage and preservation of samples
+      - Labels and chain of custody
+      - Quality control samples
+      - Choosing whichever outfall is easiest that day
+    answer: [0, 1, 2]
+    explanation: The manual's eight elements include where and when to sample, bottle prep, technique, preservation, chain of custody, QA/QC and safety. Haphazard sampling is what the protocol prevents.
+    source: {id: cwp-idde-2004, section: "12.2", pages: "123"}
+  - id: split-network
+    type: single
+    prompt: A suspect discharge comes from a 48-inch outfall draining a complex network on busy streets. Which tracing approach does the manual suggest?
+    choices:
+      - Move up the trunk manhole by manhole
+      - Split the network at key junction manholes
+      - Smoke test the whole drainage area first
+      - Wait for a citizen complaint
+    answer: 1
+    explanation: Splitting the network suits outfalls over 36 inches, complex drainage and places where traffic makes many manholes hard to reach.
+    source: {id: cwp-idde-2004, section: "13.1, Table 53", pages: "148-149"}
+  - id: sandbag
+    type: single
+    prompt: How long does the manual say sandbags should be left in a storm drain to catch an intermittent discharge?
+    choices: [No more than 48 hours, About a week, Until the next storm, A full month]
+    answer: 0
+    explanation: Sandbags stay in no more than 48 hours, only when dry weather is forecast, and never fully block the pipe.
+    source: {id: cwp-idde-2004, section: "13.1, Sandbags", pages: "157"}
+  - id: dye-small
+    type: single
+    prompt: Dye testing works best when the discharge has been narrowed to about how many properties?
+    choices: [Fewer than 10, About 50, About 200, A whole subwatershed]
+    answer: 0
+    explanation: The manual says dye testing is best for a very small drainage area, ideally fewer than 10 properties.
+    source: {id: cwp-idde-2004, section: "Table 56", pages: "160"}
+  - id: manhole-gas
+    type: true_false
+    prompt: The IDDE manual says crews should test for toxic or flammable fumes before removing a manhole cover.
+    answer: true
+    explanation: The manual lists traffic diversion, proper lifting and testing for toxic or flammable fumes before opening the manhole.
+    source: {id: cwp-idde-2004, section: "13.1, Manhole inspection", pages: "152"}
+  - id: who-pays
+    type: single
+    prompt: A building's sanitary lateral is found connected to the storm drain. Who is typically responsible for fixing it?
+    choices:
+      - The state agency
+      - The property owner, though the city may share the cost
+      - The EPA regional office
+      - Nobody, because it predates the permit
+    answer: 1
+    explanation: Service lateral fixes usually fall to the property owner. Because they are costly, some cities use on-call contractors and share or recover the cost.
+    source: {id: cwp-idde-2004, section: "14.1", pages: "173-174"}
+  - id: fix-timeline
+    type: single
+    prompt: What timelines does the manual suggest for a discharge that isn't an immediate threat?
+    choices:
+      - Stop within 24 hours, repair within 2 days
+      - Stop within 7 days of notice, repair connections within 30 days
+      - Stop within 90 days, repair within a year
+      - Repair at the next permit renewal
+    answer: 1
+    explanation: Typically discharges are stopped within 7 days of notice and illicit connections repaired within 30 days. Immediate threats are stopped at once.
+    source: {id: cwp-idde-2004, section: "14.1, How long should it take", pages: "174"}
+  - id: tn-complaint
+    type: single
+    prompt: Under Tennessee's 2022 small MS4 permit, how soon must an investigation of a reported illicit discharge begin?
+    choices: [Within 24 hours, Within 7 calendar days, Within 30 days, By the next annual report]
+    answer: 1
+    explanation: The permit caps the complaint investigation start at 7 calendar days from receipt.
+    source: {id: tns000000-2022, section: "Part 4.2.3(c)5", pages: "24"}

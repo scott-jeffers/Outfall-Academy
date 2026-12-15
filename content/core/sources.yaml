@@ -121,3 +121,110 @@ sources:
     kind: guidance
     url: https://www.epa.gov/system/files/documents/2023-11/bioretentiondesignhandbook_plainnov2023.pdf
     license: Public domain (17 U.S.C. 105)
+  - id: osha-1910-146
+    title: "29 CFR 1910.146, Permit-required confined spaces"
+    short: "OSHA 29 CFR 1910.146"
+    publisher: U.S. Occupational Safety and Health Administration
+    kind: regulation
+    url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-J/section-1910.146
+    license: Public domain (federal regulation)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-storm-drain-cleaning
+    title: "MS4 BMP fact sheet: Storm Drain System Cleaning (EPA-832-F-21-030A)"
+    short: "EPA BMP fact sheet, storm drain cleaning"
+    publisher: U.S. EPA
+    edition: "December 2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-storm-drain-system-cleaning.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-hazardous-materials-storage
+    title: "MS4 BMP fact sheet: Hazardous Materials Storage (EPA-832-F-21-030B)"
+    short: "EPA BMP fact sheet, hazardous materials storage"
+    publisher: U.S. EPA
+    edition: "December 2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-hazardous-materials-storage.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-municipal-facilities
+    title: "MS4 BMP fact sheet: Municipal Facilities Management (EPA-832-F-21-030E)"
+    short: "EPA BMP fact sheet, municipal facilities"
+    publisher: U.S. EPA
+    edition: "December 2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-municipal-facilities-management.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-vehicle-maintenance
+    title: "MS4 BMP fact sheet: Municipal Vehicle and Equipment Maintenance (EPA-832-F-21-030G)"
+    short: "EPA BMP fact sheet, vehicle maintenance"
+    publisher: U.S. EPA
+    edition: "December 2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-municipal-vehicle-and-equipment-maintenance.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-vehicle-washing
+    title: "MS4 BMP fact sheet: Municipal Vehicle and Equipment Washing (EPA-832-F-21-030H)"
+    short: "EPA BMP fact sheet, vehicle washing"
+    publisher: U.S. EPA
+    edition: "December 2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-municipal-vehicle-and-equipment-washing.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-vehicle-fueling
+    title: "MS4 BMP fact sheet: Municipal Vehicle Fueling (EPA-832-F-21-030I)"
+    short: "EPA BMP fact sheet, vehicle fueling"
+    publisher: U.S. EPA
+    edition: "December 2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-municipal-vehicle-fueling.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-street-sweeping
+    title: "MS4 BMP fact sheet: Parking Lot and Street Sweeping (EPA-832-F-21-030J)"
+    short: "EPA BMP fact sheet, street sweeping"
+    publisher: U.S. EPA
+    edition: "December 2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-parking-lot-and-street-sweeping.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-deicing
+    title: "MS4 BMP fact sheet: Deicing Material Application and Storage (EPA-832-F-21-030K)"
+    short: "EPA BMP fact sheet, deicing"
+    publisher: U.S. EPA
+    edition: "December 2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-deicing-material-application-and-storage.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: epa-bmp-spill-response
+    title: "MS4 BMP fact sheet: Spill Response and Prevention (EPA-832-F-21-030M)"
+    short: "EPA BMP fact sheet, spill response"
+    publisher: U.S. EPA
+    edition: "December 2021"
+    kind: guidance
+    url: https://www.epa.gov/system/files/documents/2021-11/bmp-spill-response-and-prevention.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+  - id: cfr-40-122-22
+    title: "40 CFR 122.22, Signatories to permit applications and reports"
+    short: "40 CFR 122.22"
+    publisher: U.S. EPA (Code of Federal Regulations)
+    kind: regulation
+    url: https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-122/subpart-B/section-122.22
+    license: Public domain (federal regulation)
+    retrieved: '2026-12-15'
+  - id: epa-measurable-goals
+    title: "Measurable Goals Guidance for Phase II Small MS4s"
+    short: "EPA measurable goals guidance"
+    publisher: U.S. EPA
+    edition: "c. 2002 (undated; written before the March 2003 NOI deadline)"
+    kind: guidance
+    url: https://www.epa.gov/sites/default/files/2015-11/documents/measurablegoals.pdf
+    license: Public domain (17 U.S.C. 105)
+    retrieved: '2026-12-15'
+    notes: Predates EPA's 2016 MS4 remand rule, which moved the setting of measurable requirements into the permit itself (40 CFR 122.34(a)). Use it for how to write and track goals, not for who sets them.

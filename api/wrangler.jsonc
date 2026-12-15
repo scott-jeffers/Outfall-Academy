@@ -3,6 +3,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "outfall-api",
+  "account_id": "6157ef27b86ecf97d258bbdcb9d9c92a",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
@@ -11,8 +12,7 @@
     {
       "binding": "DB",
       "database_name": "outfall-academy",
-      // Replace with the id that `wrangler d1 create outfall-academy` prints.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "6bd152f4-6185-498a-865b-4410f24f8fd9",
       "migrations_dir": "migrations"
     }
   ],
