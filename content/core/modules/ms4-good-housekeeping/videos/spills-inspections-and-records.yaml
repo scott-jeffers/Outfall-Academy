@@ -1,0 +1,43 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: spills-inspections-and-records
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The spill plan
+    image: spill-response-plan
+    cite: {id: epa-bmp-spill-response, section: "Description; Prevention Practices; Spill Response Plan; Maintenance"}
+    say:
+      - In this lesson, we look at spill plans, inspections, training, and records. A spill plan says how to prevent spills, stop the source, contain and clean up, dispose of material, and train people.
+      - It names where spills can happen, who's responsible, who to notify, what equipment to use, and a contractor for spills too big to handle. Keep it current, and keep supplies stocked.
+      - Rainy's field tip. Print the response steps on a sign, with the phone numbers, and hang it where the spill would happen.
+  - heading: Facility inspections
+    points:
+      - "Covers on, containers closed and labeled"
+      - "Spill kits stocked, drains labeled"
+      - "Wash water contained"
+    cite: {id: epa-bmp-municipal-facilities, section: "Implementation, phase 5"}
+    say:
+      - Evaluate each site regularly, to show the plan is followed and judge how well it works. A walk-through checks covers, containers, spill kits, drain labels, and wash water.
+  - heading: Training
+    points:
+      - "Everyone in potentially polluting work"
+      - "Classroom, tailgate, field or online"
+      - "Keep records of who attended"
+    cite: {id: epa-bmp-municipal-employee-training, section: "Applicability; Training and Education Methods; Follow-Up"}
+    say:
+      - Staff in potentially polluting work, including contractors and seasonal staff, need general stormwater training and training on their own tasks. It can be a yearly class, weekly tailgate meetings, field training, or online. Whatever the format, keep records of who attended.
+  - heading: Where states differ
+    points:
+      - "Tennessee: inspect every 12 months"
+      - "Train new employees within six months"
+    cite: {id: tns000000-2022, section: "Parts 4.2.6.1-4.2.6.2"}
+    say:
+      - Tennessee requires facility inspections at least every 12 months. New employees must be trained within six months of starting, and all responsible employees within the permit term.
+  - heading: Records and the report
+    points:
+      - "Keep records at least 3 years"
+      - "Facility list, inspections, logs, rosters"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(6), (d)(2)-(3)"}
+    say:
+      - Keep permit records for at least 3 years. The facility list and plans, inspection findings, sweeping logs, salt use, spill reports, and training rosters are what back up the annual report.

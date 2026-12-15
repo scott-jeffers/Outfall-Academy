@@ -1,0 +1,38 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: salt-and-stored-materials
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Why salt gets its own lesson
+    image: salt-storage
+    cite: {id: epa-bmp-deicing, section: "Material Selection; Application; Storage; Training; Maintenance; Limitations; Cost"}
+    say:
+      - In this lesson, we look at salt, sand, and stored materials. Deicing salt dissolves, stays in the environment, and can be toxic to aquatic life. States have listed thousands of miles of streams as impaired for chloride.
+      - Keep salt piles covered all year, in permanent structures, outside the 100-year floodplain. Pick up spilled salt right away, and capture the salty wash water from spreader trucks.
+  - heading: A bulk salt shed
+    image: salt-shed-arlington-oregon
+    cite: {id: epa-bmp-deicing, section: "Material Selection; Application; Storage; Training; Maintenance; Limitations; Cost"}
+    say:
+      - Here's a bulk salt shed run by the Oregon transportation department in Arlington, Oregon.
+  - heading: Put down only what's needed
+    image: salt-brine-road
+    cite: {id: epa-bmp-deicing, section: "Material Selection; Application; Storage; Training; Maintenance; Limitations; Cost"}
+    say:
+      - Plow first. Calibrate spreaders before each winter. Set rates by pavement temperature, traffic, and nearness to water. Map routes, log rates, and train crews on the smallest amount that keeps roads safe. Here, a road in New Jersey was sprayed with brine before a storm.
+  - heading: Choosing a material
+    points:
+      - "Sodium chloride: $51 a ton; poor below 15°F"
+      - "Magnesium chloride: $135; about 5°F"
+      - "Calcium magnesium acetate: $1,820; below 0°F"
+    cite: {id: epa-bmp-deicing, section: "Material Selection; Application; Storage; Training; Maintenance; Limitations; Cost"}
+    say:
+      - Sodium chloride is cheapest, at a median of 51 dollars a ton, but works poorly below about 15 degrees. Magnesium chloride works to about 5 degrees. Calcium magnesium acetate works below zero, with low toxicity, but costs far more. Sand adds traction, but doesn't melt ice.
+  - heading: Other stored materials
+    points:
+      - "Inspect, label and seal every container"
+      - "Keep incompatible materials apart"
+      - "Out of the rain, with secondary containment"
+    cite: {id: epa-bmp-hazardous-materials-storage, section: "Siting and Design; General Storage; Maintenance"}
+    say:
+      - Fuels, pesticides, paints, and solvents need care too. Inspect, label, and seal every container. Keep incompatible materials apart, using the safety data sheets. Store out of the rain, with secondary containment, and clean up spills dry.

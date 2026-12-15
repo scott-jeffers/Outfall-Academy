@@ -1,0 +1,36 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: fleet-fueling-washing-and-maintenance
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Fueling
+    points:
+      - "Impervious pad, sloped 2 to 4 percent"
+      - "A roof over it; a berm around it"
+      - "Clean up dry; a spill kit at every pump"
+    cite: {id: epa-bmp-vehicle-fueling, section: "Siting and Design; Operation and Maintenance; Effectiveness; Cost"}
+    say:
+      - In this lesson, we look at fleet yards. Fueling stations are stormwater hot spots. Pave the pad, slope it 2 to 4 percent, separate it with a grade break or berm, and put a roof over it.
+      - Check tanks, pumps, and piping routinely. Clean up dry, with rags and absorbents, never by hosing. And keep a spill kit at every fueling area and on every fuel truck.
+  - heading: Washing
+    image: vehicle-wash-water
+    cite: {id: epa-bmp-vehicle-washing, section: "Description; Siting, Design and Operational Considerations; Commercial Car Washes"}
+    say:
+      - Wash water carries sediment, detergents, oil, and metals. The rule of thumb is contain, treat, or reuse. Wash in a marked area that drains to a sump, then to the sanitary sewer, a holding tank, or a recycling system, with the sewer authority's permission. Never let it reach a storm drain.
+  - heading: The dry shop
+    points:
+      - "Work indoors or under cover"
+      - "Seal and label floor drains"
+      - "Drip pans; recycle fluids promptly"
+    cite: {id: epa-bmp-vehicle-maintenance, section: "Description; Siting and Design Considerations"}
+    say:
+      - For maintenance shops, the main idea is the dry shop. Work indoors or under cover, and clean spills without water. Seal floor drains, and label every drain and sink with where it goes. Use drip pans, and move used fluids to recycling promptly.
+      - Rainy's field tip. Walk the shop with the drawings. If nobody can say where a drain goes, find out before the next spill does.
+  - heading: Where states differ
+    points:
+      - "Tennessee: fleet shops with outdoor storage"
+      - "No separate plan if under the industrial permit"
+    cite: {id: tns000000-2022, section: "Part 4.2.6.2"}
+    say:
+      - Tennessee's program covers fleet shops with outdoor storage, but a facility already covered by the state's industrial permit doesn't need a separate plan.
