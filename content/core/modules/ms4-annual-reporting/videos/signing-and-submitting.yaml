@@ -1,0 +1,36 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: signing-and-submitting
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Who may sign
+    points:
+      - "Application: principal executive or ranking elected official"
+      - "Reports: that person, or an authorized representative"
+    cite: {id: cfr-40-122-22, section: "122.22(a)(3), (b)-(e)"}
+    say:
+      - In this lesson, we look at who signs, what they certify, and how it's filed. A municipality's permit application is signed by a principal executive officer or ranking elected official. Reports, like the annual report, may be signed by that person, or a duly authorized representative.
+  - heading: An authorized representative
+    points:
+      - "Authorized in writing by that official"
+      - "Names a person or a position"
+      - "Submitted to the permitting authority"
+    cite: {id: cfr-40-122-22, section: "122.22(a)(3), (b)-(e)"}
+    say:
+      - Someone is an authorized representative only if the authorization is in writing, names a person or a position responsible for the program or environmental matters, and is submitted to the permitting authority. If it stops being accurate, submit a new one before or with the next signed report.
+  - heading: What the signer certifies
+    points:
+      - "Prepared under a system with qualified people"
+      - "True, accurate and complete"
+      - "Penalties for false information"
+    cite: {id: cfr-40-122-22, section: "122.22(a)(3), (b)-(e)"}
+    say:
+      - The signer certifies, under penalty of law, that the report was prepared by a system designed to make sure qualified people gathered and evaluated the information, and that it's true, accurate, and complete.
+      - Rainy's field tip. Your tracking sheet, logs, inspection forms, and training rosters are that system. Hand the signer a short summary, with each number linked to the record behind it.
+  - heading: Filing electronically
+    points:
+      - "Electronic since December 21, 2025"
+    cite: {id: cfr-40-122-34, section: "122.34(d)(3)"}
+    say:
+      - Since December 21, 2025, small MS4 reports must be submitted electronically. States add their own rules, so check your permit for waivers and what to keep.

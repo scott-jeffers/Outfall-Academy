@@ -1,0 +1,43 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: what-the-rule-requires
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Evaluate, keep records, report
+    image: ms4-annual-report-cycle
+    cite: {id: cfr-40-122-34, section: "122.34(a), (b), (d)"}
+    say:
+      - In this lesson, we look at what the federal rule requires you to evaluate, keep, and report. Since 2016, the permit itself must spell out what you have to do in clear, specific, and measurable terms, and require a written stormwater management program. Those terms are what the report measures you against.
+  - heading: Evaluate and keep records
+    points:
+      - "Compliance, effectiveness, measurable progress"
+      - "Keep records at least 3 years"
+      - "Make them available to the public"
+    cite: {id: cfr-40-122-34, section: "122.34(a), (b), (d)"}
+    say:
+      - You evaluate compliance with the permit, the effectiveness of each part of the program, and your progress on the permit's measurable requirements.
+      - Keep the records the permit requires for at least 3 years, and make them, including the written program, available to the public.
+  - heading: Report
+    points:
+      - "Every year in the first permit term"
+      - "Then years 2 and 4, unless required more often"
+      - "Electronic, since December 21, 2025"
+    cite: {id: cfr-40-122-34, section: "122.34(a), (b), (d)"}
+    say:
+      - Report every year during your first permit term. After that, in years 2 and 4 of each term, unless your permitting authority wants more. Since December 21, 2025, reports are filed electronically.
+      - Every report includes your compliance status, the results of information collected, including monitoring, the activities planned for next cycle, and any changes to the program.
+  - heading: Where states differ
+    points:
+      - "Tennessee: every year, July 1 to June 30"
+      - "Due September 30, through MyTDEC Forms"
+    cite: {id: tns000000-2022, section: "Parts 4.6.2, 5, 6.1"}
+    say:
+      - States set their own schedules. Tennessee's small MS4 permit asks for a report every year, covering July 1 to June 30, due September 30. Check your own permit for its period, due date, and portal.
+  - heading: Track it from day one
+    points:
+      - "A spreadsheet or database"
+      - "A row for each permit requirement"
+    cite: {id: epa-measurable-goals, section: "Part 2, Steps to select measurable goals"}
+    say:
+      - Rainy's field tip. EPA suggests a spreadsheet or database to track progress for the annual report. Set it up with a row for each permit requirement on day one of the reporting period, and fill it in as the work happens.
