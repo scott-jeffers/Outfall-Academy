@@ -1,22 +1,18 @@
 id: id-stormwater-credentials
-title: Idaho stormwater credentials
-summary: 'Who must hold a stormwater credential or training in Idaho, for which roles, and how to get
-  it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: Idaho stormwater permits, credentials and deadlines
+summary: How Idaho's IPDES construction general permit works, what training its inspectors need, and what an Idaho small MS4 permit asks of cities and counties.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in Idaho, and for which roles.
-- Identify the credentials Idaho accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Describe coverage, inspection, corrective action and stabilization rules under IDR100000.
+  - Name where Idaho's construction permit differs from EPA's 2022 CGP.
+  - Identify the training IDR100000 requires of inspectors.
+  - Describe the construction, post-construction and training duties in an Idaho small MS4 permit, and Idaho's key dates.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, small-ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: IDR100000 expires February 9, 2027; check DEQ for the reissued permit. The MS4 lesson uses the Pocatello permit as an example; other Idaho MS4 permits differ.

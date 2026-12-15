@@ -1,0 +1,51 @@
+passing_score: 80
+questions:
+  - id: id-noi
+    type: single
+    prompt: For a new Idaho site, how far ahead of construction must the NOI be submitted?
+    choices: ["The day work starts", "At least 14 calendar days before", "60 days before", "Within 30 days after starting"]
+    answer: 1
+    explanation: Table 1 in Section 1.4 requires the NOI at least 14 calendar days before construction starts.
+    source: {id: id-construction-permit, section: "Section 1.4, Table 1", pages: "6"}
+  - id: id-system
+    type: single
+    prompt: Where do Idaho operators file their construction NOI?
+    choices: ["EPA's NeT system", "Idaho DEQ's IPDES E-Permitting System", "The county clerk", "The U.S. Army Corps of Engineers"]
+    answer: 1
+    explanation: Section 1.4 requires DEQ's IPDES E-Permitting System unless DEQ grants an electronic reporting waiver.
+    source: {id: id-construction-permit, section: "Section 1.4", pages: "5"}
+  - id: id-storm
+    type: single
+    prompt: On IDR100000's 14-day schedule, when is an extra inspection required?
+    choices: ["After any rain", "Each day there is a discharge to a water of the U.S. from a storm of 0.25 inch or more", "Only after 1 inch of rain", "Never"]
+    answer: 1
+    explanation: Section 4.2 pairs the 14-day schedule with an inspection each day a 0.25-inch storm causes a discharge to a water of the U.S.
+    source: {id: id-construction-permit, section: "Section 4.2", pages: "26"}
+  - id: id-training
+    type: multiple
+    prompt: Which can qualify someone to inspect under IDR100000 Section 6.3? Select all that apply.
+    choices: ["Completing EPA's CGP inspection course and passing its exam", "A current inspection certification covering the required topics", "Working under the supervision of a qualified person as a storm water team member", "Owning the property"]
+    answer: [0, 1, 2]
+    explanation: Section 6.3 lists EPA's course and exam, a qualifying certification or license, or supervised storm water team members.
+    source: {id: id-construction-permit, section: "Section 6.3", pages: "33"}
+  - id: id-repair
+    type: single
+    prompt: An Idaho inspection finds a control that must be replaced. How long does Section 5.2 allow?
+    choices: ["Close of the next business day", "7 calendar days from discovery", "14 calendar days", "30 days"]
+    answer: 1
+    explanation: New or replacement controls or significant repairs must be done within seven calendar days of discovery, unless infeasible.
+    source: {id: id-construction-permit, section: "Section 5.2", pages: "31"}
+  - id: id-records
+    type: single
+    prompt: How long must Idaho construction permittees keep the SWPPP and permit records?
+    choices: ["1 year", "At least 3 years after coverage expires or ends", "5 years after the NOI", "Until the next inspection"]
+    answer: 1
+    explanation: Section 9.19 requires retention for at least three years from when coverage expires or is terminated.
+    source: {id: id-construction-permit, section: "Section 9.19", pages: "52"}
+  - id: id-ms4-storm
+    type: single
+    prompt: What design standard does the Pocatello urbanized area MS4 permit set for new development?
+    choices: ["Retain the 24-hour, 95th percentile storm runoff on site, or equivalent treatment", "Detain the 100-year storm", "No post-construction standard", "Treat the first 0.1 inch only"]
+    answer: 0
+    explanation: Part 3.4.2 requires permanent controls to retain on site the runoff from the 24-hour, 95th percentile storm, or provide equivalent treatment.
+    source: {id: id-post-construction-inspectors-rule, section: "Part 3.4.2", pages: "28"}

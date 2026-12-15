@@ -1,7 +1,8 @@
 id: state/id
 name: Idaho
 kind: state
-description: Idaho permits and stormwater credentials. Generated as placeholders from Stormwater Atlas
-  data.
-requires:
-- core
+description: >
+  Idaho permits and credentials: DEQ's IPDES construction general permit IDR100000 (2022) and its
+  inspector training rule, with the Pocatello urbanized area MS4 permit as an example of Idaho's
+  individually permitted small MS4s.
+requires: [core]
