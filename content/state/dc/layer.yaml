@@ -1,7 +1,8 @@
 id: state/dc
 name: District of Columbia
 kind: state
-description: District of Columbia permits and stormwater credentials. Generated as placeholders from Stormwater
-  Atlas data.
-requires:
-- core
+description: >
+  District of Columbia permits and credentials: EPA's 2022 Construction General Permit with District
+  conditions in Part 9.3.1 (DCR100000), EPA's 2023 MS4 permit DC0000221 for the District, and DOEE's
+  stormwater facility inspection rules.
+requires: [core]

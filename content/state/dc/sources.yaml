@@ -1,18 +1,21 @@
-# Sources for this layer. Generated entries came from Stormwater Atlas; fill in the blanks.
+# Sources for the District of Columbia layer. EPA issues all NPDES permits in DC; DOEE runs the
+# District's erosion control and stormwater programs. Construction rules are in the core source
+# epa-cgp-2022 (Part 9.3.1). The MS4 permit is cited by its printed page numbers.
 sources:
-- id: dc-construction-permit
-  title: EPA 2022 Construction General Permit (as modified)
-  publisher: District of Columbia
+- id: dc-ms4-permit
+  title: "Municipal Separate Storm Sewer System Permit for the District of Columbia (NPDES Permit No. DC0000221)"
+  short: 2023 DC MS4 permit
+  publisher: U.S. EPA Region 3
   kind: permit
-  url: https://www.epa.gov/system/files/documents/2025-04/2022-cgp-permit-as-modified.pdf
+  url: https://www.epa.gov/system/files/documents/2023-11/final_dc_ms4_permit_11-16-23.pdf
+  edition: "Issued November 20, 2023; effective December 20, 2023; expires December 19, 2028"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
 - id: dc-post-construction-inspectors-rule
-  title: DOEE, Stormwater Management Facility Self-Inspection and Self-Reporting Guidance Manual
-  publisher: District of Columbia
-  kind: web_page
+  title: "Self-Inspection / Self-Reporting Guidance Manual for Stormwater Management Best Practices Facilities"
+  short: DOEE SISR guidance manual
+  publisher: District of Columbia Department of Energy and Environment (DOEE)
+  kind: guidance
   url: https://doee.dc.gov/sites/default/files/dc/sites/ddoe/service_content/attachments/Stormwater%20Management%20Facility%20Self-Inspection%20and%20Self-Reporting%20Guidance%20Manual.pdf
+  edition: "September 2018"
   retrieved: '2026-12-15'
-  notes: Cited by Stormwater Atlas (checked 2026-12-03); confirm the current version and fill in publisher,
-    edition and dates.
+  notes: Cited by its printed page numbers (Page | n).

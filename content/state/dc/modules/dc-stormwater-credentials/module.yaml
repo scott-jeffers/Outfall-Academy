@@ -1,22 +1,18 @@
 id: dc-stormwater-credentials
-title: District of Columbia stormwater credentials
-summary: 'Who must hold a stormwater credential or training in District of Columbia, for which roles,
-  and how to get it. Placeholder: lessons are still to be written.'
-audiences:
-- municipal_staff
-- inspector
-- contractor
-- field_crew
+title: District of Columbia stormwater permits, credentials and deadlines
+summary: Why DC construction sites use EPA's CGP alongside DOEE's erosion and sediment control plan, what the 2023 DC MS4 permit asks of the District, and who inspects sites and stormwater facilities.
+audiences: [program_manager, municipal_staff, inspector, plan_reviewer, contractor, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
 objectives:
-- Name who must hold a stormwater credential or training in District of Columbia, and for which roles.
-- Identify the credentials District of Columbia accepts and where to get them.
-lessons:
-- who-needs-a-credential
-- construction-site-inspectors
-- post-construction-inspectors
-version: 0.0.0
+  - Explain how EPA's CGP and DOEE's erosion and sediment control program fit together in DC.
+  - Describe the District conditions in Part 9.3.1 of EPA's CGP.
+  - Name the training and credential rules for construction inspectors and rainwater harvesting maintenance.
+  - Describe DOEE's inspection, maintenance and reporting duties under the 2023 MS4 permit.
+lessons: [construction-permit-at-a-glance, who-needs-a-credential, ms4-permit-basics, key-deadlines]
+quiz: quiz.yaml
+version: 0.1.0
 review:
-  status: stub
+  status: draft
   reviewed_by: null
   last_reviewed: null
-  notes: Placeholder generated from Stormwater Atlas data; not written yet.
+  notes: EPA's CGP expires February 16, 2027. EPA's DC permits table lists the MS4 permit effective 12/30/2023, while the permit cover says December 20, 2023; the lesson uses the permit cover. DOEE's own rules (21 DCMR Chapter 5) are summarized only as the CGP and MS4 permit describe them; check against current DCMR.
