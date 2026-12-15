@@ -72,6 +72,8 @@ _TOPIC_BY_ID = {
     "illicit-discharge-detection": "field", "post-construction-scm-inspection": "field",
     "shelby-manual-scm-and-environmental": "field", "municipal-pollution-prevention": "operations",
 }
+ROLE_SLUG = {"inspector": "inspector", "plan_reviewer": "plan-reviewer", "program_manager": "ms4-manager",
+             "field_crew": "field-crew", "contractor": "contractor"}
 ROLE_ICONS = {"inspector": "construction", "plan_reviewer": "design", "program_manager": "permits",
               "field_crew": "field", "contractor": "contractor"}
 
@@ -221,7 +223,8 @@ def build_courses(lib: Library) -> list[Course]:
 
 # ---------------------------------------------------------------- page shell
 
-NAV = [("courses/index.html", "Courses", "courses"), ("credentials/index.html", "Get certified", "certify"),
+NAV = [("paths/index.html", "Paths", "paths"), ("courses/index.html", "Courses", "courses"),
+       ("credentials/index.html", "Get certified", "certify"),
        ("municipalities/index.html", "For programs", "programs"), ("about/index.html", "About", "about")]
 
 # Sub-navigation shown on every page of the Get certified section.
@@ -266,8 +269,8 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <div class="nav-links">{nav}</div>
 <div class="nav-end">
 <label class="state-switch" data-state-switch><span>Your state</span>
-<select data-state-pick aria-label="Your state"><option value="">Choose</option>{_state_options()}</select></label>
-<a class="btn search small" href="{up}courses/index.html#search" aria-label="Search courses">Search</a>
+<select data-state-pick aria-label="Your state"><option value="">Pick your state</option>{_state_options()}</select></label>
+<a class="btn search small" href="{up}search/index.html"{CURRENT if active == "search" else ""}>Search</a>
 {my_link}</div>
 </nav></div>{art.wave()}</header>""" if chrome else '<a class="skip" href="#main">Skip to content</a>'
     partner = f"A free program of {e(cfg['partner'])} for the stormwater community." if cfg.get("partner") else \
@@ -280,7 +283,7 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>. Code under the MIT License.
 <a href="{up}license/index.html">Licensing and reuse</a>.</p></div>
 <nav class="cols" aria-label="Site map">
-<div><b>Learn</b><a href="{up}courses/index.html">All courses</a><a href="{up}courses/index.html#exam-prep">Exam prep</a>
+<div><b>Learn</b><a href="{up}paths/index.html">Paths</a><a href="{up}courses/index.html">All courses</a><a href="{up}courses/index.html#exam-prep">Exam prep</a>
 <a href="{up}{'account' if cfg.get('api_url') else 'progress'}/index.html">My learning</a></div>
 <div><b>Get certified</b><a href="{up}credentials/index.html">Credential finder</a><a href="{up}states/index.html">Requirements by state</a>
 <a href="{up}credentials/all/index.html">All credentials</a></div>
@@ -353,7 +356,7 @@ def home_html(cfg, courses, creds, lib, atlas) -> str:
 {_first_paragraphs(local['html'], 2)}</div>
 <aside aria-label="Sources"><p style="font-weight:700">Sources</p>{cites}</aside></div>"""
     roles = "".join(
-        f'<li><a class="role-row" href="courses/index.html?role={rid}">{art.icon(ROLE_ICONS[rid], 44)}'
+        f'<li><a class="role-row" href="paths/{ROLE_SLUG[rid]}/index.html">{art.icon(ROLE_ICONS[rid], 44)}'
         f'<span><b>{e(label)}</b><span>{e(ROLE_BLURBS[rid])}</span></span></a></li>'
         for rid, label, _a in ROLES)
     state_opts = '<option value="">Choose a state</option>' + _state_options()
@@ -492,12 +495,13 @@ def catalog_html(cfg, courses, lib, creds) -> str:
             tags = ""
         start = ('<span class="start-here">Start here</span>' if c.id == "stormwater-regulatory-foundations" else "")
         groups[section].append(
-            f'<li {attrs}>'
+            f'<li {attrs} data-course="{e(c.id)}">'
             f'<a class="card t-{topic}" href="{href}">'
             f'<span class="card-band"><span class="tags">{start}{tags}</span>{art.icon(topic, 48)}</span>'
             f'<span class="card-body"><span class="c-title">{_split_title(mod.title)}</span>'
             f'<span class="c-sum">{e(mod.meta.get("summary", ""))}</span>'
-            f'<span class="c-meta"><b>{e(meta)}</b></span></span></a></li>')
+            f'<span class="c-meta"><b>{e(meta)}</b><span class="c-done" data-card-progress></span></span>'
+            f'<span class="s-bar" aria-hidden="true" hidden><span></span></span></span></a></li>')
     state_prompt = f"""<div class="state-prompt" data-state-prompt hidden>{art.rainy(40, "curious")}
 <p><b>Which state do you work in?</b> Pick it to see its courses. The site remembers it.</p>
 <select data-state-field aria-label="Your state"><option value="">Choose a state</option>{_state_options()}</select>
@@ -1058,7 +1062,7 @@ reviewed. Until then it carries an "In expert review" label.</p>
 every lesson that cites it is re-checked. You can report a problem from any lesson.</p>
 <h2>Your privacy</h2>
 <p>There are no ads and no tracking. Without an account, your lesson and quiz progress is stored only in your own
-browser; clearing your browser data, or the button on the My progress page, removes it.{privacy_accounts}</p>
+browser; clearing your browser data, or the button on the My learning page, removes it.{privacy_accounts}</p>
 <h2>Accessibility</h2>
 <p>We aim to meet WCAG 2.2 AA. Pages work with a keyboard and screen readers, text can be enlarged, motion is reduced
 when your device asks for it, and every lesson prints cleanly. If something does not work for you, please report it.</p>
@@ -1076,7 +1080,9 @@ See <a href="{up}license/index.html">licensing and reuse</a>.</p>
 def progress_html(cfg) -> str:
     up = "../"
     body = """<div class="wrap page" style="max-width:900px">
-<h1 class="title squiggle">My progress</h1>
+<h1 class="title squiggle">My learning</h1>
+<div data-my-learning style="margin-top:20px"></div>
+<h2 class="h3" style="margin-top:36px">Quiz scores</h2>
 <div data-my-progress style="margin-top:20px"><noscript><p>Progress tracking needs JavaScript.</p></noscript></div>
 <p class="small muted" style="margin-top:40px">Progress on this page is kept in this browser only.
 <span data-api-on hidden><a href="../account/index.html">Sign in</a> to keep it on every device and earn certificates you can verify.</span></p>
@@ -1187,6 +1193,13 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
         extra = '<script src="../assets/qrcode.js" defer></script>' if slug == "certificate" else ""
         _write(out / slug / "index.html", page(cfg, title, fn("../"), "../", "learning" if slug == "account" else "",
                                                      account_page=True, head_extra=extra))
+    from . import learn
+    _write(out / "paths" / "index.html", learn.paths_index(cfg, courses, lib))
+    for rid, label, _a in ROLES:
+        _write(out / "paths" / learn.ROLE_SLUG[rid] / "index.html", learn.path_page(cfg, rid, label, courses, lib))
+    _write(out / "search" / "index.html", learn.search_page(cfg))
+    _write(out / "data" / "courses.json", learn.course_index(courses))
+    _write(out / "data" / "search.json", learn.search_index(courses, creds, atlas))
     _write(out / "data" / "quizzes.json", json.dumps(quiz_keys(courses), separators=(",", ":"), sort_keys=True))
     not_found = page(cfg, "Page not found", '<div class="wrap page"><h1 class="title">Page not found</h1>'
                      '<p class="lede" style="margin-top:14px">That page has moved or does not exist. '
