@@ -196,11 +196,38 @@
     return MOD.lessons.every(function (l) { return state.visited[l.id]; });
   }
 
+  // A narrated video (outfall video) when the site was built with one for this lesson; the files sit on the site.
+  function renderVideo(v) {
+    if (!v) return null;
+    var video = el("video", { controls: "", playsinline: "", preload: "none", poster: v.poster }, [
+      el("source", { src: v.mp4, type: "video/mp4" }),
+      el("track", { kind: "captions", src: v.vtt, srclang: "en", label: "English", "default": "" })
+    ]);
+    var tr = el("details", { "class": "lv-transcript" }, [el("summary", { text: "Transcript and sources" })]);
+    v.transcript.forEach(function (s) {
+      tr.appendChild(el("h4", { text: s.heading }));
+      var para = el("p", { text: s.text + " " });
+      para.appendChild(el("span", { "class": "lv-cite", text: "[" + s.cite + "]" }));
+      tr.appendChild(para);
+    });
+    tr.appendChild(el("p", { "class": "lv-voice", text: "Voice: Kokoro-82M, an open-source text-to-speech model. " +
+      "Every line comes from this " + (v.overview ? "module" : "lesson") + " and its sources." }));
+    return el("section", { "class": "lesson-video" }, [
+      el("h3", { text: "Watch the " + v.minutes + "-minute " + (v.overview ? "module " : "") + "overview" }),
+      el("p", { "class": "meta", text: v.overview
+        ? "A narrated summary of the whole module, with captions. The lessons follow, starting below."
+        : "A narrated summary with captions. The full lesson is below." }),
+      el("div", { "class": "lv-frame" }, [video]),
+      tr
+    ]);
+  }
+
   function renderLesson(l) {
     state.visited[l.id] = true;
     var art = el("article", { "class": "lesson" }, [
       el("h2", { text: l.title }),
       el("p", { "class": "meta", text: "About " + l.minutes + " min" }),
+      renderVideo(l.video),
       el("div", { "class": "body", html: l.html }),
       el("aside", { "class": "sources" }, [el("h3", { text: "Sources for this lesson" }), citationList(l.citations)])
     ]);

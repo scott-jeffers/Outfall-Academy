@@ -89,3 +89,10 @@ footer { max-width: 1320px; padding-inline: 40px; }
 .cp-crumbs a { color: var(--water-ink); }
 .cp-links a[aria-current] { box-shadow: inset 0 -3px 0 var(--accent); }
 @media (max-width: 760px) { .cp-crumbs { padding-inline: 20px; } .cp-links { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; } .cp-links a { flex: none; } }
+
+/* Narrated lesson video, in the Rainy look */
+.lesson-video { background: #FFFFFF; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--aqua); padding: 18px 20px 16px; }
+.lesson-video h3 { font: 800 18px/1.25 var(--display); padding-left: 38px; min-height: 32px; display: flex; align-items: center;
+  background: var(--rainy) left center / 26px auto no-repeat; }
+.lesson-video .lv-frame { border: 2px solid var(--line); border-radius: 14px; }
+.lv-transcript summary { color: var(--ink); font-weight: 800; }

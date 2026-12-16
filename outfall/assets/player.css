@@ -98,3 +98,15 @@ main:focus { outline: none; }
 .v-turn { display: none; color: #8FD3FF; }
 @media (max-width: 600px) and (orientation: portrait) { .v-turn.diagram { display: block; } }
 @media print { .fig-zoom { display: none; } .body .fig { break-inside: avoid; } }
+
+/* Narrated lesson video (only when the site is built with one for the lesson) */
+.lesson-video { margin: 1rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.lesson-video h3 { margin: 0; font-size: 1.05rem; }
+.lesson-video .meta { margin: .2rem 0 0; }
+.lv-frame { margin-top: .8rem; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #F2FAFD; }
+.lv-frame video { display: block; width: 100%; height: 100%; }
+.lv-transcript { margin-top: .7rem; font-size: .9rem; line-height: 1.55; }
+.lv-transcript summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.lv-transcript h4 { margin: .8rem 0 .2rem; font-size: .9rem; }
+.lv-transcript p { margin: 0 0 .4rem; }
+.lv-cite, .lv-voice { color: var(--muted); }

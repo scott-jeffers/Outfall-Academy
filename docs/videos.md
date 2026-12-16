@@ -80,6 +80,13 @@ any of the module's lessons cite. The title card reads "Module overview" and the
 course, with search and a course filter. Each poster turns into the player in place, and links to
 its lesson for the transcript and sources. The footer links to it, and site search lists each video.
 
+## Client module pages
+
+`outfall pages --media DIR` also gives each client review site's module player the video of any
+lesson it teaches (client modules included, such as the Shelby County orientation): the player shows
+the same "Watch the overview" card with a transcript and sources, and the files come from the
+site's `media/videos/`. LMS exports (`outfall build`) carry no videos.
+
 ## Publishing
 
 On every push to `main` that touches scripts, lessons, images or the renderer, the **Course videos**

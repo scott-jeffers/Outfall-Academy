@@ -4,6 +4,8 @@ title: The County program at a glance
 minutes: 10
 sources:
   - id: shelby-county-stormwater-page
+  - id: shelby-county-engineer-page
+  - id: tdec-ms4-list-2016
   - id: shelby-manual-3e
     section: "2.2.8"
     pages: "13"
@@ -11,7 +13,7 @@ sources:
     section: "11.4.3.2"
     pages: "110"
 ---
-Shelby County Government's stormwater program is run by {{ vars.county_program_office }} under
+Shelby County Government's stormwater program is run by {{ vars.county_program_office }}, under
 {{ vars.county_permit_coverage }}. The County organizes its public stormwater information around
 the same six program areas as its MS4 permit:
 
@@ -30,7 +32,7 @@ management plan (11.4.3.2).
 ### Where County rules apply
 
 The Shelby manual applies in the **City of Memphis and the unincorporated areas of Shelby
-County** (2.2.8). Inside Memphis, the City runs its own Phase I program; the incorporated suburban
+County** (2.2.8). Inside Memphis, the City runs its own Phase I program under a separate permit; the incorporated suburban
 municipalities run their own programs. County staff working near a boundary should confirm
 jurisdiction before acting on a complaint or a site.
 

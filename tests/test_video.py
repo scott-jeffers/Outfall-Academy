@@ -16,6 +16,7 @@ CGP = "content/national/modules/epa-cgp-inspector-prep"
 def test_spoken_text_spells_out_acronyms_but_leaves_words_alone():
     assert spoken("EPA's 2022 CGP and the SWPPP") == "E P A's 2022 C G P and the swip"
     assert spoken("TN CGP") == "Tennessee C G P"
+    assert spoken("a Phase I MS4, not Phase II") == "a Phase 1 M S 4, not Phase 2"
     assert spoken("EPAX CGPs repair") == "EPAX CGPs repair"
 
 
@@ -140,3 +141,27 @@ def test_module_overview_cites_any_lesson_but_sits_on_the_first(tmp_path):
     (vdir / "active-and-passive-systems.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
     errs = video_problems(Library(root), images_by_id(root))
     assert any("not one of the lesson's sources" in e for e in errs)
+
+
+def test_client_module_player_gets_the_video_only_for_a_current_render(tmp_path):
+    from outfall.model import REPO_ROOT, resolve_program
+    from outfall.render import program_data
+    from outfall.video import attach_player_videos
+
+    lib = Library()
+    program = resolve_program(lib, REPO_ROOT / "clients" / "shelby-county-tn" / "manifest.yaml")
+    mid, lid = "shelby-county-program-orientation", "county-program-at-a-glance"
+    script = next(s for s in load_scripts(lib) if s.module.id == mid and s.data["lesson"] == lid)
+    data = program_data(program)
+    assert attach_player_videos(data, lib, tmp_path, None, "../../../media/videos/") == []
+    assert not any("video" in l for m in data["modules"].values() for l in m["lessons"])
+
+    name = media_name(script, images_by_id())
+    (tmp_path / f"{name}.mp4").write_bytes(b"")
+    (tmp_path / f"{name}.vtt").write_text("WEBVTT\n\n1\n00:00:00.000 --> 00:01:40.000\nHi\n", encoding="utf-8")
+    data = program_data(program)
+    found = attach_player_videos(data, lib, tmp_path, None, "../../../media/videos/")
+    assert [v["name"] for v in found] == [name]
+    v = data["modules"][mid]["lessons"][0]["video"]
+    assert v["mp4"] == f"../../../media/videos/{name}.mp4" and v["overview"] and v["minutes"] == 2
+    assert v["transcript"][0]["cite"].startswith("Shelby County, County Engineer page")
