@@ -1877,7 +1877,7 @@
    "provider": "Tennessee Erosion Prevention and Sediment Control program",
    "scope": "TN",
    "kind": "state",
-   "url": "https://tnstormwatertraining.org/"
+   "url": "https://tnepsc.org/"
   },
   {
    "id": "tn-cgp-supplement",
@@ -1899,10 +1899,10 @@
   {
    "id": "ut-rsi",
    "name": "Utah Registered Storm Water Inspector (RSI)",
-   "provider": "Utah State University Local Technical Assistance Program (LTAP)",
+   "provider": "Utah State University LTAP",
    "scope": "UT",
    "kind": "university",
-   "url": "https://engineering.usu.edu/cee/transportation/ltap/swppp/registered-storm-water-inspectors"
+   "url": "https://engineering.usu.edu/cee/transportation/ltap/swppp/information-registered-stormwater-inspector.php"
   },
   {
    "id": "va-deq-esc-swm",

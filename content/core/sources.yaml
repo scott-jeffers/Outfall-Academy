@@ -73,11 +73,11 @@ sources:
     title: "Stormwater Atlas: training and credential requirements dataset"
     short: "Stormwater Atlas, training data"
     publisher: Stormwater Atlas
-    edition: "dataset 2026.12.41 (requirements.json generated 2026-12-04)"
+    edition: "dataset 2026.12.53 (requirements.json generated 2026-12-04)"
     kind: dataset
     url: https://www.stormwateratlas.com/training/
     license: CC BY 4.0; attribution required (see data/stormwater-atlas/README.md)
-    retrieved: 2026-12-15
+    retrieved: 2026-12-16
   - id: epa-swmm
     title: "Storm Water Management Model (SWMM)"
     short: "EPA SWMM page"
