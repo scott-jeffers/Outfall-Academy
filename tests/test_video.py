@@ -114,3 +114,29 @@ def test_lesson_page_shows_the_player_only_for_a_current_render(tmp_path):
     page = (hosted / "courses" / "epa-cgp-inspector-prep" / "controls-and-deadlines" / "index.html").read_text()
     assert f'src="https://media.example.org/v/{name}.mp4"' in page
     assert not (hosted / "media" / "videos" / f"{name}.mp4").exists()
+
+
+def test_module_overview_cites_any_lesson_but_sits_on_the_first(tmp_path):
+    from test_scaffold import _copy_repo
+    import shutil
+    root = _copy_repo(tmp_path)
+    shutil.copytree(Path(__file__).resolve().parent.parent / "images", root / "images", dirs_exist_ok=True)
+    vdir = root / "content/region/memphis-shelby/modules/shelby-manual-orientation/videos"
+    lib = Library(root)
+    s = next(x for x in load_scripts(lib) if x.module.id == "shelby-manual-orientation")
+    assert s.overview and s.lesson_index == 0
+    # a scene citing a source only the second lesson lists is fine for an overview
+    assert video_problems(lib, images_by_id(root)) == []
+    # but the overview must belong to the first lesson
+    data = yaml.safe_load((vdir / "about-the-shelby-manual.yaml").read_text())
+    data["lesson"] = "active-and-passive-systems"
+    (vdir / "about-the-shelby-manual.yaml").unlink()
+    (vdir / "active-and-passive-systems.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
+    errs = video_problems(Library(root), images_by_id(root))
+    assert any("module's first lesson" in e for e in errs)
+    # and a lesson script (no scope) may cite only its own lesson's sources
+    del data["scope"]
+    data["scenes"] = [{"heading": "x", "points": ["y"], "cite": {"id": "memphis-manual-page"}, "say": ["z"]}]
+    (vdir / "active-and-passive-systems.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
+    errs = video_problems(Library(root), images_by_id(root))
+    assert any("not one of the lesson's sources" in e for e in errs)

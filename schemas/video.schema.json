@@ -1,13 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://outfall.academy/schemas/video.schema.json",
-  "title": "Narrated lesson video script",
+  "title": "Narrated lesson or module video script",
   "description": "content/<layer>/modules/<module>/videos/<lesson-id>.yaml. Every scene cites one of the lesson's own sources, and shows a picture from the image library or a short list of key points.",
   "type": "object",
   "required": ["lesson", "review", "scenes"],
   "additionalProperties": false,
   "properties": {
     "lesson": {"$ref": "common.schema.json#/$defs/id", "description": "The lesson this video summarizes; must match the file name"},
+    "scope": {"type": "string", "enum": ["lesson", "module"], "default": "lesson",
+              "description": "module: an overview of the whole module, shown on its first lesson; scenes may cite any lesson's sources"},
     "voice": {"type": "string", "enum": ["af_heart"], "default": "af_heart"},
     "review": {"$ref": "common.schema.json#/$defs/review"},
     "scenes": {

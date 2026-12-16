@@ -1244,7 +1244,8 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
                     vid = None   # an overlay replaced this lesson; the video no longer matches it
                 if vid and not v.slug:
                     library.append({"video": vid, "course_id": c.id, "course_title": c.mod.title.split(":")[0],
-                                    "topic": topic_of(c.mod), "lesson_title": l["title"], "n": i + 1,
+                                    "topic": topic_of(c.mod), "n": i + 1,
+                                    "lesson_title": vid["script"].module.title if vid["script"].overview else l["title"],
                                     "lesson_href": f"courses/{c.id}/{l['id']}/index.html"})
                 _write(vdir / l["id"] / "index.html", lesson_html(cfg, c, v, i, sources, vid))
             if v.data["quiz"]:
