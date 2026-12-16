@@ -7,3 +7,27 @@ sources:
     url: https://www.shelbycountytn.gov/3478/Stormwater
     retrieved: 2026-12-15
     notes: The page blocks automated retrieval; content was summarized from a browser visit during project research. Re-verify during intake.
+  - id: shelby-county-engineer-page
+    title: "County Engineer (Shelby County Government web page)"
+    short: "Shelby County, County Engineer page"
+    publisher: Shelby County Government, Tennessee
+    kind: web_page
+    url: https://www.shelbycountytn.gov/405/County-Engineer
+    retrieved: 2026-12-15
+    notes: Names County Engineering, within the Roads, Bridges & Engineering Department, as administering the County's stormwater and NPDES programs. The site blocks automated retrieval; read from search results. Re-verify during intake.
+  - id: shelby-county-report-concern-page
+    title: "Report A Concern (Shelby County Government web page)"
+    short: "Shelby County, Report A Concern page"
+    publisher: Shelby County Government, Tennessee
+    kind: web_page
+    url: https://www.shelbycountytn.gov/1512
+    retrieved: 2026-12-15
+    notes: Points residents to the Mayor's Action Center, (901) 222-2300, with an online form and email. The site blocks automated retrieval; read from search results. Re-verify during intake.
+  - id: tdec-ms4-list-2016
+    title: "Active MS4s in Tennessee (TDEC, January 2016)"
+    short: "TDEC, active MS4 list (2016)"
+    publisher: Tennessee Department of Environment and Conservation
+    kind: dataset
+    url: https://www.tn.gov/content/dam/tn/environment/water/water-based-systems-unit/wr-wq_stormwater-ms4-list-010916.pdf
+    retrieved: 2026-12-15
+    notes: Lists Shelby County as a Phase II MS4 under the general permit, number TNS075663, Memphis field office; the City of Memphis is Phase I (TNS068276). The list predates the 2022 general permit; confirm the current notice of coverage at intake.

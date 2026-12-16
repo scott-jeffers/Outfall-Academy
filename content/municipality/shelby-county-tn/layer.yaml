@@ -3,10 +3,11 @@ name: Shelby County Government, Tennessee
 kind: municipality
 description: >
   Content specific to Shelby County Government's stormwater program (unincorporated Shelby
-  County): its program areas, contacts and internal procedures. Values marked "confirm at
-  intake" are placeholders until the client interview supplies them.
+  County): its program areas, contacts and internal procedures. The program office, permit
+  coverage and complaint channels come from public County and TDEC sources (December 2026);
+  confirm them with the County at intake.
 requires: [core, state/tn, region/memphis-shelby]
 vars:
-  county_program_office: "Shelby County Public Works Division, Stormwater (confirm at intake)"
-  county_complaint_channel: "the County's stormwater complaint process (phone and online form; confirm at intake)"
-  county_permit_coverage: "the County's MS4 permit coverage (permit number and notice of coverage; confirm at intake)"
+  county_program_office: "County Engineering, in the Roads, Bridges & Engineering Department"
+  county_complaint_channel: "the Stormwater Pollution Complaint Form on the County's Stormwater web page, the County Engineer's office at (901) 222-7705, or the Mayor's Action Center at (901) 222-2300 (phone, online form or email)"
+  county_permit_coverage: "Tennessee's small MS4 general permit (TNS000000), as permittee TNS075663"

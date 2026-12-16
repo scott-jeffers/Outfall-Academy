@@ -18,8 +18,8 @@ interview:
   attendees: []
 
 permit:
-  phase: null                         # confirm: unincorporated county coverage under TNS000000 is assumed
-  number: ""
+  phase: "II"                         # TDEC active MS4 list (Jan 2016): Phase II, general permit
+  number: "TNS075663"                 # same list; confirm against the 2022 notice of coverage
   coverage_effective: null
   permit_expires: "2027-08-31"        # TNS000000 expiry, if covered by it
   last_audit_or_inspection: null
@@ -32,7 +32,7 @@ documents:
     url_or_file: https://engineering.memphistn.gov/wp-content/uploads/2024/11/SWMM-Final.pdf
     edition_or_date: "2024-11-07, effective 2025-02-01"
     sections_to_teach: "Ch. 2 policy, Ch. 3.9 inspection and maintenance, Ch. 4 hydrology, Ch. 8 storage, Ch. 11 environmental"
-    owner_contact: City of Memphis Division of Engineering; Shelby County Public Works
+    owner_contact: City of Memphis Division of Engineering; Shelby County Roads, Bridges & Engineering (County Engineering)
   - title: Shelby County stormwater web pages (program areas, complaint process, homeowner guides)
     kind: other
     url_or_file: https://www.shelbycountytn.gov/3478/Stormwater
@@ -112,8 +112,8 @@ constraints:
   go_live: null
 
 open_questions:
-  - Confirm the County's MS4 permit coverage (TNS000000 notice of coverage number) and any co-permittee arrangements.
-  - Confirm the stormwater office, complaint phone line and online form to use in lessons.
+  - Confirm the County's MS4 permit coverage. Public draft uses TNS075663 (TDEC active MS4 list, Jan 2016); confirm it is still the number on the 2022 notice of coverage, and any co-permittee arrangements.
+  - Confirm the stormwater office and preferred complaint channel. Public draft uses County Engineering (Roads, Bridges & Engineering), the Stormwater Pollution Complaint Form / County Engineer (901) 222-7705, and the Mayor's Action Center (901) 222-2300.
   - Get the County's enforcement response plan and IDDE procedures for municipal-layer lessons.
   - Which Unified Development Code sections should staff be trained on?
   - Headcount and current credentials for each role.

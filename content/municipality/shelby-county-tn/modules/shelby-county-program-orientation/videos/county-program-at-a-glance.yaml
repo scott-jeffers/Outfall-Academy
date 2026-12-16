@@ -1,0 +1,68 @@
+# Module overview: shown on the module's first lesson. Every line restates a lesson; each scene cites where it comes from.
+# County contacts and permit number come from public sources (December 2026); confirm with the County at intake.
+lesson: county-program-at-a-glance
+scope: module
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Who runs the program
+    points:
+      - "County Engineering runs the stormwater program"
+      - "Part of Roads, Bridges & Engineering"
+    cite: {id: shelby-county-engineer-page}
+    say:
+      - In this module, we get to know Shelby County Government's stormwater program, and how County staff take in and route reports.
+      - The program is run by County Engineering, in the Roads, Bridges and Engineering Department.
+  - heading: The County's permit
+    points:
+      - "Phase II small MS4"
+      - "Tennessee's general permit, TNS000000"
+      - "County permittee number: TNS075663"
+      - "City of Memphis: its own Phase I permit"
+    cite: {id: tdec-ms4-list-2016}
+    say:
+      - The County is a Phase II small MS4, covered by Tennessee's general permit. TDEC lists the County under its own permittee number, shown here.
+      - The City of Memphis is a separate Phase I MS4, with its own permit.
+  - heading: Six program areas
+    points:
+      - "Public education, outreach and involvement"
+      - "Illicit discharge detection and elimination"
+      - "Construction site runoff control"
+      - "Post-construction stormwater management"
+      - "Pollution prevention in County operations"
+    cite: {id: shelby-county-stormwater-page}
+    say:
+      - The County organizes its public stormwater information around the six program areas of its MS4 permit. Outreach, public involvement, illicit discharges, construction runoff, post-construction management, and good housekeeping in County operations.
+  - heading: Where County rules apply
+    points:
+      - "The Shelby manual: Memphis + unincorporated County"
+      - "Six suburban towns run their own programs"
+      - "Near a boundary? Confirm jurisdiction first"
+    cite: {id: shelby-manual-3e, section: "2.2.8", pages: "13"}
+    say:
+      - The Shelby manual applies in the City of Memphis, and in the unincorporated areas of Shelby County. The incorporated suburban towns run their own programs.
+      - So near a boundary, confirm whose jurisdiction it is before you act on a complaint or a site.
+  - heading: Where reports come in
+    points:
+      - "Stormwater Pollution Complaint Form"
+      - "County Engineer's office: (901) 222-7705"
+    cite: {id: shelby-county-stormwater-page}
+    say:
+      - Residents can report stormwater pollution with the complaint form on the County's Stormwater web page, or call the County Engineer's office, at the number shown.
+  - heading: The Mayor's Action Center
+    points:
+      - "Mayor's Action Center: (901) 222-2300"
+      - "Phone, online form or email"
+    cite: {id: shelby-county-report-concern-page}
+    say:
+      - The County's general channel for reporting a concern is the Mayor's Action Center, by phone, online form, or email.
+  - heading: The clock starts at receipt
+    points:
+      - "Investigate within 7 days of receiving a complaint"
+      - "Act within 7 days of confirming a discharge"
+      - "Log the time received: it starts both clocks"
+    cite: {id: tns000000-2022, section: "4.2.3 (c), (f)", pages: "23-25"}
+    say:
+      - Under the state permit, the County must start investigating a complaint within 7 calendar days of receiving it, and take initial enforcement action within 7 calendar days of confirming an illicit discharge.
+      - So record when a report came in, and who took it. That time starts both clocks.

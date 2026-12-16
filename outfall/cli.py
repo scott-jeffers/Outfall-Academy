@@ -239,6 +239,7 @@ def cmd_pages(args) -> int:
     from .academy import clients_index_html, load_site_config, write_academy
     from .export import build
     from .render import program_data
+    from .video import attach_player_videos, copy_media
 
     report = validate_repo()
     if not report.ok:
@@ -257,6 +258,9 @@ def cmd_pages(args) -> int:
     for mf in sorted((REPO_ROOT / "clients").glob("*/manifest.yaml")):
         program = resolve_program(lib, mf)
         data = program_data(program)
+        if args.media:   # module players sit at clients/<id>/<module>/index.html
+            vids = attach_player_videos(data, lib, Path(args.media), cfg.get("video_base"), "../../../media/videos/")
+            copy_media(vids, Path(args.media), out)
         stage = out / ".build" / program.client["id"]
         build(data, program, stage, ["html"])
         shutil.copytree(stage / "site", out / "clients" / program.client["id"])

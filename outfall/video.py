@@ -55,7 +55,7 @@ SAY = {
     "TDEC": "T deck", "SWMM": "swim", "SWMM5": "swim 5", "AI": "A I", "DC": "D C", "TSS": "T S S", "ASSE": "A S S E",
     "ECI": "E C I", "IECA": "I E C A", "GED": "G E D", "GPS": "G P S", "ID": "I D", "IT": "I T",
     "NRCS": "N R C S", "USDA": "U S D A", "NTU": "N T U", "RUSLE": "R U S L E", "LS": "L S",
-    "TR": "T R", "TMDLs": "T M D Ls", "OSHA": "OH-shuh", "CADDIS": "caddis", "Phase II": "Phase 2", "OpenSWMM": "Open swim",
+    "TR": "T R", "TMDLs": "T M D Ls", "OSHA": "OH-shuh", "CADDIS": "caddis", "Phase II": "Phase 2", "Phase I": "Phase 1", "OpenSWMM": "Open swim",
 }
 _SAY_RE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, SAY), key=len, reverse=True)) + r")\b")
 
@@ -479,6 +479,40 @@ def card_html(v: dict, up: str, citations: list[dict], sources: dict) -> str:
             f'<details class="lv-transcript"><summary>Transcript and sources</summary>{"".join(paras)}'
             f'<p class="lv-voice">Voice: Kokoro-82M, an open-source text-to-speech model. '
             f'Every line comes from this {"module" if ov else "lesson"} and its sources.</p></details></section>')
+
+
+def player_video(v: dict, sources: dict, prefix: str) -> dict:
+    """What a client module player (assets/player.js) needs to show a lesson's video.
+    prefix is the path from the player page to the site's media/videos/ folder."""
+    name = v["name"]
+    base = v["base"] or prefix
+    return {
+        "mp4": f"{base}{name}.mp4", "vtt": f"{prefix}{name}.vtt", "poster": f"{prefix}{name}.jpg",
+        "minutes": max(1, round(v["duration"] / 60)), "overview": v["script"].overview,
+        "transcript": [{"heading": sc["heading"], "text": " ".join(sc["say"]), "cite": _cite_text(sc["cite"], sources)}
+                       for sc in v["script"].data["scenes"]],
+    }
+
+
+def attach_player_videos(data: dict, lib: Library, media: Path, video_base: str | None, prefix: str) -> list[dict]:
+    """Give each lesson of a client program that has a current video a 'video' entry (see player_video).
+    Returns the videos, for copy_media."""
+    from .figures import images_by_id
+
+    scripts = scripts_by_lesson(lib)
+    images = images_by_id(lib.root)
+    sources = lib.sources()
+    found = []
+    for mid, mod in data["modules"].items():
+        for lesson in mod["lessons"]:
+            s = scripts.get((mid, lesson["id"]))
+            if s is None or s.lesson.layer != lesson["layer"]:
+                continue   # no script, or an overlay replaced the lesson the video was made from
+            v = lesson_video(s, images, media, video_base)
+            if v:
+                lesson["video"] = player_video(v, sources, prefix)
+                found.append(v)
+    return found
 
 
 def copy_media(videos: list[dict], media: Path, out: Path):

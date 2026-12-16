@@ -4,13 +4,13 @@ client:
   id: shelby-county-tn
   name: Shelby County Government, Tennessee
   state: TN
-  permit: "TNS000000 (assumed; confirm notice of coverage)"
+  permit: "TNS000000, coverage TNS075663 (TDEC 2016 MS4 list; confirm current notice of coverage)"
   intake: intake.yaml
 content_ref: main
 layers: [core, state/tn, region/memphis-shelby, municipality/shelby-county-tn]
 vars:
   program_name: "the Shelby County stormwater program"
-  report_line: "the County's stormwater complaint line (confirm at intake)"
+  report_line: "the County's complaint channels (listed in the County program orientation module)"
   supervisor_title: "your supervisor"
 branding:
   title: Shelby County Stormwater Training
