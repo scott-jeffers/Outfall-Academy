@@ -1,0 +1,37 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: planning-the-outfall-inventory
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Walk every stream mile
+    points:
+      - "Every stream mile, once per five-year cycle"
+      - "48 hours after runoff-producing rain"
+      - "Low groundwater, leaf-off, spring and fall"
+    cite: {id: cwp-idde-2004, section: "11.1-11.3, Tables 30-32"}
+    say:
+      - In this lesson, we look at planning the outfall inventory. The guidance manual's goal is to walk every stream mile at least once per five-year permit cycle, starting with priority subwatersheds.
+      - Go at least 48 hours after runoff-producing rain, when groundwater is low. Leaf-off months help you find outfalls, and spring and fall work best in most regions.
+  - heading: Crew and gear
+    points:
+      - "At least two people per crew"
+      - "Two to three stream miles a day"
+      - "Carry an authorization letter"
+    cite: {id: cwp-idde-2004, section: "11.1-11.3, Tables 30-32"}
+    say:
+      - Send at least two people per crew. Experienced crews cover two to three stream miles a day. Carry waders, a camera, GPS, gloves, paint, and sample bottles, plus an authorization letter and emergency numbers.
+  - heading: Which pipes count
+    image: outfall-saskatoon
+    cite: {id: cwp-idde-2004, section: "11.1-11.3, Tables 30-32"}
+    say:
+      - Split streams into reaches of a quarter mile or less. Record every outfall, whatever its size. Small pipes are most of the outfalls, and often carry illicit discharges. Skip only things like culverts you can see daylight through, and downspout pipes.
+      - Expect to find outfalls the map missed. It can take up to three stream walks to find them all.
+  - heading: Where states differ
+    points:
+      - "The five-year goal is the manual's advice"
+      - "The federal rule sets no frequency"
+    cite: {id: tns000000-2022, section: "Part 4.2.3"}
+    say:
+      - The five-year goal is the manual's advice. The federal rule sets no screening frequency, and Tennessee's permit sets no fixed number of outfalls per year. Check your own permit.
+      - Rainy's field tip. Mark each outfall with paint, and photograph it from the same spot every visit. Next year, you'll know at a glance whether that stain is new.

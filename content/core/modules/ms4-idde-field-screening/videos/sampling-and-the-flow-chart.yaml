@@ -1,0 +1,36 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: sampling-and-the-flow-chart
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Indicators
+    image: outfall-screening-indicators
+    cite: {id: cwp-idde-2004, section: "12.1-12.4, Tables 39-40, Figure 47"}
+    say:
+      - In this lesson, we look at sampling, and the flow chart method. Physical indicators tell you something is wrong. Chemical indicators tell you what it is.
+      - The manual lists at least fifteen indicators, but three to five are usually enough. A good one differs sharply between flow types, and is easy and safe to measure.
+  - heading: Collecting samples
+    points:
+      - "A written protocol, every time"
+      - "48 to 72 hours after rain"
+      - "Field kit, office lab, or certified lab"
+    cite: {id: cwp-idde-2004, section: "12.1-12.4, Tables 39-40, Figure 47"}
+    say:
+      - Use a written protocol every time, covering where and when to sample, bottles, technique, storage, labels and chain of custody, quality control, and safety. Sample 48 to 72 hours after runoff-producing rain.
+      - Field kits give fast answers while tracing. A certified contract lab gives the most defensible data for enforcement.
+  - heading: The flow chart method
+    image: idde-flow-chart-method
+    cite: {id: cwp-idde-2004, section: "12.1-12.4, Tables 39-40, Figure 47"}
+    say:
+      - Step 1. Are surfactants above 0.25 milligrams per liter, or boron above 0.35? If yes, it's sewage or wash water. Step 2. An ammonia-to-potassium ratio above 1 points to sewage. Below 1, wash water.
+      - If step 1 is no, check fluoride. High fluoride points to tap or irrigation water. Low means natural water, like groundwater. The thresholds came from Alabama research, so adjust them locally.
+  - heading: A worked example
+    points:
+      - "Surfactants 0.8 mg/L: sewage or wash water"
+      - "Ammonia ÷ potassium = 1.2 ÷ 3.0 = 0.4"
+      - "Under 1.0: likely wash water"
+    cite: {id: cwp-idde-2004, section: "12.1-12.4, Tables 39-40, Figure 47"}
+    say:
+      - Here's an example with invented values. Surfactants are 0.8, over the threshold, so it's sewage or wash water. Ammonia of 1.2 over potassium of 3.0 is 0.4, under 1. So it's likely wash water. Start looking for a laundry or car wash connection.
+      - Rainy's field tip. I'm the only thing that should come out of a storm drain, and only when it's raining. Dry-weather flow is somebody else's water.
