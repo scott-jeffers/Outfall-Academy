@@ -453,8 +453,8 @@ def card_html(v: dict, up: str, citations: list[dict], sources: dict) -> str:
     mins = max(1, round(v["duration"] / 60))
     ov = v["script"].overview
     what = "module " if ov else ""
-    intro = ("A narrated summary of the whole module, with captions. The lessons follow, starting below."
-             if ov else "A narrated summary with captions. The full lesson is below.")
+    intro = ("A narrated summary of the whole module, with captions (turn them on with CC). The lessons follow, starting below."
+             if ov else "A narrated summary with captions (turn them on with CC). The full lesson is below.")
     order = {c["id"]: n for n, c in enumerate(citations, 1)}
     paras = []
     for sc in v["script"].data["scenes"]:
@@ -475,7 +475,7 @@ def card_html(v: dict, up: str, citations: list[dict], sources: dict) -> str:
             f'<p>{intro}</p></div></div>'
             f'<div class="lv-frame"><video controls playsinline preload="none" poster="{local}{name}.jpg">'
             f'<source src="{base}{name}.mp4" type="video/mp4">'
-            f'<track kind="captions" src="{local}{name}.vtt" srclang="en" label="English" default></video></div>'
+            f'<track kind="captions" src="{local}{name}.vtt" srclang="en" label="English"></video></div>'
             f'<details class="lv-transcript"><summary>Transcript and sources</summary>{"".join(paras)}'
             f'<p class="lv-voice">Voice: Kokoro-82M, an open-source text-to-speech model. '
             f'Every line comes from this {"module" if ov else "lesson"} and its sources.</p></details></section>')
@@ -610,7 +610,7 @@ Voice: Kokoro-82M, an open-source text-to-speech model.</p></div>
     var v = document.createElement("video");
     v.controls = true; v.playsInline = true; v.preload = "auto"; v.src = b.dataset.src;
     var t = document.createElement("track");
-    t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt; t.default = true;
+    t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt;
     v.appendChild(t);
     var img = b.querySelector("img"); if (img) v.poster = img.src;
     b.replaceWith(v); v.play();
