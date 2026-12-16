@@ -201,7 +201,7 @@
     if (!v) return null;
     var video = el("video", { controls: "", playsinline: "", preload: "none", poster: v.poster }, [
       el("source", { src: v.mp4, type: "video/mp4" }),
-      el("track", { kind: "captions", src: v.vtt, srclang: "en", label: "English", "default": "" })
+      el("track", { kind: "captions", src: v.vtt, srclang: "en", label: "English" })
     ]);
     var tr = el("details", { "class": "lv-transcript" }, [el("summary", { text: "Transcript and sources" })]);
     v.transcript.forEach(function (s) {
@@ -215,8 +215,8 @@
     return el("section", { "class": "lesson-video" }, [
       el("h3", { text: "Watch the " + v.minutes + "-minute " + (v.overview ? "module " : "") + "overview" }),
       el("p", { "class": "meta", text: v.overview
-        ? "A narrated summary of the whole module, with captions. The lessons follow, starting below."
-        : "A narrated summary with captions. The full lesson is below." }),
+        ? "A narrated summary of the whole module, with captions (turn them on with CC). The lessons follow, starting below."
+        : "A narrated summary with captions (turn them on with CC). The full lesson is below." }),
       el("div", { "class": "lv-frame" }, [video]),
       tr
     ]);
