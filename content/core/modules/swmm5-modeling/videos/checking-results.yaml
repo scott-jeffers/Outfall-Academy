@@ -1,0 +1,38 @@
+# Narrated overview of lesson 4. Every line restates the lesson; each scene cites where it comes from.
+lesson: checking-results
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Continuity errors
+    points:
+      - "Runoff and routing mass balance"
+      - "Over about 10 percent: don't trust it"
+    cite: {id: swmm-users-manual-5-1, section: "8.4"}
+    say:
+      - In this lesson, we look at checking a model before you trust it. A model that runs isn't the same as a model that's right.
+      - SWMM reports the percent error in runoff and routing mass balance. Errors of more than about 10 percent mean the results shouldn't be trusted. Most well-built models are far below that.
+  - heading: Instability and warnings
+    points:
+      - "Highest errors and instability by node and link"
+      - "Short conduits, sudden size changes"
+      - "Read every warning"
+    cite: {id: swmm-reference-hydraulics}
+    say:
+      - The report also lists the nodes and links with the highest errors and flow instability. They point to where the model is struggling, often short conduits, sudden changes in size, or time steps that are too long. Read every warning.
+  - heading: Common sense checks
+    points:
+      - "Does the runoff volume fit the rain?"
+      - "Peaks in order, upstream to downstream"
+      - "Ponds fill and drain as designed"
+    cite: {id: swmm-users-manual-5-1, section: "Ch. 9"}
+    say:
+      - Does the total runoff make sense for the rainfall and impervious area? Are peaks in the right order from upstream to downstream? Do nodes flood only where you expect? And do ponds fill and drain as designed?
+  - heading: What a reviewer should ask for
+    points:
+      - "Input file and full report file"
+      - "Rainfall series and a matching schematic"
+      - "A short narrative of assumptions"
+    cite: {id: swmm-users-manual-5-1, section: "Ch. 9"}
+    say:
+      - A reviewer should ask for the input file, the full report file, the rainfall series, a schematic with matching names, and a short narrative of the assumptions, including infiltration, routing, time steps, and how width was estimated.
