@@ -1,0 +1,44 @@
+# Module overview: shown on the module's first lesson. Every line restates a lesson; each scene cites where it comes from.
+lesson: about-the-shelby-manual
+scope: module
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The Shelby manual
+    image: shelby-bluff-to-river
+    cite: {id: shelby-manual-3e, section: "1.3-1.4", pages: "1-4"}
+    say:
+      - In this module, we get oriented to the Memphis and Shelby County Stormwater Management Manual, Third Edition. It sets the requirements for modeling and designing the stormwater system of a development project, and it took effect February 1, 2025.
+      - It was written for this county, with its three landscapes, backwater floods from the Mississippi, and the aquifer beneath.
+  - heading: Where it applies
+    image: shelby-manual-jurisdiction
+    cite: {id: shelby-manual-3e, section: "2.2.8-2.2.9", pages: "13"}
+    say:
+      - It applies within the City of Memphis, and in unincorporated Shelby County. The six other cities and towns in the county follow their own rules. And unless stated otherwise, the Designer means a professional engineer registered in Tennessee.
+  - heading: What changed
+    points:
+      - "No more minor and major systems"
+      - "Active system: 25-year event at the least"
+      - "Modified rational method prohibited"
+      - "No water quality treatment beyond TDEC's"
+    cite: {id: shelby-manual-3e, section: "Executive Summary; Summary of Significant Technical Changes", pages: "ii-iv"}
+    say:
+      - The Third Edition drops the terms minor and major systems, and drops drainage area as a criterion for the active system's return period. It sets the 25-year event as the lowest return period for the active system, and prohibits the modified rational method.
+      - It also requires no water quality treatment beyond what TDEC requires.
+  - heading: Two systems in every design
+    points:
+      - "Active: pipes, inlets, channels, pond outlets"
+      - "Passive: streets, overflow paths, spillways"
+      - "Both modeled with a centered 24-hour storm"
+    cite: {id: shelby-manual-3e, section: "1.4.3", pages: "3"}
+    say:
+      - Every design is a dual system. The active system is what most people think of as drainage, like curb and gutter, inlets, pipes, and a pond's outlet pipe.
+      - The passive system carries the bigger storms, on streets, land surfaces, a pond's earth spillway, or an overbank. Even the arrangement of buildings decides where floodwater goes when the pipes are full.
+  - heading: For inspectors and reviewers
+    points:
+      - "The passive system is easy to lose"
+      - "Check that overflow routes still exist"
+    cite: {id: shelby-manual-3e, section: "4.5", pages: "41-42"}
+    say:
+      - The passive system is easy to lose after construction. A fence, a regraded yard, or a raised driveway across an overflow path can remove it. Check that the overflow routes shown on the plans still exist on the ground.

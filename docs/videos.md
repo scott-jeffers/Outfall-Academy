@@ -67,6 +67,13 @@ The voice is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0
 "Heart" voice, run on the CPU through `kokoro-js`. It is the same model, voice and loudness
 clean-up as the YugeWeather forecast voice. A two-minute video takes about a minute on four cores.
 
+## Module overviews
+
+A script with `scope: module` is a narrated overview of a whole module instead of one lesson. It is
+named after, and shown on, the module's **first** lesson, and its scenes may cite any source that
+any of the module's lessons cite. The title card reads "Module overview" and the lesson card says
+"Watch the N-minute module overview". The Shelby manual modules use these.
+
 ## Video library
 
 `outfall pages --media` also writes `/videos/`, a library of every current lesson video grouped by

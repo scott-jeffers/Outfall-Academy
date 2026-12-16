@@ -80,6 +80,11 @@ class Script:
         return self.module.lessons[self.lesson_index]
 
     @property
+    def overview(self) -> bool:
+        """True for a module overview (scope: module), which is shown on the module's first lesson."""
+        return self.data.get("scope") == "module"
+
+    @property
     def slug(self) -> str:
         return f"{self.module.id}--{self.data['lesson']}"
 
@@ -124,11 +129,18 @@ def video_problems(lib: Library, images: dict[str, dict]) -> list[str]:
         if lesson is None:
             errors.append(f"{where}: module '{mod.id}' has no lesson '{lid}'")
             continue
-        own = {c["id"] for c in lesson.meta.get("sources", [])}
+        if data.get("scope") == "module":
+            if lesson is not mod.lessons[0]:
+                errors.append(f"{where}: a module overview belongs to the module's first lesson, '{mod.lessons[0].id}'")
+            own = {c["id"] for l in mod.lessons for c in l.meta.get("sources", [])}
+            whose = "the module's lessons'"
+        else:
+            own = {c["id"] for c in lesson.meta.get("sources", [])}
+            whose = "the lesson's"
         for n, sc in enumerate(data.get("scenes") or [], 1):
             cid = (sc.get("cite") or {}).get("id")
             if cid not in own:
-                errors.append(f"{where}: scene {n} cites '{cid}', which is not one of the lesson's sources {sorted(own)}")
+                errors.append(f"{where}: scene {n} cites '{cid}', which is not one of {whose} sources {sorted(own)}")
             iid = sc.get("image")
             if iid:
                 rec = images.get(iid)
@@ -149,7 +161,7 @@ def video_hash(s: Script, images: dict[str, dict], root: Path = REPO_ROOT) -> st
     h = hashlib.sha256()
     h.update(RENDERER_VERSION.encode())
     h.update(s.path.read_bytes())
-    h.update(f"{_course_label(s.module)}|{s.lesson.title}|{s.lesson_index}|{len(s.module.lessons)}".encode())
+    h.update(f"{_course_label(s.module)}|{s.module.title if s.overview else s.lesson.title}|{s.lesson_index}|{len(s.module.lessons)}".encode())
     for sc in s.data["scenes"]:  # so a change to SAY re-renders only the videos it affects
         for line in sc["say"]:
             h.update(spoken(line).encode())
@@ -225,8 +237,13 @@ def _page(body: str, band: str) -> str:
 
 def title_slide(s: Script, band: str) -> str:
     n, total = s.lesson_index + 1, len(s.module.lessons)
-    body = (f'<div class="title"><div><p class="kick">{_e(_course_label(s.module))}</p>'
-            f'<h2>{_e(s.lesson.title)}</h2><p class="sub">Lesson {n} of {total} &middot; narrated overview</p></div>'
+    if s.overview:   # the course label is often the module title itself, so the kicker says what this is
+        kick, title = "Module overview", s.module.title
+        sub = f"{total} lesson{'s' if total != 1 else ''} &middot; narrated overview"
+    else:
+        kick, title, sub = _course_label(s.module), s.lesson.title, f"Lesson {n} of {total} &middot; narrated overview"
+    body = (f'<div class="title"><div><p class="kick">{_e(kick)}</p>'
+            f'<h2>{_e(title)}</h2><p class="sub">{sub}</p></div>'
             f'{rainy(260)}</div>'
             f'<div class="title-foot"><span class="brand" style="font-family:Unbounded,sans-serif;font-weight:800">Outfall Academy</span></div>')
     return _page(body, band)
@@ -434,6 +451,10 @@ def card_html(v: dict, up: str, citations: list[dict], sources: dict) -> str:
     base = v["base"] or local   # the MP4 may sit on a media host; captions and poster are always local
     name = v["name"]
     mins = max(1, round(v["duration"] / 60))
+    ov = v["script"].overview
+    what = "module " if ov else ""
+    intro = ("A narrated summary of the whole module, with captions. The lessons follow, starting below."
+             if ov else "A narrated summary with captions. The full lesson is below.")
     order = {c["id"]: n for n, c in enumerate(citations, 1)}
     paras = []
     for sc in v["script"].data["scenes"]:
@@ -441,17 +462,23 @@ def card_html(v: dict, up: str, citations: list[dict], sources: dict) -> str:
         n = order.get(c["id"])
         where = ", ".join(x for x in [c.get("section"), (("pp. " if "-" in str(c["pages"]) or "," in str(c["pages"]) else "p. ")
                                                          + str(c["pages"])) if c.get("pages") else None] if x)
-        ref = (f' <a class="lv-cite" href="#src-{n}">[{n}{", " + _e(where) if where else ""}]</a>' if n else "")
+        if n:
+            ref = f' <a class="lv-cite" href="#src-{n}">[{n}{", " + _e(where) if where else ""}]</a>'
+        else:   # a module overview can cite another lesson's source: name it in full
+            rec = sources.get(c["id"]) or {}
+            label = rec.get("title") or c["id"]
+            ref = f' <span class="lv-cite">[{_e(label)}{", " + _e(where) if where else ""}]</span>'
+
         paras.append(f'<h3>{_e(sc["heading"])}</h3><p>{_e(" ".join(sc["say"]))}{ref}</p>')
     return (f'<section class="lesson-video" aria-labelledby="lv-h">'
-            f'<div class="lv-head">{rainy(40)}<div><h2 id="lv-h">Watch the {mins}-minute overview</h2>'
-            f'<p>A narrated summary with captions. The full lesson is below.</p></div></div>'
+            f'<div class="lv-head">{rainy(40)}<div><h2 id="lv-h">Watch the {mins}-minute {what}overview</h2>'
+            f'<p>{intro}</p></div></div>'
             f'<div class="lv-frame"><video controls playsinline preload="none" poster="{local}{name}.jpg">'
             f'<source src="{base}{name}.mp4" type="video/mp4">'
             f'<track kind="captions" src="{local}{name}.vtt" srclang="en" label="English" default></video></div>'
             f'<details class="lv-transcript"><summary>Transcript and sources</summary>{"".join(paras)}'
             f'<p class="lv-voice">Voice: Kokoro-82M, an open-source text-to-speech model. '
-            f'Every line comes from this lesson and its sources.</p></details></section>')
+            f'Every line comes from this {"module" if ov else "lesson"} and its sources.</p></details></section>')
 
 
 def copy_media(videos: list[dict], media: Path, out: Path):
@@ -497,7 +524,7 @@ def library_html(cfg: dict, entries: list[dict], page) -> str:
                 f'<button type="button" class="vid-poster" data-play data-src="{_e(src)}" data-vtt="{local}{_e(v["name"])}.vtt" '
                 f'aria-label="Play: {_e(x["lesson_title"])}"><img src="{local}{_e(v["name"])}.jpg" alt="" loading="lazy">'
                 f'<span class="vid-play">{PLAY_ICON}</span><span class="vid-len">{mins} min</span></button>'
-                f'<div class="vid-body"><span class="muted small">Lesson {x["n"]}</span>'
+                f'<div class="vid-body"><span class="muted small">{"Module overview" if x["video"]["script"].overview else "Lesson " + str(x["n"])}</span>'
                 f'<span class="c-title">{_e(x["lesson_title"])}</span>'
                 f'<a class="small" href="{up}{x["lesson_href"]}">Open the lesson, transcript and sources</a></div></li>')
         sections.append(f'<section class="vid-course t-{_e(xs[0]["topic"])}" data-course="{_e(cid)}">'

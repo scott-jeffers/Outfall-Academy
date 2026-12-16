@@ -1,0 +1,51 @@
+# Module overview: shown on the module's first lesson. Every line restates a lesson; each scene cites where it comes from.
+lesson: methods-and-software
+scope: module
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Accepted software
+    points:
+      - "Government and commercial programs accepted"
+      - "Confirm the program early"
+    cite: {id: shelby-manual-3e, section: "4.4, Table 4.1", pages: "40"}
+    say:
+      - In this module, we look at design review under the Shelby manual. The manual accepts several government and commercial hydrology programs, and the Designer must confirm a proposed program early with the City or County.
+  - heading: Which method for which flow
+    points:
+      - "Rainfall: NOAA Atlas 14 only"
+      - "Rational method: 10 acres or less, peak only"
+      - "Unit hydrographs for larger subbasins"
+      - "Modified rational: not allowed"
+      - "Losses: curve number, Philip's, Green and Ampt"
+    cite: {id: shelby-manual-3e, section: "4.10.2-4.10.4", pages: "47-50"}
+    say:
+      - NOAA Atlas 14 is the only accepted source of frequency rainfall. The rational method may be used for a subbasin of 10 acres or less, when only a peak flow is needed. Unit hydrograph methods may be used for any compatible subbasin size. The modified rational method shall not be used. Accepted loss methods are the curve number, Philip's equation, and Green and Ampt.
+  - heading: Time step and documentation
+    image: shelby-plan-review-flow
+    cite: {id: shelby-manual-3e, section: "4.8", pages: "45"}
+    say:
+      - For a 24-hour storm, the computational time step must not exceed 15 minutes, and not be less than 5. A submittal documents land data, rainfall, subbasins, the support for each parameter, pond routing, and results for both the active and passive events.
+  - heading: Storage and downstream effects
+    points:
+      - "Post-construction peaks no higher than pre"
+      - "2- through 100-year events"
+    cite: {id: shelby-manual-3e, section: "8.6, Table 8.2", pages: "85"}
+    say:
+      - Post-construction peak outflows must not exceed pre-construction peaks, for the 2 through 100-year events. The 100-year passive event sets the flowline upstream of the structure, which governs building elevations.
+  - heading: Construction sequence
+    points:
+      - "Detention installed at the start"
+      - "Emptied of sediment before construction ends"
+      - "As-built survey and certification"
+    cite: {id: shelby-manual-3e, section: "2.8.5", pages: "24-26"}
+    say:
+      - Detention can raise peaks farther downstream through timing effects, so the Designer evaluates regional effects too. Required detention is installed at the start of the project, then emptied of sediment, surveyed, and certified before construction ends.
+  - heading: Details reviewers often miss
+    points:
+      - "Access firm enough for maintenance equipment"
+      - "Trash rack; no movable parts on the outlet"
+    cite: {id: shelby-manual-3e, section: "8.8.1-8.8.2", pages: "88-89"}
+    say:
+      - Ponds need access firm enough for maintenance equipment. And the outlet control structure needs a trash rack, and no movable parts like gates or valves.

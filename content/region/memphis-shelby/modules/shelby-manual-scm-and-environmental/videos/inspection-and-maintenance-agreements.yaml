@@ -1,0 +1,39 @@
+# Module overview: shown on the module's first lesson. Every line restates a lesson; each scene cites where it comes from.
+lesson: inspection-and-maintenance-agreements
+scope: module
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Inspection and Maintenance Agreements
+    image: shelby-maintenance-agreement
+    cite: {id: shelby-manual-3e, section: "3.9", pages: "37-38"}
+    say:
+      - In this module, we look at stormwater control measures and environmental requirements under the Shelby manual. Permitted SCMs must be maintained and periodically inspected, and that duty is set down in an Inspection and Maintenance Agreement.
+      - The owner submits as-built plans certified by a Tennessee-registered surveyor, and annual inspection reports to the City or County.
+  - heading: How it fits the state permit
+    points:
+      - "Documented maintenance and verification"
+      - "A legally binding agreement, with access"
+      - "Program inspection at least every five years"
+    cite: {id: tns000000-2022, section: "4.2.5.7", pages: "40"}
+    say:
+      - The agreement and the owner reports are how the program meets the state permit's call for a legally binding agreement and access for inspections. The program still inspects every SCM at least once every five years.
+  - heading: Water quality follows TDEC
+    points:
+      - "No treatment beyond TDEC's requirements"
+      - "SCMs at one acre or more"
+      - "Or less than one acre in a designated MS4"
+      - "Buffer: the wider of the TDEC and UDC widths"
+    cite: {id: shelby-manual-3e, section: "11.4", pages: "109-111"}
+    say:
+      - The manual requires no water quality treatment beyond what TDEC requires. SCMs are required on development of one acre or more, or less than one acre in a designated MS4.
+      - Riparian buffers must be at least as wide as the greater of the state and local code widths.
+  - heading: Low impact development
+    points:
+      - "Grass swales, rain gardens"
+      - "Permeable pavement, green roofs"
+    cite: {id: shelby-manual-3e, section: "11.5", pages: "111-115"}
+    say:
+      - The manual covers four low impact development components, grass swales, rain gardens, permeable pavement, and green roofs.
+      - Inspector tip. Before a site visit, pull the agreement and the as-built. The as-built tells you what should be there. The agreement tells you who to call, and what they promised.
