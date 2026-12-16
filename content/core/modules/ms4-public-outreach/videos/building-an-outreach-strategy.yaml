@@ -1,0 +1,45 @@
+# Narrated overview of lesson 2. Every line restates the lesson; each scene cites where it comes from.
+lesson: building-an-outreach-strategy
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Six steps
+    image: outreach-strategy-steps
+    cite: {id: epa-bmp-outreach-strategies, section: "Steps for Creating an Outreach Strategy"}
+    say:
+      - In this lesson, we look at building an outreach strategy that changes behavior. EPA's fact sheet lays out the steps. Set goals, understand your audiences, find barriers and benefits, create specific messages, choose formats, and evaluate.
+  - heading: Goals and audiences
+    points:
+      - "Let water quality threats drive the goals"
+      - "What they value, whom they trust"
+      - "What barriers keep them from acting"
+    cite: {id: epa-bmp-outreach-strategies, section: "Steps for Creating an Outreach Strategy"}
+    say:
+      - Let the key water quality threats drive the goals. If algal blooms are the problem, a goal might be to cut fertilizer use.
+      - Then learn each audience. What they care about, whom they trust, how they get information, what they know, and what barriers keep them from acting. Ask them, through workshops, surveys, or focus groups, rather than assuming.
+  - heading: Barriers, benefits and messages
+    points:
+      - "A pet waste station removes a barrier"
+      - "Ask for one action"
+      - "Test your soil before you fertilize"
+    cite: {id: epa-bmp-outreach-strategies, section: "Steps for Creating an Outreach Strategy"}
+    say:
+      - Knowing isn't always the barrier. Dog owners may know to pick up waste, and still find it inconvenient. A pet waste station with signs removes that barrier.
+      - Clear messages that ask for one action work better than vague ones. Test your soil before you fertilize asks for an action. We all contribute to pollution doesn't.
+  - heading: Formats and evaluation
+    points:
+      - "Take the message to where people are"
+      - "Process metrics: views, attendees"
+      - "Outcome metrics: cleaner water"
+    cite: {id: epa-bmp-outreach-strategies, section: "Steps for Creating an Outreach Strategy"}
+    say:
+      - Match the format to how each audience gets information. Posting on your website and waiting is less effective than taking the message to where people are.
+      - Track process metrics, like page views and attendees, and outcome metrics, like reduced nutrients in a waterbody. Drop what isn't working, and build on what is.
+  - heading: A reportable goal
+    points:
+      - "About 3 impressions per person per year"
+      - "Town of 24,000: about 72,000 a year"
+    cite: {id: epa-measurable-goals, section: "Part 3, public education example"}
+    say:
+      - Rainy's field tip. EPA's guidance example aimed for about 3 impressions per person per year. For a town of 24,000, that's about 72,000 impressions a year.
