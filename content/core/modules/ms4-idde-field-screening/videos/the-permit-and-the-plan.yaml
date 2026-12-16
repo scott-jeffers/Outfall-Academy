@@ -1,0 +1,39 @@
+# Narrated overview of lesson 1. Every line restates the lesson; each scene cites where it comes from.
+lesson: the-permit-and-the-plan
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The federal floor
+    points:
+      - "A map of every outfall and receiving water"
+      - "An enforceable ban on non-stormwater discharges"
+      - "A plan to detect and address them"
+      - "Tell employees, businesses and the public"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(3) and (d)(2)"}
+    say:
+      - In this lesson, we look at what the permit asks of an illicit discharge program. Every small MS4 permit requires a storm sewer map showing every outfall and its receiving water, an enforceable ban on non-stormwater discharges, a plan to detect and address them, including illegal dumping, and public education about the hazards.
+  - heading: What the plan should cover
+    points:
+      - "Find priority areas"
+      - "Trace a discharge to its source"
+      - "Remove the source; evaluate the program"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(3) and (d)(2)"}
+    say:
+      - EPA's guidance says the plan should cover how you'll find priority areas, trace a discharge to its source, remove the source, and evaluate the program. It recommends dry-weather screening of outfalls, and field testing.
+  - heading: Flows you usually don't chase
+    points:
+      - "Water line flushing, irrigation, groundwater"
+      - "Condensate, residential car washing"
+      - "Only if a significant source of pollutants"
+    cite: {id: cfr-40-122-34, section: "122.34(b)(3) and (d)(2)"}
+    say:
+      - The rule lists flows you address only if they're a significant source of pollutants, like water line flushing, landscape irrigation, rising groundwater, air conditioning condensate, and individual residential car washing. Keep permit records for at least 3 years.
+  - heading: Where states differ
+    points:
+      - "Tennessee: investigate within 7 calendar days"
+      - "Corrective action plan if over 14 days"
+    cite: {id: tns000000-2022, section: "Part 4.2.3"}
+    say:
+      - State permits turn the floor into deadlines. Tennessee's requires starting an investigation within 7 calendar days of a complaint, initial enforcement within 7 days of confirming a discharge, and a corrective action plan if removal takes more than 14 days.
+      - Rainy's field tip. The map is the program. An outfall that isn't on the map never gets screened, so every new outfall you find goes on the map that week.

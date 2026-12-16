@@ -1,0 +1,32 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: hydrology-and-routing-choices
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Infiltration methods
+    points:
+      - "Horton: empirical, easy to calibrate"
+      - "Green-Ampt: physically based"
+      - "Curve Number: familiar from TR-55"
+    cite: {id: swmm-reference-hydrology}
+    say:
+      - In this lesson, we look at hydrology and routing choices. Horton infiltration is empirical, and easy to calibrate. Green-Ampt is physically based, and ties to soil data. Curve Number is familiar from TR-55. Pick the method your reviewing agency accepts, and that you can support with data.
+  - heading: Flow routing methods
+    points:
+      - "Steady flow: quick screening only"
+      - "Kinematic wave: no backwater"
+      - "Dynamic wave: backwater, surcharge, loops"
+    cite: {id: swmm-reference-hydraulics}
+    say:
+      - Steady flow routing is for quick screening only. Kinematic wave handles attenuation, but no backwater. Dynamic wave handles backwater, surcharge, pressurized flow, and looped networks.
+      - Dynamic wave is the most complete and the most demanding. It needs short routing time steps, often seconds, and well-connected geometry, or it becomes unstable.
+  - heading: Time steps and design storms
+    points:
+      - "Runoff step short enough to catch the peak"
+      - "A long reporting step can hide the peak"
+      - "Build the hyetograph your agency requires"
+    cite: {id: swmm-users-manual-5-1, section: "Ch. 3 and Ch. 8"}
+    say:
+      - The wet weather runoff step must be short enough to resolve the storm's peak. And a long reporting step can hide the true peak.
+      - SWMM routes whatever rainfall you give it. For design storms, build the hyetograph your agency requires, as a time series on the rain gage.

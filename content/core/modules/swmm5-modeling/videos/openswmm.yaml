@@ -1,0 +1,23 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: openswmm
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: What OpenSWMM is
+    points:
+      - "Open-source continuation of the engine"
+      - "Version 6 modernization"
+      - "Python bindings; Apache 2.0"
+    cite: {id: openswmm-engine}
+    say:
+      - In this lesson, we look at OpenSWMM, and the road beyond SWMM 5. OpenSWMM is a community-driven, open-source continuation of the SWMM engine. Its version 6 work modernizes the engine, with Python bindings, under the Apache 2.0 license.
+  - heading: What it means today
+    points:
+      - "Version 6 is pre-release"
+      - "Use EPA SWMM 5 for agency submittals"
+      - "Same objects and concepts"
+    cite: {id: openswmm-engine}
+    say:
+      - Version 6 is pre-release. Use EPA's SWMM 5 for work submitted to an agency, unless that agency says otherwise. Models still use SWMM's objects and concepts, so the skills in this module carry over.
+      - Check the project's documentation and changelog for the current release, and any differences in results.

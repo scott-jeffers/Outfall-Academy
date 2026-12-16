@@ -1,0 +1,41 @@
+# Narrated overview of lesson 3. Every line restates the lesson; each scene cites where it comes from.
+lesson: products-that-reach-people
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Before you pick a medium
+    points:
+      - "Who is the audience, and where will they see it?"
+      - "What do they already know?"
+      - "Language or accessibility needs?"
+    cite: {id: epa-bmp-outreach-products, section: "Considerations; Accessibility; Implementation Strategies"}
+    say:
+      - In this lesson, we look at outreach products that reach people. Before you pick a medium, ask who the audience is, how they get information, what they already know, whether they have language or accessibility needs, and what limits you.
+  - heading: Make it accessible
+    points:
+      - "Sans serif, 11 point or larger"
+      - "Avoid red-green color pairs"
+      - "Alt text; selectable text; other languages"
+    cite: {id: epa-bmp-outreach-products, section: "Considerations; Accessibility; Implementation Strategies"}
+    say:
+      - For print, use sans serif fonts at 11 point or larger, on a light background. Avoid red-green color pairs. Online, give images meaningful alt text, and keep text selectable so it can be screen-read or translated. Publish in other languages where needed.
+  - heading: Choosing formats
+    points:
+      - "Website, email, social media"
+      - "Print, signs at the source"
+      - "Local news, podcasts, displays"
+    cite: {id: epa-bmp-outreach-products, section: "Considerations; Accessibility; Implementation Strategies"}
+    say:
+      - A website is a good home for resources. Social media works with regular posts and images. Signs deliver the message at the source, like storm drains for dumping. And weigh cost, reach, and turnaround time.
+  - heading: Storm drain markers
+    image: storm-drain-marker-lexington
+    cite: {id: epa-bmp-volunteer-programs, section: "Storm Drain Marking"}
+    say:
+      - Storm drain markers tell readers the drain connects to local water, and ask them not to dump. Volunteers record which drains they marked. Plan for replacing markers, since they wear out.
+  - heading: Name the water
+    image: storm-drain-marker-uw-seattle
+    cite: {id: epa-bmp-volunteer-programs, section: "Storm Drain Marking"}
+    say:
+      - Some markers name the receiving water, like this one in Seattle.
+      - Rainy's field tip. Put a short web address on each door hanger or placard that points to its own page. The visits tell you which product people actually picked up.

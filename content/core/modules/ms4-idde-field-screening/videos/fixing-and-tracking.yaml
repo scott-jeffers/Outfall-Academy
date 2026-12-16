@@ -1,0 +1,37 @@
+# Narrated overview of lesson 5. Every line restates the lesson; each scene cites where it comes from.
+lesson: fixing-and-tracking
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Who fixes it
+    points:
+      - "Internal plumbing: the building owner"
+      - "Service lateral: the property owner"
+      - "Infrastructure failure: the utility"
+      - "Spills: usually where it started"
+    cite: {id: cwp-idde-2004, section: "10.1-10.2; 14.1, Table 65"}
+    say:
+      - In this lesson, we look at getting it fixed, and keeping track. Internal plumbing, like a washing machine tied to the storm lateral, is the building owner's to fix. A cross-connected lateral is usually the property owner's. A collapsed sewer line is the utility's. And a spill is usually the responsibility of the property where it started.
+  - heading: How fast
+    points:
+      - "A significant threat: stop it immediately"
+      - "Other discharges: stopped within 7 days"
+      - "Illicit connections: repaired within 30 days"
+    cite: {id: cwp-idde-2004, section: "10.1-10.2; 14.1, Table 65"}
+    say:
+      - The manual's rule of thumb. Stop a significant threat to health or the environment immediately. Stop other discharges within 7 days of notice. And repair illicit connections within 30 days.
+      - Prove it's fixed at the source and downstream, with a dye test, then a sandbag in the first storm manhole downstream.
+  - heading: Track everything
+    image: outfall-designations
+    cite: {id: cwp-idde-2004, section: "10.1-10.2; 14.1, Table 65"}
+    say:
+      - Keep a tracking system, ideally a database linked to your map, with each outfall's location, condition, visits, photos, sampling, complaints, and enforcement. Review the program at least once a year. Those numbers are what the annual report is built from.
+  - heading: Where states differ
+    points:
+      - "Tennessee: count reports from public and staff"
+      - "Was each one investigated within 7 days?"
+    cite: {id: tns000000-2022, section: "Part 4.2.3"}
+    say:
+      - Tennessee's annual report must count potential illicit discharges reported by the public and staff, and say whether every one was investigated within 7 days.
+      - Rainy's field tip. Close the loop on paper. A case isn't done until the record shows the date it was fixed, and how you confirmed it.
