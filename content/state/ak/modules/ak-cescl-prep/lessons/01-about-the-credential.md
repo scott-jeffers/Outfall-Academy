@@ -14,8 +14,8 @@ projects.
 
 ### The course (Alaska Safety Alliance listing)
 
-- A **two-day course**, offered in person or virtually (camera and audio on for the whole class,
-  including the test).
+- A **two-day course**, offered in person or virtually. Virtual attendees need audio and video, and
+  the video must stay on for the whole course, including the test.
 - Covers erosion and sedimentation processes, regulatory requirements, SWPPPs, BMPs, inspection,
   record-keeping and **cold-climate challenges**.
 - You must attend **the entire course** and pass a **written exam**.
