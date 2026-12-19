@@ -1,0 +1,13 @@
+target: swmm5-modeling
+reason: Engineers and reviewers in Falls Church model small, steep, heavily piped urban watersheds that cross the City line, with undersized pipes and frequent surface flooding; they need to know which local data to use and what a credible City model must show.
+add_objectives:
+  - Set up a SWMM model of a Falls Church drainage area with the right rainfall, boundary conditions and calibration data.
+insert_lessons:
+  - lesson: modeling-in-falls-church
+    after: checking-results
+quiz: quiz.yaml
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: Confirm with DPW-ECD which design storms, boundary conditions and model formats the City expects in submittals.

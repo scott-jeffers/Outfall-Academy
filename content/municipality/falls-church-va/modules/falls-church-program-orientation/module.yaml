@@ -1,0 +1,20 @@
+id: falls-church-program-orientation
+title: The City of Falls Church stormwater program
+summary: How the City's MS4 program is organized under permit VAR040065, which City Code chapters give it teeth, who does what across City departments, and how staff report and route a discharge or spill.
+audiences: [municipal_staff, program_manager, inspector, plan_reviewer, engineer, field_crew]
+prerequisites: [stormwater-regulatory-foundations]
+permit_requirements: [fc-ms4-bmp-2a, fc-ms4-bmp-3d, fc-ms4-bmp-3e, fc-ms4-bmp-6g]
+objectives:
+  - Describe the City's MS4 permit coverage, its five-year cycle and the annual report clock.
+  - Name the City Code sections that prohibit illicit discharges and set up the City's erosion and stormwater programs.
+  - Say which department owns each part of the MS4 Program Plan, including your own.
+  - Route a report of dumping, a discharge or a spill to the right place, the same day.
+  - Explain the City's 24-month training cycle and what records it needs.
+lessons: [city-ms4-at-a-glance, city-legal-authorities, who-does-what, reports-and-spills, your-training-cycle]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: Drafted from the City's January 2025 MS4 Program Plan and web pages before a client interview. Confirm contacts, the current Program Plan revision and the City's internal training modules at intake.

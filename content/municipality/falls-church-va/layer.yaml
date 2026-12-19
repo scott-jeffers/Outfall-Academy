@@ -1,0 +1,16 @@
+id: municipality/falls-church-va
+name: City of Falls Church, Virginia
+kind: municipality
+description: >
+  Content specific to the City of Falls Church's stormwater program: its MS4 permit coverage
+  (VAR040065) and Program Plan, City Code authorities (Chapter 35 "Stormwater"), the City
+  Stormwater Permit and grading plan process, the TMDLs the City must address, and the three
+  watersheds the City drains to. Drafted from public City documents in December 2026; confirm
+  contacts, procedures and current fees with the City at intake.
+requires: [core, state/va]
+vars:
+  city_program_office: "the Department of Public Works, Engineering and Construction Division (DPW-ECD)"
+  city_report_line: "703-248-5350, extension 2 (TTY 711)"
+  city_emergency_line: "911, for the Fire Department hazardous materials response"
+  city_permit_coverage: "Virginia's small MS4 general permit (VAR04), as permittee VAR040065"
+  city_engineer_title: "the City's stormwater engineer in DPW-ECD"

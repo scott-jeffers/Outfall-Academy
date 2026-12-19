@@ -1,0 +1,69 @@
+passing_score: 80
+questions:
+  - id: fc-annual-report-due
+    type: single
+    prompt: A field crew cleaned 40 inlets on June 28. In which annual report does that work belong, and when is it due?
+    choices:
+      - The report for the permit year ending that June 30, due October 1
+      - The report for the next permit year, due the following October 1
+      - The calendar-year report, due January 31
+      - None; maintenance is not reported
+    answer: 0
+    explanation: Permit years run July 1 to June 30, and each year's report is due to DEQ by October 1.
+    source: {id: fc-ms4-program-plan-2025, section: "3.4", pages: "8"}
+  - id: fc-illicit-discharge-code
+    type: single
+    prompt: Which City Code section prohibits illicit discharges and illegal dumping?
+    choices:
+      - Section 4-41
+      - Section 35-10
+      - Section 35-21
+      - Section 48-675
+    answer: 2
+    explanation: Section 35-21 prohibits illicit discharges and illegal dumping. 35-10 makes the City a Chesapeake Bay Preservation Area.
+    source: {id: fc-ms4-program-plan-2025, section: "3.2", pages: "7"}
+  - id: fc-bay-area
+    type: true_false
+    prompt: Only the land next to streams in Falls Church is a Chesapeake Bay Preservation Area.
+    answer: false
+    explanation: Section 35-10 designates the entire City as a Chesapeake Bay Preservation Area. Resource Protection Areas are the stream buffers within it.
+    source: {id: fc-ms4-program-plan-2025, section: "3.2", pages: "7"}
+  - id: fc-report-dumping
+    type: single
+    prompt: You see someone pouring paint into a storm drain inlet. No one is in danger. What do you do?
+    choices:
+      - Call 911
+      - Call the DPW line for discharge or dumping of prohibited items, and note location, time and photos
+      - Wait for the next dry weather screening
+      - Email DEQ
+    answer: 1
+    explanation: The City's line for discharge or dumping of prohibited items is DPW; 911 is for hazardous spills that are emergencies.
+    source: {id: fc-ms4-webpage}
+  - id: fc-private-swm
+    type: single
+    prompt: How often must the City inspect a privately owned stormwater management facility that drains to the MS4?
+    choices:
+      - Every year
+      - At least once every five years
+      - Only when a complaint is received
+      - Once, at final inspection
+    answer: 1
+    explanation: Private SWM facilities are inspected on a five-year rotation; City-owned facilities are inspected every year.
+    source: {id: fc-ms4-program-plan-2025, section: "4.5.2, BMP 5C", pages: "26"}
+  - id: fc-training-interval
+    type: single
+    prompt: How often must road and parking lot crews receive good housekeeping training under the City's training plan?
+    choices:
+      - Once, at hire
+      - At least once per 24 months
+      - Every five years
+      - Only after a spill
+    answer: 1
+    explanation: The training plan requires good housekeeping training for these crews no less often than once per 24 months.
+    source: {id: fc-ms4-program-plan-2025, section: "4.6.2, BMP 6G", pages: "32"}
+  - id: fc-deicer
+    type: true_false
+    prompt: Under the City's updated procedures, a deicer containing urea may be used on City sidewalks if applied at the label rate.
+    answer: false
+    explanation: The procedures due by October 31, 2025 prohibit any anti-icing or deicing agent containing urea or other forms of nitrogen or phosphorus.
+    source: {id: fc-ms4-program-plan-2025, section: "4.6.2, BMP 6A", pages: "28"}

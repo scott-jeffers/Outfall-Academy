@@ -1,0 +1,69 @@
+passing_score: 80
+questions:
+  - id: fc-threshold
+    type: single
+    prompt: A homeowner plans a project that will disturb 3,000 sq ft. What does the City require?
+    choices:
+      - Nothing; Virginia's threshold is one acre
+      - A Stormwater Permit with a grading plan
+      - A building permit only
+      - A VSMP permit from DEQ
+    answer: 1
+    explanation: The City requires a grading plan and Stormwater Permit for any project over 2,500 sq ft of land disturbance.
+    source: {id: fc-stormwater-permit-guide-2016, pages: "1, 5"}
+  - id: fc-disturbance-calc
+    type: multiple
+    prompt: Which areas count toward land disturbance on the City's addendum form? Choose all that apply.
+    choices:
+      - The new construction footprint
+      - A 10 ft buffer around the footprint
+      - Stockpile areas
+      - A 10 ft wide strip from the street or driveway to the work
+    answer: [0, 1, 2, 3]
+    explanation: All four are added to get the disturbed area.
+    source: {id: fc-stormwater-permit-guide-2016, pages: "4"}
+  - id: fc-rpa-any-size
+    type: true_false
+    prompt: A 400 sq ft patio inside a Resource Protection Area needs no grading plan because it is under 2,500 sq ft.
+    answer: false
+    explanation: Any land disturbance in an RPA requires a grading or site plan, whatever its size.
+    source: {id: fc-stormwater-permit-guide-2016, pages: "7"}
+  - id: fc-sump-pump
+    type: single
+    prompt: What may be connected to a City storm drain under a Direct Connection permit for a sump pump?
+    choices:
+      - Groundwater only
+      - Groundwater and basement floor drains
+      - Any clean water, including washing machine discharge
+      - Nothing; sump pumps must go to the sanitary sewer
+    answer: 0
+    explanation: Only groundwater may be connected, never floor drains or other non-stormwater discharges.
+    source: {id: fc-stormwater-permit-guide-2016, pages: "8"}
+  - id: fc-rld-on-plan
+    type: true_false
+    prompt: The E&S plan on a City grading plan must name the Responsible Land Disturber and give their certification number.
+    answer: true
+    explanation: The City's grading plan checklist requires the Responsible Land Disturber and certification number on the E&S plan.
+    source: {id: fc-stormwater-permit-guide-2016, pages: "5"}
+  - id: fc-smrt-notice
+    type: single
+    prompt: Who is mailed notice of a SMRT meeting, and how far ahead?
+    choices:
+      - Nobody; SMRT meetings are closed
+      - Owners within 150 ft of the land disturbance, at least 10 days before
+      - Owners within 500 ft, 30 days before
+      - Only the applicant
+    answer: 1
+    explanation: SMRT meetings are public; owners within 150 ft are notified at least 10 days ahead.
+    source: {id: fc-stormwater-permit-guide-2016, pages: "8"}
+  - id: fc-before-issuance
+    type: single
+    prompt: A builder meets water quality on site with a bioretention cell. What must be done before the permit is issued?
+    choices:
+      - Nothing until final inspection
+      - Sign, notarize and record a Storm Water Detention and BMP Maintenance Agreement, and submit proof of recordation
+      - Buy nutrient credits as well
+      - Send the VRRM spreadsheet to DEQ
+    answer: 1
+    explanation: On-site treatment requires a recorded maintenance agreement before the permit is issued.
+    source: {id: fc-stormwater-permit-guide-2016, pages: "10"}

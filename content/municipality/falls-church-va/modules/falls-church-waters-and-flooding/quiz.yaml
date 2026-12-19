@@ -1,0 +1,63 @@
+passing_score: 80
+questions:
+  - id: fc-largest-watershed
+    type: single
+    prompt: Most of the City's land drains to which stream?
+    choices:
+      - Four Mile Run
+      - Tripps Run, in the Cameron Run watershed
+      - Pimmit Run
+      - Accotink Creek
+    answer: 1
+    explanation: About two-thirds of the City (866 of 1,308 acres) is in the Cameron Run / Tripps Run watershed.
+    source: {id: fc-watersheds-layer}
+  - id: fc-tmdl-bacteria
+    type: multiple
+    prompt: Which TMDLs is the City of Falls Church assigned? Choose all that apply.
+    choices:
+      - Chesapeake Bay TMDL for nitrogen, phosphorus and sediment
+      - Fecal coliform TMDL for Four Mile Run and Holmes Run
+      - Fecal coliform TMDL for Hunting Creek, Cameron Run and Holmes Run
+      - Mercury TMDL for the James River
+    answer: [0, 1, 2]
+    explanation: The Program Plan lists the Bay TMDL, the two bacteria TMDLs and a PCB TMDL action plan for Four Mile Run. There is no James River TMDL; the City drains to the Potomac.
+    source: {id: fc-ms4-program-plan-2025, section: "5.0", pages: "34"}
+  - id: fc-bay-deadline
+    type: single
+    prompt: By when must the City reduce existing-source Bay pollutant loads by 100% of its L2 scoping run target?
+    choices:
+      - October 1, 2026
+      - October 31, 2028
+      - June 30, 2030
+      - There is no deadline
+    answer: 1
+    explanation: The 100% L2 reduction and the new-source offsets are due October 31, 2028, at the end of this permit cycle.
+    source: {id: fc-ms4-program-plan-2025, section: "5.1.3", pages: "35"}
+  - id: fc-phosphorus-standard
+    type: single
+    prompt: Under the City Stormwater Permit guide, what water quality standard must new development meet?
+    choices:
+      - A 35% impervious cover cap
+      - 0.41 lb of phosphorus per acre per year
+      - A 10% phosphorus reduction
+      - No standard applies to new development
+    answer: 1
+    explanation: New development must meet 0.41 lb of phosphorus per acre per year; the 0.41 standard replaced the 35% cap for water quality purposes on R1A and R1B lots.
+    source: {id: fc-stormwater-permit-guide-2016, pages: "2"}
+  - id: fc-flood-outside-sfha
+    type: true_false
+    prompt: Flood insurance claims in Falls Church come only from inside the FEMA 1% annual chance floodplain.
+    answer: false
+    explanation: 24 of the City's 74 NFIP claims were in zone X, outside the mapped floodplain.
+    source: {id: openfema-nfip-claims}
+  - id: fc-pipes-undersized
+    type: single
+    prompt: Why do many City storm pipes overflow in storms smaller than the 10-year event?
+    choices:
+      - They were designed for the 100-year storm
+      - They were built from the 1930s to the 1960s, before modern runoff rules, and runoff grew as the City developed
+      - Virginia law forbids pipes larger than 24 inches
+      - The City has no storm pipes
+    answer: 1
+    explanation: The City says much of the system predates modern stormwater rules and is undersized for today's runoff; some pipes are also failing.
+    source: {id: fc-aging-infrastructure-page}

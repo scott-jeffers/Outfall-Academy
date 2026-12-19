@@ -1,0 +1,31 @@
+passing_score: 80
+questions:
+  - id: fc-swmm-boundary
+    type: single
+    prompt: You are modeling a Tripps Run neighborhood in the City. Where should the model's upstream boundary be?
+    choices:
+      - At the City line, with zero inflow
+      - At the top of the full contributing drainage area, even if it is in Fairfax County
+      - At the nearest inlet to the project
+      - Wherever the City's GIS stops
+    answer: 1
+    explanation: Streams cross the City line, so the model should include the full contributing area rather than guess inflows.
+    source: {id: fc-watersheds-layer}
+  - id: fc-swmm-calibration
+    type: single
+    prompt: Which local record is the best check on a Tripps Run model's peak flows?
+    choices:
+      - The FEMA flood map
+      - USGS gage 01652620, Tripps Run at Falls Church
+      - The City's annual MS4 report
+      - NOAA Atlas 14
+    answer: 1
+    explanation: The USGS gage has recorded stage and flow on Tripps Run since March 2023; Atlas 14 gives design rainfall, not flow.
+    source: {id: usgs-01652620}
+  - id: fc-swmm-10yr-1hr
+    type: single
+    prompt: What is the NOAA Atlas 14 10-year, 1-hour rainfall depth at the City centroid?
+    choices: ["1.22 in", "2.18 in", "3.22 in", "4.90 in"]
+    answer: 1
+    explanation: 2.18 in. 1.22 in is the 1-year, 3.22 in the 100-year 1-hour depth, and 4.90 in the 10-year 24-hour depth.
+    source: {id: noaa-atlas14-falls-church}

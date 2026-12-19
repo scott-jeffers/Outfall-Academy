@@ -1,0 +1,134 @@
+# DRAFT intake for the City of Falls Church, Virginia.
+# Drafted from public City documents (MS4 Program Plan, January 2025; Stormwater Permit guide,
+# November 2016; City web pages) before any interview. Every value must be confirmed with the City.
+
+client:
+  id: falls-church-va
+  name: City of Falls Church, Virginia
+  state: VA
+  jurisdiction_type: city
+  population: null
+  primary_contact: {name: "", title: "Senior Stormwater and Sanitary Sewer Engineer, DPW-ECD (assumed)", email: "", phone: ""}
+  region_layer: null
+
+interview:
+  status: example
+  date: null
+  interviewers: []
+  attendees: []
+
+permit:
+  phase: "II"
+  number: "VAR040065"                 # MS4 General Permit Package (VAR040065), City Yearly Permits page
+  coverage_effective: "2023-11-01"    # notice of coverage date, Program Plan 1.2
+  permit_expires: "2028-10-31"
+  last_audit_or_inspection: "DEQ MS4 audit report dated 2022-06-06 (cited in the Permit 4, Year 5 annual report)"
+  audit_findings_on_training: ""
+  annual_report_due: "October 1 (permit year July 1 to June 30)"
+
+documents:
+  - title: City of Falls Church MS4 Program Plan (Permit 5, Year 2)
+    kind: sop
+    url_or_file: https://www.fallschurchva.gov/DocumentCenter/View/24051
+    edition_or_date: "January 2025"
+    sections_to_teach: "3 roles and legal authorities, 4 MCM BMPs, 4.6.2 BMP 6G training plan, 5 TMDLs"
+    owner_contact: DPW-ECD
+  - title: Stormwater Permit & Grading Plan Requirements
+    kind: manual
+    url_or_file: https://www.fallschurchva.gov/DocumentCenter/View/2255
+    edition_or_date: "Revised 2016-11-09"
+    sections_to_teach: "thresholds, grading plan contents, SMRT, bonds"
+    owner_contact: DPW-ECD and Development Services
+  - title: City Code Chapter 35, Stormwater (also 4-41, Ch. 42 Art. VII, Ch. 48)
+    kind: ordinance
+    url_or_file: https://library.municode.com/va/falls_church/codes/code_of_ordinances
+    edition_or_date: ""
+    sections_to_teach: "35-10, 35-11, 35-21; current fees in Chapter 15"
+    owner_contact: City Attorney's Office
+  - title: City internal training modules 1-7 and the FCCPS P2/GH overview
+    kind: sop
+    url_or_file: ""
+    edition_or_date: ""
+    sections_to_teach: "request at interview: map each to an Outfall module or keep as City-delivered"
+    owner_contact: DPW-ECD
+  - title: IDDE Procedures; SWM Facility Inspection SOP Manual; Pollution Prevention and Good Housekeeping Procedures; Property Yard Complex SWPPP
+    kind: sop
+    url_or_file: ""
+    edition_or_date: ""
+    sections_to_teach: "request at interview"
+    owner_contact: DPW-ECD
+  - title: Phase III Chesapeake Bay TMDL Action Plan; bacteria TMDL action plan (April 2025); PCB TMDL action plan
+    kind: other
+    url_or_file: https://www.fallschurchva.gov/262/Yearly-Permits
+    edition_or_date: ""
+    sections_to_teach: "load targets and BMP list for engineers"
+    owner_contact: DPW-ECD
+
+roles:
+  - id: program-staff
+    title: Stormwater program staff and managers (DPW-ECD)
+    audience: program_manager
+    headcount: null
+    current_credentials: []
+    required_credentials: [va-deq-esc-swm]
+    notes: "Program Plan 4.4.1 and 4.5.1: the combined VESCP/VSMP must be run by a DEQ-certified program administrator."
+  - id: inspectors
+    title: Erosion, stormwater and SWM facility inspectors
+    audience: inspector
+    headcount: null
+    current_credentials: []
+    required_credentials: [va-deq-esc-swm]
+    notes: "DEQ-certified inspectors (4.4.1). City SWM facilities inspected yearly, private ones every five years (BMPs 5B, 5C)."
+  - id: plan-reviewers
+    title: Plan reviewers, engineers and SMRT members
+    audience: plan_reviewer
+    headcount: null
+    current_credentials: []
+    required_credentials: [va-deq-esc-swm]
+    notes: "DEQ-certified plan reviewers (4.4.1). SMRT includes the DPW Director, a Development Services planner, the City Engineer and the City Arborist."
+  - id: field-crews
+    title: DPW-Operations and Recreation & Parks field crews
+    audience: field_crew
+    headcount: null
+    current_credentials: []
+    required_credentials: []
+    notes: "BMP 6G: IDDE and good housekeeping training at least once per 24 months; SWPPP training for Property Yard Complex staff; VDACS certification for pesticide applicators."
+  - id: contractors
+    title: Developers' engineers, builders and Responsible Land Disturbers
+    audience: contractor
+    headcount: null
+    current_credentials: []
+    required_credentials: [va-rld]
+    notes: "Optional public track. Grading plans must name the RLD and certification number."
+
+priorities:
+  - "Assumed: meet BMP 6G training intervals with per-employee records for the October 1 annual report."
+  - "Assumed: consistent Stormwater Permit and grading plan review under Chapter 35."
+  - "Assumed: prepare staff for the October 31, 2028 Chesapeake Bay TMDL deadlines."
+
+delivery:
+  lms: moodle
+  client_lms_name: ""
+  formats: [html, scorm12]
+  sso: ""
+  branding: {title: "Falls Church Stormwater Training", primary_color: "#1F4E5F", logo: ""}
+  certificates: ""
+  reporting: "Training event roster with date, trainer, topics and attendees (BMP 6G attendance forms)."
+
+constraints:
+  seat_time_limit: ""
+  devices: "Field crews likely on phones or tablets (assumed)."
+  languages: [en]
+  accessibility: ""
+  budget_or_timeline: ""
+  go_live: null
+
+open_questions:
+  - Who in DPW-ECD reviews draft content, and does the City want this to replace or support its own Modules 1-7?
+  - Is the November 2016 Stormwater Permit guide still current after Virginia's July 2024 move to 9VAC25-875? Current fees, review times and bond formulas.
+  - Confirm the reporting line (703-248-5350 ext. 2) and whether staff should also log reports in an internal system.
+  - Get the IDDE procedures, SWM facility inspection SOP manual and good housekeeping SOPs for City-specific lessons.
+  - Should Falls Church City Public Schools and Recreation & Parks staff be in the field crew track or their own?
+  - Does the City want a public track for builders and Responsible Land Disturbers working in the City?
+  - Headcount and current DEQ certifications for each role.
+  - The VA layer cites the 24-month training rule as permit Part I E 6 d; the City Program Plan cites Part I E 6 m. Check the permit text.
