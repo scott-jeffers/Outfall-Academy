@@ -1,0 +1,80 @@
+# Module overview: shown on the module's first lesson. Every line restates a lesson; each scene cites where it comes from.
+lesson: where-the-water-goes
+scope: module
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Untreated, to the Bay
+    points:
+      - "Gutters, inlets and pipes"
+      - "Untreated, into Tripps Run or Four Mile Run"
+      - "Then the Potomac River and the Chesapeake Bay"
+    cite: {id: fc-swuf-credits-manual}
+    say:
+      - In this module, we follow the City's water. Where it goes, the pollution limits downstream, and why Falls Church floods.
+      - Rain that falls in the City runs into gutters, inlets and pipes, and then, untreated, into Tripps Run or Four Mile Run, both tributaries of the Potomac River and, in the end, the Chesapeake Bay.
+  - heading: Three watersheds
+    points:
+      - "Tripps Run, to Cameron Run: 866 acres, 66%"
+      - "Four Mile Run, the east side: 415 acres, 32%"
+      - "Pimmit Run, a sliver in the north: 27 acres, 2%"
+    cite: {id: fc-watersheds-layer}
+    say:
+      - The City's GIS divides its 1,308 acres among three watersheds. About two thirds, the west and center of the City, drains by way of Tripps Run to Cameron Run. About a third, on the east side, drains to Four Mile Run. And a sliver in the north drains to Pimmit Run.
+  - heading: Streams in pipes
+    points:
+      - "Not all floodplains are near visible streams"
+      - "A street inlet may sit on a buried stream"
+    cite: {id: fc-stormwater-permit-guide-2016, pages: "6"}
+    say:
+      - Many of the City's streams are in pipes. As the City's permit guide warns, not all floodplains are near visible streams.
+  - heading: Four TMDLs
+    points:
+      - "Chesapeake Bay: nitrogen, phosphorus, sediment"
+      - "Four Mile Run and Holmes Run: bacteria"
+      - "Hunting Creek, Cameron Run and Holmes Run: bacteria"
+      - "Tidal Potomac and Anacostia: PCBs"
+    cite: {id: fc-ms4-program-plan-2025, section: "5.0; 5.1", pages: "34-35"}
+    say:
+      - A TMDL sets how much of a pollutant a water body can take and still meet its standards, then divides that load among sources, including the City. The state has assigned the City four.
+      - The Chesapeake Bay TMDL, for nitrogen, phosphorus and sediment. Two bacteria TMDLs, one for each side of the City. And the Tidal Potomac and Anacostia TMDL for PCBs.
+  - heading: The Bay TMDL deadlines
+    points:
+      - "Every October 1: a Bay TMDL status report"
+      - "By October 31, 2028: cut existing-source loads to target"
+      - "And offset new loads from qualifying new sources"
+    cite: {id: fc-ms4-program-plan-2025, section: "5.1.3", pages: "35"}
+    say:
+      - Under the Bay TMDL, the City reports its progress every October 1. By October 31, 2028, it must cut its existing-source loads by the full target in its action plan, and offset the added loads from qualifying new development.
+  - heading: Built before the rules
+    points:
+      - "Much of the system built from the 1930s to the 1960s"
+      - "Pipes often overwhelmed below the 10-year storm"
+      - "About $20 million over ten years to fix"
+    cite: {id: fc-aging-infrastructure-page}
+    say:
+      - Much of the City's storm system was built between the 1930s and the 1960s, before modern runoff rules. As the City filled in, runoff grew, and the City says its pipes are frequently overwhelmed by storms smaller than the 10-year design benchmark. Staff estimated about 20 million dollars over ten years to fix drainage problems and replace aging pipe.
+  - heading: What the claims show
+    points:
+      - "74 flood insurance claims since 1978"
+      - "2011: 21 claims. 2019: 22 claims"
+      - "24 of the 74 outside the mapped floodplain"
+    cite: {id: openfema-nfip-claims}
+    say:
+      - Since 1978, the national flood insurance program has recorded 74 claims in the City, more than half of them in just two years, 2011 and 2019. And 24 of those claims came from zone X, outside the mapped floodplain.
+  - heading: How big a storm is that?
+    points:
+      - "10-year, 1-hour rain: 2.18 inches"
+      - "100-year, 1-hour rain: 3.22 inches"
+      - "10-year, 24-hour rain: 4.90 inches"
+    cite: {id: noaa-atlas14-falls-church}
+    say:
+      - For a point in the middle of the City, the national rainfall atlas puts the 10-year, one-hour rain at 2.18 inches, and the 100-year, one-hour rain at 3.22 inches. A few inches in an hour or two is what the pipes should handle, and many cannot.
+  - heading: Watch the gage
+    points:
+      - "USGS streamgage 01652620: Tripps Run at Falls Church"
+      - "Flow and stage, since March 2023"
+    cite: {id: usgs-01652620}
+    say:
+      - Since March 2023, a USGS streamgage on Tripps Run at Falls Church has recorded flow and stage. After a storm, compare what you saw with the gage record. It is the best evidence the City has of how its streams respond.

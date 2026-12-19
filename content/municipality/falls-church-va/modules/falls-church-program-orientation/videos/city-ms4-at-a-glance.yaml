@@ -1,0 +1,73 @@
+# Module overview: shown on the module's first lesson. Every line restates a lesson; each scene cites where it comes from.
+# City contacts and permit details come from public City documents (December 2026); confirm with the City at intake.
+lesson: city-ms4-at-a-glance
+scope: module
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: A regulated small MS4
+    points:
+      - "About two square miles, in the Washington urbanized area"
+      - "Covered by Virginia's small MS4 general permit since 2003"
+      - "Current coverage: permittee VAR040065"
+    cite: {id: fc-ms4-program-plan-2025, section: "1.2", pages: "1-2"}
+    say:
+      - In this module, we get to know the City of Falls Church's stormwater program, and how City staff report and route a discharge or spill.
+      - The City covers about two square miles inside the Washington urbanized area, so its storm sewer system is a regulated small MS4. It has held coverage under Virginia's small MS4 general permit since the first permit, in 2003.
+  - heading: The permit and its clock
+    points:
+      - "Current permit: November 1, 2023 to October 31, 2028"
+      - "Each permit year runs July 1 to June 30"
+      - "Annual report due to DEQ by October 1"
+    cite: {id: fc-ms4-program-plan-2025, section: "1.3; 3.4", pages: "1-2, 8"}
+    say:
+      - The current permit took effect November 1, 2023, and expires October 31, 2028.
+      - Each permit year runs July 1 to June 30, and the annual report for that year is due to the state Department of Environmental Quality by October 1.
+  - heading: The City Code behind it
+    points:
+      - "Chapter 35, Stormwater: the erosion and stormwater programs"
+      - "Section 35-10: the whole City is a Chesapeake Bay Preservation Area"
+      - "Section 35-21: no illicit discharges or illegal dumping"
+    cite: {id: fc-ms4-program-plan-2025, section: "3.2", pages: "7"}
+    say:
+      - The permit tells the City what it must do. The City Code gives staff the authority to make others do it.
+      - Chapter 35, Stormwater, sets up the City's erosion and sediment control program and its stormwater management program. Section 35-10 makes the entire City a Chesapeake Bay Preservation Area, and Section 35-21 prohibits illicit discharges and illegal dumping.
+  - heading: Who does what
+    points:
+      - "DPW-ECD: oversight, IDDE, the erosion and stormwater programs, reporting"
+      - "DPW-Operations: maintains City-owned stormwater facilities"
+      - "City Attorney's Office: helps enforce the ordinances"
+      - "Also Parks, Schools, the Fire Marshal and the review team"
+    cite: {id: fc-ms4-program-plan-2025, section: "3.1; 3.1.1", pages: "5-6"}
+    say:
+      - Oversight of the program sits with the Department of Public Works, in its Engineering and Construction Division. That division coordinates the other departments, runs its own parts of the plan, and reports compliance to the state.
+      - Public Works Operations maintains City-owned stormwater facilities, and the City Attorney's Office helps enforce the ordinances. Recreation and Parks, the City's public schools, the Fire Marshal, and the Stormwater Management Review Team each have a part too.
+  - heading: Where reports go
+    points:
+      - "Dumping or a discharge: 703-248-5350, ext. 2 (TTY 711)"
+      - "An emergency hazardous spill: call 911"
+    cite: {id: fc-ms4-webpage}
+    say:
+      - To report dumping, or a discharge of prohibited items to a drain, ditch or stream, call the Public Works line shown here, extension 2.
+      - A hazardous material spill that is an emergency goes to 911.
+  - heading: What to write down
+    points:
+      - "Exact location: address, nearest inlet or outfall"
+      - "Date and time"
+      - "What it looked and smelled like, and how much was flowing"
+      - "Photos, and anything that points to a source"
+    cite: {id: fc-ms4-program-plan-2025, section: "4.3.2, BMP 3E", pages: "21"}
+    say:
+      - For each illicit discharge, the annual report lists its source, when it was observed or reported, how it was found, and how it was resolved. Your report starts that record.
+      - So note the exact location, the date and time, what you saw and smelled, how much was flowing, and take photos.
+  - heading: Your 24-month training cycle
+    points:
+      - "IDDE training for field staff"
+      - "Good housekeeping for crews and facility staff"
+      - "SWPPP training at the Property Yard Complex"
+      - "Each event: date, trainer, topics, who attended"
+    cite: {id: fc-ms4-program-plan-2025, section: "4.6.2, BMP 6G", pages: "32-33"}
+    say:
+      - Finally, the City's training plan runs on a 24-month cycle. Field staff who may meet an illicit discharge are trained to recognize and eliminate it, road crews and facility staff are trained in good housekeeping, and staff at the Property Yard Complex are trained on its SWPPP.
+      - For every training event, the Engineering and Construction Division keeps the date, the trainer, the topics, and the names of those who attended.
