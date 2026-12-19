@@ -1,0 +1,76 @@
+# Module overview: shown on the module's first lesson. Every line restates a lesson; each scene cites where it comes from.
+# The permit guide is the City's November 2016 revision; confirm thresholds and procedures with the City at intake.
+lesson: does-it-need-a-permit
+scope: module
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: The City Stormwater Permit
+    points:
+      - "In place since July 1, 2014"
+      - "Issued before any regulated work begins"
+    cite: {id: fc-stormwater-permit-guide-2016, pages: "1"}
+    say:
+      - In this module, we follow a City of Falls Church Stormwater Permit, from the first question, does this project need one, to the final bond release.
+      - Since July 1, 2014, the City has reviewed stormwater criteria for development under its own Stormwater Permit, issued before any regulated work begins.
+  - heading: Four kinds of work
+    points:
+      - "Land disturbance over 2,500 sq ft"
+      - "Any work in a Resource Protection Area"
+      - "A geothermal well"
+      - "A direct connection to the City storm system, sump pumps included"
+    cite: {id: fc-stormwater-permit-guide-2016, pages: "1, 7-8"}
+    say:
+      - The permit covers four kinds of work. Land disturbance over 2,500 square feet. Any work in a Resource Protection Area, the 100-foot buffer along a stream bank or wetland. A geothermal well. And a direct connection to the City's storm system, including a sump pump.
+  - heading: Why 2,500 square feet
+    points:
+      - "Far below the one-acre trigger used in most of Virginia"
+      - "Falls Church is a Tidewater locality under the Bay Act"
+    cite: {id: fc-ms4-program-plan-2025, section: "4.4.1", pages: "22"}
+    say:
+      - That 2,500 square foot threshold is much lower than the one-acre trigger in most of Virginia. It applies because Falls Church is a Tidewater locality under the Chesapeake Bay Preservation Act.
+  - heading: Counting disturbed area
+    points:
+      - "The footprint of the new construction"
+      - "Plus a 10 ft buffer around it"
+      - "Plus stockpiles and access paths"
+      - "Plus a 10 ft strip from the street or driveway"
+    cite: {id: fc-stormwater-permit-guide-2016, pages: "4"}
+    say:
+      - Disturbed area is more than the footprint. Add a 10-foot buffer around the new construction, the stockpile areas and access paths, and a 10-foot wide strip from the street or driveway to the work. A modest addition can cross 2,500 square feet once those are counted.
+  - heading: Water quality and quantity
+    points:
+      - "New development: 0.41 lb phosphorus per acre per year"
+      - "Redevelopment, 1 acre or more: cut phosphorus 20%"
+      - "Redevelopment, under 1 acre: cut phosphorus 10%"
+      - "Quantity: channel protection, flood protection, sheet flow"
+    cite: {id: fc-stormwater-permit-guide-2016, pages: "2"}
+    say:
+      - The grading plan's water quality calculations use the Virginia Runoff Reduction Method. New development, including single-family homes, must meet 0.41 pounds of phosphorus per acre per year. Redevelopment outside the R1A and R1B zones must cut its phosphorus load by 20 percent at one acre or more, or 10 percent below that.
+      - The quantity calculations must address channel protection, flood protection and sheet flow.
+  - heading: Review by the review team
+    points:
+      - "At least 15 business days per review round"
+      - "Stormwater Management Review Team meets in public"
+      - "Owners within 150 ft mailed notice 10 days ahead"
+      - "The Director of Public Works decides"
+    cite: {id: fc-stormwater-permit-guide-2016, pages: "8-9"}
+    say:
+      - Each grading plan review round takes at least 15 business days. Approvable plans go to the Stormwater Management Review Team, whose meetings are public. Owners within 150 feet of the work are mailed notice at least 10 days before the meeting, and the Director of Public Works makes the final decision on the team's recommendation.
+  - heading: Before the permit is issued
+    points:
+      - "Bonds posted at the permit counter"
+      - "Maintenance agreement recorded, or nutrient credits bought"
+      - "Perimeter controls and tree protection inspected"
+    cite: {id: fc-stormwater-permit-guide-2016, pages: "10"}
+    say:
+      - Before the permit is issued, the bonds are posted, water quality is settled with a recorded maintenance agreement or proof of nutrient credits, and the City inspects the perimeter controls and the tree protection on site.
+  - heading: Bond release
+    points:
+      - "E&S bond: two growing-season months after final occupancy"
+      - "Released after a DPW inspection"
+      - "Every release: request form and a current W-9"
+    cite: {id: fc-stormwater-permit-guide-2016, pages: "12"}
+    say:
+      - The erosion and sediment control bond can be released two months in the growing season after the final certificate of occupancy, after a Public Works inspection. Every release needs a Request for Bond Release form and a current W-9.
