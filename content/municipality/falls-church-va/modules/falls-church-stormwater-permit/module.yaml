@@ -1,0 +1,22 @@
+id: falls-church-stormwater-permit
+title: The City Stormwater Permit, from grading plan to final inspection
+summary: When a project in Falls Church needs a City Stormwater Permit, what a grading plan must show, how SMRT approves it, and what has to be in place (bonds, BMP agreements, nutrient credits, inspections) before work starts and before bonds are released.
+audiences: [plan_reviewer, engineer, inspector, program_manager, contractor]
+prerequisites: [stormwater-regulatory-foundations]
+permit_requirements: [fc-ms4-bmp-4a, fc-ms4-bmp-5a]
+objectives:
+  - Decide whether a project needs a Stormwater Permit, a grading plan, a VSMP permit or none of these.
+  - Calculate land disturbance the way the City does.
+  - Check a grading plan against the City's minimum contents and water quality and quantity criteria.
+  - Walk a permit from submission through SMRT, bonding and site inspections to bond release.
+lessons: [does-it-need-a-permit, what-a-grading-plan-shows, from-smrt-to-the-site]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: >-
+    Built from the City's November 2016 Stormwater Permit guide. Virginia merged its erosion and
+    stormwater regulations into 9VAC25-875 on July 1, 2024, and City fees and forms may have
+    changed. Confirm every threshold, fee, review time and bond formula with DPW-ECD before release.

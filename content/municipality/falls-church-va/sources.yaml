@@ -1,0 +1,107 @@
+# Sources for the City of Falls Church layer. City documents are cited by their own printed page
+# numbers ("Page 7" in the footer), not the PDF page index.
+sources:
+  - id: fc-ms4-program-plan-2025
+    title: "City of Falls Church, Virginia, Municipal Separate Storm Sewer (MS4) Program Plan (Permit 5, Year 2)"
+    short: "Falls Church MS4 Program Plan (Jan. 2025)"
+    publisher: City of Falls Church Department of Public Works
+    kind: guidance
+    edition: "January 2025 (posted as revised 2025)"
+    url: https://www.fallschurchva.gov/DocumentCenter/View/24051
+    license: Public record; quote with attribution
+    retrieved: 2026-12-19
+    notes: Read in a browser on 2026-12-19. Cite by section and printed page.
+  - id: fc-ms4-webpage
+    title: "Municipal Separate Storm Sewer System (MS4) Permit (City of Falls Church web page)"
+    short: "Falls Church, MS4 Permit page"
+    publisher: City of Falls Church
+    kind: web_page
+    url: https://www.fallschurchva.gov/261/Municipal-Separate-Storm-Sewer-System-MS
+    retrieved: 2026-12-19
+    notes: Gives the reporting line for discharge or dumping of prohibited items and the 911 rule for emergency spills. Content last updated July 23, 2026.
+  - id: fc-yearly-permits-page
+    title: "Yearly Permits (City of Falls Church web page: MS4 permit package, Program Plan, annual reports, TMDL reports)"
+    short: "Falls Church, Yearly Permits page"
+    publisher: City of Falls Church
+    kind: web_page
+    url: https://www.fallschurchva.gov/262/Yearly-Permits
+    retrieved: 2026-12-19
+    notes: Lists the MS4 General Permit Package (VAR040065), the Program Plan, annual reports and Chesapeake Bay TMDL status reports.
+  - id: fc-stormwater-permit-guide-2016
+    title: "Stormwater Permit & Grading Plan Requirements: Land Disturbance, Geothermal Well, & Direct Connection"
+    short: "Falls Church Stormwater Permit guide (2016)"
+    publisher: City of Falls Church Department of Public Works
+    kind: guidance
+    edition: "Revised November 9, 2016"
+    url: https://www.fallschurchva.gov/DocumentCenter/View/2255
+    license: Public record; quote with attribution
+    retrieved: 2026-12-19
+    notes: >-
+      Predates Virginia's 2024 consolidation of erosion and stormwater rules into 9VAC25-875 and
+      current City fees (City Code Chapter 15). Use it for the City's process and thresholds; confirm
+      every number against the current Chapter 35 and fee schedule at intake.
+  - id: fc-city-code
+    title: "City of Falls Church, Virginia, Code of Ordinances (Chapters 4, 35, 42 and 48)"
+    short: "Falls Church City Code"
+    publisher: City of Falls Church (via Municode)
+    kind: regulation
+    url: https://library.municode.com/va/falls_church/codes/code_of_ordinances
+    retrieved: 2026-12-19
+    notes: Not read directly; sections are cited as the MS4 Program Plan (section 3.2) summarizes them. Verify text at intake.
+  - id: fc-aging-infrastructure-page
+    title: "Overwhelmed & Aging Infrastructure (City of Falls Church web page)"
+    short: "Falls Church, Aging Infrastructure page"
+    publisher: City of Falls Church
+    kind: web_page
+    url: https://www.fallschurchva.gov/300/Overwhelmed-Aging-Infrastructure
+    retrieved: 2026-12-19
+    notes: Content last updated August 19, 2026.
+  - id: fc-swuf-credits-manual
+    title: "Stormwater Utility Fee Credits Manual"
+    short: "Falls Church SWUF Credits Manual"
+    publisher: City of Falls Church
+    kind: guidance
+    edition: "April 2014"
+    url: https://www.fallschurchva.gov/DocumentCenter/View/1800
+    retrieved: 2026-12-19
+  - id: fc-watersheds-layer
+    title: "Watershed (City of Falls Church ArcGIS Online feature service)"
+    short: "Falls Church GIS, Watersheds"
+    publisher: City of Falls Church
+    kind: dataset
+    url: https://services1.arcgis.com/2hmXRAz4ofcdQP6p/arcgis/rest/services/Watershed/FeatureServer
+    retrieved: 2026-12-18
+    notes: Acreage by watershed computed from this layer clipped to the City boundary (1,308 acres in all).
+  - id: openfema-nfip-claims
+    title: "OpenFEMA FIMA NFIP Redacted Claims (v3), City of Falls Church (county FIPS 51610)"
+    short: "OpenFEMA NFIP claims"
+    publisher: Federal Emergency Management Agency
+    kind: dataset
+    url: https://www.fema.gov/api/open/v3/NfipClaims
+    license: Public domain (US federal)
+    retrieved: 2026-12-18
+    notes: 74 claims, 1978-2025; counts by year and flood zone summarized in December 2026.
+  - id: patch-falls-church-2019-flood
+    title: "Local Emergency Declared After Flooding In Falls Church (July 11, 2019)"
+    short: "Patch, July 2019"
+    publisher: Patch (Falls Church)
+    kind: web_page
+    url: https://patch.com/virginia/fallschurch/local-emergency-declared-after-flooding-falls-church
+    retrieved: 2026-12-19
+  - id: usgs-01652620
+    title: "Tripps Run at Falls Church, VA, USGS monitoring location 01652620"
+    short: "USGS 01652620 Tripps Run"
+    publisher: U.S. Geological Survey
+    kind: dataset
+    url: https://waterdata.usgs.gov/monitoring-location/01652620/
+    license: Public domain (US federal)
+    retrieved: 2026-12-18
+    notes: Streamflow and gage height record begins March 2023.
+  - id: noaa-atlas14-falls-church
+    title: "NOAA Atlas 14, Volume 2, precipitation frequency estimates at the City centroid (38.8823 N, 77.1711 W)"
+    short: "NOAA Atlas 14 (City centroid)"
+    publisher: NOAA National Weather Service, Hydrometeorological Design Studies Center
+    kind: dataset
+    url: https://hdsc.nws.noaa.gov/pfds/
+    license: Public domain (US federal)
+    retrieved: 2026-12-18

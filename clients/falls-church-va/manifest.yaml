@@ -1,0 +1,96 @@
+# City of Falls Church, Virginia: DRAFT program built from public City documents.
+# Confirm with the City at intake before delivery (see intake.yaml open_questions).
+client:
+  id: falls-church-va
+  name: City of Falls Church, Virginia
+  state: VA
+  permit: "VAR040065 under Virginia's small MS4 general permit (9VAC25-890-40), coverage November 1, 2023"
+  intake: intake.yaml
+content_ref: main
+layers: [core, state/va, municipality/falls-church-va]
+vars:
+  program_name: "the City of Falls Church stormwater program"
+  report_line: "the DPW line for discharge or dumping of prohibited items, 703-248-5350 ext. 2 (TTY 711)"
+  supervisor_title: "your supervisor"
+branding:
+  title: Falls Church Stormwater Training
+  primary_color: "#1F4E5F"
+  page: page.yaml
+tracks:
+  - id: program-staff
+    title: Program staff and managers
+    audience: program_manager
+    description: The MS4 permit, the City's Program Plan, the TMDLs and the annual report, end to end.
+    modules:
+      - stormwater-regulatory-foundations
+      - va-stormwater-credentials
+      - falls-church-program-orientation
+      - falls-church-waters-and-flooding
+      - ms4-annual-reporting
+      - illicit-discharge-detection
+      - ms4-idde-field-screening
+      - municipal-pollution-prevention
+      - ms4-good-housekeeping
+      - falls-church-stormwater-permit
+      - va-deq-esc-swm-prep
+    passing_score: 80
+    refresh_months: 24
+  - id: inspectors
+    title: Erosion, stormwater and SWM facility inspectors
+    audience: inspector
+    description: Construction site and post-construction inspection under Chapter 35, plus DEQ inspector certification prep.
+    modules:
+      - stormwater-regulatory-foundations
+      - va-stormwater-credentials
+      - falls-church-program-orientation
+      - falls-church-stormwater-permit
+      - construction-site-stormwater-inspection
+      - post-construction-scm-inspection
+      - illicit-discharge-detection
+      - falls-church-waters-and-flooding
+      - va-deq-esc-swm-prep
+    passing_score: 80
+    refresh_months: 24
+  - id: plan-reviewers
+    title: Plan reviewers, engineers and SMRT members
+    audience: plan_reviewer
+    description: Reviewing grading plans, water quality and quantity, and SWMM5 models for City Stormwater Permits.
+    modules:
+      - stormwater-regulatory-foundations
+      - va-stormwater-credentials
+      - falls-church-program-orientation
+      - falls-church-stormwater-permit
+      - falls-church-waters-and-flooding
+      - swmm5-modeling
+      - va-deq-esc-swm-prep
+    passing_score: 80
+    refresh_months: 24
+  - id: field-crews
+    title: DPW-Operations and Recreation & Parks field crews
+    audience: field_crew
+    description: Meets the Program Plan's 24-month IDDE and good housekeeping training requirement (BMP 6G).
+    modules:
+      - stormwater-regulatory-foundations
+      - falls-church-program-orientation
+      - municipal-pollution-prevention
+      - illicit-discharge-detection
+      - falls-church-waters-and-flooding
+    passing_score: 70
+    due_within_days: 180
+    refresh_months: 24
+  - id: builders
+    title: Builders, site engineers and Responsible Land Disturbers
+    audience: contractor
+    description: What the City expects from a Stormwater Permit and grading plan, and Virginia RLD certificate prep.
+    modules:
+      - stormwater-regulatory-foundations
+      - va-stormwater-credentials
+      - falls-church-stormwater-permit
+      - construction-site-stormwater-inspection
+      - va-rld-prep
+    passing_score: 80
+    refresh_months: 36
+delivery:
+  lms: moodle
+  formats: [html, scorm12, cmi5]
+  moodle_category: "Clients / City of Falls Church VA"

@@ -1,0 +1,19 @@
+id: falls-church-waters-and-flooding
+title: "Falls Church's waters: watersheds, TMDLs and flooding"
+summary: Where the City's runoff goes, the pollution limits (TMDLs) the City must meet in those waters, and why a two-square-mile city with old, undersized pipes floods in storms smaller than the design standard.
+audiences: [municipal_staff, program_manager, engineer, plan_reviewer, inspector, field_crew, elected_official]
+prerequisites: [falls-church-program-orientation]
+permit_requirements: [fc-ms4-5.1, fc-ms4-5.2]
+objectives:
+  - Name the three watersheds the City drains to and the state's watershed codes for them.
+  - List the TMDLs the City is assigned and what each asks of City staff.
+  - State the Chesapeake Bay TMDL deadlines in this permit cycle.
+  - Explain why flooding in the City happens outside the FEMA floodplain and below the 10-year storm.
+lessons: [where-the-water-goes, tmdls-the-city-must-meet, why-falls-church-floods]
+quiz: quiz.yaml
+version: 0.1.0
+review:
+  status: draft
+  reviewed_by: null
+  last_reviewed: null
+  notes: Watershed acreage is computed from the City's GIS layer; flood claim counts are from OpenFEMA. Re-run both before release.

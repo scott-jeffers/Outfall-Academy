@@ -1,0 +1,158 @@
+# Home page of the City of Falls Church program: a per-client theme on the Learn with Rainy look.
+# Every fact cites a registered content source or a page source below. `outfall validate` checks them.
+# No City seal, logo or flag is used; the wordmark is plain text until the City approves co-branding.
+
+palette:
+  accent: "#9A4E2E"      # brick of the Falls Church streetscape
+  earth: "#D9C79E"       # Piedmont clay
+  earth_dark: "#A98C55"
+  earth_ink: "#6F5426"
+  earth_wash: "#F6F0E2"
+  green: "#2F6B4F"       # the City's tree canopy
+  deep: "#1F4E5F"        # Tripps Run after a storm
+
+wordmark:
+  name: City of Falls Church, Virginia
+  tagline: Stormwater training program
+
+hero:
+  eyebrow: Falls Church staff training
+  headline: Two square miles, three watersheds, one Bay.
+  lede: >-
+    Stormwater training for the people who inspect, review, maintain and manage the City's drainage
+    system, built on the City's MS4 Program Plan, Chapter 35 and the streams you work beside.
+  rainy:
+    text: >-
+      Rain that lands here runs, untreated, into Tripps Run or Four Mile Run, then on to the Potomac
+      and the Chesapeake Bay. Your work decides what it carries.
+    cites: [{id: fc-swuf-credits-manual}]
+
+map:
+  title: Where Falls Church's water goes
+  note: Schematic, not to scale
+  svg: art/map.svg
+  caption:
+    text: >-
+      Two-thirds of the City drains to Tripps Run, about a third to Four Mile Run, and a sliver to
+      Pimmit Run. All three cross the City line, so upstream and downstream neighbors share every storm.
+    cites: [{id: fc-watersheds-layer}]
+
+facts:
+  - value: "1,308"
+    unit: acres
+    label: of City, about two square miles
+    cites: [{id: fc-watersheds-layer}, {id: fc-ms4-program-plan-2025, section: "1.2", pages: "1"}]
+  - value: "2,500"
+    unit: sq ft
+    label: of land disturbance triggers a City Stormwater Permit
+    cites: [{id: fc-stormwater-permit-guide-2016, pages: "1"}]
+  - value: "1930s-60s"
+    label: when most of the storm system was built, before modern runoff rules
+    cites: [{id: fc-aging-infrastructure-page}]
+  - value: "50+"
+    unit: outfalls
+    label: screened in dry weather every year
+    cites: [{id: fc-ms4-program-plan-2025, section: "4.3.2, BMP 3E", pages: "21"}]
+  - value: "24"
+    unit: months
+    label: between required trainings for field staff
+    tone: earth
+    cites: [{id: fc-ms4-program-plan-2025, section: "4.6.2, BMP 6G", pages: "32"}]
+
+tracks:
+  heading: Pick your track
+  intro: >-
+    Five tracks, one for each kind of work. Like Tripps Run and Four Mile Run, they start in
+    different places and end at the same river: a program that meets the permit.
+  outlet: "All tracks reach the river: a trained, documented workforce for VAR040065"
+
+ground:
+  heading: Know your ground
+  intro: >-
+    Falls Church is small, built out and mostly piped. Four things about it change how you work.
+  cards:
+    - title: Streams in pipes
+      tone: water
+      text: >-
+        Many of the City's streams run underground. Not every floodplain sits beside a visible
+        stream, and a street inlet can sit on top of a buried one.
+      cites: [{id: fc-stormwater-permit-guide-2016, pages: "6"}]
+    - title: Old, small pipe
+      tone: earth
+      text: >-
+        Pipes laid from the 1930s to the 1960s are often overwhelmed by storms smaller than the
+        10-year benchmark, and a 2012 camera survey found some failed or failing.
+      cites: [{id: fc-aging-infrastructure-page}]
+    - title: The whole City is a Bay area
+      tone: green
+      text: >-
+        City Code 35-10 makes the entire City a Chesapeake Bay Preservation Area. Any disturbance in
+        a Resource Protection Area, the 100 ft stream buffer, needs a plan.
+      cites: [{id: fc-ms4-program-plan-2025, section: "3.2", pages: "7"}, {id: fc-stormwater-permit-guide-2016, pages: "7"}]
+    - title: Neighbors on every side
+      tone: accent
+      text: >-
+        The City's MS4 connects to systems run by Fairfax County, Arlington County and VDOT, and the
+        City notifies them of interconnections it finds.
+      cites: [{id: fc-ms4-program-plan-2025, section: "4.3.2, BMP 3C", pages: "19"}]
+
+history:
+  heading: Why it matters here
+  intro: >-
+    City staff have worked through these storms and milestones. The training uses them as worked
+    examples, so the rules connect to places people remember.
+  events:
+    - year: "1950s"
+      title: The City builds out
+      text: From the 1930s to the 1960s, developers install most of the storm system as Falls Church grows, before modern stormwater rules.
+      cites: [{id: fc-aging-infrastructure-page}]
+    - year: "2011"
+      title: A year of floods
+      tone: accent
+      text: 21 flood insurance claims in the City, $162,038 paid.
+      cites: [{id: openfema-nfip-claims}]
+    - year: "2014"
+      title: Chapter 35, Stormwater
+      tone: green
+      text: City Council gathers its stormwater rules into one ordinance and starts the City Stormwater Permit on July 1.
+      cites: [{id: fc-stormwater-permit-guide-2016, pages: "1"}]
+    - year: "2019"
+      title: July 8 cloudburst
+      tone: accent
+      text: >-
+        3.35 in. of rain floods roads and homes, and the City declares a local emergency. That year
+        brings 22 flood insurance claims, the most on record.
+      cites: [{id: patch-falls-church-2019-flood}, {id: openfema-nfip-claims}]
+    - year: "2023"
+      title: A gage on Tripps Run
+      tone: ink
+      text: USGS starts recording flow on Tripps Run at Falls Church. The City, covered since the first MS4 permit in 2003, starts its fifth permit on November 1.
+      cites: [{id: usgs-01652620}, {id: fc-ms4-program-plan-2025, section: "1.2", pages: "1"}]
+    - year: "2028"
+      title: The Bay deadline
+      tone: sun
+      text: By October 31, the City must meet its full Chesapeake Bay TMDL reduction target for existing development.
+      cites: [{id: fc-ms4-program-plan-2025, section: "5.1.3", pages: "35"}]
+  tip:
+    text: >-
+      About a third of the City's flood insurance claims came from outside the FEMA floodplain. If
+      someone says "it never floods here", check the pipe and the drainage area, not just the map.
+    cites: [{id: openfema-nfip-claims}]
+
+jurisdiction:
+  heading: Where the City's rules apply
+  text: >-
+    The City's MS4 permit covers every discharge from City-owned or -operated storm drainage within
+    the census urbanized area, which takes in the whole City. Chapter 35 applies to land disturbance
+    and development anywhere in the City.
+  cites: [{id: fc-ms4-program-plan-2025, section: "1.2; 3.0", pages: "1, 5"}, {id: fc-ms4-program-plan-2025, section: "3.2", pages: "7"}]
+  applies: [City of Falls Church]
+  check_first:
+    heading: Near the City line? Check first.
+    text: >-
+      Fairfax County, Arlington County and VDOT run their own systems next to and through the City.
+      Confirm whose pipe it is before you act on a complaint or a site.
+    places: [Fairfax County, Arlington County, VDOT right of way]
+    cites: [{id: fc-ms4-program-plan-2025, section: "4.3.2, BMP 3C", pages: "19"}]
+
+sources: []

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-label="Schematic map of the City of Falls Church. Tripps Run drains the west and center of the City and flows south toward Holmes Run and Cameron Run. Four Mile Run drains the east side toward Arlington. A small area in the north drains to Pimmit Run. All three reach the Potomac River.">
+<rect x="0" y="0" width="560" height="440" rx="18" fill="#F2F7F4"/>
+<path d="M150 90 L330 60 L430 120 L470 220 L400 330 L260 360 L160 300 L120 190 Z" fill="#FBF7EE" stroke="#1F4E5F" stroke-width="3" stroke-linejoin="round"/>
+<path d="M330 60 L380 92 L340 110 Z" fill="#E6F0E9" stroke="#2F6B4F" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M300 220 L330 60 L430 120 L470 220 L400 330 Z" fill="#E8F1F6" stroke="#8FB8CC" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M210 120 C230 170 200 220 230 270 C250 310 230 360 190 430" fill="none" stroke="#2C6E8F" stroke-width="10" stroke-linecap="round"/>
+<path d="M420 160 C450 200 470 240 510 270 C530 285 545 300 556 320" fill="none" stroke="#2C6E8F" stroke-width="10" stroke-linecap="round"/>
+<path d="M360 86 C380 60 400 40 430 10" fill="none" stroke="#2C6E8F" stroke-width="6" stroke-linecap="round"/>
+<text x="250" y="200" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1F4E5F">Tripps Run</text>
+<text x="250" y="218" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" fill="#4A6283">66% of the City</text>
+<text x="330" y="300" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1F4E5F">Four Mile Run</text>
+<text x="330" y="318" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" fill="#4A6283">32%</text>
+<text x="440" y="70" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="13" font-weight="700" fill="#2F6B4F">Pimmit Run 2%</text>
+<text x="60" y="420" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" fill="#4A6283">to Holmes Run, Cameron Run, Potomac</text>
+<text x="390" y="355" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" fill="#4A6283">to Arlington and the Potomac</text>
+<text x="40" y="60" font-family="Unbounded, system-ui, sans-serif" font-size="12" fill="#1F4E5F">Fairfax County</text>
+<text x="470" y="140" font-family="Unbounded, system-ui, sans-serif" font-size="12" fill="#1F4E5F">Arlington</text>
+</svg>
