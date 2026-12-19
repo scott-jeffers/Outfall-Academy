@@ -56,6 +56,8 @@ SAY = {
     "ECI": "E C I", "IECA": "I E C A", "GED": "G E D", "GPS": "G P S", "ID": "I D", "IT": "I T",
     "NRCS": "N R C S", "USDA": "U S D A", "NTU": "N T U", "RUSLE": "R U S L E", "LS": "L S",
     "TR": "T R", "TMDLs": "T M D Ls", "OSHA": "OH-shuh", "CADDIS": "caddis", "Phase II": "Phase 2", "Phase I": "Phase 1", "OpenSWMM": "Open swim", "GIS": "G I S", "USGS": "U S G S", "PCBs": "P C Bs", "R1A": "R 1 A", "R1B": "R 1 B", "35-10": "35 10", "35-21": "35 21",
+    "DEQ": "D E Q", "VDOT": "V dot", "RLD": "R L D", "RLDs": "R L Ds", "ESC": "E S C", "SWM": "S W M",
+    "VAR10": "V A R 10", "VAR04": "V A R oh 4", "VESCP": "V E S C P", "VSMP": "V S M P", "VESMP": "V E S M P",
 }
 _SAY_RE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, SAY), key=len, reverse=True)) + r")\b")
 

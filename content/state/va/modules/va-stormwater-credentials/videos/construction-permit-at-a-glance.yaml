@@ -1,0 +1,58 @@
+# Module overview: shown on the module's first lesson. Every line restates a lesson; each scene cites where it comes from.
+lesson: construction-permit-at-a-glance
+scope: module
+voice: af_heart
+review:
+  status: draft
+scenes:
+  - heading: Two permits, three credentials
+    points:
+      - "Construction general permit: VAR10"
+      - "Small MS4 permit: VAR04"
+      - "Credentials for inspectors, RLDs and program staff"
+    cite: {id: va-cgp-effective-date, section: "9VAC25-880-20"}
+    say:
+      - This module covers Virginia's two stormwater general permits, VAR10 for construction and VAR04 for small MS4s, and the credentials Virginia ties to each job.
+  - heading: Construction inspections
+    points:
+      - "Every 5 business days"
+      - "Or every 10 business days plus after a 0.25 inch storm"
+      - "Stricter for impaired, TMDL or exceptional waters"
+    cite: {id: va-construction-permit, section: "9VAC25-880-70, Part II G"}
+    say:
+      - VAR10 took effect July 1, 2024, and expires June 30, 2029. Qualified personnel inspect at least every 5 business days.
+      - Or every 10 business days, plus within 24 hours of a storm of a quarter inch or more.
+      - Sites draining to impaired, TMDL or exceptional waters are inspected more often, at least every 4 business days.
+  - heading: The clocks after an inspection
+    points:
+      - "Report into the SWPPP within 4 business days"
+      - "Corrective action within 5 business days"
+      - "Stabilize within 7 days of final grade"
+    cite: {id: va-construction-permit, section: "9VAC25-880-70, Parts II G 5, II H 1"}
+    say:
+      - The inspection report goes into the SWPPP within 4 business days.
+      - Corrective actions are finished within 5 business days of discovery.
+      - And under the Minimum Standards, denuded areas are stabilized within 7 days of reaching final grade.
+  - heading: Who needs a credential
+    points:
+      - "CGP inspectors: DEQ, VDOT or EPA credential"
+      - "The owner names a Responsible Land Disturber"
+      - "Local program staff: one of twelve DEQ certifications"
+    cite: {id: va-cgp-definitions, section: "9VAC25-880-1, \"qualified personnel\""}
+    say:
+      - Since July 1, 2025, CGP inspectors must hold a DEQ, VDOT or EPA credential.
+      - Before land disturbance starts, the owner names a Responsible Land Disturber, who holds an RLD certificate good for three years.
+      - And every local program administrator, inspector, plan reviewer or combined administrator needs the matching DEQ certification.
+  - heading: The small MS4 permit
+    points:
+      - "Annual report due October 1"
+      - "Screen at least 50 outfalls a year"
+      - "Train listed staff every 24 months"
+      - "Bay targets due October 31, 2028"
+    cite: {id: va-small-ms4-permit, section: "9VAC25-890-40, Parts I D, I E 3, I E 6 d, II A"}
+    say:
+      - VAR04 runs from November 1, 2023, to October 31, 2028. The annual report covers July through June and is due October 1.
+      - An MS4 with more than 50 outfalls screens at least 50 a year in dry weather.
+      - Field crews, road crews, facility staff and SWPPP site staff are trained at least once every 24 months.
+      - And Chesapeake Bay reduction targets are due October 31, 2028.
+      - Keep one calendar of these dates, so that local ordinances and staff training are updated when each permit is reissued.
