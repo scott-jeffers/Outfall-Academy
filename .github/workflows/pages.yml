@@ -39,6 +39,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Build preview site
         run: outfall pages --out _site --media _media --repo-url "${{ github.server_url }}/${{ github.repository }}"
+        env:
+          # "username:password" for each locked client review site (manifest access.login: true)
+          OUTFALL_LOGIN_FALLS_CHURCH_VA: ${{ secrets.OUTFALL_LOGIN_FALLS_CHURCH_VA }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

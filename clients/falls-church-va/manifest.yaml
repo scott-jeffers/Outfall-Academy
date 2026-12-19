@@ -6,6 +6,8 @@ client:
   state: VA
   permit: "VAR040065 under Virginia's small MS4 general permit (9VAC25-890-40), coverage November 1, 2023"
   intake: intake.yaml
+access:
+  login: true   # review site needs a username and password (secret OUTFALL_LOGIN_FALLS_CHURCH_VA)
 content_ref: main
 layers: [core, state/va, municipality/falls-church-va]
 vars:

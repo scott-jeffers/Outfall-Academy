@@ -265,6 +265,15 @@ def cmd_pages(args) -> int:
         build(data, program, stage, ["html"])
         shutil.copytree(stage / "site", out / "clients" / program.client["id"])
         _add_review_bar(out / "clients" / program.client["id"], data)
+        if (program.manifest.get("access") or {}).get("login"):
+            from .lock import env_name, lock_site
+            b = data.get("branding") or {}
+            ok = lock_site(out / "clients" / program.client["id"], client_id=program.client["id"],
+                           title=b.get("title") or program.client["name"], accent=b.get("primary_color") or "#13294B")
+            data["locked"] = True
+            if not ok:
+                print(f"warning: {program.client['id']} needs a login but {env_name(program.client['id'])} is not set; "
+                      "published a locked notice only")
         programs.append(data)
     if (out / ".build").exists():
         shutil.rmtree(out / ".build")

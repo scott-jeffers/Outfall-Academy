@@ -13,6 +13,7 @@ dependencies = [
   "jsonschema>=4.18",
   "referencing>=0.30",
   "Markdown>=3.5",
+  "cryptography>=41",   # locked client review sites (outfall/lock.py)
 ]
 
 [project.optional-dependencies]
