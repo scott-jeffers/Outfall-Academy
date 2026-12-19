@@ -1158,7 +1158,7 @@ def clients_index_html(cfg, programs: list[dict]) -> str:
     items = "".join(
         f'<li><a class="course" href="{e(p["client"]["id"])}/index.html"><span class="c-main">'
         f'<span class="c-title">{e((p.get("branding") or {}).get("title") or p["client"]["name"])}</span>'
-        f'<span class="c-sum">{len(p["tracks"])} tracks, {len(p["modules"])} modules. Updated {e(_date(p["built_at"][:10]))}.</span></span></a></li>'
+        f'<span class="c-sum">{"Sign-in required. " if p.get("locked") else ""}{len(p["tracks"])} tracks, {len(p["modules"])} modules. Updated {e(_date(p["built_at"][:10]))}.</span></span></a></li>'
         for p in programs)
     body = f"""<div class="wrap page">{crumbs(up, [("municipalities/index.html", "For programs")], "Client review sites")}
 <h1 class="title squiggle">Client review sites</h1>
