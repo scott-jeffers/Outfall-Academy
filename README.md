@@ -95,6 +95,7 @@ indexing, preview banner) are in `site.yaml`. Fonts (Unbounded, Bricolage Grotes
 
 - [Architecture](docs/architecture.md): the layer model, tracks, outputs and why the LMS is swappable
 - [Licensing FAQ](docs/licensing.md): what the MIT and CC BY-NC 4.0 licenses cover, partner licenses, third-party sources
+- [Disclaimer](docs/disclaimer.md): the terms behind the first-visit notice (`outfall/assets/notice.js`)
 - [Authoring guide](docs/authoring-guide.md): writing modules, lessons, quizzes, sources and overlays
 - [Certification program](docs/certification-program.md): the credential catalog, national and
   state prep modules, and how to turn a placeholder into a course

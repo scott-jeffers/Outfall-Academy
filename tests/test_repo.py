@@ -173,6 +173,20 @@ def test_licensing_pages(tmp_path):
     assert "always welcome" in faq and "public domain" in faq and "Stormwater Atlas" in faq
 
 
+def test_first_visit_notice(tmp_path):
+    out = _pages(tmp_path)
+    assert (out / "assets" / "notice.js").exists()
+    for p in ("index.html", "courses/index.html", "404.html", "clients/shelby-county-tn/index.html",
+              "clients/shelby-county-tn/shelby-county-program-orientation/index.html"):
+        assert (out / p).read_text().count("assets/notice.js") == 1, p
+    # the terms can be read, and a certificate checked, without agreeing first
+    for p in ("disclaimer", "license", "verify"):
+        assert "notice.js" not in (out / p / "index.html").read_text(), p
+    text = (out / "disclaimer" / "index.html").read_text()
+    assert "at your own risk" in text and "not liable" in text and "CC BY-NC 4.0" in text
+    assert "disclaimer/index.html" in (out / "index.html").read_text()
+
+
 def test_account_pages_and_quiz_keys(tmp_path):
     out = _pages(tmp_path)
     for slug in ("account", "certificate", "verify", "join", "manage"):

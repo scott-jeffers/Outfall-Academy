@@ -252,7 +252,8 @@ def _state_options(selected: str = "") -> str:
 
 
 def page(cfg: dict, title: str, body: str, up: str, active: str = "", description: str = "",
-         body_attrs: str = "", head_extra: str = "", chrome: bool = True, account_page: bool = False) -> str:
+         body_attrs: str = "", head_extra: str = "", chrome: bool = True, account_page: bool = False,
+         notice: bool = True) -> str:
     robots = "" if cfg.get("indexing") else '<meta name="robots" content="noindex">\n'
     nav = "".join(
         f'<a href="{up}{href}"{CURRENT if key == active else ""}>{label}</a>' for href, label, key in NAV)
@@ -285,18 +286,20 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 <a href="https://stormwateratlas.com/training/">Stormwater Atlas</a>, CC BY 4.0.</p>
 <p class="small" style="margin-top:8px">Course content © Outfall Academy contributors,
 <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>. Code under the MIT License.
-<a href="{up}license/index.html">Licensing and reuse</a>.</p></div>
+<a href="{up}license/index.html">Licensing and reuse</a>. Provided as is, for training only:
+<a href="{up}disclaimer/index.html">disclaimer</a>.</p></div>
 <nav class="cols" aria-label="Site map">
 <div><b>Learn</b><a href="{up}paths/index.html">Paths</a><a href="{up}courses/index.html">All courses</a><a href="{up}courses/index.html#exam-prep">Exam prep</a>
 <a href="{up}{'account' if cfg.get('api_url') else 'progress'}/index.html">My learning</a>{images_link}</div>
 <div><b>Get certified</b><a href="{up}credentials/index.html">Credential finder</a><a href="{up}states/index.html">Requirements by state</a>
 <a href="{up}credentials/all/index.html">All credentials</a></div>
 <div><b>About</b><a href="{up}municipalities/index.html">For programs</a><a href="{up}about/index.html">About and accessibility</a>
-<a href="{up}license/index.html">Licensing</a></div></nav>
+<a href="{up}license/index.html">Licensing</a><a href="{up}disclaimer/index.html">Disclaimer</a></div></nav>
 </div></div></footer>"""
     desc = f'<meta name="description" content="{e(description)}">\n' if description else ""
     api_meta = f'<meta name="oa-api" content="{e(cfg["api_url"].rstrip("/"))}">\n' if cfg.get("api_url") else ""
     account_js = f'\n<script src="{up}assets/account.js" defer></script>' if cfg.get("api_url") or account_page else ""
+    notice_js = f'\n<script src="{up}assets/notice.js" defer></script>' if notice else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | {e(cfg['name'])}</title>
@@ -310,7 +313,7 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
 {body}
 </main>
 {footer}
-<script src="{up}assets/academy.js" defer></script>{account_js}
+<script src="{up}assets/academy.js" defer></script>{account_js}{notice_js}
 </body></html>
 """
 
@@ -1175,6 +1178,7 @@ def _write(path: Path, text: str):
 
 
 LICENSING_FAQ = REPO_ROOT / "docs" / "licensing.md"
+DISCLAIMER = REPO_ROOT / "docs" / "disclaimer.md"
 
 
 def license_html(cfg) -> str:
@@ -1196,7 +1200,20 @@ def license_html(cfg) -> str:
     body = f"""<div class="wrap page reading">
 <h1 class="title squiggle">Licensing and reuse</h1>
 <div class="prose">{md(text)}</div>{links}</div>"""
-    return page(cfg, "Licensing and reuse", body, up, "", "How Outfall Academy content and code may be reused.")
+    return page(cfg, "Licensing and reuse", body, up, "", "How Outfall Academy content and code may be reused.",
+                notice=False)
+
+
+def disclaimer_html(cfg) -> str:
+    """docs/disclaimer.md, the full text behind the first-visit notice (assets/notice.js)."""
+    from .render import md
+
+    text = re.sub(r"^# .*\n", "", DISCLAIMER.read_text(encoding="utf-8"), count=1)
+    text = text.replace("](licensing.md)", "](../license/index.html)")
+    body = f"""<div class="wrap page reading">
+<h1 class="title squiggle">Disclaimer and terms of use</h1>
+<div class="prose">{md(text)}</div></div>"""
+    return page(cfg, "Disclaimer and terms of use", body, "../", "", "The terms for using Outfall Academy.", notice=False)
 
 
 def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None, repo_url: str | None = None,
@@ -1223,7 +1240,7 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
 
     assets = out / "assets"
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
-    for name in ("academy.css", "academy.js", "account.js", "qrcode.js", "figures.js"):
+    for name in ("academy.css", "academy.js", "account.js", "qrcode.js", "figures.js", "notice.js"):
         shutil.copy(ASSETS / name, assets / name)
     for f in (ASSETS / "fonts").iterdir():
         shutil.copy(f, assets / "fonts" / f.name)
@@ -1272,13 +1289,15 @@ def write_academy(out: Path, lib: Library | None = None, cfg: dict | None = None
     _write(out / "municipalities" / "index.html", municipalities_html(cfg))
     _write(out / "about" / "index.html", about_html(cfg, counts))
     _write(out / "license" / "index.html", license_html(cfg))
+    _write(out / "disclaimer" / "index.html", disclaimer_html(cfg))
     _write(out / "progress" / "index.html", progress_html(cfg))
     for slug, title, fn in (("account", "My learning", accounts.account_html), ("certificate", "Certificate", accounts.certificate_html),
                             ("verify", "Verify a certificate", accounts.verify_html), ("join", "Join a program", accounts.join_html),
                             ("manage", "Program dashboard", accounts.manage_html)):
         extra = '<script src="../assets/qrcode.js" defer></script>' if slug == "certificate" else ""
         _write(out / slug / "index.html", page(cfg, title, fn("../"), "../", "learning" if slug == "account" else "",
-                                                     account_page=True, head_extra=extra))
+                                                     account_page=True, head_extra=extra,
+                                                     notice=slug != "verify"))   # checking a certificate is not using the training
     from . import learn
     _write(out / "paths" / "index.html", learn.paths_index(cfg, courses, lib))
     for rid, label, _a in ROLES:

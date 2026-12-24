@@ -235,6 +235,14 @@ def cmd_video(args) -> int:
     return 0
 
 
+def _add_notice(site: Path, out: Path):
+    """Load the first-visit notice on a client review site too. Only the published copy gets it, not SCORM or cmi5 packages."""
+    for f in site.rglob("index.html"):
+        up = "../" * len(f.parent.relative_to(out).parts)
+        text = f.read_text(encoding="utf-8")
+        f.write_text(text.replace("</body>", f'<script src="{up}assets/notice.js" defer></script>\n</body>'), encoding="utf-8")
+
+
 def cmd_pages(args) -> int:
     from .academy import clients_index_html, load_site_config, write_academy
     from .export import build
@@ -265,6 +273,7 @@ def cmd_pages(args) -> int:
         build(data, program, stage, ["html"])
         shutil.copytree(stage / "site", out / "clients" / program.client["id"])
         _add_review_bar(out / "clients" / program.client["id"], data)
+        _add_notice(out / "clients" / program.client["id"], out)
         if (program.manifest.get("access") or {}).get("login"):
             from .lock import env_name, lock_site
             b = data.get("branding") or {}
