@@ -31,8 +31,10 @@
     });
     window.addEventListener("pointermove", function (ev) {
       if (!drag) return;
-      stage.scrollLeft = drag.l - (ev.clientX - drag.x);
-      stage.scrollTop = drag.t - (ev.clientY - drag.y);
+      // The page may be scaled down for a laptop (scale.js): turn screen pixels into page pixels.
+      var k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--k")) || 1;
+      stage.scrollLeft = drag.l - (ev.clientX - drag.x) / k;
+      stage.scrollTop = drag.t - (ev.clientY - drag.y) / k;
     });
     window.addEventListener("pointerup", function () { drag = null; });
   }

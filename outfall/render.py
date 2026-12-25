@@ -12,6 +12,7 @@ import markdown
 from .client_page import load_page, player_theme
 from .figures import PUBLIC_SITE, localize, place_figures
 from .model import REPO_ROOT, Module, Program
+from .scale import player_scale_tags
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 # "admonition" gives lessons a state-difference box: `!!! state "How X differs from EPA's CGP"`
@@ -135,6 +136,8 @@ def player_html(mod: dict, data: dict, runtime: str) -> str:
     """One self-contained page per module. runtime is 'standalone', 'scorm12' or 'cmi5'."""
     title, color = _brand(data)
     theme_head, theme_bar = player_theme(data, mod["id"], runtime)
+    # Only our own review site scales itself to laptops; packages sit in a frame on another training system.
+    scale_head = player_scale_tags() if runtime == "standalone" else ""
     payload = json.dumps({"module": mod, "runtime": runtime, "program": title,
                           "built_from": data["built_from"]}, ensure_ascii=False)
     payload = payload.replace("</", "<\\/")
@@ -149,7 +152,7 @@ def player_html(mod: dict, data: dict, runtime: str) -> str:
 <link rel="stylesheet" href="player.css">
 <style>:root {{ --brand: {color}; }}</style>
 {theme_head}
-</head>
+{scale_head}</head>
 <body>
 {theme_bar}
 <div id="app" aria-live="polite"><noscript>This course needs JavaScript.</noscript></div>

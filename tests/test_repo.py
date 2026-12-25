@@ -3,6 +3,8 @@ import json
 import xml.etree.ElementTree as ET
 import zipfile
 
+import pytest
+
 from outfall.export import build
 from outfall.model import Library, resolve_program
 from outfall.render import program_data
@@ -73,6 +75,11 @@ def test_pages_site(tmp_path):
     assert "courses/index.html" in index and "noindex" in index
     assert (out / "assets" / "academy.css").exists() and (out / "assets" / "fonts" / "unbounded-latin.woff2").exists()
     assert (out / ".nojekyll").exists() and (out / "404.html").exists()
+    # every page sets the laptop scale before its stylesheet; pages that only forward have none
+    for f in out.rglob("*.html"):
+        text = f.read_text()
+        if 'http-equiv="refresh"' not in text:
+            assert 0 < text.find('"shrunk"') < text.find("</head>"), f
     # custom domain: CNAME written and the 404 page links from the site root
     assert (out / "CNAME").read_text().strip() == "outfallacademy.org"
     assert '<base href="/">' in (out / "404.html").read_text()
@@ -243,7 +250,7 @@ def test_shelby_county_home_page(tmp_path):
     assert marks and marks <= listed
     assert (tmp_path / "site" / "client.css").exists()
     assert (tmp_path / "site" / "fonts" / "unbounded-latin.woff2").exists()
-    assert "<script" not in page and "seal" not in page.lower()
+    assert page.count("<script") == 1 and "seal" not in page.lower()   # only the laptop scale (scale.js)
 
 
 def test_shelby_track_and_module_pages_are_themed(tmp_path):
@@ -267,4 +274,22 @@ def test_shelby_track_and_module_pages_are_themed(tmp_path):
         with zipfile.ZipFile(tmp_path / "scorm12" / f"{mid}.zip") as z:
             names = set(z.namelist())
             assert {"client-player.css", "fonts/unbounded-latin.woff2"} <= names
-            assert "Program home" not in z.read("index.html").decode()  # no links out of an LMS package
+            packaged = z.read("index.html").decode()
+            assert "Program home" not in packaged  # no links out of an LMS package
+            # packages run in a frame on another training system, so they never scale themselves to a laptop
+            assert '"shrunk"' not in packaged and "player-scale.css" not in packaged and "player-scale.css" not in names
+        assert '"shrunk"' in player and "player-scale.css" in player and (site / mid / "player-scale.css").exists()
+
+
+@pytest.mark.parametrize("name", ["academy.css", "client.css"])
+def test_window_sizes_and_small_text_follow_the_laptop_scale(name):
+    """Plain vw/vh and small px text come out wrong on a scaled laptop page; use --vw, --vh and --text-min (scale.js)."""
+    import re
+    css = (REPO / "outfall" / "assets" / name).read_text()
+    for line in css.splitlines():
+        if line.startswith(".cert-") or "--vw: calc(" in line:   # certificates keep their full size
+            continue
+        assert not re.search(r"[0-9](vw|vh|svh|dvh)\b", line), line
+    screen = re.sub(r"@media (print|\(max-width: \d+px\))[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", css)
+    small = [m for m in re.findall(r"font(?:-size)?: ?(?:\d{3} )?([0-9.]+)px", screen) if float(m) < 15]
+    assert not small, small

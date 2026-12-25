@@ -14,7 +14,7 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".oa-notice{box-sizing:border-box;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;margin:auto;padding:28px;" +
+    ".oa-notice{box-sizing:border-box;width:min(560px,calc(100vw / var(--k, 1) - 24px));max-height:calc(100dvh / var(--k, 1) - 24px);overflow-y:auto;margin:auto;padding:28px;" +
     "border:3px solid #13294B;border-radius:20px;background:#fff;color:#2A3F5F;font-size:16px;line-height:1.5}" +
     ".oa-notice::backdrop{background:rgba(19,41,75,.6)}" +
     ".oa-notice h2{margin:0 0 10px;font-size:22px;line-height:1.2;color:#13294B}" +
