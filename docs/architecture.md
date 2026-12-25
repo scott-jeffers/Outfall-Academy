@@ -66,6 +66,17 @@ is right for practice and completion tracking, but a determined learner could re
 the page. For assessments that must hold up, import the generated GIFT files into Moodle's question
 bank and use a server-graded Moodle Quiz.
 
+## Laptop scale
+
+On a laptop, every page of our own sites shows as Chrome does at 80% zoom. `outfall/assets/scale.js` runs inline in the
+head and sets `--k` on `<html>`: 0.8 up to 1600 px wide, rising to 1 at 2000. Phones, touch-only devices, printing and
+certificates stay at full size, and so do the SCORM and cmi5 packages. When you write styles:
+
+- Use `calc(100 * var(--vh))` and `var(--vw)`, not `vh` and `vw`.
+- Wrap text sizes under 15px as `max(14px, var(--text-min))`, so nothing shows smaller than 12px.
+- In scripts, `offsetHeight` ignores the scale and `getBoundingClientRect` includes it. Don't mix them in one sum.
+- `player.css` and `client-player.css` also go into packages. Laptop rules for the player go in `player-scale.css`.
+
 ## Tooling
 
 `outfall/` is a small Python package (PyYAML, jsonschema, Markdown). JSON Schemas for every file

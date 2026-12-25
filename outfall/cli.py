@@ -178,7 +178,7 @@ def cmd_stubs(args) -> int:
     return 0
 
 
-REVIEW_BAR = ('<div style="background:#13294B;color:#D7ECFF;font:600 14px/1.4 system-ui,sans-serif;padding:8px 20px">'
+REVIEW_BAR = ('<div style="background:#13294B;color:#D7ECFF;font:600 max(14px, var(--text-min, 0px))/1.4 system-ui,sans-serif;padding:8px 20px">'
               'Reviewer preview of {name}. <a href="{root}clients/index.html" style="color:#fff">All client review sites</a></div>')
 
 

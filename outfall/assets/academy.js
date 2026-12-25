@@ -22,6 +22,11 @@
   var pinned = document.querySelector(".player .lesson-bar") || document.querySelector(".site-head");
   var setPin = function () { if (pinned) document.documentElement.style.setProperty("--pin-h", pinned.offsetHeight + "px"); };
   setPin();
+  // offsetHeight ignores the laptop scale (scale.js) and getBoundingClientRect includes it, so convert before comparing
+  var pinLine = function (gap) {
+    var k = parseFloat(document.documentElement.style.getPropertyValue("--k")) || 1;
+    return ((pinned ? pinned.offsetHeight : 0) + gap) * k;
+  };
   window.addEventListener("resize", setPin);
 
   // Lesson outline: mark the section being read
@@ -31,7 +36,7 @@
     links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
     var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
     var mark = function () {
-      var line = (pinned ? pinned.offsetHeight : 0) + 120, cur = null;
+      var line = pinLine(120), cur = null;
       heads.forEach(function (h) { if (h.getBoundingClientRect().top <= line) cur = h; });
       links.forEach(function (a) { a.removeAttribute("aria-current"); });
       if (cur) byId[cur.id].setAttribute("aria-current", "location");
@@ -209,7 +214,7 @@
     // Highlight the section in view in the pinned section bar
     var jumpLinks = $all(".jump a"), secs = $all("[data-cat-section]");
     var markJump = function () {
-      var line = (pinned ? pinned.offsetHeight : 0) + 140, cur = null;
+      var line = pinLine(140), cur = null;
       secs.forEach(function (sct) { if (sct.getBoundingClientRect().top <= line) cur = sct; });
       jumpLinks.forEach(function (a) { if (cur && a.getAttribute("href") === "#" + cur.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     };

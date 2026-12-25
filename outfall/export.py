@@ -163,6 +163,7 @@ def build(data: dict, program, out: Path, formats: list[str]) -> list[Path]:
             _write(site / "tracks" / t["id"] / "index.html", track_page_html(data, i))
         for mid, mod in data["modules"].items():
             _copy_assets(site / mid, themed)
+            shutil.copy(ASSETS / "player-scale.css", site / mid / "player-scale.css")
             _copy_figures(site / mid, mod)
             _write(site / mid / "index.html", player_html(mod, data, "standalone"))
         written.append(site / "index.html")

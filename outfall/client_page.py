@@ -14,6 +14,7 @@ from pathlib import Path
 
 from .art import DROP, rainy, rainy_g
 from .model import ContentError, Program, read_yaml, rel
+from .scale import scale_tag
 
 e = html.escape
 
@@ -390,7 +391,7 @@ def _shell(data: dict, page_title: str, body: str, root: str, nav_html: str, ban
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(page_title)}</title>
 {favicon_link()}
-<link rel="stylesheet" href="{root}client.css">
+{scale_tag()}<link rel="stylesheet" href="{root}client.css">
 <style>:root{{{_css_vars(pal)}}}</style>
 </head>
 <body>

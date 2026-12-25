@@ -10,9 +10,9 @@
 <text x="250" y="218" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" fill="#4A6283">66% of the City</text>
 <text x="330" y="300" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1F4E5F">Four Mile Run</text>
 <text x="330" y="318" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" fill="#4A6283">32%</text>
-<text x="440" y="70" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="13" font-weight="700" fill="#2F6B4F">Pimmit Run 2%</text>
+<text style="--nudge:-10px" x="440" y="70" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="13" font-weight="700" fill="#2F6B4F">Pimmit Run 2%</text>
 <text x="60" y="420" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" fill="#4A6283">to Holmes Run, Cameron Run, Potomac</text>
-<text x="390" y="355" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" fill="#4A6283">to Arlington and the Potomac</text>
+<text style="--nudge:-52px" x="390" y="355" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" fill="#4A6283">to Arlington and the Potomac</text>
 <text x="40" y="60" font-family="Unbounded, system-ui, sans-serif" font-size="12" fill="#1F4E5F">Fairfax County</text>
-<text x="470" y="140" font-family="Unbounded, system-ui, sans-serif" font-size="12" fill="#1F4E5F">Arlington</text>
+<text style="--nudge:-16px" x="470" y="140" font-family="Unbounded, system-ui, sans-serif" font-size="12" fill="#1F4E5F">Arlington</text>
 </svg>

@@ -1,0 +1,14 @@
+/* Laptop scale for the module player on client review sites (see scale.js).
+   A separate file because player.css and client-player.css also go into course packages, which stay at full size. */
+@media screen {
+  .shrunk { --text-min: calc(12px / var(--k)); --vw: calc(1vw / var(--k)); --vh: calc(1vh / var(--k)); }
+  .shrunk body { zoom: var(--k); }
+  /* Sizes that follow the window */
+  @media (min-width: 761px) { .shrunk nav { max-height: calc(100 * var(--vh) - 24px); } }
+  .shrunk #app > header h1 { font-size: clamp(26px, 1.1 * var(--vw) + 18px, 34px); }
+  .shrunk .lesson h2, .shrunk .quiz h2 { font-size: clamp(20px, 0.5 * var(--vw) + 17px, 24px); }
+  /* No text under 12 px on screen */
+  .shrunk :is(.program, .banner, .meta, .sources, .feedback, .fig-cap, .fig-credit, .fig-zoom, .fig-num, .v-foot, .badge,
+    .lv-transcript, .lv-transcript h4, .body table, footer, .cp-crumbs, .wordmark b, .wordmark small) { font-size: max(15px, var(--text-min)); }
+  .shrunk nav li a::before { width: 30px; height: 30px; font-size: var(--text-min); }
+}

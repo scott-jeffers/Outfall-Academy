@@ -22,6 +22,7 @@ from .figures import images_by_id, localize
 from .images import thumb_src
 from .model import REPO_ROOT, Library, Module, read_yaml, resolve_program
 from .render import ASSETS, module_data
+from .scale import scale_tag
 from .scaffold import STATE_NAMES
 from .video import card_html, copy_media, lesson_video, library_html, scripts_by_lesson
 
@@ -303,7 +304,7 @@ def page(cfg: dict, title: str, body: str, up: str, active: str = "", descriptio
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | {e(cfg['name'])}</title>
-{desc}{robots}{api_meta}<link rel="stylesheet" href="{up}assets/academy.css">
+{desc}{robots}{api_meta}{scale_tag()}<link rel="stylesheet" href="{up}assets/academy.css">
 <link rel="icon" href="data:image/svg+xml,{urllib.parse.quote(FAVICON)}">
 <script>document.documentElement.classList.add("js")</script>
 {head_extra}</head>
